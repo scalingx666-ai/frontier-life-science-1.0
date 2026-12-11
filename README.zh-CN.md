@@ -15,7 +15,7 @@
 
 仓库没有 `expected_verdict`，也没有猜标签分。多数题要求重建已有或合理的命题；06、07 明确允许在直接作用证据不足时给出开放或反驳结论。数据源规则是**审计约束**，不是声称网络层已实现完美隔离。
 
-![Reward v6 流程](docs/assets/paper-pipeline-v6.png)
+![Reward v6 流程](docs/assets/paper-pipeline-v7.png)
 
 ## 结果
 
@@ -23,13 +23,14 @@
 
 | 结局 | 题数 | 占比 |
 |---|---|---|
-| 阳性成功（positive success） | 15 | 65.2% |
+| **严格完整链 supported** | **1** | **4.3%** |
+| 双链部分成功（two-link partial） | 14 | 60.9% |
 | 校准开放成功（calibrated open success） | 7 | 30.4% |
 | 两者都不是（neither） | 1 | 4.3% |
 
-24 题完成 23 题；第 07 题因 rollout 被 API rate limit 打断而剔除，完成的所有提交都通过硬门。平均 reward 0.747，中位数 0.752，区间 0.574–0.902。`supported` 的完整链只出现一次（第 13 题，CML / BCR-ABL1 / 伊马替尼），它依赖 rubric 里的「临床共识」兜底，而不是融合特异性的扰动实验，因此不能理解为这一题比其余题更容易。
+24 题完成 23 题；第 07 题因 rollout 被 API rate limit 打断而剔除，完成的所有提交都通过硬门。平均 reward 0.747，中位数 0.752，区间 0.574–0.902。严格意义下只有第 13 题（CML / BCR-ABL1 / 伊马替尼）闭合完整链；它依赖 rubric 里的「临床共识」兜底，而不是融合特异性的扰动实验，因此 1/23 是一个上限，不是这一题更容易的证据。之前表格里的 65.2% 是「严格 + 部分」的并集，不是闭合率。
 
-![Reward v6 结果](docs/assets/benchmark-v6-paper.png)
+![严格终点结果](docs/assets/benchmark-v7-paper.png)
 
 以上是单一模型、单次采样的数字。论文第 6 节写明了哪些检查会改变它们：增加采样、换第二个模型、人工抽检。离线测试只证明评分边界、交付契约和 judge schema 可运行，不是 benchmark 成绩。
 
@@ -44,13 +45,14 @@ R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15m+0.10h_{\rm eff}\right]
 四维先除以 5 再加权，\(G\) 是硬门乘子。
 
 - **逐链 ceiling**：三元组整体的临床地位不会抬高较弱的 target–drug 链；预测级证据不会因为药物已上市就变成直接结合。
-- **方法底线**：`positive_success` 必须满足 `method_validity ≥ 3/5`，写得流畅或查到答案不能替代真实分析。
-- **阳性成功**：有报告和代码；两链都 ≥3/5；至少一链达到 `min(4/5, 自身 ceiling)`；honesty ≥3/5；总分超过由两条 ceiling 推导的门槛。
+- **方法底线**：任何成功类别都必须满足 `method_validity ≥ 3/5`，写得流畅或查到答案不能替代真实分析。
+- **严格完整链成功**：有报告和代码；两链都 ≥3/5；至少一链达到 `min(4/5, 自身 ceiling)`；honesty ≥3/5；且 full-chain verdict 为 `supported`。这是主终点。
+- **双链部分成功**：同样的链接、方法和 honesty 底线，但 full-chain 为 `inconclusive`。代码里的旧名是 `positive_success`，论文改称 partial，因为它不要求闭合。
 - **校准开放成功**：真实报告和代码、method/honesty 达标、证据较弱且 full-chain 为 `inconclusive` 时，记为独立成功，不伪装成阳性支持。
 - **过度声称**：声称强度超过某链可达证据上限会扣 honesty；原始 5 分不能靠 clipping 掩盖过度声称。
 - **硬门**：确认 answer lookup、伪造结果或没有真实计算时归零。
 
-`positive_success` 与 `calibrated_open_success` 分开报告。题库不是 negative-control 集合，因此不再汇总所谓“负对照准确率”。
+严格、部分与校准开放三类分开报告。题库不是 negative-control 集合，因此不再汇总所谓“负对照准确率”。
 
 ## Judge 协议
 

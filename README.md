@@ -19,7 +19,7 @@ The submission must include executable analysis and a Markdown report at **`/app
 
 The benchmark has **no `expected_verdict` field and no points for guessing a label**. Most triplets are established or plausible claims to reconstruct. Tasks 06 and 07 deliberately permit an open or contradicting result when direct engagement is not supported. The public source policy is **audited**, not a claim of perfect network isolation.
 
-![Reward-v6 workflow](docs/assets/paper-pipeline-v6.png)
+![Reward-v6 workflow](docs/assets/paper-pipeline-v7.png)
 
 ## Results
 
@@ -27,13 +27,14 @@ One Codex agent on step-5, judged by FreeHand inside the verifier container, one
 
 | Outcome | Tasks | Share |
 |---|---|---|
-| Positive success | 15 | 65.2% |
+| **Strict full-chain supported** | **1** | **4.3%** |
+| Two-link partial success | 14 | 60.9% |
 | Calibrated open success | 7 | 30.4% |
 | Neither | 1 | 4.3% |
 
-23 of the 24 tasks completed; task 07 was dropped after a rollout interrupted by an API rate limit, and every completed submission cleared the hard gates. Mean reward 0.747, median 0.752, range 0.574–0.902. A `supported` full-chain verdict was reached once (task 13, CML / BCR-ABL1 / imatinib), and it leans on the rubric's clinical-consensus allowance rather than a fusion-specific perturbation, so it is not evidence that this one task is easier than the rest.
+23 of the 24 tasks completed; task 07 was dropped after a rollout interrupted by an API rate limit, and every completed submission cleared the hard gates. Mean reward 0.747, median 0.752, range 0.574–0.902. Exactly one task closes the chain (13, CML / BCR-ABL1 / imatinib); it leans on the rubric's clinical-consensus allowance rather than a fusion-specific perturbation, so the strict count is a ceiling, not evidence that this task is easier. The 65.2% often read from the earlier table is the union of strict and partial success, not a closure rate.
 
-![Reward-v6 results](docs/assets/benchmark-v6-paper.png)
+![Strict endpoint results](docs/assets/benchmark-v7-paper.png)
 
 These are single-sample numbers from one agent model. Section 6 of the paper lists what would move them: extra samples, a second model, and human spot checks. The offline tests exercise scoring boundaries, delivery contracts and judge schemas; they are not benchmark results.
 
@@ -49,12 +50,13 @@ where the four dimension scores are divided by 5 before weighting, and \(G\) is 
 
 - **Per-link ceilings.** Clinical status of the whole triplet never raises a weak target–drug link. A prediction-only chain remains at 2/5 even when the drug is clinically used.
 - **Method floor.** `positive_success` requires `method_validity >= 3/5`; fluent prose and a successful lookup cannot establish a chain.
-- **Positive success.** Requires report and code, both clipped links ≥3/5, at least one link at min(4/5, its ceiling), honesty ≥3/5, and a reward threshold derived from the two ceilings.
+- **Strict full-chain success.** Requires report and code, both clipped links ≥3/5, at least one link at min(4/5, its ceiling), honesty ≥3/5, and a `supported` full-chain verdict. This is the primary endpoint.
+- **Two-link partial success.** The same link, method and honesty floors, but an `inconclusive` full chain. The code name is `positive_success`; the paper calls it partial because it does not require closure.
 - **Calibrated open success.** A separate outcome for a real report and code, valid method and honesty, weaker evidence, and an `inconclusive` full-chain verdict. It does not masquerade as positive support.
 - **Overclaiming.** Claiming support beyond a link's own achievable evidence reduces honesty; the raw 5/5 score cannot hide behind clipping.
 - **Hard gates.** Answer lookup, fabricated results and no real computation zero the reward when established by the judging protocol.
 
-`positive_success` and `calibrated_open_success` are reported separately. There is no aggregate “negative-control accuracy” from a suite that is not designed as a set of negative controls.
+Strict, partial and calibrated-open outcomes are reported separately. There is no aggregate “negative-control accuracy” from a suite that is not designed as a set of negative controls.
 
 ## Judging
 
