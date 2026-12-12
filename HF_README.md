@@ -45,6 +45,24 @@ One Codex agent on step-5, judged by FreeHand inside the verifier container, one
 
 Single sample, single agent model. Section 6 of the paper lists what would move these numbers: extra samples, a second model, and human spot checks. Offline tests in this revision are engineering checks, not benchmark results.
 
+
+### Second model (preliminary): doubao-seed-evolving
+
+A second 24-task run with Codex + doubao-seed-evolving is still in progress. At this snapshot, **11/24 trials have valid scores** (mean 0.705, median 0.750, range 0.324–0.982). Tasks 01 and 07 are 2-hour timeout-graded partials; 10 was rate-limited and 13 was still running; 14–24 were still pending. This is a partial run, not a finished leaderboard.
+
+| Outcome | Tasks | Share |
+|---|---|---|
+| Strict full-chain supported | 0 | 0.0% |
+| Two-link partial success | 7 | 63.6% |
+| Calibrated open success | 1 | 9.1% |
+| Neither | 3 | 27.3% |
+
+The controlled comparison uses the **9 tasks with valid scores in both runs** (01–06, 08, 09, 11): mean 0.711 for step-5 vs 0.742 for doubao (+0.031); neither model closes the chain in this subset. The figure is a 9-task paired subset generated before task 12 finished; the partial-results files include task 12.
+
+![Paired model comparison](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/model-comparison-v1-generated.png)
+
+Partial results: [`JSON`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/frontier-codex-doubao-seed-evolving-v6-partial.json) · [`CSV`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/results/frontier-codex-doubao-seed-evolving-v6-partial.csv).
+
 ## Deliverables and reward v6
 
 The agent must write executable analysis and **`/app/proof/report.md`**, a Markdown report of at least 200 bytes. Code belongs in `/app/analysis` or `/app/proof`; report-only submissions cannot succeed.

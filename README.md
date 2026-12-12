@@ -38,6 +38,23 @@ One Codex agent on step-5, judged by FreeHand inside the verifier container, one
 
 These are single-sample numbers from one agent model. Section 6 of the paper lists what would move them: extra samples, a second model, and human spot checks. The offline tests exercise scoring boundaries, delivery contracts and judge schemas; they are not benchmark results.
 
+### Second model (preliminary): doubao-seed-evolving
+
+A second 24-task run with Codex + doubao-seed-evolving is still in progress. At this snapshot, **11/24 trials have valid scores** (mean 0.705, median 0.750, range 0.324–0.982). Tasks 01 and 07 are 2-hour timeout-graded partials; 10 was rate-limited and 13 was still running; 14–24 were still pending. This is a partial run, not a finished leaderboard.
+
+| Outcome | Tasks | Share |
+|---|---|---|
+| Strict full-chain supported | 0 | 0.0% |
+| Two-link partial success | 7 | 63.6% |
+| Calibrated open success | 1 | 9.1% |
+| Neither | 3 | 27.3% |
+
+The controlled comparison uses the **9 tasks with valid scores in both runs** (01–06, 08, 09, 11): mean 0.711 for step-5 vs 0.742 for doubao (+0.031); neither model closes the chain in this subset. The figure is a 9-task paired subset generated before task 12 finished; the partial-results files include task 12.
+
+![Paired model comparison](docs/assets/model-comparison-v1-generated.png)
+
+Partial results: [`results/frontier-codex-doubao-seed-evolving-v6-partial.json`](results/frontier-codex-doubao-seed-evolving-v6-partial.json) · [`CSV`](results/frontier-codex-doubao-seed-evolving-v6-partial.csv).
+
 ## Reward v6
 
 For each link, the judge assigns an integer evidence level from 0–5. The rubric clips the two links **independently** at the strongest evidence supported by the task's allowed public record:
