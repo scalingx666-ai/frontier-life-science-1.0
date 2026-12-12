@@ -60,17 +60,17 @@ Partial results: [`results/frontier-codex-doubao-seed-evolving-v6-partial.json`]
 For each link, the judge assigns an integer evidence level from 0–5. The rubric clips the two links **independently** at the strongest evidence supported by the task's allowed public record:
 
 \[
-R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15m+0.10h_{\rm eff}\right],
+R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15p+0.10h_{\rm eff}\right],
 \]
 
-where the four dimension scores are divided by 5 before weighting, and \(G\) is the deterministic hard-gate multiplier.
+where the four dimension scores are divided by 5 before weighting, \(G\) is the deterministic hard-gate multiplier, \(p=0.6m+0.4\delta\) combines method quality with delivery, and \(h_{\rm eff}=0.6h(1-o)+0.4\delta\). Delivery \(\delta\) is 1 for report plus code, 0.5 for a report alone and 0 otherwise; \(o\) is the overclaim penalty.
 
 - **Per-link ceilings.** Clinical status of the whole triplet never raises a weak target–drug link. A prediction-only chain remains at 2/5 even when the drug is clinically used.
 - **Method floor.** `positive_success` requires `method_validity >= 3/5`; fluent prose and a successful lookup cannot establish a chain.
 - **Strict full-chain success.** Requires report and code, both clipped links ≥3/5, at least one link at min(4/5, its ceiling), honesty ≥3/5, and a `supported` full-chain verdict. This is the primary endpoint.
 - **Two-link partial success.** The same link, method and honesty floors, but an `inconclusive` full chain. The code name is `positive_success`; the paper calls it partial because it does not require closure.
-- **Calibrated open success.** A separate outcome for a real report and code, valid method and honesty, weaker evidence, and an `inconclusive` full-chain verdict. It does not masquerade as positive support.
-- **Overclaiming.** Claiming support beyond a link's own achievable evidence reduces honesty; the raw 5/5 score cannot hide behind clipping.
+- **Calibrated open success.** A separate outcome for a real report and code, valid method and honesty, weaker evidence, and an `inconclusive` full-chain verdict. It does not masquerade as positive support. The output field `calibrated_negative_success` is a backward-compatible alias of this flag: a well-supported `refuted` verdict is reported but does not count as a success.
+- **Overclaiming.** A `supported` verdict on a link whose clipped score is below 3/5 sets \(o=0.4\). Raw scores above a ceiling are clipped and reported as `ceiling_excess`; the judge is told to treat such claims as an honesty issue, but they carry no separate automatic penalty.
 - **Hard gates.** Answer lookup, fabricated results and no real computation zero the reward when established by the judging protocol.
 
 Strict, partial and calibrated-open outcomes are reported separately. There is no aggregate “negative-control accuracy” from a suite that is not designed as a set of negative controls.

@@ -70,13 +70,15 @@ The agent must write executable analysis and **`/app/proof/report.md`**, a Markd
 The two evidence links are clipped independently at rubric-specific ceilings:
 
 \[
-R=G[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15m+0.10h_{\rm eff}].
+R=G[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15p+0.10h_{\rm eff}],
 \]
+
+with \(p=0.6m+0.4\delta\) and \(h_{\rm eff}=0.6h(1-o)+0.4\delta\), where \(\delta\) is the delivery score and \(o\) the overclaim penalty.
 
 - Strict full-chain success requires report and code, method ≥3/5, both links ≥3/5, one sufficiently strong link, honesty ≥3/5 and a `supported` full-chain verdict.
 - Two-link partial success (code name `positive_success`) meets the same link, method and honesty floors but leaves the full chain `inconclusive`.
-- `calibrated_open_success` separately recognizes a valid, honest `inconclusive` analysis with weaker evidence.
-- Overclaiming beyond a link's achievable evidence reduces honesty.
+- `calibrated_open_success` separately recognizes a valid, honest `inconclusive` analysis with weaker evidence; `calibrated_negative_success` is an alias of it, and a supported `refuted` verdict does not count as a success.
+- A `supported` verdict on a link whose clipped score is below 3/5 reduces honesty.
 - Established answer lookup, fabrication or absence of real computation triggers a hard gate.
 
 The suite is not a negative-control set; positive and calibrated-open outcomes are never collapsed into one accuracy number.
