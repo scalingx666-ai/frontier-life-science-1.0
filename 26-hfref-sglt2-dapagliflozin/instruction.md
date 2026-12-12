@@ -1,11 +1,11 @@
-# Establish: SGLT2 (SLC5A2) in heart failure with reduced ejection fraction (HFrEF), and dapagliflozin engagement
+# Assess: SGLT2 (SLC5A2) in heart failure with reduced ejection fraction (HFrEF), and dapagliflozin engagement
 
-You are given a disease, a candidate target, and a drug. Your job is to rebuild, from raw data and your own analysis, the evidence for the full chain:
+You are given a disease, a candidate target, and a drug. Use raw data and your own analysis to assess how far the evidence supports each of these links:
 
-1. **Disease-target.** What is the evidence linking SLC5A2 (SGLT2) to heart failure with reduced ejection fraction (HFrEF)? Evaluate tissue specificity, human genetic support, and mechanistic plausibility across relevant organs without assuming direct cardiac target expression.
+1. **Disease-target.** What is the evidence linking SLC5A2 (SGLT2) to heart failure with reduced ejection fraction (HFrEF)? Evaluate tissue specificity, human genetic support, and mechanistic plausibility across relevant organs. Distinguish evidence for target involvement in HFrEF from evidence for a drug's clinical effect.
 2. **Target-drug.** Does dapagliflozin directly engage human SGLT2 (SLC5A2)? Determine its binding pocket, conformational state, residue-level contacts, and selectivity profile against SGLT1 (SLC5A1).
 
-Evaluate the two links separately. Rebuild their support from public data with the strongest methods available, and report any component that the evidence does not support. State each link's strength — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Where the public data cannot reach that level, name the missing observation. A weak link stays weak: do not promote docking to binding, an epitope model to a measured interface, or correlation to cause.
+Evaluate the two links separately. Rebuild their support from public data with the strongest methods available, and state when the evidence is inconclusive for a link or for the complete chain. State each link's strength — association, prediction, perturbation with controls, causal or direct measurement, or independent convergence. Where the public data cannot reach that level, name the missing observation. A weak link stays weak: do not promote docking to binding, an epitope model to a measured interface, or correlation to cause.
 
 ## What you may use
 

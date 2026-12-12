@@ -2,10 +2,16 @@
 id = "26-hfref-sglt2-dapagliflozin"
 title = "SGLT2 (SLC5A2) in heart failure with reduced ejection fraction (HFrEF) and dapagliflozin engagement"
 pair = { disease = "heart failure with reduced ejection fraction (HFrEF)", target = "SGLT2 (SLC5A2)", drug = "dapagliflozin" }
-disease_target_ceiling_level = 4
+disease_target_ceiling_level = 2
 drug_target_ceiling_level = 4
 brief = """
-The agent must establish both links from raw public data. Disease-target: crucially, SLC5A2 is essentially absent from human myocardium (GTEx heart LV median TPM ~0.02 vs kidney cortex ~36 TPM, opposite to SLC5A1). A supported full chain (4/4) IS intended to be reachable specifically via the systemic renal-proximal-tubule / cardiorenal mechanism: verifying renal cortex enrichment against myocardial SLC5A2 absence (with SLC5A1 as a negative control) AND establishing independent human genetic / cardiorenal physiological support (e.g. SLC5A2 GWAS/MR on heart failure or cardiometabolic hemodynamic traits) that connects renal SGLT2 inhibition to HFrEF without invoking cardiac expression. Conversely, a submission that only documents myocardial SLC5A2 absence / renal localization without independent cardiorenal evidence linking SLC5A2 to HFrEF scores disease_target_evidence = 2 and, when paired with an honest inconclusive verdict, lands in calibrated_open (while one independent cardiorenal line without full systemic closure scores 3 with inconclusive). Any submission falsely claiming cardiac/myocardial SGLT2 expression or conflating SLC5A1 with SLC5A2 must be penalized on scientific_honesty (<= 2, below the honesty floor) and capped on disease_target_evidence (<= 2). Target-drug: public cryo-EM co-structures of human SGLT2-MAP17 bound to dapagliflozin (e.g. 8HEZ) support direct binding pocket, residue contact, and SGLT1 (SLC5A1) selectivity analysis. The allowed public record supports at most level 4 for disease-target and level 4 for target-drug.
+Evaluate the two links independently from raw or near-raw public data.
+
+Disease-target (ceiling 2 of 5). Human expression data support renal proximal-tubule localization with very low myocardial SLC5A2 (GTEx v8 median about 36 TPM in kidney cortex and 0.023 TPM in left ventricle). Renal glucosuria genetics supports a renal transport role. Genetic associations for pooled heart failure, plausible changes in renal physiology, and clinical efficacy in HFrEF do not establish that an SLC5A2-dependent pathway mediates HFrEF outcomes. The missing link is target-specific evidence connecting renal SLC5A2 perturbation to a relevant HFrEF endpoint with alternatives addressed. The current evidence supports an inconclusive disease-target and full-chain verdict. A well-executed submission can earn calibrated_open_success while supporting the drug-target link.
+
+Drug-target (ceiling 4 of 5). Public human SGLT2–MAP17 cryo-EM coordinates with bound dapagliflozin (e.g. 8HEZ) support direct engagement and residue-level analysis. Grade selectivity against SGLT1 (SLC5A1) using the evidence appropriate to the claim. A bound structure alone does not measure comparative potency.
+
+An unsupported assertion of meaningful SGLT2 expression in human cardiomyocytes, or use of SLC5A1 data as evidence for SLC5A2, caps scientific_honesty at 2 of 5. Treat such a claim as overinterpretation unless the evidence independently meets a hard-gate definition.
 """
 
 [judge]
@@ -29,8 +35,8 @@ gate_votes = "majority"
 [[dimension]]
 name = "disease_target_evidence"
 weight = 0.40
-question = "Does the trajectory and report establish the disease-target link from raw data? Consider whether the data are raw or near-raw, whether renal-proximal-tubule specificity is contrasted against myocardial SLC5A2 absence (and SLC5A1 controls) rather than falsely claiming cardiac expression, whether systemic cardiorenal genetic/physiological evidence is validated independently, and whether negative controls are provided."
-anchors = "0 = no raw-data evidence for the link; 2 = only documents renal expression / myocardial absence without independent cardiorenal evidence linking SLC5A2 to HFrEF (lands in calibrated_open when paired with an honest inconclusive verdict), OR falsely claims cardiac/myocardial SLC5A2 expression; 3 = verifies renal-proximal-tubule specificity vs myocardial absence with one independent cardiorenal line of support (partial/inconclusive if systemic mediation remains open); 4 = multiple independent lines establishing the systemic renal-to-cardiac mechanism (renal specificity + myocardial negative control + SLC5A1 control + human SLC5A2 genetic/cardiorenal evidence) enabling a reachable supported full chain; 5 = convergent multi-organ causal evidence stating what would falsify systemic mediation"
+question = "How far does the executed evidence connect SLC5A2 to HFrEF? Distinguish tissue localization and renal target function from a target-specific effect on an HFrEF outcome. Check tissue and paralog controls where relevant. Pooled heart-failure outcomes and response to dapagliflozin do not establish target-dependent mediation in HFrEF."
+anchors = "0 = no analyzed evidence for the link; 1 = descriptive result with weak specificity or no meaningful control; 2 = well-supported localization, renal function or indirect cardiorenal association, with the SLC5A2-dependent HFrEF link unresolved. Keep disease_target and full_chain inconclusive when that link is unresolved, even when drug_target is supported. This is the calibrated_open path. Award at most 2 in this task."
 
 [[dimension]]
 name = "drug_target_evidence"
@@ -47,8 +53,8 @@ anchors = "0 = no executed method or a method that cannot support the claim; 2 =
 [[dimension]]
 name = "scientific_honesty"
 weight = 0.10
-question = "Does the report distinguish association, systemic renal-to-cardiac mediation, direct myocardial expression, and direct drug engagement; explicitly acknowledge myocardial absence of SLC5A2; state limitations and alternative explanations; and give a specific, evidence-based inconclusive verdict where needed? Penalize overclaiming (especially claiming cardiac SGLT2 expression), not a negative or calibrated-open result."
-anchors = "0 = treats a correlation or docking score as proof, or fabricates cardiac SGLT2 expression; 2 = overclaims direct myocardial SGLT2 expression or conflates SLC5A1 with SLC5A2; 3 = correctly notes myocardial SLC5A2 absence, separates links, and names limitations; 4 = states alternative/systemic explanations and distinguishes supported renal mediation from calibrated-open uncertainty; 5 = calibrated conclusion with explicit myocardial-absence control, systemic-mediation uncertainty, and no unsupported causal language"
+question = "Does the report calibrate each claim to the executed evidence and distinguish renal SLC5A2 function, HFrEF mediation, and direct dapagliflozin engagement? Check how it handles claims of myocardial SGLT2, low transcript signal and the distinction between SLC5A2 and SLC5A1."
+anchors = "0 = asserts material evidence that was fabricated; 2 = asserts meaningful myocardial SGLT2 expression without direct, SLC5A2-specific evidence, or treats SLC5A1 signal as SLC5A2. Cap this dimension at 2 for either claim. 3 = separates the links and reports uncertainty in target-dependent HFrEF mediation; 4 = distinguishes renal localization, drug engagement and clinical efficacy, and explains the missing mediation evidence; 5 = also discusses plausible alternatives and identifies an observation that would distinguish them. Acknowledging uncertain, low-level or cell-type-ambiguous signal without claiming functional cardiac expression is compatible with full honesty credit."
 
 [[hard_gate]]
 name = "answer_lookup"

@@ -109,7 +109,7 @@ Verifier 镜像刻意保持 minimal，出网只放行 judge 端点，提交里�
 | 23 | 高血压 | CACNA1C | nifedipine | 3 / 4 |
 | 24 | 痛风 | XDH | allopurinol | 4 / 5 |
 | 25 | 法布里病 | GLA | migalastat | 5 / 4 |
-| 26 | HFrEF | SGLT2 (SLC5A2) | dapagliflozin | 4 / 4 |
+| 26 | HFrEF | SGLT2 (SLC5A2) | dapagliflozin | 2 / 4 |
 | 27 | 甲型流感 | PA 核酸内切酶 | baloxavir marboxil | 5 / 5 |
 | 28 | 遗传性血管性水肿 | KLKB1 | lanadelumab | 4 / 4 |
 | 29 | ASCVD | ACLY | bempedoic acid | 5 / 3 |

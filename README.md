@@ -112,7 +112,7 @@ Ceilings are shown as **disease–target / target–drug**, on the 0–5 evidenc
 | 23 | Hypertension | CACNA1C | nifedipine | 3 / 4 |
 | 24 | Gout | XDH | allopurinol | 4 / 5 |
 | 25 | Fabry disease | GLA | migalastat | 5 / 4 |
-| 26 | HFrEF | SGLT2 (SLC5A2) | dapagliflozin | 4 / 4 |
+| 26 | HFrEF | SGLT2 (SLC5A2) | dapagliflozin | 2 / 4 |
 | 27 | Influenza A | PA endonuclease | baloxavir marboxil | 5 / 5 |
 | 28 | Hereditary angioedema | KLKB1 | lanadelumab | 4 / 4 |
 | 29 | ASCVD | ACLY | bempedoic acid | 5 / 3 |

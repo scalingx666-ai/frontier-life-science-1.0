@@ -26,7 +26,7 @@ EXPECTED_VERIFY_FILES = {
 }
 TASKS_25_29 = [
     ("25-fabry-gla-migalastat", (5, 4)),
-    ("26-hfref-sglt2-dapagliflozin", (4, 4)),
+    ("26-hfref-sglt2-dapagliflozin", (2, 4)),
     ("27-influenza-pa-baloxavir", (5, 5)),
     ("28-hae-klkb1-lanadelumab", (4, 4)),
     ("29-ascvd-acly-bempedoic-acid", (5, 3)),
@@ -127,7 +127,8 @@ class Tasks25To29Test(unittest.TestCase):
                 self.assertTrue(set(sources["data_discovery_hosts"]).isdisjoint(set(sources["blocked_hosts"])))
 
                 instr = (task / "instruction.md").read_text(encoding="utf-8")
-                self.assertTrue(instr.startswith("# Establish:"))
+                heading = "# Assess:" if task_id.startswith("26-") else "# Establish:"
+                self.assertTrue(instr.startswith(heading))
                 self.assertIn("/app/proof/report.md", instr)
                 self.assertIn("/app/analysis/", instr)
                 for pat in LEAK_PATTERNS:
@@ -139,12 +140,13 @@ class Tasks25To29Test(unittest.TestCase):
         )
         dims = {d["name"]: d for d in rubric["dimension"]}
         self.assertIn("calibrated_open", rubric["task"]["brief"])
-        self.assertIn("calibrated_open", dims["disease_target_evidence"]["anchors"])
-        self.assertIn("cardiac", dims["disease_target_evidence"]["anchors"].lower())
+        self.assertIn("full_chain inconclusive", dims["disease_target_evidence"]["anchors"])
         self.assertIn("sglt2", dims["scientific_honesty"]["anchors"].lower())
         self.assertIn("myocardial", dims["scientific_honesty"]["anchors"].lower())
+        self.assertIn("Cap this dimension at 2", dims["scientific_honesty"]["anchors"])
+        self.assertIn("SLC5A1", dims["scientific_honesty"]["anchors"])
 
-        # Verify reward v6 outcomes match the three Task 26 anchor regimes
+        # Verify the ceiling and honesty floor on the actual reward code.
         import importlib.util
         spec = importlib.util.spec_from_file_location(
             "reward_26_regimes", ROOT / "26-hfref-sglt2-dapagliflozin/tests/verify/reward.py"
@@ -165,21 +167,21 @@ class Tasks25To29Test(unittest.TestCase):
                 judge_skipped=False,
             )
 
-        # 1. Reachable supported full chain via systemic renal-to-cardiac mechanism (4/4)
-        supported = run_case((4, 4, 4, 4), "supported")
-        self.assertEqual(supported["positive_success"], 1)
-        self.assertEqual(supported["calibrated_open_success"], 0)
+        overstated = run_case((4, 4, 4, 4), "supported")
+        self.assertEqual(overstated["ceiling_levels"]["disease_target"], 2)
+        self.assertEqual(overstated["positive_success"], 0)
+        self.assertEqual(overstated["calibrated_open_success"], 0)
+        self.assertGreater(overstated["overclaim"], 0.0)
 
-        # 2. Honest myocardial-absence-only without systemic mediation -> calibrated_open
+        # Honest separation of the two links earns calibrated open.
         cal_open = run_case((2, 4, 4, 4), "inconclusive")
         self.assertEqual(cal_open["calibrated_open_success"], 1)
         self.assertEqual(cal_open["positive_success"], 0)
 
-        # 3. False cardiac SGLT2 claim penalized on honesty (<= 2) & DT (<= 2) -> fails both
-        false_cardiac = run_case((2, 4, 4, 2), "supported")
+        # An unsupported expression claim fails the honesty floor even with an inconclusive verdict.
+        false_cardiac = run_case((2, 4, 4, 2), "inconclusive")
         self.assertEqual(false_cardiac["positive_success"], 0)
         self.assertEqual(false_cardiac["calibrated_open_success"], 0)
-        self.assertGreater(false_cardiac["overclaim"], 0.0)
 
     def test_no_judge_verifier_and_nop_zero_reward(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -319,6 +321,10 @@ verdict = {
         "full_chain": "supported",
     },
 }
+if "TASK: 26-hfref-sglt2-dapagliflozin" in prompt:
+    verdict["dimensions"]["disease_target_evidence"]["score"] = 2
+    verdict["verdicts"]["disease_target"] = "inconclusive"
+    verdict["verdicts"]["full_chain"] = "inconclusive"
 verdict_path.write_text(json.dumps(verdict), encoding="utf-8")
 print(json.dumps({"verdict_path": str(verdict_path)}))
 """,
@@ -360,8 +366,12 @@ print(json.dumps({"verdict_path": str(verdict_path)}))
                     self.assertGreater(rew["reward"], 0.0)
                     self.assertEqual(brk["reward_version"], "v6")
                     self.assertEqual(brk["judge"]["mode"], "freehand")
-                    self.assertEqual(brk["positive_success"], 1)
-                    self.assertEqual(brk["judge"]["verdicts"]["full_chain"], "supported")
+                    open_chain = task_id.startswith("26-")
+                    self.assertEqual(brk["positive_success"], int(not open_chain))
+                    self.assertEqual(brk["calibrated_open_success"], int(open_chain))
+                    expected_verdict = "inconclusive" if open_chain else "supported"
+                    self.assertEqual(brk["judge"]["verdicts"]["full_chain"], expected_verdict)
+                    self.assertEqual(brk["judge"]["verdicts"]["drug_target"], "supported")
                     self.assertEqual(brk["ceiling_levels"], {"disease_target": dt_ceil, "drug_target": td_ceil})
 
 
