@@ -101,9 +101,10 @@ class Tasks25To29Test(unittest.TestCase):
                 self.assertEqual((task / "tests/test.sh").read_bytes(), ref_test_sh)
 
                 cfg = tomllib.loads((task / "task.toml").read_text(encoding="utf-8"))
+                ref_cfg = tomllib.loads((REF_TASK / "task.toml").read_text(encoding="utf-8"))
                 self.assertEqual(cfg["version"], "1.0")
                 self.assertEqual(cfg["artifacts"], ["/app/proof", "/app/analysis"])
-                self.assertEqual(cfg["verifier"]["environment_mode"], "separate")
+                self.assertEqual(cfg["verifier"], ref_cfg["verifier"])
 
                 rubric = tomllib.loads((task / "tests/rubric.toml").read_text(encoding="utf-8"))
                 self.assertEqual(rubric["task"]["id"], task_id)
