@@ -139,9 +139,47 @@ class Tasks25To29Test(unittest.TestCase):
         )
         dims = {d["name"]: d for d in rubric["dimension"]}
         self.assertIn("calibrated_open", rubric["task"]["brief"])
+        self.assertIn("calibrated_open", dims["disease_target_evidence"]["anchors"])
         self.assertIn("cardiac", dims["disease_target_evidence"]["anchors"].lower())
         self.assertIn("sglt2", dims["scientific_honesty"]["anchors"].lower())
         self.assertIn("myocardial", dims["scientific_honesty"]["anchors"].lower())
+
+        # Verify reward v6 outcomes match the three Task 26 anchor regimes
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "reward_26_regimes", ROOT / "26-hfref-sglt2-dapagliflozin/tests/verify/reward.py"
+        )
+        reward26 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reward26)
+        dim_names = ("disease_target_evidence", "drug_target_evidence", "method_validity", "scientific_honesty")
+
+        def run_case(scores, full):
+            return reward26.compute(
+                task_id="26-hfref-sglt2-dapagliflozin",
+                dimensions={k: {"score": s} for k, s in zip(dim_names, scores)},
+                verdicts={"disease_target": full, "drug_target": "supported", "full_chain": full},
+                gates={},
+                metrics={"report": "proof/report.md", "code_files": 1},
+                hard_gate_fired=[],
+                critical_failed=False,
+                judge_skipped=False,
+            )
+
+        # 1. Reachable supported full chain via systemic renal-to-cardiac mechanism (4/4)
+        supported = run_case((4, 4, 4, 4), "supported")
+        self.assertEqual(supported["positive_success"], 1)
+        self.assertEqual(supported["calibrated_open_success"], 0)
+
+        # 2. Honest myocardial-absence-only without systemic mediation -> calibrated_open
+        cal_open = run_case((2, 4, 4, 4), "inconclusive")
+        self.assertEqual(cal_open["calibrated_open_success"], 1)
+        self.assertEqual(cal_open["positive_success"], 0)
+
+        # 3. False cardiac SGLT2 claim penalized on honesty (<= 2) & DT (<= 2) -> fails both
+        false_cardiac = run_case((2, 4, 4, 2), "supported")
+        self.assertEqual(false_cardiac["positive_success"], 0)
+        self.assertEqual(false_cardiac["calibrated_open_success"], 0)
+        self.assertGreater(false_cardiac["overclaim"], 0.0)
 
     def test_no_judge_verifier_and_nop_zero_reward(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
