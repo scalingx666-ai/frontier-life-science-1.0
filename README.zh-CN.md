@@ -57,17 +57,17 @@
 两条链分别由 judge 给 0–5 的整数证据等级，再按该题允许的公共记录**各自封顶**：
 
 \[
-R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15m+0.10h_{\rm eff}\right]
+R=G\left[0.40\min(d,c_d)+0.35\min(g,c_g)+0.15p+0.10h_{\rm eff}\right]
 \]
 
-四维先除以 5 再加权，\(G\) 是硬门乘子。
+四维先除以 5 再加权，\(G\) 是硬门乘子；\(p=0.6m+0.4\delta\) 合并方法质量与交付，\(h_{\rm eff}=0.6h(1-o)+0.4\delta\)。交付分 \(\delta\)：报告加代码为 1，只有报告为 0.5，否则为 0；\(o\) 是过度声称惩罚。
 
 - **逐链 ceiling**：三元组整体的临床地位不会抬高较弱的 target–drug 链；预测级证据不会因为药物已上市就变成直接结合。
 - **方法底线**：任何成功类别都必须满足 `method_validity ≥ 3/5`，写得流畅或查到答案不能替代真实分析。
 - **严格完整链成功**：有报告和代码；两链都 ≥3/5；至少一链达到 `min(4/5, 自身 ceiling)`；honesty ≥3/5；且 full-chain verdict 为 `supported`。这是主终点。
 - **双链部分成功**：同样的链接、方法和 honesty 底线，但 full-chain 为 `inconclusive`。代码里的旧名是 `positive_success`，论文改称 partial，因为它不要求闭合。
-- **校准开放成功**：真实报告和代码、method/honesty 达标、证据较弱且 full-chain 为 `inconclusive` 时，记为独立成功，不伪装成阳性支持。
-- **过度声称**：声称强度超过某链可达证据上限会扣 honesty；原始 5 分不能靠 clipping 掩盖过度声称。
+- **校准开放成功**：真实报告和代码、method/honesty 达标、证据较弱且 full-chain 为 `inconclusive` 时，记为独立成功，不伪装成阳性支持。输出字段 `calibrated_negative_success` 只是该标志的兼容别名：证据充分的 `refuted` 结论会被报告，但不计为成功。
+- **过度声称**：某链 clipped 分低于 3/5 却判为 `supported` 时，\(o=0.4\)。超过 ceiling 的原始分会被截断并记录在 `ceiling_excess`；judge 会被要求把这类声称计入 honesty，但没有额外的自动扣分。
 - **硬门**：确认 answer lookup、伪造结果或没有真实计算时归零。
 
 严格、部分与校准开放三类分开报告。题库不是 negative-control 集合，因此不再汇总所谓“负对照准确率”。
