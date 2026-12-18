@@ -10,11 +10,14 @@ rollouts/deepseek-v4.1-flash-1214/<trial>/  # DeepSeek-V4.1-Flash-1214, 33 runs
 rollouts/gpt-6.2-sol/<trial>/               # gpt-6.2-sol, 33 runs
 rollouts/gpt-6.3-astra-xhigh/<trial>/       # gpt-6.3-astra at xhigh reasoning effort, 33 runs
 rollouts/step5/<trial>/                     # archived 23-run configuration (raw data only; outside the paper)
+rollouts/hunyuan-hy4/<trial>/              # contributed Hunyuan MR hy4 run (1 run; outside the paper)
 ```
 
 The unified six-configuration comparison uses the 198 runs for the six model/configuration
 directories above; the 23 archived step5 runs are retained here as raw data and are outside
 the paper figures, tables and statistics.
+
+The contributed Hunyuan MR hy4 run is published for reproducibility and is also outside the paper comparison.
 
 Each directory holds
 
