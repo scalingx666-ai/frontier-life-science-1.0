@@ -8,9 +8,18 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF%20%C2%B7%20LaTeX-B31B1B)](docs/paper.pdf)
 [![Harbor](https://img.shields.io/badge/Harbor-33%20tasks-4B5563)](https://github.com/harbor-framework/harbor)
 
-[English](README.md) | [中文](README.zh-CN.md) · [Paper PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf source](docs/overleaf-source.zip)
+[English](README.md) | [中文](README.zh-CN.md) · [Promo film](#promo-film) · [Paper PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf source](docs/overleaf-source.zip)
 
 The revised 12-page paper reports the unified ten-configuration comparison (330 rollouts), judge dependence, failure cases and the link-wise reward contract. The released 330 scores use Reward v7 (with the replacement doubao row spanning the v7-to-v8 transition); the current verifier defaults to v8 (see the Verifier and reward section for the re-scoring status).
+
+## Promo film
+
+| English · 84 s | 中文 · 84 秒 |
+|:---:|:---:|
+| [![Frontier Life Science 1.0 — Proof over prediction (English film, 84 s)](promo_video/out/poster_en.png)](promo_video/out/frontier_life_science_1.0_promo_en.mp4) | [![Frontier Life Science 1.0 — 让证据，成为答案（中文成片，84 秒）](promo_video/out/poster_zh.png)](promo_video/out/frontier_life_science_1.0_promo_zh.mp4) |
+| [Watch / download English MP4](promo_video/out/frontier_life_science_1.0_promo_en.mp4) · [poster](promo_video/out/poster_en.png) | [观看 / 下载中文 MP4](promo_video/out/frontier_life_science_1.0_promo_zh.mp4) · [海报](promo_video/out/poster_zh.png) |
+
+Both cuts are **84 s, 1920×1080, 30 fps** with an original synthesized score. They share the same motion timeline; only the on-screen copy differs. Source, timeline and reproduction guide: [`promo_video/README.md`](promo_video/README.md). Also streaming on Hugging Face: [English](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/frontier_life_science_1.0_promo_en.mp4) · [中文](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/frontier_life_science_1.0_promo_zh.mp4).
 
 ## What this benchmark measures
 

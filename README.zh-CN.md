@@ -4,9 +4,18 @@
 
 **作者：** Scaling\*†（项目负责人、通讯作者；独立研究者）、Jincheng Wang\*（安徽大学）、Xiao Cui（中国科学技术大学）、Yaxuan Hu（哈尔滨工业大学（深圳））、Haodong Li（香港中文大学）、Zequn Xie（浙江大学）、Ziqi Liu（卡内基梅隆大学）。\*这些作者贡献相同（共同第一作者）；†项目负责人、通讯作者：scalingx666@gmail.com；作者按贡献排序。具体分工见论文 Author contributions。
 
-[English](README.md) | [中文](README.zh-CN.md) · [论文 PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf 源文件包](docs/overleaf-source.zip)
+[English](README.md) | [中文](README.zh-CN.md) · [宣传片](#宣传片) · [论文 PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf 源文件包](docs/overleaf-source.zip)
 
 修订后的 12 页论文报告十配置统一对比（330 个 rollout）、judge 依赖、失败案例与按链接计分的 reward 契约。已发布的 330 条评分使用 Reward v7（替换后的 doubao 行处于 v7→v8 过渡期）；当前 verifier 默认为 v8（重评状态见 Verifier 与 Reward 章节）。
+
+## 宣传片
+
+| 中文版 · 84 秒 | English · 84 s |
+|:---:|:---:|
+| [![Frontier Life Science 1.0 — 让证据，成为答案（中文成片，84 秒）](promo_video/out/poster_zh.png)](promo_video/out/frontier_life_science_1.0_promo_zh.mp4) | [![Frontier Life Science 1.0 — Proof over prediction (English film, 84 s)](promo_video/out/poster_en.png)](promo_video/out/frontier_life_science_1.0_promo_en.mp4) |
+| [观看 / 下载中文 MP4](promo_video/out/frontier_life_science_1.0_promo_zh.mp4) · [海报](promo_video/out/poster_zh.png) | [Watch / download English MP4](promo_video/out/frontier_life_science_1.0_promo_en.mp4) · [poster](promo_video/out/poster_en.png) |
+
+两版均为 **84 秒、1920×1080、30 fps**，原创合成配乐；共用同一条动效时间轴，仅画面文案不同。制作、时间轴与复现说明见 [`promo_video/README.md`](promo_video/README.md)。Hugging Face 同步版本：[中文](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/frontier_life_science_1.0_promo_zh.mp4) · [English](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/frontier_life_science_1.0_promo_en.mp4)。
 
 ## 测什么
 

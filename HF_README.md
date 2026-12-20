@@ -32,6 +32,26 @@ This dataset contains **33 self-contained Harbor tasks**, all scored in one unif
 
 ![Reward workflow](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-pipeline.png)
 
+## Promo film
+
+**English version — 84 s, 1920×1080, 30 fps, original score**
+
+<video controls playsinline preload="metadata" poster="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/poster_en.png" width="100%">
+  <source src="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/frontier_life_science_1.0_promo_en.mp4" type="video/mp4">
+</video>
+
+[Watch / download English MP4](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/frontier_life_science_1.0_promo_en.mp4) · [poster](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/poster_en.png)
+
+**中文版 — 84 秒，1920×1080，30 fps，原创配乐**
+
+<video controls playsinline preload="metadata" poster="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/poster_zh.png" width="100%">
+  <source src="https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/frontier_life_science_1.0_promo_zh.mp4" type="video/mp4">
+</video>
+
+[观看 / 下载中文 MP4](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/frontier_life_science_1.0_promo_zh.mp4) · [中文海报](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/promo_video/out/poster_zh.png)
+
+Both versions share the same motion timeline and original synthesized score; only the on-screen copy differs. Source, timeline and reproduction guide: [`promo_video/README.md`](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/promo_video/README.md). Mirror on GitHub: [README](https://github.com/scalingx666-ai/frontier-life-science-1.0#promo-film).
+
 ## Results
 
 Ten Codex-CLI agent configurations are compared in one unified comparison across 330 rollouts on all 33 tasks: doubao-seed-evolving (replacement 33-task rerun), GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214 at medium and high reasoning effort, gpt-6.2-sol, gpt-6.3-astra-xhigh (gpt-6.3-astra at xhigh reasoning effort), Grok-4.7-high, Kimi-K3.1-Pro (mixed 7,200/9,000/10,800 s budgets and modified scopes on tasks 03, 10 and 27) and GPT-6-Luna-medium (GPT-6 Luna at medium reasoning effort; custom Codex bash-bridge runner, scoped tasks 03, 10 and 27). Every rollout is scored with the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge (FreeHand 0.1.5, low effort): 330 Reward scores. The original eight configurations and the GPT-6-Luna-medium batch use one sample; the replacement doubao-seed-evolving run uses one sample on 23 tasks and three samples on tasks 15 and 25–33, with task 15 carrying the evidence-grounding multiplier (0.9773).
