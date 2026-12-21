@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Final paper figures for the unified ten-configuration, DeepSeek-judge evaluation.
+"""Final paper figures for the unified nine-configuration, DeepSeek-judge evaluation.
 
-Main data: results/deepseek-judge/scores.csv (6 configurations x 33 tasks = 198 scores)
+Main data: results/deepseek-judge/scores.csv (5 configurations x 33 tasks = 165 scores)
 concatenated with results/deepseek-judge-three/scores.csv (3 configurations x 33
 tasks = 99 scores) and results/deepseek-judge-luna/scores.csv (1 configuration x 33
 tasks = 33 scores), one FreeHand judge: DeepSeek-V4.1-Flash-1214 under the official
-verify.run path (330 scores in total). The two-model two-judge Kimi/GLM subset in
+verify.run path (297 scores in total). The two-model two-judge Kimi/GLM subset in
 results/model-comparison/ is used only for the judge-dependence agreement figure.
 """
 from __future__ import annotations
@@ -28,14 +28,13 @@ DATA_OLD = ROOT / "results" / "model-comparison" / "scores.csv"
 ASSETS = ROOT / "docs" / "assets"
 
 AGENTS = ["gpt-6.2-sol", "minimax-m4", "doubao", "gpt-6.3-astra-xhigh",
-          "deepseek-v4.1-flash-1214", "deepseek-v4.1-flash-1214-high",
-          "grok-4.7-high", "kimi-k3.1-pro", "glm-5.4", "gpt-6-luna-medium"]
+          "deepseek-v4.1-flash-1214-high", "grok-4.7-high", "kimi-k3.1-pro",
+          "glm-5.4", "gpt-6-luna-medium"]
 ALABEL = {
     "minimax-m4": "MiniMax-M4",
     "doubao": "doubao-seed-evolving",
     "gpt-6.2-sol": "gpt-6.2-sol",
     "gpt-6.3-astra-xhigh": "gpt-6.3-astra-xhigh",
-    "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-Flash-1214",
     "deepseek-v4.1-flash-1214-high": "DeepSeek-V4.1-Flash-1214-high",
     "grok-4.7-high": "Grok-4.7-high",
     "kimi-k3.1-pro": "Kimi-K3.1-Pro",
@@ -47,7 +46,6 @@ SHORT = {
     "doubao": "doubao",
     "gpt-6.2-sol": "gpt-6.2-sol",
     "gpt-6.3-astra-xhigh": "astra-xhigh",
-    "deepseek-v4.1-flash-1214": "DeepSeek",
     "deepseek-v4.1-flash-1214-high": "DeepSeek-high",
     "grok-4.7-high": "Grok-4.7-high",
     "kimi-k3.1-pro": "Kimi-K3.1-Pro",
@@ -59,7 +57,6 @@ HEAT_LABEL = {
     "doubao": "doubao-seed-\nevolving",
     "gpt-6.2-sol": "gpt-6.2-sol",
     "gpt-6.3-astra-xhigh": "gpt-6.3-astra-\nxhigh",
-    "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-\nFlash-1214",
     "deepseek-v4.1-flash-1214-high": "DeepSeek-\nhigh",
     "grok-4.7-high": "Grok-4.7-\nhigh",
     "kimi-k3.1-pro": "Kimi-\nK3.1-Pro",
@@ -71,7 +68,6 @@ ACOLOR = {
     "doubao": "#2f7ea8",
     "gpt-6.2-sol": "#7d6aa8",
     "gpt-6.3-astra-xhigh": "#a85b7f",
-    "deepseek-v4.1-flash-1214": "#c9783a",
     "deepseek-v4.1-flash-1214-high": "#9b5a2b",
     "grok-4.7-high": "#5f8d4e",
     "kimi-k3.1-pro": "#4c6fa8",
@@ -303,7 +299,6 @@ def fig_insights(out):
         "minimax-m4": (0.824, 5.15, "left", "center"),
         "doubao": (0.722, 8.45, "right", "bottom"),
         "gpt-6.3-astra-xhigh": (0.783, 3.55, "left", "bottom"),
-        "deepseek-v4.1-flash-1214": (0.720, 2.35, "right", "top"),
         "deepseek-v4.1-flash-1214-high": (0.638, 3.55, "right", "bottom"),
         "grok-4.7-high": (0.766, 0.22, "left", "top"),
         "kimi-k3.1-pro": (0.669, 0.22, "right", "top"),
@@ -344,7 +339,7 @@ def fig_insights(out):
     ax = axes[1, 1]
     grp = np.where(df.task.str[:2].astype(int) <= 24, "01–24", "25–33")
     x = np.arange(len(AGENTS)); w = 0.34
-    labels = ["gpt-6.2", "MiniMax", "doubao", "astra", "DeepSeek",
+    labels = ["gpt-6.2", "MiniMax", "doubao", "astra",
               "DS-high", "Grok", "Kimi", "GLM", "Luna"]
     for k, (g, color) in enumerate((("01–24", "#7f8fa0"), ("25–33", "#c98f5a"))):
         vals = [df[(df.agent == a) & (grp == g)].reward.mean() * 100 for a in AGENTS]

@@ -3,12 +3,12 @@
 This directory is the GPT-6-Luna-medium extension to
 [../deepseek-judge](../deepseek-judge/README.md) and
 [../deepseek-judge-three](../deepseek-judge-three/README.md); the paper's unified
-ten-configuration comparison concatenates the three score tables (330 scores total).
+nine-configuration comparison concatenates the three score tables (297 scores total).
 
 33 rollouts (1 configuration × 33 tasks) were scored once each with DeepSeek-V4.1-Flash-1214
 (`deepseek-v4-1-flash-1214-261214`, Ark API) using the FreeHand verifier path with the
 pinned Reward v7 snapshot in `results/verify_v7/` (FreeHand 0.1.5, low effort, one sample,
-900 s per-sample timeout). This is the same judge model and protocol as the 297 scores in
+900 s per-sample timeout). This is the same judge model and protocol as the 264 scores in
 the two sibling tables.
 
 | Configuration | Rollouts | Mean Reward | Strict | Partial | Open | Neither | Hard gates |
