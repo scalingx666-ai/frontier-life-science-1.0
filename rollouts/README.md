@@ -1,3 +1,4 @@
+
 # Published rollouts
 
 Raw rollout bundles, one directory per run.
@@ -12,6 +13,7 @@ rollouts/gpt-6.3-astra-xhigh/<trial>/       # gpt-6.3-astra at xhigh reasoning e
 rollouts/grok-4.7-high/<trial>/             # Grok-4.7 at high reasoning effort, 33 runs
 rollouts/kimi-k3.1-pro/<trial>/             # Kimi-K3.1-Pro, 33 runs (mixed budgets)
 rollouts/gpt-6-luna-medium/<trial>/         # GPT-6 Luna at medium effort, 33 runs (custom bash-bridge runner; 3 scoped tasks)
+rollouts/hy4/<trial>/                       # HY4 contributed Harbor rollouts, 30 runs (tasks 03, 10 and 27 absent)
 rollouts/step5/<trial>/                     # archived 23-run configuration (raw data only; outside the paper)
 ```
 
@@ -80,3 +82,9 @@ reproducible but are not shipped.
   tasks 03 and 10 and a modified drug identity audit on task 27; see
   `results/kimi-k3.1-pro/README.md`. Its DeepSeek-judge scores are in
   `results/deepseek-judge-three/`.
+- **HY4 contributed rollouts**: 30 Harbor runs are preserved under `rollouts/hy4/`;
+  tasks 03, 10 and 27 are absent from the contributed bundle. The agent model is
+  recorded as `openai/hy4`, and the included scores came from HY4 FreeHand at low
+  effort. Presigned URL credential/signature fields and internal runtime metadata are
+  redacted. These runs are raw contributed data and are outside the current
+  nine-configuration paper figures, tables and statistics.
