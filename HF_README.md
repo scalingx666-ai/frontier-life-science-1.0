@@ -22,7 +22,7 @@ tags:
 
 **Frontier Life Science Bench 1.0.** An agent is given a disease, a candidate target and a drug, and must rebuild the evidence chain from public raw data without being handed the conclusion.
 
-**Authors:** Scaling\*† (project leader, corresponding author; Independent Researcher), Jincheng Wang\* (Anhui University), Haodong Li (The Chinese University of Hong Kong), Xiao Cui (University of Science and Technology of China), Yaxuan Hu (Harbin Institute of Technology, Shenzhen), Zequn Xie (Zhejiang University), Ziqi Liu (Carnegie Mellon University). \*These authors contributed equally to this work. †Project leader and corresponding author: scalingx666@gmail.com. Contributions are listed in the paper.
+**Authors:** Scaling† (project leader, corresponding author; Independent Researcher), Jincheng Wang (Anhui University), Haodong Li (The Chinese University of Hong Kong), Xiao Cui (University of Science and Technology of China), Yaxuan Hu (Harbin Institute of Technology, Shenzhen), Zequn Xie (Zhejiang University), Ziqi Liu (Carnegie Mellon University). †Project leader and corresponding author: scalingx666@gmail.com. Contributions are listed in the paper.
 
 [GitHub](https://github.com/scalingx666-ai/frontier-life-science-1.0) · [Paper PDF](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) · [LaTeX](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.tex) · [Overleaf source](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/overleaf-source.zip)
 

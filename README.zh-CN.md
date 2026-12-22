@@ -2,7 +2,7 @@
 
 **Frontier Life Science Bench 1.0。** 只给疾病、候选靶点和药物，agent 必须用公开原始数据、靠自己的代码重建证据链，而不是拿到现成结论。
 
-**作者：** Scaling\*†（项目负责人、通讯作者；独立研究者）、Jincheng Wang\*（安徽大学）、Haodong Li（香港中文大学）、Xiao Cui（中国科学技术大学）、Yaxuan Hu（哈尔滨工业大学（深圳））、Zequn Xie（浙江大学）、Ziqi Liu（卡内基梅隆大学）。\*这些作者贡献相同（共同第一作者）；†项目负责人、通讯作者：scalingx666@gmail.com。具体分工见论文 Author contributions。
+**作者：** Scaling†（项目负责人、通讯作者；独立研究者）、Jincheng Wang（安徽大学）、Haodong Li（香港中文大学）、Xiao Cui（中国科学技术大学）、Yaxuan Hu（哈尔滨工业大学（深圳））、Zequn Xie（浙江大学）、Ziqi Liu（卡内基梅隆大学）。†项目负责人、通讯作者：scalingx666@gmail.com。具体分工见论文 Author contributions。
 
 [English](README.md) | [中文](README.zh-CN.md) · [宣传片](#宣传片) · [论文 PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf 源文件包](docs/overleaf-source.zip)
 
