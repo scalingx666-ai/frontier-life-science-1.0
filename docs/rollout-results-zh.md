@@ -1,6 +1,6 @@
-# Frontier Life Science Bench 1.0 — 297 条 Rollout 结果中文解释表
+# Frontier Life Science Bench 1.0 — 原始九配置 297 条 Rollout 结果中文解释表
 
-本文档是一份独立的中文阅读材料，覆盖统一对比中的 **9 个模型/配置 × 33 道题 = 297 条主对比 rollout**。每条 rollout 占一行，包含原始分数、结局、四维评分、硬门/交付状态，以及依据 judge 评审记录改写的中文解释。
+本文档是一份独立的中文阅读材料，覆盖原始九配置统一对比中的 **9 个模型/配置 × 33 道题 = 297 条主对比 rollout**。当前论文与 README 的统一口径已更新为十配置 330 条（新增 HY4 的 33 条，见 `results/deepseek-judge-hy4/`）；本文档的逐条中文解释尚未补入 HY4 行。每条 rollout 占一行，包含原始分数、结局、四维评分、硬门/交付状态，以及依据 judge 评审记录改写的中文解释。
 
 - **数据来源**：`results/deepseek-judge/scores.csv`（165 条）、`results/deepseek-judge-three/scores.csv`（99 条）、`results/deepseek-judge-luna/scores.csv`（33 条）及其对应的 `deepseek.jsonl` / `records/`。
 - **Judge 协议**：`DeepSeek-V4.1-Flash-1214`（API 模型 `deepseek-v4-1-flash-1214-261214`），官方 FreeHand verifier 路径，FreeHand 0.1.5，low effort，单 sample 超时 900 s。除替换后的 doubao-seed-evolving 之外，其余配置每题 1 sample；doubao 替换重跑在 23 题 1 sample、题 15 与 25–33 共 10 题使用 3 samples。

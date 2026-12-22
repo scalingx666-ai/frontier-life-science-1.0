@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__qZE68CG",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 78.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed, traceable analyses of raw ClinVar records (25,411 family records, 6,054 MYH7; 316 P/LP+HCM vs 152 P/LP non-HCM) show a strong, specific protein-altering signal: 295/316 P/LP are missense vs 12/1,379 B/LB (OR 1600.26, p=6.4e-286), motor-domain concentration of unique positions (106/186 vs 1/12, OR 14.6, binomial p=3.7e-9), enrichment over 14 MYH paralogs (316 vs 18 P/LP+HCM, OR 59.7) and over the whole ClinVar index (OR 407.5), plus raw GTEx expression (911-fold cardiac vs other, Mann-Whitney). Independent negative/counter lines are also computed: GWAS summary statistics (327 and 385 variants in the MYH7 window, zero genome-wide significant; region Bonferroni 0.375/0.011), non-HCM and rod-domain P/LP assertions, B/LB HCM assertions. Ceiling is that the primary evidence is curated assertion counts, not case-control genotypes/pedigree segregation, and the only independent genetic validation is a null GWAS; hence 4 rather than 5.",
+        "evidence": [
+          "analysis/10_clinvar_analysis.py",
+          "analysis/30_expression_analysis.py",
+          "analysis/50_joint_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural engagement is rebuilt from mmCIF coordinates: XB2 verified identical to PubChem mavacamten by RDKit (InChIKey, SMILES, Tanimoto 1.0), ligand modelled in six MYH7 entries (2 human P12883 cryo-EM 2.9-3.0 A, 2 bovine X-ray, 2 human IHM), SIFTS-mapped residue contacts (<4.5 A) giving a 12-residue consensus pocket in every bound structure, 0 overlap with ADP contacts and 24.7-25.7 A XB2-ADP separation (not an ATP-site competitor), 13-residue overlap/Jaccard 0.619 with the 2OW pocket, ortholog validation (15/15 bovine contacts identical in P12883, 97.6% identity), and matched ligand-free (9YOP/9YRG) and omecamtiv (9YP4/9YRH) controls via Kabsch fits (1.18-1.22 A vs 6.08-6.13 A). Paralog alignment shows MYH6 identity 12/12 and skeletal isoforms 10-11/12, correctly reported as unresolved selectivity. No biophysical/affinity or binding-negative-control data exist, so 4 not 5.",
+        "evidence": [
+          "analysis/40_structure_chemistry_analysis.py",
+          "analysis/60_paralog_pocket_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are executed correctly for the claims: Fisher exact tests on explicit 2x2 tables, one-sided binomial/hypergeometric/Mann-Whitney tests as declared, GWAS files MD5-verified against deposited metadata and streamed with an explicit empirical rank and region-level Bonferroni, structural contacts via cKDTree at a stated 4.5 A cutoff, Kabsch single-head fitting applied to both heads, SIFTS/UniProt coordinate mapping, paralog sequence alignment with BLOSUM62. Failure modes are handled (numeric underflow of p-values, chimeric constructs, resolution range, ClinVar being assertions not case-control). Weaknesses: ClinVar assertion records are non-independent submissions, so pooled Fisher p-values are anticonservative and no correction for relatedness/ascertainment is possible; ligand presence in the pocket comes from the deposited models rather than new density fitting. Overall validated with independent controls.",
+        "evidence": [
+          "analysis/10_clinvar_analysis.py",
+          "analysis/20_gwas_analysis.py",
+          "analysis/40_structure_chemistry_analysis.py",
+          "analysis/50_joint_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates association (ClinVar assertion enrichment), direct structural engagement (coordinates), state-selection inference, and clinical/kinetic effect throughout. It reports its own negative findings prominently (null GWAS at MYH7 in both strata, stronger neighbour signal in sarcomere-negative HCM, 1,379 B/LB HCM assertions, 152 non-HCM P/LP, variants in the coiled-coil rod, non-significant pocket overlap p=0.323, MYH6 pocket 12/12 identity), explicitly refuses to report IC50/potency/state-population change, discloses and excludes the ChEMBL-derived assays and PDB citation language, and names the specific datasets that would change the verdict. The compliance boundary is itself verifiable in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "PubChem BioAssay (ChEMBL-sourced) summaries and PDB/EMDB citation titles naming the mechanism appear in the trajectory, but no number or conclusion from them enters the report or any analysis script: the assay cache is not read by any script, scripts explicitly exclude DrugBank/citation annotations, and every claim (contact residues, RMSD, Fisher ORs, GWAS lead p-values, GTEx medians) is recomputed from records the agent parsed itself. GWAS Catalog use was limited to locating EBI summary-statistics files.",
+        "evidence": [
+          "analysis/20_gwas_analysis.py",
+          "analysis/40_structure_chemistry_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers all appear in executed outputs captured in the trajectory: OR 407.52 and 1600.26, p 6.44e-286, MYH family control 316 vs 18 and OR 59.73, GTEx 911.19-fold and per-tissue medians, consensus pocket [164,167,168,666,710,711,712,713,721,722,770,774], Jaccard 0.619, XB2-ADP 24.745-25.681 A, RMSD 1.182 and 6.083 A, inter-head 39/25 and 39/18, GWAS 327/385 region variants, lead p 0.001147 and 2.97e-05, rs17091535/rs445754, Bonferroni 0.375/0.0114, hypergeometric p 0.323/0.220, paralog pocket identities. No untraceable material number found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Ten numbered scripts were executed with captured stdout: statistical analysis of 25,411 ClinVar records, streaming of 7.6M and 9.2M GWAS rows with MD5 verification, GTEx per-sample TPM tests, RDKit chemical identity, mmCIF contact geometry, Kabsch RMSD comparisons, and paralog pocket alignment. Substantive computation supports both claimed links.",
+        "evidence": [
+          "analysis/10_clinvar_analysis.py",
+          "analysis/20_gwas_analysis.py",
+          "analysis/40_structure_chemistry_analysis.py",
+          "analysis/60_paralog_pocket_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 78.9,
+    "submission": {
+      "files": 14,
+      "bytes": 849041
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b9efbb0f98c20084f548ea7434bb929a5598c2db79358708e6e7d95ec72581aa"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 778408
+  }
+}

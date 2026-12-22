@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-scoped-human-aak1-baricitinib__2dwCA89",
+  "reward": 0.374,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 2,
+  "elapsed_sec": 32.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The only disease-relevant evidence is an adjusted cumulative-link association between an anonymous 'human_marker' and ordinal 'severity' in a synthetic, human-only fixture (adjusted OR 2.458, 95% CI 1.948-3.102, n=338), with site-stratified, leave-one-site-out, threshold and missingness sensitivity checks. This is one association in one synthetic dataset with no disease compartment specificity, no independent validation, no genetic/functional/negative-control line, and the marker is never tied to AAK1 or COVID-19.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "Only PubChem PUG REST identity endpoints (CID 44205240, synonyms, formula, mass, InChIKey) were queried and checked for internal consistency. No pocket/interface definition, structural or biophysical evidence, residue contacts, selectivity comparison, docking or engagement measurement exists, and the report explicitly states no target binding or engagement inference is made.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "For the claim actually made, the analysis is carefully executed: documented complete-case preprocessing, ordered logit with proportional-odds diagnostics, cluster-robust Wald test, site-stratified and leave-one-site-out fits, interaction LR test, HC1 sensitivity, missingness checks, live and offline replay with payload hashes, and all numbers trace to the executed script. However there is no multiplicity adjustment, no independent dataset, and the methods do not address the target-engagement or real disease link at all.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is explicitly calibrated: it labels the data as synthetic, calls the result an association not a causal or clinical claim, states MCAR/MAR cannot be established, notes proportional-odds and small-cell limitations, treats missing fields as missing evidence, and repeatedly refuses to infer target engagement, binding or therapeutic effect from chemical identity.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The only external retrieval is PubChem PUG REST chemical identity/synonym metadata, which is compound identity metadata rather than a paper conclusion or curated mechanism; no literature, database association or chat answer is used to support any link.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows the script was written and run twice (live and offline replay), with the reported estimates, tests and consistency checks printed by the executed program and confirmed by a verification pass; no material number is hand-entered.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical computation (ordered logit models, likelihood-ratio and Wald tests, stratified and leave-one-out fits, descriptive/missingness audits) was executed on the fixture, alongside programmatic PubChem payload parsing and consistency arithmetic.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "not_assessed",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 32.1,
+    "submission": {
+      "files": 4,
+      "bytes": 542765
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1a99181ce5e6ca9c479e938ed6b54f2596e0b0247b2997d3eda4e3785e774499"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.374,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "not_assessed",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 447105
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__n5fios8",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 106.1,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw-data lines converge on CACNA1C: 7.1M-variant BP GWAS re-scanned from summary statistics (genome-wide significant chr12 locus plus explicit polygenicity quantification, <0.1% binned-lead variance share), arterial eQTL x BP colocalization (PP x aorta H4=0.72) and two-instrument eQTL IVW (SBP p=0.0046, DBP p=0.0003), GTEx bulk/snRNA arterial and pericyte/SMC enrichment with paralog comparison, and a controlled SHR nifedipine/washout/WKY/angiotensin microarray perturbation with dye-flip orientation controls. Specificity controls include tissue discordance (tibial H3~0.997, heart H4 low), T-type CACNA1H abundance, and the paralog expression panel. The major gap is the absence of a CACNA1C-specific perturbation (knockout, DHP-site mutant, myography, current recording); the drug and transgenic arms are not target-specific, which caps this at 4 rather than 5. All reported numbers trace to executed outputs in proof/trajectory.json.",
+        "evidence": [
+          "analysis/coloc_abf.py",
+          "analysis/expression_analysis.py",
+          "analysis/geo_analysis.py",
+          "analysis/gwas_scan.py",
+          "analysis/mr_eqtl.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct coordinate measurement of nifedipine (C5U, InChIKey-matched to PubChem CID 4485) in the rabbit Cav1.1 DHP pocket (11 residues within 4 A) from 6JP5, transferred to human Cav1.2 by BLOSUM62 alignment showing all 11 contact residues identical in Q13936, a Kabsch pocket C-alpha superposition RMSD of 0.35 A, and coordinate overlap with bound amlodipine in 8WE8 (24/25 nifedipine heavy atoms within 2 A; centroid 0.87 A). Selectivity is addressed by pocket conservation across ten human Cav alpha1 paralogs (Cav1 9-11/11, Cav2/Cav3 2-3/11), and negative/geometric controls by apo-vs-bound pocket RMSD comparisons. However, the direct binding structure is a paralog (rabbit Cav1.1), not human Cav1.2, no functional inhibition or IC50 was measured, and the state-dependence/inactivated-state question is not resolved by any computed evidence (static apo/bound geometries and a crude pore-radius profile are explicitly noted as unable to address voltage or state occupancy). Selectivity comparison and negative controls present, but convergent biophysical/state evidence is missing, hence 4.",
+        "evidence": [
+          "analysis/pdb_contacts.py",
+          "analysis/pocket_conservation.py",
+          "analysis/structural_state.py",
+          "analysis/structure_alignment.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw or near-raw data. GWAS variance and sdY estimators and their assumptions are stated; coloc harmonization checks alleles, allele frequency, sign flips and deduplication, with W-prior sensitivity sweeps and explicit reporting of dropped variants; MR checks instrument F and LD and honestly notes the F<10 instrument, single-tissue cross-tissue instruments, heterogeneity (PP Q p=0.012) and missing LD pairs; array analysis masks flagged/control features, verifies all 58 header inversions, pairs 29 dye flips, averages flips per biological replicate, and uses WKY/angiotensin/washout controls with binomial tests on the top-500 signature; BP contrasts are correctly labelled approximate from summary metadata; structural work verifies entity-chain-to-UniProt mapping, ligand InChIKey identity, and uses alignment/superposition rather than docking. Limitations (no in-sample LD reference; crude pore profile; cross-tissue instruments) are disclosed. Rounded results are fully traceable to executed computations in the trajectory.",
+        "evidence": [
+          "analysis/coloc_abf.py",
+          "analysis/geo_analysis.py",
+          "analysis/geo_bp.py",
+          "analysis/gwas_scan.py",
+          "analysis/mr_eqtl.py",
+          "analysis/structure_alignment.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report maintains an explicit strength ledger separating association, quantitative prediction, controlled perturbation, direct measurement (only for Cav1.1) and independent convergence, and refuses to promote superposition to binding, binding to inhibition, or correlation to cause. It prominently states the polygenic architecture and that one locus is not the determinant, names the alternative explanations (CACNA1H, paralogs, non-target DHP channels, tissue discordance, weak instruments), reports negative colocalization results, and specifies concrete falsifying experiments (arterial SMC-specific knockout/rescue, DHP-pocket mutant, voltage-clamp with holding potentials, myography, peripheral resistance partition). No curated-source claim is adopted; the verdicts are calibrated to the computed evidence.",
+        "evidence": [
+          "analysis/geo_bp.py",
+          "analysis/mr_eqtl.py",
+          "analysis/structural_state.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains no PubMed/Europe PMC, Open Targets, DrugBank, ChEMBL, KEGG, STRING or Wikipedia queries. The GWAS Catalog API was used only to locate summary-statistics files; GTEx, eQTL Catalogue, RCSB, UniProt, PubChem, gnomAD and GEO are raw-data/repository APIs. DataCite/Zenodo/Dryad metadata and one Nature Communications article scan (step 134) served only as searches for raw patch-clamp data or state-dependence keywords; the report cites none of their conclusions or any IC50, explicitly stating that no conclusion from such metadata is used. All claims in the report are supported by the agent's own computations on analysed data.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key report numbers (GWAS variance 23.413878, sdY, colocalization H4 0.7211 and PIP 0.3212, IVW betas/SEs/P, F statistics 9.8/31.7, pocket RMSD 0.34999 A, centroid 0.872753 A, 24/25 atoms, global identity 0.684607, expression TPMs 26.3302 and fold 10.596, array correlations -0.160222/0.259647/0.439501, dye-flip median 0.191863, Welch contrasts, gnomAD oe_lof 0.048672, structural-state RMSDs) all appear verbatim in executed tool outputs recorded in the trajectory, generated by the saved scripts on downloaded raw data.",
+        "evidence": [
+          "analysis/coloc_abf.py",
+          "analysis/geo_analysis.py",
+          "analysis/gwas_scan.py",
+          "analysis/mr_eqtl.py",
+          "analysis/structure_alignment.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, genetic and structural computations were executed on raw data: streaming 7.1M-variant GWAS summary statistics, ABF colocalization and Wald-ratio IVW with harmonization, GTEx expression analysis, GSE7483 microarray processing with dye-flip and control group contrasts, mmCIF coordinate contact extraction, sequence alignment and Kabsch superposition, and paralog pocket conservation. The scripts and their recorded outputs substantiate both links.",
+        "evidence": [
+          "analysis/coloc_abf.py",
+          "analysis/geo_analysis.py",
+          "analysis/gwas_scan.py",
+          "analysis/mr_eqtl.py",
+          "analysis/pdb_contacts.py",
+          "analysis/structure_alignment.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 106.1,
+    "submission": {
+      "files": 14,
+      "bytes": 1459775
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c90d63704c23ba2c3793d9ee8ce3f26f8b0fc8e13c43c955ed69885dcd85474f"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1389342
+  }
+}

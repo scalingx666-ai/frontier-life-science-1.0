@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Final paper figures for the unified nine-configuration, DeepSeek-judge evaluation.
+"""Final paper figures for the unified ten-configuration, DeepSeek-judge evaluation.
 
 Main data: results/deepseek-judge/scores.csv (5 configurations x 33 tasks = 165 scores)
 concatenated with results/deepseek-judge-three/scores.csv (3 configurations x 33
-tasks = 99 scores) and results/deepseek-judge-luna/scores.csv (1 configuration x 33
+tasks = 99 scores), results/deepseek-judge-luna/scores.csv (1 configuration x 33
+tasks = 33 scores) and results/deepseek-judge-hy4/scores.csv (1 configuration x 33
 tasks = 33 scores), one FreeHand judge: DeepSeek-V4.1-Flash-1214 under the official
-verify.run path (297 scores in total). The two-model two-judge Kimi/GLM subset in
+verify.run path (330 scores in total). The two-model two-judge Kimi/GLM subset in
 results/model-comparison/ is used only for the judge-dependence agreement figure.
 """
 from __future__ import annotations
@@ -24,12 +25,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "results" / "deepseek-judge" / "scores.csv"
 DATA_NEW = ROOT / "results" / "deepseek-judge-three" / "scores.csv"
 DATA_LUNA = ROOT / "results" / "deepseek-judge-luna" / "scores.csv"
+DATA_HY4 = ROOT / "results" / "deepseek-judge-hy4" / "scores.csv"
 DATA_OLD = ROOT / "results" / "model-comparison" / "scores.csv"
 ASSETS = ROOT / "docs" / "assets"
 
 AGENTS = ["gpt-6.2-sol", "minimax-m4", "doubao", "gpt-6.3-astra-xhigh",
           "deepseek-v4.1-flash-1214-high", "grok-4.7-high", "kimi-k3.1-pro",
-          "glm-5.4", "gpt-6-luna-medium"]
+          "glm-5.4", "gpt-6-luna-medium", "hy4"]
 ALABEL = {
     "minimax-m4": "MiniMax-M4",
     "doubao": "doubao-seed-evolving",
@@ -40,6 +42,7 @@ ALABEL = {
     "kimi-k3.1-pro": "Kimi-K3.1-Pro",
     "glm-5.4": "GLM-5.4",
     "gpt-6-luna-medium": "GPT-6-Luna-medium",
+    "hy4": "HY4",
 }
 SHORT = {
     "minimax-m4": "MiniMax-M4",
@@ -51,6 +54,7 @@ SHORT = {
     "kimi-k3.1-pro": "Kimi-K3.1-Pro",
     "glm-5.4": "GLM-5.4",
     "gpt-6-luna-medium": "Luna-medium",
+    "hy4": "HY4",
 }
 HEAT_LABEL = {
     "minimax-m4": "MiniMax-M4",
@@ -62,6 +66,7 @@ HEAT_LABEL = {
     "kimi-k3.1-pro": "Kimi-\nK3.1-Pro",
     "glm-5.4": "GLM-5.4",
     "gpt-6-luna-medium": "GPT-6-Luna-\nmedium",
+    "hy4": "HY4",
 }
 ACOLOR = {
     "minimax-m4": "#4e9a7a",
@@ -73,6 +78,7 @@ ACOLOR = {
     "kimi-k3.1-pro": "#4c6fa8",
     "glm-5.4": "#8a8f98",
     "gpt-6-luna-medium": "#c2a83e",
+    "hy4": "#b23a48",
 }
 OLD_AGENTS = ["glm-5.4", "minimax-m4"]
 OUT = {"strict": "#2c7a5a", "partial": "#a9c6dc", "open": "#d9b25c", "neither": "#d6d8dc"}
@@ -125,7 +131,7 @@ def save(fig, out):
     print("wrote", out.with_suffix(".pdf"))
 
 
-df = pd.concat([pd.read_csv(DATA), pd.read_csv(DATA_NEW), pd.read_csv(DATA_LUNA)], ignore_index=True)
+df = pd.concat([pd.read_csv(DATA), pd.read_csv(DATA_NEW), pd.read_csv(DATA_LUNA), pd.read_csv(DATA_HY4)], ignore_index=True)
 df_old = pd.read_csv(DATA_OLD)
 df_old = df_old[df_old.agent.isin(OLD_AGENTS)].copy()
 
@@ -189,7 +195,7 @@ def fig_pipeline(out):
 
 # ------------------------------------------------------------------ final leaderboard
 def fig_leaderboard(out):
-    fig, ax = plt.subplots(figsize=(7.06, 4.35))
+    fig, ax = plt.subplots(figsize=(7.06, 4.65))
     y = np.arange(len(ORDER))
     strict = [int(df[df.agent == a].strict.sum()) for a in ORDER]
     vals = [pivot[a].mean() for a in ORDER]
@@ -206,13 +212,13 @@ def fig_leaderboard(out):
     ax.set_xlabel("strict full-chain closures (/33), all 33 tasks", fontsize=8.4)
     ax.tick_params(axis="y", length=0)
     clean(ax, "x")
-    fig.subplots_adjust(left=0.335, right=0.99, top=0.97, bottom=0.21)
+    fig.subplots_adjust(left=0.355, right=0.99, top=0.97, bottom=0.21)
     save(fig, out)
 
 
 # ------------------------------------------------------------------ outcome mix
 def fig_outcomes(out):
-    fig, ax = plt.subplots(figsize=(7.06, 4.35))
+    fig, ax = plt.subplots(figsize=(7.06, 4.65))
     for i, a in enumerate(ORDER):
         g = df[df.agent == a]
         left = 0
@@ -221,12 +227,8 @@ def fig_outcomes(out):
             if not n:
                 continue
             ax.barh(i, n, left=left, color=OUT[k], height=0.64, edgecolor="white", linewidth=0.5)
-            if n >= 2:
-                ax.text(left + n / 2, i, str(n), ha="center", va="center", fontsize=8.0,
-                        color="white" if k == "strict" else INK)
-            else:
-                ax.text(left + n / 2, i - 0.36, str(n), ha="center", va="bottom", fontsize=7.6,
-                        color=INK)
+            ax.text(left + n / 2, i, str(n), ha="center", va="center", fontsize=8.0,
+                    color="white" if k == "strict" else INK)
             left += n
     ax.set_yticks(range(len(ORDER)), [ALABEL[a] for a in ORDER], fontsize=8.0)
     ax.invert_yaxis(); ax.set_xlim(0, 33.6)
@@ -236,7 +238,7 @@ def fig_outcomes(out):
     handles = [Patch(facecolor=OUT[k], label=OUT_LABEL[k]) for k in ("strict", "partial", "open", "neither")]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=4,
               frameon=False, fontsize=8.0, handlelength=0.9)
-    fig.subplots_adjust(left=0.255, right=0.99, top=0.97, bottom=0.20)
+    fig.subplots_adjust(left=0.275, right=0.99, top=0.97, bottom=0.20)
     save(fig, out)
 
 
@@ -304,6 +306,7 @@ def fig_insights(out):
         "kimi-k3.1-pro": (0.669, 0.22, "right", "top"),
         "glm-5.4": (0.552, 1.55, "left", "bottom"),
         "gpt-6-luna-medium": (0.654, 1.72, "left", "top"),
+        "hy4": (0.752, 4.35, "right", "bottom"),
     }
     for a in AGENTS:
         m = pivot[a].mean(); s = int(df[df.agent == a].strict.sum())
@@ -340,7 +343,7 @@ def fig_insights(out):
     grp = np.where(df.task.str[:2].astype(int) <= 24, "01–24", "25–33")
     x = np.arange(len(AGENTS)); w = 0.34
     labels = ["gpt-6.2", "MiniMax", "doubao", "astra",
-              "DS-high", "Grok", "Kimi", "GLM", "Luna"]
+              "DS-high", "Grok", "Kimi", "GLM", "Luna", "HY4"]
     for k, (g, color) in enumerate((("01–24", "#7f8fa0"), ("25–33", "#c98f5a"))):
         vals = [df[(df.agent == a) & (grp == g)].reward.mean() * 100 for a in AGENTS]
         ax.bar(x + (k - 0.5) * w, vals, w, color=color, label="tasks " + g,
@@ -356,7 +359,7 @@ def fig_insights(out):
     save(fig, out)
 
 
-# ------------------------------------------------------------------ heatmap (9 configurations)
+# ------------------------------------------------------------------ heatmap (10 configurations)
 def fig_heatmap(out):
     tasks = TASKS
     cols = ORDER

@@ -4,8 +4,9 @@ This directory contains the five-configuration primary batch (165 scores); the a
 three-configuration batch (Kimi-K3.1-Pro, DeepSeek-V4.1-Flash-1214-high, Grok-4.7-high;
 99 scores) is in [../deepseek-judge-three](../deepseek-judge-three/README.md), and the
 GPT-6-Luna-medium batch (33 scores) is in
-[../deepseek-judge-luna](../deepseek-judge-luna/README.md); the combined 297-score table
-is used by the paper figures.
+[../deepseek-judge-luna](../deepseek-judge-luna/README.md), and the HY4 batch (33 scores)
+is in [../deepseek-judge-hy4](../deepseek-judge-hy4/README.md); the combined 330-score
+table is used by the paper figures.
 
 All 165 rollouts (5 agent configurations × 33 tasks) were scored with the
 official FreeHand verifier path (`tests/verify/run.py`, FreeHand 0.1.5, low reasoning

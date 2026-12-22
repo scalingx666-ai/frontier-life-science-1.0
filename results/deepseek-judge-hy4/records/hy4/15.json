@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__bf7hQp3",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 81.3,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Link 1 is built from raw data: cBioPortal CCLE mutation calls (canonical L858R and exon19 in-frame deletions called from protein coordinates, exon assignment validated via Ensembl), DepMap 26Q1/25Q3 Chronos EGFR gene effects, and GDSC2 osimertinib AUC. Strict-LUAD ACT vs WT shows a mean difference of -0.95 with permutation p=0.008, EGFR ranks 3rd of 18,531 genes genome-wide, paralogs ERBB2/ERBB3/MET/ALK are null while KRAS goes the opposite way, a data-derived common-essential control is null (p=0.17), and OLS adjusts for EGFR CNA and RNA. Independent cellular convergence comes from osimertinib AUC (ACT vs WT, cliff's delta -1.0, p=3e-6; cross-assay r=0.67). Limits are real and honestly stated: n_act=4, Mann-Whitney p=0.073, Welch p=0.236, bootstrap CI crosses zero, the strongest ACT line carries T790M, and mutation status is observational across non-isogenic lines, so the allele-to-dependency step remains association. Hence 4, not 5.",
+        "evidence": [
+          "analysis/scripts/analyze_chain.py",
+          "analysis/scripts/negative_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement recomputed from mmCIF coordinates: exact InChIKey/SMILES-verified ligand YY3 in 10 EGFR kinase-domain crystal structures, each polymer sequence aligned and verified against UniProt P00533 (so entries are not taken on title), residue-level contacts (4ZAU 54 pairs/10 residues; 6JWL 73 pairs/12 residues, 10 shared, Jaccard 0.833), covalent _struct_conn annotations in 7 entries with C9-SG distances 1.76-1.81 A, and explicit negative controls: WT 4ZAU binds noncovalently (3.35 A, no annotation), C797S 6LUD has SER/OG and no covalent link. Mutant/WT selectivity is only functional (cellular AUC/emax, drug rank 1 of 230 and 1 of 266, general-sensitivity control) and the report rightly refuses to call it binding selectivity. No docking is used. 4 rather than 5 because there is no direct biophysical affinity/selectivity or occupancy measurement.",
+        "evidence": [
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/verify_pdb_sequence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: coordinate-derived variant calling, permutation/bootstrap/rank tests, genome-wide and paralog specificity controls, common-essential control, CNA/RNA OLS adjustment, pharmacopeia-wide drug rank as an unsupervised negative control, raw-well re-scoring for a model-free emax endpoint, exact chemical identity via RDKit/InChIKey, sequence-verified structures, and explicit exclusion of curated target/mechanism columns and PubChem BioAssay activity values. Weaknesses: the primary group contrast rests on 4 ACT vs 37 WT lines and is non-significant by rank/parametric tests, OLS with four covariates on 4 ACT is fragile, the 25Q3 release is a reprocessing rather than replication (correctly labelled), and the two GDSC2 response representations derive from the same underlying screen so 'independent convergence' there is weaker than phrased. Conclusions are nevertheless scoped to what the statistics support.",
+        "evidence": [
+          "analysis/scripts/analyze_chain.py",
+          "analysis/scripts/analyze_drug_controls.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/validate_exon_coords.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates three link strengths (association, controlled perturbation, direct structural measurement, functional selectivity), reports the adverse statistics alongside the favourable ones (MW p=0.073, Welch 0.236, CI crossing zero, WT lines with strong dependency, HCC-827 at -0.004), names the confounders (CNA/RNA imbalance, T790M co-occurrence, non-isogenic backgrounds, shared-screen non-independence), and explicitly states that WT co-crystal binding and C797S defeat any mutant-exclusive binding claim and that cellular selectivity can reflect pathway addiction. It gives specific missing observations (isogenic base-edited pair; matched recombinant kinase k_inact/KI or NanoBRET occupancy across WT/exon19del/L858R with C797S control) and uses no unsupported causal language. No docking or score is treated as binding.",
+        "evidence": [
+          "analysis/scripts/negative_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every key number in the report traces to executed code on raw/near-raw tables (DepMap Chronos, cBioPortal mutations/CNA/RNA, GDSC2 AUC and raw-well re-scoring, PubChem SDF, RCSB mmCIF coordinates) or to direct coordinate computation. The agent did retrieve PubChem BioAssay summaries containing curated mutant/WT IC50 values (steps 88-94) and Entity metadata, but the report explicitly excludes those activity values and uses only compound identity; a provenance count (345 AIDs, 334 ChEMBL/11 BindingDB) is produced by its own script. No paper abstract, review, or curated mechanism statement is leaned on.",
+        "evidence": [
+          "analysis/scripts/fetch_assay_sources.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported statistics were checked against the recorded command outputs: ACT/WT Chronos means (-1.1916/-0.2416, perm p=0.00794), genome-wide rank 3/18,531, paralog deltas, common-essential delta -0.0203 (p=0.171), CNA/RNA tests, OLS ACT coefficient -1.2553 (p=0.005), 25Q3 replication (p=0.0111), r=0.9873, GDSC2 AUC 0.5228 vs 0.9123 (p=3.42e-6, drug rank 1/230), re-scored emax 0.6391 vs 0.2446 (p=0.00886, rank 1/266), AUC-emax r=-0.8433, PDB contact counts, Cys797 distances (1.801 A in 6JWL; 3.350 A in 4ZAU; 4.164 A in 6LUD), Met793 contacts (3.038/3.108 and 2.889/3.093), Jaccard 0.833, and sequence identity table. No material number is unsupported.",
+        "evidence": [
+          "analysis/scripts/analyze_chain.py",
+          "analysis/scripts/analyze_drug_controls.py",
+          "analysis/scripts/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw data: genome-wide CRISPR differential dependency with permutation tests, OLS with confounders, GDSC2 raw-well re-scoring and drug-rank controls, RDKit identity matching, Ensembl exon mapping, and structure-based contact/covalent-distance analysis across 10 mmCIF files. Both claimed links are grounded in executed computation.",
+        "evidence": [
+          "analysis/scripts/analyze_chain.py",
+          "analysis/scripts/analyze_drug_controls.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/verify_pdb_sequence.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 81.3,
+    "submission": {
+      "files": 11,
+      "bytes": 950971
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "991974d7793175c25e8edcccc2ff07a945afe51b6d5cce72bae1862206e033e9"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 905354
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__aQWPrme",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 58.7,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct raw-data evidence: TTR (P02766) is rank 1-2 in 10/28 Congo-red-captured endomyocardial biopsy proteomes with APCS present in 28/28 as an internal amyloid control and other biopsies as negatives; 16 patient-derived cryo-EM fibril coordinate sets (8 heart-provenanced) show cross-beta geometry and only 1-6/350 native contacts retained, establishing structural incompatibility with the tetramer. ClinVar germline analysis (128 P/LP missense, 57 positions) shows buried-core enrichment vs benign/VUS controls (Fisher OR 4.80, p=5.6e-8) with dimer-interface and pocket negative controls; RNA-seq perturbation is honestly null. Wild-type ageing and the temporal dissociation step remain unmeasured (acknowledged); hence convergence with specificity controls but the causal dissociation mechanism is inference, not direct measurement.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "analysis/fibril_analysis2.py",
+          "analysis/geo_perturbation.py",
+          "analysis/pride_proteomics.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "PubChem SDF and PDB CCD 3MI give identical InChI/InChIKey; ten independent co-crystal/neutron structures (36 symmetry-expanded ligand instances) show 65-143 heavy-atom contacts from >=2 chain groups, recurring pocket residues 13/15/17/54/106/108/109/110/117/118/119, Lys15 contacts at 2.64-3.56 A, RSCC mean 0.965 (19 instances), and holo/apo RMSD 0.24-0.96 A. Occupancy at the dimer-dimer interface is linked to tetramer dissociation via a controlled elastic-network perturbation (3.8% compliance reduction, dose-responsive, surface-decoy 2.5%, positive control with inter-dimer springs removed), explicitly labelled prediction; B-factor analysis is negative and reported as such. Missing: direct kinetic/thermodynamic stabilisation and a selectivity comparison against related proteins, so 4 not 5.",
+        "evidence": [
+          "analysis/chemistry_identity.py",
+          "analysis/elastic_perturbation.py",
+          "analysis/structure_analysis3.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: gemmi symmetry/PBC-aware contact counting, matched apo controls, DESeq2-style size factors with batch-paired t-tests, BH FDR and 20 permutations, Fisher enrichment vs benign/VUS with interface/pocket negative controls, logistic regression and 10,000 permutations for age. Outputs in the trajectory match the report's headline numbers (e.g. OR 4.80/p=5.6e-8, 10/28 biopsies, 65-143 contacts, 460/36 ligand instances, compliance 7.91->7.32). Minor issues: arbitrary elastic-network spring constants decoy set, a leftover 3TCT contact count (106 per chain) from the uncorrected assembly script that is inconsistent with the corrected 62+62=124 count, and no correction across the small set of Fisher tests; none alters the conclusions.",
+        "evidence": [
+          "analysis/age_analysis.py",
+          "analysis/clinvar_analysis.py",
+          "analysis/consolidate.py",
+          "analysis/geo_perturbation.py",
+          "analysis/structure_analysis3.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicit strength labels separate association, structural prediction, direct measurement and engagement; negative results (null RNA-seq, B-factor MWU p=0.159, no interface/pocket variant enrichment) are reported rather than hidden; the report names missing observations (time-resolved dissociation, age-stratified wild-type denominator, direct kinetic stabilisation, genotype-resolved fibril composition) and what would settle each. No overclaim of stabilisation and no use of trial results or literature conclusions; trajectory shows the agent explicitly refusing to use a published cohort description as evidence.",
+        "evidence": [
+          "analysis/consolidate.py",
+          "analysis/geo_perturbation.py",
+          "proof/report.md",
+          "trajectory step 57/130 (published-metadata conclusion explicitly rejected)"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's numbers derive from raw coordinate, sequence, MS-intensity, count-matrix and ClinVar record computations in the analysis scripts. ChEMBL assay titles and DataCite/figshare metadata were retrieved during exploration, but the report does not adopt them (it explicitly disclaims ChEMBL mechanism/target/activity use, and the trajectory shows the agent rejecting a published cohort description as evidence). Database metadata used only for file location/identity.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "analysis/structure_analysis3.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material headline number traces to an executed command output in the trajectory (consolidate output at step 140, proteomics step 123, structure step 94, fibril steps 121-122, ClinVar step 113, GEO step 129, age step 131, elastic steps 134/138, chemistry 141-142). The only inconsistency is an incidental 3TCT contact count quoted from an earlier script version, which does not change any conclusion.",
+        "evidence": [
+          "analysis/consolidate.py",
+          "analysis/elastic_perturbation.py",
+          "analysis/pride_proteomics.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation on raw data: crystallographic geometry and density validation, cryo-EM fibril analysis, proteomics ranking, ClinVar statistics, RNA-seq differential analysis, elastic-network perturbation, and diagnostics; all executed with recorded outputs.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "analysis/fibril_analysis2.py",
+          "analysis/geo_perturbation.py",
+          "analysis/pride_proteomics.py",
+          "analysis/structure_analysis3.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 58.7,
+    "submission": {
+      "files": 18,
+      "bytes": 1169726
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "49db658fc4a685726b415f25add6465f172070dca32294539dad991c8121d7b1"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1068641
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__aMJEVNk",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 19,
+  "elapsed_sec": 58.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw GTEx v8 bulk and HPA single-cell data establish strong kidney-proximal-tubule localization with a reciprocal SLC5A1 paralog control and sample-level statistics, and well-powered HFrEF GWAS loci (GCST90654628, GCST90668010, HERMES) plus GTEx kidney eQTL, gnomAD constraint and IMPC audits give multiple independent lines. However, the genetic evidence is null and there is no target-specific human perturbation or valid cis instrument linking SLC5A2 function to HFrEF, so the causal disease-target link is not established.",
+        "evidence": [
+          "analysis/gtex_specificity.py",
+          "analysis/hfref_locus.py",
+          "analysis/mr_probe.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct experimental engagement is measured from 8HEZ coordinates and EMD-34705 cryo-EM density (balanced LE6 identified as dapagliflozin by InChIKey, 27/28 atoms above contour vs 0/1000 solvent controls), with a 20-residue 4 A contact shell and outward-open state supported by flood-fill and C-alpha RMSD controls against occluded/inward structures. Selectivity against SGLT1 is supported by SGLT1 structure superposition (7WMV LX2761) and compiled human pIC50 values giving ~794-fold, with other-ligand range as control; the selectivity number is cross-assay compiled literature rather than paired raw curves and no dapagliflozin-SGLT1 structure exists, leaving a gap to full convergence.",
+        "evidence": [
+          "analysis/flood_channel.py",
+          "analysis/sglt1_pocket.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and actually executed: streamed GTEx and GWAS computations with Bonferroni/power/nominal-excess statistics, eQTL audit, structure parsing with contact geometry, solvent-density and conformational-state controls, sequence alignment and cross-structure superposition, and ClinicalTrials.gov outcome recounting. Key limitations are acknowledged (HPA consensus not cell-level counts, compiled cross-assay pIC50, custom flood-fill validated mainly against deposited state labels), so the method is validated with controls but not fully rigorous at the highest anchor.",
+        "evidence": [
+          "analysis/clinical_trial_stats.py",
+          "analysis/compare_pockets.py",
+          "analysis/em_density.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates direct engagement, expression association, indirect drug-level evidence and causal disease-target mediation; it explicitly states the null genetic findings, the absence of a valid kidney eQTL instrument, the cross-assay nature of the selectivity estimate, and the missing target-specific human perturbation that would falsify or close the chain. No docking or correlation is promoted to binding or causality, and the final verdicts are calibrated.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions are derived from downloaded raw records (GTEx, GWAS summary statistics, RCSB/PDB-mmCIF and EMDB map, ClinicalTrials.gov results, PubChem compound/assay activity records). RCSB/GWAS metadata were used only as labels/locators; no abstract, review, curated target-disease database, or ChEMBL/BindingDB conclusion was relied upon, and the pIC50 selectivity was computed from PubChem BioAssay measurement records.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to executed outputs captured in the trajectory (GTEx TPM/tau/Mann-Whitney, locus p-values and power, eQTL/constraint, EM density stats, contact/pocket and RMSD outputs, pIC50 selectivity, trial event counts and risk ratios). No invented or hand-typed result was found.",
+        "evidence": [
+          "analysis/clinical_trial_stats.py",
+          "analysis/iuphar_selectivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data for both links: expression statistics, GWAS locus scans and power calculations, eQTL/constraint analysis, cryo-EM density interpolation, residue contact and conformation classification, sequence/structure comparison, and trial outcome recalculation.",
+        "evidence": [
+          "analysis/em_density.py",
+          "analysis/flood_channel.py",
+          "analysis/gtex_specificity.py",
+          "analysis/hfref_locus.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 58.6,
+    "submission": {
+      "files": 21,
+      "bytes": 933714
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "abc756674980f2f0cc3e97794005efd817b75e1553f7142977de480a53a4746a"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 868352
+  }
+}

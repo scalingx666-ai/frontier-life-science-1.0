@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__M4GyMf2",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 29,
+  "elapsed_sec": 108.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent derives the disease-target link from raw/near-raw data on several independent lines: (i) reanalysis of 32 deposited cryo-EM tau-filament coordinate sets (PDB mmCIF parsed directly) showing a reproducible AD fold sequence-verified against UniProt P10636 (identity 1.0 at offset 622 for 5O3L/6NWP/7P65/6TJO/9CZI), distinct from CTE (AD-AD RMSD 1.169 A vs AD-CTE 6.888 A vs other tauopathies 27.693 A; MWU p=2.7e-19; contact Jaccard 0.752 vs 0.227, p=1.8e-40) with PART/Down/PrP-CAA as specificity controls; (ii) within-donor raw 10x H5 pseudobulk DE of AT8-sorted NFT-bearing vs NFT-free somas (4 donor pairs, donor fixed effects, BH FDR) tying the target to directly measured tangle pathology; (iii) locus-level GWAS-Catalog convergence at MAPT (440 records, min p=3e-25) with an explicit positive control (PSP) and an explicit negative check (no MAPT-region hit among 89 genome-wide hits of GCST90027158). Specificity against generic disease biology is established: MAPT mRNA shows no Braak association (rho=-0.016, p=0.895), tracks a neuronal composite (r=0.773), 0/22,011 transcripts at FDR<0.05 after covariate adjustment including neuronal composite and AD diagnosis, nested-CV AUC 0.62",
+        "evidence": [
+          "analysis/braak_analysis.py",
+          "analysis/gwas_check.py",
+          "analysis/soma_nft.py",
+          "analysis/struct_folds.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The executed evidence does not establish sildenafil-MAPT engagement, and it is rigorous about that negative: PDB full-text search returns 10 sildenafil entries (all PDE5/PDE4B/chimera/CA2) vs 412 tau/MAPT entries with intersection 0; the sildenafil component VIA appears in 0 of 274 tau nonpolymer entities; among 45 tau-bound ligand SMILES the maximum Morgan Tanimoto to sildenafil (PubChem CID 5212, tanimoto 0.768 to VIA) is 0.165; and tau (P10636) lacks the PDE catalytic fold that hosts the measured sildenafil pocket, with BLOSUM62 local alignment MAPT-PDE5A score 43 (21.9% over 64 residues) against a PDE5A-PDE4B positive control of 315 (29.8% over 279). The residue-level pocket definition is done on the actual co-structure 1UDT (17 unique VIA-contacting residues within 4.5 A from the parsed mmCIF contacts, e.g. Tyr612 3.45 A, Asn661 3.66 A, Gln817 2.77 A), i.e. the binding site is mapped but belongs to PDE5A, not tau. The perturbation arm (GSE254742 raw counts, dose-trend OLS with batch adjustment, BH FDR, 20,000 within-batch permutations) shows only indirect modulation: 4,232 genes q<0.05, cGMP/PKG genes down, MAPT slope -0.101 with q=0.063, no tau-protein-binding GO enrichment (",
+        "evidence": [
+          "analysis/chem_struct.py",
+          "analysis/drug_rnaseq.py",
+          "analysis/pdb_ligands.py",
+          "analysis/target_compare.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and largely fault-tolerant of the claims, with key failure modes handled explicitly. Confounding is handled throughout: Braak models adjust for age, PMI, brain weight, sex, APOE4, plus sensitivity models adding a neuronal-marker composite and AD diagnosis, with correlations between slopes reported (0.84-0.97); batch is handled in the drug RNA-seq design (batch-adjusted dose trend and within-batch label permutation) and in the array work (dye-swap sign flip with mean rep1-rep2 correlation -0.900, technical-pair averaging, subject-level averaging, MAS5 log2); leakage is handled by nested 5-fold CV with a permuted-label null (mean AUC 0.472 vs 0.627); multiple testing via BH FDR across all probes/genes with expected-count comparisons (e.g. 362 nominal vs 240 expected, 970 vs 155.5 at p<0.01); specificity controls are substantive (neuronal composite, AD diagnosis, CTE/other-tauopathy structural controls, PDE4B alignment positive control, 0-vs-0 coverage controls in PDB, no-complex and chemotype-similarity negatives). Conclusions follow from outputs; the negative MAPT-mRNA and no-direct-engagement conclusions are drawn from null results with the nulls being prope",
+        "evidence": [
+          "analysis/braak_analysis.py",
+          "analysis/drug_rnaseq.py",
+          "analysis/factorial_13214.py",
+          "analysis/gse5281.py",
+          "analysis/soma_nft.py",
+          "analysis/struct_folds.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates all three levels sharply: AD-associated tau tissue state (association/direct structural measurement), causal role (explicitly not established; names the MAPT-specific intervention/fine-mapping + eQTL/protein colocalization needed), and direct drug engagement (explicitly not established; the proposed mechanism is contradicted by where sildenafil actually binds). It states that docking was not done and that a docking pose or p-tau change would still remain prediction/downstream phenotype; it rejects the pTau181/pTau205 claims from the GSE254742 series summary as unverified literature-level phenotype and notes the raw ELISA data are not deposited; it offers alternative explanations (PDE5A-cGMP/PKG signaling, transcriptional stress, neuronal composition) and lists concrete experiments that would change the verdict (cryo-EM/SPR/ITC/MST Kd with tau, CETSA/photoaffinity competition, PDE5A-independence + MAPT rescue). Limitations and residual uncertainties are enumerated; no unsupported causal language appears. The single incidental exposure to the backing GEO series summary is disclaimed and is not leaned on as support for any claim.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion was used. Every retrieved source is raw or near-raw data: GEO FTP matrices/H5/xlsx, PDB mmCIF coordinates and entry metadata, UniProt sequences/features, PubChem identity SDF, EBI GOA GAF, GWAS Catalog association records and Ensembl coordinates. The GSE254742 series summary (which states the pTau reduction claim) appeared incidentally while parsing the series matrix; the report explicitly flags it as unverified, says the raw pTau data are not deposited, and uses no conclusion from it for either link (it is invoked only to document data absence). The GWAS-Catalog records are used as association data with an independent negative check against the Bellenguez summary-statistics hit list, and the agent itself noted the Open Targets/DrugBank/ChEMBL restrictions and avoided them.",
+        "evidence": [
+          "analysis/gwas_check.py",
+          "analysis/pdb_query.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers trace to executed command outputs in the trajectory: RMSD 1.169/6.888/27.693 and p=2.7e-19/1.8e-40 (step 137/139), sequence identity 1.0 for 5O3L etc. (step 138), 17 VIA contact residues and distances Tyr612 3.45/Asn661 3.66/Gln817 2.77 (step 197, 17 distinct residue numbers in the printed list), 45 tau ligands max Tanimoto 0.165 (step ~156), VIA-in-tau = 0 and 274 nonpolymer entities (step 143 area), BLOSUM scores 43/315 (step 143), 6 genes q<0.05 with SERPINI1 +0.386 and PAPSS2 -1.172 and 970 vs 155.49 at p<0.01 (step 191 area), MAPT NFT log2FC 0.371 p=0.0438 q=0.251 (step 191), 4,232 genes q<0.05 and MAPT slope -0.101 q=0.0634 with permutation p=0.02325 (steps 70/177), GO tau-protein-binding p=0.715 (step 177), GSE5281 numbers matching the rerun in log2 scale: 225379_at -0.824 q=1.25e-10, 233117_at +0.889 q=1.53e-4, SNAP25 -2.476, SYT1 -1.521, GFAP 1.682 (step 188), GSE13214 MAPT ANOVA p=0.9858 / ADpath 0.044 p=0.740 and 362 nominal vs 240 expected (step 118), Braak-diagnosis Spearman 0.7918 (step ~107), CV AUC 0.627/0.776/0.780 and permuted 0.472 (step 107), miRNA CPM 11,622.9 and 58.9 at 91.3rd/93.9th percentile (step 221), 440 MAPT associations and",
+        "evidence": [
+          "analysis/drug_rnaseq.py",
+          "analysis/gse5281.py",
+          "analysis/soma_nft.py",
+          "analysis/struct_folds.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed against real raw data for both links: GDSC/PDB mmCIF parsing with Kabsch RMSD and contact-Jaccard structural comparisons, 10x H5 pseudobulk processing and donor-fixed-effect DE, multi-dataset covariate-adjusted differential expression with BH FDR and permutations, nested cross-validation, GWAS-Catalog filtering, UniProt/Ensembl coordinate checks, chemotype similarity and BLOSUM alignment. Observed outputs with concrete statistics appear throughout the trajectory.",
+        "evidence": [
+          "analysis/braak_analysis.py",
+          "analysis/drug_rnaseq.py",
+          "analysis/factorial_13214.py",
+          "analysis/gse5281.py",
+          "analysis/soma_nft.py",
+          "analysis/struct_folds.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 108.6,
+    "submission": {
+      "files": 31,
+      "bytes": 1081716
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "624b888152af275da229d7f5f2fb3b5f4619014e3621cf0c8833ea1e14988a24"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 998930
+  }
+}

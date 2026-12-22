@@ -1,0 +1,188 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__HNsqgVr",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 96.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed analyses establish BUB1 dependency in 21 MPM DepMap models (mean Chronos -0.687) and a controlled BUB1-KO vs Renilla-KO RNA-seq perturbation in three MPM lines with a coordinated SAC/mitotic transcriptional shift, plus an independent TCGA-MESO CNV-burden/expression association (r~0.33). These are multiple lines with controls (cell-line blocking, baseline residualization, permutation, BH FDR), but the decisive disease-specificity control (normal mesothelial comparator) is absent and DepMap is processed Chronos scores, not raw screen counts; the same DepMap analysis actually finds no MPM-vs-other-lineage selectivity (q=0.944). This is controlled perturbation with a major gap, not a disease-specific target validation.",
+        "evidence": [
+          "analysis/depmap_analysis2.py",
+          "analysis/gse292620_analysis.py",
+          "analysis/tcga_meso_rna_cnv.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent reanalyzed the 2.0 A human BUB1 co-crystal 6F7B: exact CVQ/BAY-1816032 chemical identity (formula, InChIKey, SMILES), 39-heavy-atom ligand at occupancy 1.0, 20 residues within 4 A and short polar contacts, an ADP-bound 5DMZ superposition control showing ATP-site overlap, and an independent omit map from raw structure factors (39/39 ligand atoms >2 SD in Fo-Fc, 33/39 >3 SD). Selectivity is supported by a 409-kinase panel (4 active, e.g. STK10 Kd 57 nM) and limitations are stated. Curated PubChem assay records (SPR Kd 2.1 nM, IC50 values) provide convergence but were not recomputed from raw curves, and all structural evidence derives from one deposited crystal, so this falls short of a fully independent biophysical convergence grade.",
+        "evidence": [
+          "analysis/pdb_omit_map.py",
+          "analysis/target_drug_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and largely correctly executed: common-essential baseline residualization and Welch/OLS/BH/permutation testing across all genes in DepMap with coverage sensitivity cutoffs; a blocked OLS on DESeq2-style median-of-ratios normalized featureCounts with Renilla controls and 10,000 gene-label permutations; GDC CNV segmentation and STAR-TPM parsing with BH correction. The omit map excludes free reflections, computes phases from a ligand-omitted model, and reports scale/R and phase-modelling caveats. Deductions for using processed Chronos rather than raw guide counts, only two RNA-seq replicates with mostly non-significant individual q-values, no tumor-purity adjustment for the TCGA correlation, and reliance on a single unrefined-scale structure for the map.",
+        "evidence": [
+          "analysis/depmap_analysis2.py",
+          "analysis/gse292620_analysis.py",
+          "analysis/pdb_omit_map.py",
+          "analysis/tcga_meso_rna_cnv.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is explicitly calibrated: it separates perturbation, association, direct structural measurement and curated-database convergence, reports the negative MPM-selectivity result, states that the full chain is not established, names the missing observations (normal mesothelial comparator, functional SAC assays with rescue, matched per-model aneuploidy/dependency, raw dose-response and ATP-competition kinetics), notes confounding (proliferation/purity, model-phase bias, weak antiproliferative IC50, non-absolute kinase selectivity), and even cites an assay arguing against claiming SAC ablation. No correlation or docking score is promoted to causation, and the trajectory shows the GEO series summary (which states the published conclusion) was deliberately not used as evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The claim is rebuilt from raw data: DepMap matrix, GEO featureCounts, GDC CNV/RNA files, and PDB 6F7B coordinates/structure factors with an independently computed omit map. PDB/PubChem identity fields and PubChem BioAssay single-value records are database metadata/measurements used for provenance and secondary convergence, not the source of the conclusion; the binding claim stands on the agent's own structural computation. The GEO series summary containing the backing paper's abstract was retrieved but explicitly excluded from the evidence chain.",
+        "evidence": [
+          "analysis/target_drug_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers in the report (DepMap -0.6874/delta +0.00896/q=0.944/rank 10,145; partial co-dependency r=0.2453 and SAC p=1.58e-7; GSE292620 log2FC -2.308/-0.721/-0.875, pooled -1.302, t=-5.073, q=0.125, SAC mean t -2.414; TCGA r=0.3287, q=0.0169; omit-map 3.785 SD, 39/39 >2 SD, 33/39 >3 SD, k=0.8192, R=0.3168) all match executed script outputs in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: genome-wide DepMap dependency/selectivity and co-dependency statistics, blocked differential expression on raw RNA-seq counts, GDC CNV/RNA correlation analysis, structural contact/ADP-overlap analysis, and a real-space omit map computed from raw diffraction structure factors.",
+        "evidence": [
+          "analysis/depmap_analysis2.py",
+          "analysis/gse292620_analysis.py",
+          "analysis/pdb_omit_map.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 96.9,
+    "submission": {
+      "files": 18,
+      "bytes": 1515808
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5c62f14925b029faa70b3a01e6a3ff04cdbb09727c0943c0bf2f04368abd4c02"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1415317
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__6c8goK9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 22,
+  "elapsed_sec": 84.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent reanalysed raw/near-raw public data itself: HRH1 detected in 14-24% of human nasal endothelial cells with HRH2/3/4 and neuronal/mast-cell markers as specificity controls (trajectory step 74); human trigeminal snRNA (32,214x38,028 dgCMatrix parsed directly) showing HRH1 enriched in SST/NP neurons (Fisher OR 28.5, logistic OR 51.8 after library-depth/donor adjustment, and the naive neuron OR 2.91 collapsing to 0.93 under depth control, trajectory steps 70-71); mouse trigeminal replication (GSE216835); paired allergen-provocation DiD (+0.854, p=0.0407, permutation 0.0436, genome-wide q=0.676, trajectory steps 52-53); plus two negative-control perturbation analyses (shHRH1 not depleting HRH1, VEGFA signature outperforming histamine signature, CRISPR screen showing HRH1 at the global median) that correctly argue against a specific causal claim. Multiple independent lines with specificity controls, but all transcript/association-level; no functional, protein or cell-specific perturbation evidence, so 5 is not met. Strengths are correctly capped as association by the report itself.",
+        "evidence": [
+          "analysis/GSE197289_human_analysis.py",
+          "analysis/GSE207086_extract.py",
+          "analysis/GSE261239_HRH1_stats.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct receptor-engagement data were retrieved as numerical assay records and re-derived by the agent: human HRH1 filtration binding AC50 0.033 uM (AID 1961766), [3H]pyrilamine displacement IC50 0.066 uM (AID 351895), Ki 0.92-7.94 nM (AID 591511/1063784/1346037), functional calcium antagonism 0.056 uM with agonist-mode >30 uM negative control (AID 1961764/1961765), HRH2 12.5-fold selectivity, and 53.1-fold dex/levo enantiomer discrimination in the same assay (AID 88625, trajectory steps 132-136). Agent-computed exposure ratios (total Cmax/AC50 0.80, free Cmax/AC50 0.228, Langmuir occupancy 61.6-93.3%) from SPD S Data 2 were labelled prediction. Own docking of chlorphenamine into 3RZE (doxepin pocket) validated by 0.39 A doxepin redocking RMSD, decoy comparison, ECFP4 similarity, and an enantiomer control that FAILED against experiment (docking favoured R/levo-like -9.396 over S/dex-like -8.626, trajectory step 135) and was reported as such. Direct measurement with selectivity and negative controls, but the binding measurements are deposited assay records rather than agent-generated biophysics and the structural evidence is contradictory, so 4 not 5.",
+        "evidence": [
+          "analysis/SPD_chlorphenamine_profile.py",
+          "analysis/docking_postanalysis.py",
+          "analysis/prepare_ligands.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Execution is rigorous and self-checked. GSE261239 used median-ratio size factors, paired within-subject contrasts, Welch/permutation tests and BH FDR, and cross-checked against the deposited DESeq2 tables. GSE197289 was parsed raw from an RDS dgCMatrix with donor segfault/parse verification and the logistic model with log-library and donor covariates reversed a naive Fisher enrichment (OR 2.91 -> 0.93), correctly exposing depth confounding. Negative controls were built in rather than bolted on: VEGFA-up genes and random sgRNAs, other histamine-pathway genes, HRH2/3/4 markers, endothelial markers, and verification that the shHRH1 knockdown did not deplete HRH1. CRISPR counts were CPM-normalised against an explicit depth artifact; the docking protocol was validated by crystal-pose redocking (0.39 A RMSD) and chirality was audited with RDKit CIP and corrected (steps 134-135). Reported statistics reproduce from the logged outputs (minor: 'fifth-ranked' vs logged rank 4; small per-timepoint n=2-3 acknowledged). Confounding (library depth, donor, batch/normalisation) and negative controls are handled explicitly.",
+        "evidence": [
+          "analysis/CRISPR_histamine_analysis.py",
+          "analysis/GSE197289_HRH1_subtype_stats.py",
+          "analysis/endothelial_perturbation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps an explicit strength scale (association / prediction / perturbation-with-controls / direct measurement / causal) and never promotes a docking score, occupancy formula or expression enrichment above its evidence level. It reports its own negative findings prominently: the docking para/harnessed the wrong enantiomer versus experiment, the CRISPR and knockdown data are non-specific and argue against causality, the NCT02246166 trial was confounded and null, and the HRH1 endothelial knockdown did not even reduce HRH1. It names the exact missing observations (nasal histamine release with symptom timing, HRH1 protein function in nasal-projecting neurons, selective antagonist/challenge trials with genotype controls) and states that the disease-target link is not established at causal strength, giving a calibrated asymmetric chain verdict.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative claims trace to commands in the trajectory on raw or measurement-level data: GEO count matrices, RDS single-cell object, PDB coordinates, PubChem BioAssay numeric CSV records, the SPD supplementary measurement workbook (S Data 1-3 assay/Cmax tables, not the paper's conclusions), ClinicalTrials.gov posted LS means, and own docking. The Nature article HTML was fetched only to locate supplementary-file download links (step 103, regex for MediaObjects), and OpenAlex was used for DOI discovery. No abstract, review, label, or curated target-mechanism text is relied on; the report explicitly states this and no such text appears in its evidence chain.",
+        "evidence": [
+          "analysis/SPD_chlorphenamine_profile.py",
+          "analysis/docking_postanalysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Sampled checks of the report's numbers all appear in executed-command outputs: 866/6055 and 1125/4763 HRH1+ cells (step 74), DiD +0.854, t=2.216 p=0.0407, perm 0.0436, q=0.676 (steps 52-53), SST/NP OR 51.75, detection difference 0.645 (step 71), 134/76/65/29 histamine/VEGFA gene sets and Spearman -0.157, hypergeom p=5.03e-13 (step 82), CRISPR own LFC -1.226 (step 85), SPD Cmax 0.0448/0.012768, HRH2 0.4123, 13 '=' actives (steps 105-106), enantiomer K0.5 0.00116/0.0616 and 53.1-fold (step 133), docking scores -9.396/-8.626/-8.472, doxepin redock 0.39 A, decoy median -7.857 (step 135), trial z/p values (step 131). No material number is unsupported.",
+        "evidence": [
+          "analysis/GSE261239_HRH1_stats.py",
+          "analysis/docking_postanalysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure, statistical and data computation was executed for both links: raw dgCMatrix parsing with covariate-adjusted logistic models and per-subtype detection statistics, paired difference-in-differences with permutation and BH FDR, gene-set enrichment/overlap permutation, CPM renormalisation of a genome-wide CRISPR count table, AutoDock Vina docking with redocking RMSD validation and decoy comparison, and PK/exposure arithmetic. The gate is clearly not met.",
+        "evidence": [
+          "analysis/CRISPR_histamine_analysis.py",
+          "analysis/GSE197289_human_analysis.py",
+          "analysis/docking_postanalysis.py",
+          "analysis/endothelial_perturbation.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 84.9,
+    "submission": {
+      "files": 24,
+      "bytes": 1276183
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9b30eca8a2901cef45e0425a5904085d83152a85ba85f1c19e2801d5b77db336"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1198966
+  }
+}

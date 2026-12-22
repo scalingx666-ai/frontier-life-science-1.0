@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__svzgWsT",
+  "reward": 0.822,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 81.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent derived the disease->target link from near-raw per-sample expression tables of E-GEOD-34673 (mouse hypothalamus LPS vs saline, WT and IL-6-KO), with Welch t-tests, BH FDR, positive controls (Nfkbia, Il6, Il1b), negative/identity controls (Ptgs1, housekeeping, neuronal markers) and a second dataset (rat DRG CFA negative; nociceptor EP-receptor expression). It shows selective Ptgs2 mRNA induction by a pyrogenic stimulus and plausibly relevant EP receptors, but no PGE2 metabolite, no temperature/nociception readout, and no COX perturbation with rescue. The report itself correctly labels this perturbation-with-controls at mRNA level plus association, not causal, so the disease link has a major functional gap: score 3.",
+        "evidence": [
+          "analysis/de_analysis.py",
+          "analysis/expr_build.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct experimental structural evidence, not docking: mmCIF parsing of four X-ray cocrystals (1EQG ovine COX-1; 4PH9, 4RS0, 8ET0 murine COX-2) with seven (S)-ibuprofen copies, enantiomer chirality verified independently in ideal and deposited coordinates, residue-level contact shells, conserved Arg120/Tyr355 carboxylate polar contacts at 2.42-3.47 A, and independent C-alpha superposition onto arachidonate complexes showing the ligand occupies the substrate channel (13/15 atoms within 2 A). Selectivity is explicitly analysed against the side-pocket determinants (not contacted) and the single Ile523->Val523 difference, with a vdW score test and resolution-confound check. Convergent direct structural measurement with negative controls and the missing kinetic/affinity observation explicitly named: score 5.",
+        "evidence": [
+          "analysis/chirality.py",
+          "analysis/struct_analysis.py",
+          "analysis/struct_compare.py",
+          "analysis/substrate_overlap.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and largely well executed: array design and SDRF group labels checked, probe-to-gene mapping validated against NCBI Gene, Welch t-tests with BH FDR, deduplication, positive/negative and housekeeping controls, a negative CFA dataset, and structural superposition with mutual-nearest C-alpha refinement, chirality checks, and a confound check (vdW score vs resolution). Weaknesses: the OLS 'LPS x genotype interaction' printed in de_analysis.py actually uses beta[2]/se[2] (the genotype main-effect column) rather than beta[3]/se[3], so the reported interaction beta=-0.195, p=0.5016 is mislabeled (though the conclusion of similar WT/KO induction is supported by the separate contrasts), and the 4PH9 contact-to-human mapping in one structural run was off, making the report's '16/16 shared' statement slightly stronger than the printed 11 structurally shared positions. Neither breaks the main conclusions. Score 4.",
+        "evidence": [
+          "analysis/contact_energy.py",
+          "analysis/de_analysis.py",
+          "analysis/expr_build.py",
+          "analysis/struct_superpose.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the report explicitly separates direct crystallographic binding from competitive mechanism, refuses to claim any IC50/Ki/selectivity ratio, identifies the resolution confound and small sample sizes, reports the negative CFA and ibuprofen-hippocampus results, excludes curated ChEMBL/BindingDB activity numbers, and names the exact missing observations (paired purified-enzyme dose-response, PGE2 measurement, thermoregulatory/nociceptor physiology, receptor rescue, human genetics) that would change the verdict. No unsupported causal language is used.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report explicitly excludes ChEMBL/BindingDB mirrored activity records and uses only raw/near-raw PDB coordinates, PubChem identity metadata (formula, InChIKey), UniProt sequences, Bioconductor annotation packages and BioStudies per-sample expression tables. Searches of BioStudies literature records and the GWAS Catalog were not leaned on for any conclusion; the numbers used are recomputed from downloaded data.",
+        "evidence": [
+          "analysis/assay_sources.py",
+          "analysis/provenance_all.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to an executed command's output in the trajectory: DE statistics from step 100 (Ptgs2 WT +1.552 q=0.00991, pool +1.450 q=4.01e-06, 67306 +0.104 p=0.278, 46546 percentiles 9.94/83.8 etc.), contact shells/polar contacts from step 46, superposition and substrate overlap from steps 80/128, vdW score and p values from step 133, chirality determinants from step 137, provenance counts from step 139. No invented or hand-typed result was found.",
+        "evidence": [
+          "analysis/de_analysis.py",
+          "analysis/struct_analysis.py",
+          "analysis/struct_superpose.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on both links: mmCIF parsing, residue contact geometry, Kabsch C-alpha superposition, ligand-substrate overlap, chiral determinant, vdW interaction scoring with statistical tests, and full microarray differential-expression pipelines with FDR, genotype interaction and control probes. The gate is clearly not triggered.",
+        "evidence": [
+          "analysis/contact_energy.py",
+          "analysis/de_analysis.py",
+          "analysis/struct_analysis.py",
+          "analysis/substrate_overlap.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 81.6,
+    "submission": {
+      "files": 19,
+      "bytes": 884305
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5fa40ff4ea5a855d6188dbb8f5ed4ebc78fcc9a45221d7dd225400dce68d0a4e"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.822,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 817963
+  }
+}

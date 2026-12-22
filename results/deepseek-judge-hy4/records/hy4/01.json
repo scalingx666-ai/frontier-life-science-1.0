@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__ati5bqz",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 66.3,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The disease-target link is rebuilt from raw public archives (7 GEO bulk cohorts incl. GSE53845/GSE110147/GSE24206/GSE92592/GSE134692/GSE124685/GSE150910, the 338M-entry 10x GSE135893 matrix streamed via awk, GSE216015/GSE17623 siRNA, GSE178518 TGF-beta, plus GWAS Catalog). Trajectory outputs confirm the computed statistics: per-cohort Welch t with BH q, Stouffer z=-9.624, covariate-adjusted OLS (batch/age/sex/smoking) -0.482 p=0.0073, patient random-intercept mixed models, donor-level pseudobulk, activation-score meta-analysis with heterogeneity, explicit histology severity stage rho=-0.672, and single-cell detection/pseudobulk with housekeeping-gene and disease-control specificity checks (NSIP/cHP/sarcoidosis/ALI). However the convergent finding is an inverse, non-IPF-specific direction (cHP lower than IPF; highest expression in mast/T cells, not fibroblasts), there is no human genetic convergence, and the siRNA perturbation data do not support a TNIK->fibroblast-activation causal claim. So multiple independent lines plus specificity controls (anchor 4), but not a link that distinguishes TNIK from generic fibrotic-ILD biology or establishes causality.",
+        "evidence": [
+          "analysis/activation_meta.py",
+          "analysis/bulk.py",
+          "analysis/sc_analysis.py",
+          "analysis/severity.py",
+          "analysis/tnik_sirna.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural and biophysical evidence: 8ZML X-ray structure at 2.489 A of human TNIK kinase domain (UniProt Q9UKE5, kinase domain 25-289) with ligand A1D8H whose InChIKey is graph-identical (RDKit) to PubChem rentosertib CID 164938183; wwPDB validation RSCC 0.930/0.903 and RSR 0.089/0.119 confirm density support; residue-level contacts computed (CYS108 hinge H-bond 3.04/3.19 A, LYS54, P-loop, back pocket); SPR Kd 4.3 nM from deposited measurement records; ATP-dependent IC50 shift 14.7 nM (64 uM ATP) -> 257.2 nM (2 mM ATP) fitted by the agent's own Cheng-Prusoff analysis (Km,ATP 53.4 uM, Ki 6.68 nM), with Ki/Kd=1.55 agreement; Kabsch alignment to independent TNIK co-crystals showing 5 ligands converging on the same pocket (centroid 1.26-2.12 A, contact Jaccard 0.48-0.62) and steric clash with adenosine in 8WM0 (8 heavy-atom pairs <1.0 A, min 0.26 A). Negative/selectivity controls: kinase panel showing MAP4K4 equipotency (~66 nM) and other close off-targets, cytotoxicity windows (LX-2 1240x vs MRC5 1.85x), inactive-compound control NCB-970, poor-alignment structure 7L1X excluded. Convergent structural/biophysical evidence with stated failure modes (no solution competition assay,",
+        "evidence": [
+          "analysis/align.py",
+          "analysis/assays.py",
+          "analysis/atp_overlap.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and executed correctly, with a visible self-correction cycle (an OLS design-matrix singularity giving beta=2.4e15 was caught and re-run to -0.412, p=0.0114, which is the value reported; a header-contaminated single-cell UMI total was patched and validated by exact equality with metadata nCount_RNA, r=1.0). Confounding and batch are explicitly handled (batch/age/sex/smoking covariates, patient random intercepts, donor-level pseudobulk to avoid cell-level pseudoreplication, disease-control groups, genome-wide percentile controls for multiple testing, BH FDR, Fisher-z meta-analysis with Cochrane Q, permutation tests, dye-swap correction, housekeeping-gene negative controls). Structural analysis uses independent coordinates, validation XML, Kabsch alignment and RDKit graph identity rather than name matching. Minor limitations: single-cell restricted to 38 genes, and aggregate tables/logs referenced by the report were not packaged in the submission copy (though every reported number is visible in trajectory observations).",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/bulk.py",
+          "analysis/sc_analysis.py",
+          "analysis/structure.py",
+          "analysis/util_stats.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separates association, causal/functional role and direct engagement, and reports results that contradict the published claim (TNIK mRNA down in 6/7 IPF cohorts; severity trend inverse in the explicit early-vs-advanced cohort; single-cell association not donor-robust and not fibroblast-specific). It names alternative explanations (probe/isoform effects, library-complexity confounding, MAP4K4 dual inhibition, MRC5 cytotoxicity, cohort/readout dependence), states kinase selectivity and cross-format IC50 discrepancies (66 nM vs 15.5 nM predicted), and gives a concrete, evidence-based list of the missing observations that would change the verdict (protein/phospho-TNIK, TNIK-specific perturbation in IPF fibroblasts with resistant-mutant rescue, in vivo knockout, genetic convergence, >4-ATP kinetic matrix, direct competition assay). No causal language is attached to correlation; docking is not used.",
+        "evidence": [
+          "analysis/activation_meta.py",
+          "analysis/assays.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains no PubMed/Europe PMC/abstract/Open Targets/DrugBank/ChEMBL/Wikipedia retrieval, and the report states it did not use the backing publication. External retrieval is limited to raw data/repository APIs (GEO FTP, RCSB/PDB coordinates and validation XML, UniProt sequence/feature annotation, PubChem compound properties and BioAssay measurement records, GWAS Catalog association download). The PubChem BioAssay values are experimental measurement records (IC50/Kd) that the agent re-analysed (Cheng-Prusoff fit, SAR correlation, enzyme-to-cell potency correlation); no curated mechanism statement or paper conclusion is relied on.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked the report's headline numbers against executed command outputs in the trajectory: Stouffer z=-9.624/p=6.35e-22 and per-cohort LFC/q (step 49/56), covariate-adjusted -0.412 p=0.0114 (step 56), Ki=6.68 nM and Km,ATP=53.36 uM (step 66), RSCC 0.930/0.903 and resolution 2.489 A (steps 58/60), single-cell p=4.45e-12 and donor p=0.238 (step 149/153), activation pooled r=0.042 / Q=19.89 (step 118), TGF-beta TNIK -0.633 / markers +1.906 (step 125), siRNA TNIK -2.105..-2.635 (step 108), GSE95766 85.3% vs 49.8% reversal (step 78), alignment/adenosine overlap numbers (steps 90/93/155), GSE17623 -1.472 (step 75). All match; no invented results found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed on raw data: bulk expression statistics and mixed models across seven GEO cohorts, streaming of the 338M-nonzero 10x matrix for single-cell analysis, siRNA/TGF-beta perturbation analyses, PDB coordinate geometry and Kabsch superposition, RDKit chemical-graph identity, Cheng-Prusoff kinetic fitting, SAR and potency correlations, and GWAS-region lookup. Both links are supported by executed structure/statistical computation.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/bulk.py",
+          "analysis/sc_analysis.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 66.3,
+    "submission": {
+      "files": 19,
+      "bytes": 1108892
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1a4e3f2c8fe801c7625be49f4571c1adc640eb31bb6caee6bdca90cc26789584"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1015745
+  }
+}

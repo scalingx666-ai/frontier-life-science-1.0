@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__FBSxsuQ",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 32,
+  "elapsed_sec": 101.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed raw-data analyses give multiple independent lines that ATP4A/ATP4B is the stomach parietal-cell P-type pump: GTEx v8 54-tissue specificity (122.75-fold for ATP4A, 1494.72-fold for ATP4B over next tissue), GEO assembloid raw counts with an ACTB negative control and antral GAST positive control (proximal>antrum p=0.0119, n=6 biopsies), mouse single-cell co-detection/depth-matched controls (reporting that HRH2/CCKBR enrichments vanish after depth matching, leaving only CHRM3 OR 2.41), sequence motif assignment (DKTGT/TGES/GDGVND confined to ATP4A, 98.07% human/pig identity), and direct coordinate measurement of a K+/Rb+ site inside ATP4A and a ligand cavity 3.39-3.42 A from Cys813 (human Cys815). Clinical-trial outcomes (NCT01499368, NCT00441727) are computed but are drug efficacy, not target-disease mechanism. No functional, genetic or disease-compartment-specific evidence for the 'convergent terminal acid-secretion step' was executed; the 28-entity RCSB set shows only other acid blockers (vonoprazan, SCH28080, DQ-02) bound, and the agent itself labels convergence a prediction. That is a credible, specificity-controlled association with a major mechanistic gap, hence 3.",
+        "evidence": [
+          "analysis/assembloid_expr.py",
+          "analysis/gtex_specificity.py",
+          "analysis/singlecell_depthmatch.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No executed evidence shows omeprazole engaging ATP4A/ATP4B. The structural work measures a cation site and the pocket occupied by vonoprazan/SCH28080/DQ-02 (HKT, 8WX, PWI) and the Cys813-SG distance to those ligands; the exact-graph RCSB search for omeprazole returned empty and the full-text omeprazole hit set did not intersect the ATP4A homologues (negative result, no omeprazole-pump structure). RDKit confirms a sulfoxide and two protonatable aromatic nitrogens and reports a protonation reaction, which is a chemical plausibility prediction; the clinical pH/outcome statistics are acid-suppression perturbation and do not identify the protein. This is pocket characterisation plus chemistry plausibility with a negative structural control, i.e. prediction/association only, not docking or binding measurement of the drug -> 2.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/clinical_ph.py",
+          "analysis/direct_binding_negative.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are simple but carefully executed on raw/near-raw data: raw GEO count matrices normalised to CPM/log2(CPM+1) with library sizes reported, one-sided and two-sided tests stated, Fisher exact and Mann-Whitney used appropriately, sequence alignment with BLOSUM62 and explicit identity counts, Bio.PDB coordinate distance measurements, Superimposer RMSD (3.727 A over 987 CA) reported, and a crucial depth-matching control in single-cell data that reversed the apparent HRH2/CCKBR enrichment. Limitations are disclosed (GTEx medians are precomputed TPM, crossover Welch tests treated as unpaired, n=3/6 tissue replicates, no multiple-testing correction across the gene panel). Validated across independent datasets (GTEx, assembloid, single-cell, PDB, trials), but with these acknowledged gaps -> 4.",
+        "evidence": [
+          "analysis/assembloid_expr.py",
+          "analysis/singlecell_depthmatch.py",
+          "analysis/singlecell_expr.py",
+          "analysis/structure_align.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association (expression, tissue specificity), perturbation (clinical pH/outcome with controls), and direct engagement (absent), explicitly refuses to convert a reactive-sulfoxide/cysteine proximity into binding, reports the depth-matched negative result for HRH2/CCKBR, notes efficacy is not mechanism, lists alternative explanations (upstream receptor/signaling, off-target, formulation), and specifies the exact missing observations (factor-based histamine/gastrin/cholinergic flux with knockout/rescue; acid-activated dose-response with Cys815 mutation, LC-MS/MS adduct mapping and analogue controls). No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Literature/curated sources were retrieved but not leaned on: the Europe PMC/BioStudies abstract retrieved at step 49 (which states the disulfide-to-cysteine mechanism) is never cited or used as support in report.md; the ChEMBL/IUPHAR curated records discovered in PubChem assay descriptions (steps 41-43, 109) are explicitly excluded, and the cysteine claim is derived from coordinate distances and a pig->human sequence alignment executed in the analysis scripts. Every reported number traces to an executed script in the trajectory.",
+        "evidence": [
+          "analysis/direct_binding_negative.py",
+          "analysis/pcassay_sources.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked the material numbers against command outputs: 2.59-3.22 A K+ distances, 3.727 A RMSD, Cys813 SG distances 3.39/3.42/5.20 A, 7.01/8.73/7.18/8.76 A distances, GTEx 1206.25/9.8269 and 1162.26/0.777575, Spearman 0.5726 and -0.5661, single-cell 2486/2688, OR 7.32, 603/1422 vs 333/1064 OR 1.616, depth-matched n=305 with HRH2 OR 1.42, CHRM3 OR 2.41, NCT00674115/706/01077076 pH values and Welch p-values, NCT01499368 126/147 etc. with OR 2.55/3.46, NCT00441727 RR 0.205/0.152, sequence 1014/1034=98.07%. All are present in the outputs of scripts executed in the trajectory.",
+        "evidence": [
+          "analysis/assembloid_expr.py",
+          "analysis/clinical_ph.py",
+          "analysis/disease_outcomes.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure, sequence, statistical and chemical computation was executed on downloaded raw data (PDB mmCIF coordinate geometry and superposition, UniProt alignments, GEO raw count matrices, mouse single-cell count matrices, GTEx expression distributions, ClinicalTrials.gov result tables, RDKit descriptors, RCSB chemical-graph negative search).",
+        "evidence": [
+          "analysis/assembloid_expr.py",
+          "analysis/disease_outcomes.py",
+          "analysis/sequences.py",
+          "analysis/singlecell_expr.py",
+          "analysis/structures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 101.9,
+    "submission": {
+      "files": 34,
+      "bytes": 822220
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d54e8e7a7af865338b32aa04d6e707e3a14756b9db59ba0c0c460dbdacbf3db9"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 769041
+  }
+}

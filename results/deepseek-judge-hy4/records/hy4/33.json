@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__GU6hBnR",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 19,
+  "elapsed_sec": 63.6,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Two independent raw airway transcriptome cohorts were reanalyzed with transcriptome-wide BH FDR, permutation tests, covariate adjustment, cross-validated prediction, and isoform/composition/smoking/substudy specificity controls; the GSE4302 placebo-controlled fluticasone arm provides an independent expression perturbation. Genetic support was tested from raw asthma GWAS summary statistics (regional scan and Wald-ratio MR) and GTEx eQTLs and was negative. No NOS2-specific functional or causal perturbation exists, and the report correctly leaves that gap; real multiple independent association lines with specificity controls support a score of 4 rather than 5.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/analyze_GSE43696.py",
+          "analysis/gwas_nos2_region.py",
+          "analysis/nos2_variant_mr.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No direct human NOS2 engagement evidence was produced. PubChem raw assay records show no overlap between beclomethasone/BDP and human NOS2 assays, the closest mouse iNOS screen is a weak negative, no human NOS2 structure contains either compound, ligand chemical similarity is low, and Vina docking into the human iNOS AT2 site gives scores indistinguishable from co-crystal ligands and other steroids. The docking is a prediction with site/controls but is not binding evidence, and the only direct structural measurement (7D76 GXR) is for GR/GPR97, not NOS2. Thus only a weak computational docking prediction exists, appropriate to score 2.",
+        "evidence": [
+          "analysis/analyze_7D76.py",
+          "analysis/analyze_pubchem_assays.py",
+          "analysis/chem_similarity.py",
+          "analysis/dock_vina.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw data: probe annotation and Z-scoring, Welch/MWU/permutation tests, transcriptome-wide FDR, covariate-adjusted OLS, repeated stratified CV, subject pairing validated by arm balance/unmatched checks and ANCOVA, LINCS dose-response fixed-effect models with positive-control GR genes, GWAS regional scan with matched random windows, eQTL matching, and docking comparators. Key limitations remain (observational expression data, cross-platform cohorts, MR exposures hard-coded from database records rather than re-estimated in the script, docking without redocking/concentration-response), so 4 rather than 5.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/analyze_GSE43696.py",
+          "analysis/analyze_lincs.py",
+          "analysis/check_GSE4302_controls.py",
+          "analysis/gwas_nos2_region.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separates association, causal/functional role, and direct engagement; states that co-nomination, docking, GR binding, and steroid-induced NOS2 mRNA change are not NOS2 engagement; reports negative/confounding findings (smoking elevation, non-significant severity contrast, substudy heterogeneity, null genetics, negative docking discrimination); gives specific missing experiments (purified human NOS2 binding/activity, selectivity counterscreens, GR-independent conditions, co-structure); and calibrates the full-chain verdict as not supported without overclaiming.",
+        "evidence": [
+          "analysis/signature_convergence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Core claims derive from the agent's own reanalysis of raw GEO matrices, LINCS signatures, PubChem assay CSVs, PDB coordinates, and GWAS summary statistics. Database/API records used (GEO metadata, PDB chem-comp/entry metadata, GWAS Catalog record fields, PubChem assay tables) supply raw data or identifiers rather than a ready-made conclusion; no publication abstract or curated mechanism statement is relied on for either link.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/analyze_GSE43696.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported key numbers (cohort means/differences/p-values, FDR q-values, AUCs, paired fluticasone effects, LINCS statistics, GWAS regional p-values, docking affinities, 7D76 contact distances) appear in executed command outputs/observations in the trajectory or are computed directly by the scripts; MR exposure inputs trace to GWAS Catalog records retrieved earlier. No material result appears invented.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/analyze_GSE43696.py",
+          "analysis/analyze_lincs.py",
+          "analysis/dock_vina.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, transcriptomic, genetic, structural, and docking computations were executed on raw data across many scripts, with outputs observed in the trajectory.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/analyze_GSE43696.py",
+          "analysis/analyze_lincs.py",
+          "analysis/dock_vina.py",
+          "analysis/gwas_nos2_region.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 63.6,
+    "submission": {
+      "files": 21,
+      "bytes": 1598239
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "376948299b0245a8fe511597666638b4ce1f23ff8947ddb58c95a974196e5428"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1429119
+  }
+}

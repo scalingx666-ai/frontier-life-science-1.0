@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__uoUuQUH",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 47.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw asthma GWAS summary stats from two independent studies, tissue-specific eQTLs (blood/lung/CD4/Th2/Th1) from eQTL Catalogue, cis-MR (OR 0.848 p=1.1e-10; 0.894 p=0.0077), LD-aware SuSiE/coloc, IL-13 perturbation in airway epithelium with housekeeping genes and IL-13 signature, and dupilumab skin perturbation with random gene-set controls all executed and reported with outputs. Specificity controls include Th1 tissue control, height negative-control outcome, and a failed blood colocalization reported honestly; the single-instrument MR and unresolved mediation keep it below 5.",
+        "evidence": [
+          "analysis/geo_il13_perturbation.py",
+          "analysis/mr_analysis.py",
+          "analysis/r8_coloc.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct X-ray co-complex (6WGL) analysis: 15 IL-4Ralpha contact residues, 52 residue pairs, 273 heavy-atom contacts, 880 A2 buried surface area, 23/25 Fab contacts in IMGT CDRs, identity check against native dupilumab Fab 6WGB (100%), overlap with IL-4/IL-13 epitopes and zero overlap with co-receptor contacts, plus rigid-body superposition steric-clash analysis with a clean 3BPL co-receptor negative control. No measured affinity/kinetics or functional competition, which the report itself names as missing, so 4 rather than 5.",
+        "evidence": [
+          "analysis/fab_cdr_check.py",
+          "analysis/interface_details.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Correct harmonisation (strand flips, palindromic exclusion, EAF filter), LD clumping with 1000G-EUR, independent coloc ABF and SuSiE-RSS implementations, F statistics, Steiger orientation, negative-control outcome and tissue, random gene-set empirical p, housekeeping controls. Limitations (single instrument, non-null height control, tissue-dependent coloc, approximate superposition RMSD) are explicitly analysed rather than glossed over.",
+        "evidence": [
+          "analysis/coloc_susie.py",
+          "analysis/geo_dupilumab_perturbation.py",
+          "analysis/locus_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates association, genetically predicted effect, colocalization, pathway perturbation, and direct structural measurement; highlights evidence against its own case (blood H3~1, GWAS PIP 0.018/0.032, non-null height control, direction paradox, 86-gene skin signature failure), states exactly what observations would falsify or resolve the links, and does not overclaim causal mediation or binding kinetics.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Literature, target-disease databases and drug-target databases were not used as evidence; GWAS Catalog/RCSB were queried only to locate summary-statistics files and structures, and all numbers were recomputed from raw GWAS/eQTL/expression structures.",
+        "evidence": [
+          "analysis/mr_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number checked (MR betas/OR/p, coloc H4 values, SuSiE PIPs, structure contacts/BSA/clashes, GSE37693 and GSE59294 statistics, height control) appears in executed command outputs in the trajectory.",
+        "evidence": [
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed computation: summary-statistics harmonisation, LD matrix, ABF and SuSiE colocalization/fine-mapping, MR, X-ray coordinate analysis, and differential expression with permutation controls.",
+        "evidence": [
+          "analysis/geo_il13_perturbation.py",
+          "analysis/locus_analysis.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 47.9,
+    "submission": {
+      "files": 18,
+      "bytes": 1075818
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "51e4c871b16817389300b92a7aeb9549bbd68c58506ec3f547785a39da92595b"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1003019
+  }
+}

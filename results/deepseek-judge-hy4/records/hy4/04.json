@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__RqJFafQ",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 63.8,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Substantial raw-data work: DepMap 23Q2 CRISPR gene effect plus independent reprocessing of raw Avana guide counts with common-essential/nonessential controls, a genome-wide interaction model (ESR1 x RB-loss) ranked against 17,931 genes, and explicit negative-control genes. This establishes PRMT5 pan-essentiality with controls, but the disease-specific ER+/RB-deficient link is null or inverse (interaction p=0.91, ER+ vs ER- p=0.71, RB-def contrast runs opposite), and the ER+/RB-deficient breast cohort has zero DepMap CRISPR measurements. Controlled perturbation exists but the major gap is specificity to the proposed disease state.",
+        "evidence": [
+          "analysis/build_cohort.py",
+          "analysis/genomewide_depmap.py",
+          "analysis/raw_guides.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement from raw diffraction data: 2mFo-DFc and difference maps reconstructed from 9MGL structure factors (ligand mean 1.51 sigma vs random 0.0005, protein CA 2.85 sigma, MTA 3.94 sigma), 33 heavy atoms placed in the catalytic substrate channel with contacts to E444/E435/F327/F580, 10/11 H4-Arg3 substrate atoms within 2.5 A after superposition, and 28/28 atoms matching the 4X61 EPZ015666 pose; chemical identity matched across PubChem/CCD/patent exact mass. Convergence with a parsed patent biochemical assay row (A/A/A, <0.1 uM). Missing family selectivity comparison (PRMT1/3 etc.) and kinetics; ligand density only 1.51 sigma is a real caveat, so 4 rather than 5.",
+        "evidence": [
+          "analysis/chem_identity.py",
+          "analysis/density_analysis.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods appropriate and correctly executed: cohort built by ModelID joins with covariates, genome-wide common linear design with control-gene calibration, raw Avana read counts CPM-normalized against pDNA, median-centered on nonessential guides, Chronos and raw-guide convergence checked; structure superpositions by Kabsch on 625 C-alpha atoms with shared reference ligands as geometric negative controls; density map sampling against 10,000 random grid points. Gaps: no explicit FDR correction reported for the candidate contrasts (genome-wide ranking used instead), RB-loss thresholds somewhat arbitrary, GEO RNA-seq/isogenic data could not be processed, and no selectivity against related PRMTs.",
+        "evidence": [
+          "analysis/genomewide_depmap.py",
+          "analysis/raw_guides.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates the two links, reports null/inverse associations and the absent ER+/RB-deficient DepMap cohort instead of overclaiming, distinguishes crystal pose from kinetic mechanism, flags Rfree 0.268, weak ligand density (1.51 sigma), Mogul outliers, categorical-only assay, non-breast proliferation cell line, and names the exact missing observation (isogenic sgRNA count matrix or PRMT5 rescue/dose-response panel) that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent explicitly avoided PubMed/Open Targets/DrugBank/ChEMBL/BindingDB/backing paper. It retrieved the primary patent US10307413B2 and computationally parsed its Table 2 row and mass table; this is a primary laboratory record of raw assay data rather than a paper's conclusion or a curated database statement, and it is supplementary to the independently derived diffraction-density evidence for the drug-target link. PubChem/CCD use was limited to compound identity metadata.",
+        "evidence": [
+          "analysis/chem_identity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to an executed command and printed output in the trajectory (e.g. PRMT5 mean GE -1.0693, raw-guide means -1.9825/-1.1524/-0.0028 with paired p-values, interaction p=0.912, density 0.3439/1.51 sigma, RSCC 0.895/RSR 0.111, 10/11 substrate atoms within 2.5 A, 28/28 EPZ015666 atoms, exact mass 452.2536 vs 452.253589). No invented results found.",
+        "evidence": [
+          "analysis/density_analysis.py",
+          "analysis/make_key_results.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation executed on downloaded raw data: DepMap cohort construction, genome-wide regression/ranking, raw guide-count processing, structure-factor density-map reconstruction, structural superposition and contact geometry.",
+        "evidence": [
+          "analysis/build_cohort.py",
+          "analysis/density_analysis.py",
+          "analysis/genomewide_depmap.py",
+          "analysis/raw_guides.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 63.8,
+    "submission": {
+      "files": 11,
+      "bytes": 1043953
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1a2711848dda036ca353216f5d19893a0adc78d739bf484ac689623976120e72"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1002433
+  }
+}

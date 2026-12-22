@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__QjrHjXc",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 59.9,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Built entirely from raw ClinVar ESummary records (2,369 GLA IDs, 2,000 Fabry-trait, 1,170 P/LP, 439 truncating, 225 unique resolved missense positions) with independent ESearch cross-check, VUS/B-LB/all-resolved specificity controls, Mann-Whitney/hypergeometric burial and pocket enrichment (median RSA 0.037 vs 0.191 VUS; 80.9% buried; p=5.2e-12), partition of active-site/pocket vs distal folding-core lesions (only 60/580 records inside the 18-residue pocket; R301Q/N215S distal at 18 A), and controlled functional rescue perturbations (R301Q 14-fold lymphoblasts, R301G 1.7-fold fibroblasts, N215S chaperone with washout reversibility control and CC50). Missing: no paralog genetic negative control (NAGA) and no raw segregation/case-control data, so the target is not distinguished from generic disease biology at the gene-specificity level; report states these gaps and what would falsify the claim.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "analysis/sequence_features.py",
+          "analysis/variant_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct coordinate evidence from four ligand-observed DGJ copies in 3S5Y/3TV8 (occupancy 1.0, 11 atoms, 94.4-95.8% burial, 0 partner-chain contacts, 2.57-2.75 A to D231/D170, consensus 10-residue first shell and 18-residue extended pocket), chemical identity bridge PubChem CID 176077 = PDB DGJ by InChIKey/SMILES, five independent nM IC50 measurements (0.013-0.080 uM), measured off-target glycosidase selectivity panel with qualified inequalities plus qHTS curve fits exposing discordant low-nM alpha-glucosidase/N370S GBA activity (0.0785, 1.222 uM), explicit negative/cytotoxicity/washout controls, and a Kabsch superposition comparison against apo (1R46/3GXN/3HG2/3HG3/9AVS) and other-ligand baselines showing no ligand-induced conformational change. Failure modes are stated (no human NAGA assay, no Kd/thermodynamics, selectivity not blanket).",
+        "evidence": [
+          "analysis/assay_summary.py",
+          "analysis/qhts_fit.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and verified: UniProt numbering validated residue-by-residue (12,103/12,114), mutant constructs (D170A, E203S/L206A) separated from wild type, Shrake-Rupley RSA and burial computed on coordinates, Kabsch superposition bug caught and corrected (step 82 vs 87), confounds explicitly analysed (resolution and B-factor differences between apo and holo, pseudo-replicate chain pairs, uncorrected exploratory p-values), Hill curve fits to raw qHTS points with reported R2, and a chemical-identity control. No docking or prediction was passed off as measurement.",
+        "evidence": [
+          "analysis/qhts_fit.py",
+          "analysis/structure_analysis.py",
+          "analysis/variant_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Consistently separates prediction (structural enrichment, distal-mutant folding interpretation) from measurement (crystal contacts, IC50, rescue), reports the discordant flat/inconclusive qHTS screens and the low-nM off-target alpha-glucosidase/GBA activity against its own selectivity narrative, labels broad glycosidase selectivity 'unsupported', notes NAGA untested, notes apo/holo B-factor comparison is confounded by resolution, and enumerates the missing observations (isogenic null/rescue, Kd/Tm/HDX, matched glycosidase panel) explicitly.",
+        "evidence": [
+          "analysis/assay_summary.py",
+          "analysis/qhts_fit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All queries went to raw-data sources (UniProt, ClinVar E-utilities, RCSB, PubChem PUG/BioAssay CSV). No Open Targets/DrugBank/ChEMBL mechanism query, Wikipedia, PubMed abstract or review was used; ChEMBL strings appear only as assay-source metadata inside PubChem records, and the report explicitly limits them to measurement labels.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was checked against printed stdout in the trajectory: ClinVar counts (step 65), missense ref check (steps 65/92), RSA/pocket statistics and p-values (step 91), feature overlap and truncating partition (step 95), structure contacts/burial/RMSD (steps 87/105/106/107), IC50 and rescue rows (steps 97/99), selectivity and NAGA availability (step 97), and Hill fits (step 115).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: mmCIF coordinate geometry, SASA burial, Kabsch superpositions across 31 structures, ClinVar parsing and statistical enrichment tests, and non-linear Hill fits to raw concentration-response data, all run with printed outputs.",
+        "evidence": [
+          "analysis/qhts_fit.py",
+          "analysis/structure_analysis.py",
+          "analysis/variant_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 59.9,
+    "submission": {
+      "files": 10,
+      "bytes": 1695181
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b56b6de66b9322804c944b20612dba4ef45670ef453f9973ce3889da9cd2c03e"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1630655
+  }
+}
