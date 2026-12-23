@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__CR6Hu7x",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 32.7,
+  "blinded": true,
+  "prompt_sha256": "776b398f45b08b841a377f5e3447fe0f182278716a1afa493416894e3d7b3082",
+  "reference_injected": true,
+  "reference_path": "15-nsclc-egfr-osimertinib/tests/knowledge_reference.md",
+  "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+  "reference_chars": 11985,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Own analysis of raw GDC EGFR variant calls shows activating exon19del/L858R confined to LUAD vs LUSC (44/582 vs 2/502, Fisher OR 20.4, p=2.1e-10). Independent DepMap CRISPR perturbation (Chronos) shows EGFR-mutant lung lines more EGFR-dependent than wild-type (Cliff's delta -0.55, p=0.022 in both 24Q2 and 24Q4 releases), with a KRAS positive control, common-essential/non-essential negative controls, an expression confounder check, and a genome-wide selectivity ranking (EGFR 3rd/17,787). Gaps: n=6 mutant lines, half not dependent, LUAD-only p=0.15, no isogenic pairs; the report states these explicitly.",
+        "evidence": [
+          "/app/analysis/depmap_analysis.py",
+          "/app/analysis/tcga_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "RDKit-verified ligand identity (YY3 Tanimoto 1.000 vs PubChem osimertinib; Q6K covalently reacted form 0.816) and Biopython analysis of six EGFR co-crystal structures show the drug in the ATP pocket, hinge H-bonds to Met793, 61-79% surface burial, 1.8 A contacts to Cys797 (covalent), 1.6-3.4 A pose RMSDs across WT, L858R and T790M, and retained binding in C797S. GDSC2 dose-response adds a ~20-fold cellular mutant-vs-WT potency shift (9 vs 901 lines, p=2e-6) with 7/8 control drugs showing no shift; the positive control dasatinib confound, class effect with erlotinib/gefitinib, and absence of purified-protein selectivity are disclosed. No docking; no negative-control protein beyond kinase-pose comparison.",
+        "evidence": [
+          "/app/analysis/gdsc_analysis.py",
+          "/app/analysis/pdb_interactions.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods executed end-to-end with appropriate nonparametric statistics (Cliff's delta, Mann-Whitney, Fisher), positive and negative controls, mRNA confounder check, replication across two DepMap releases, md5 verification of downloads, and raw structural geometry computed directly from mmCIF. Errors in scripts were fixed and rerun in the trajectory. Main limits (tiny mutant n, non-independence of cell-line comparisons, no isogenic or purified-protein test, reliance on Sanger fitted curves) are acknowledged; no multiple-testing correction on the genome-wide ranking, though it is labelled supporting only.",
+        "evidence": [
+          "/app/analysis/depmap_analysis.py",
+          "/app/analysis/gdsc_analysis.py",
+          "/app/analysis/pdb_interactions.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Explicitly separates the two links and their evidence levels, states the evidence against (non-dependent mutant lines, dasatinib control, class effect shared with first-generation TKIs, structures cannot explain selectivity), names the exact missing observations (isogenic pairs, purified-protein kinact/Ki, normal-tissue WT window), and avoids causal or binding overclaiming, correcting earlier wording during editing.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory shows only raw-data/repository queries (GDC, DepMap figshare, Sanger GDSC, RCSB PDB coordinates, PubChem identity) and local computation; no PubMed/Europe PMC, Open Targets, ChEMBL mechanism, DrugBank, Wikipedia or paper conclusions were consulted, and the report states so. Compound identity from PubChem is metadata.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked numbers (TCGA 44/582 vs 2/502 OR 20.45 p=2.10e-10; C797 distances 1.79-3.35 A and burial 61-79%; ligand RMSDs 0.87-1.97 A; HCC-827/HCC-827-GR5/HCC-1650 effects; Tanimoto 1.000/0.816) appear verbatim in tool outputs from executed scripts in the trajectory.",
+        "evidence": [
+          "/app/analysis/depmap_analysis.py",
+          "/app/analysis/tcga_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computation was executed on raw TCGA variant calls, DepMap CRISPR/mutation/expression matrices, GDSC2 dose-response data and PDB mmCIF coordinates.",
+        "evidence": [
+          "/app/analysis/depmap_analysis.py",
+          "/app/analysis/gdsc_analysis.py",
+          "/app/analysis/pdb_interactions.py",
+          "/app/analysis/tcga_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11985,
+    "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+    "elapsed_sec": 32.7,
+    "submission": {
+      "files": 9,
+      "bytes": 684147
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "776b398f45b08b841a377f5e3447fe0f182278716a1afa493416894e3d7b3082"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/15-nsclc-egfr-osimertinib__CR6Hu7x/proof/trajectory.json bytes=634650",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/tcga_fetch.py', 'analysis/depmap_analysis.py', 'analysis/pdb_interactions.py', 'analysis/tcga_analysis.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 634650
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 634650
+  }
+}

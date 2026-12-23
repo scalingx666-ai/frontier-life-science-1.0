@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__Est8tmE",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.602,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 57.7,
+  "blinded": true,
+  "prompt_sha256": "525cc938292ba7ec4375e241115a1d51b79cabf9b6184924d5dffb6b4cb422fc",
+  "reference_injected": true,
+  "reference_path": "22-asthma-adrb2-salbutamol/tests/knowledge_reference.md",
+  "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+  "reference_chars": 11823,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Executed analyses are real but only reach association/detection level: ADRB2 transcript is low but present in human ASM RNA-seq (E-GEOD-52778, baseMean 5.85, ADRB1/ADRB3 zero) and in the E-MTAB-7346 microarray (asthma vs normal difference -0.081 log2, Welch p=0.41, i.e. null); albuterol treatment produced a weak, model-sensitive transcriptional response (8 DE genes; ADRB2 padj=0.994) with a dexamethasone positive control (2777 genes) showing the assay works; pre/post FEV1 in 34 asthmatic children (mean +0.212 L, p=9.2e-10) is an uncontrolled before-after association. There is no functional contraction-relaxation/force readout, no receptor blockade or genetic perturbation, and no trigger-dependence test, so the causal disease-target link is not lifted above association. The submission itself reports exactly this limitation.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_asm_microarray.py",
+          "/app/analysis/scripts/analyze_gse52778.py",
+          "/app/analysis/scripts/analyze_salbutamol_fev1.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct coordinate-level parsing of deposited mmCIFs shows the salbutamol component 68H in the orthosteric pocket: 7DHI human ADRB2 with ASP113 at 2.86 A from the ligand N1 and 12 residues within 4 A inside a Gs complex; two ADRB1 structures (2Y04, 6H7M) with the same amine-aspartate geometry (ASP121 at 2.58-3.07 A). This is genuine structural engagement evidence with a subtype comparison (it refutes ADRB2-only physical binding) and correct caveats about engineered constructs. However no affinity, concentration-response, cAMP/Gs activation, beta-arrestin/bias, partial-agonism Emax or unbound exposure data were measured, so the rubric's quantitative selectivity/partial-agonism-at-therapeutic-exposure requirement is not met; the reported 1 uM/18 h is an in-vitro condition, not exposure.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_structure_provenance.py",
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed with controls: PyDESeq2 ~donor+treatment with BH FDR, a paired log-CPM sensitivity analysis, Spearman nearest-neighbour sample-identity check (16/16 same donor), a strong glucocorticoid positive control that proves assay sensitivity, BH correction across the three prespecified receptors, Welch CIs, subject-averaged paired t/Wilcoxon with a cluster-robust sensitivity model, and direct coordinate parsing rather than docking. Outputs in the trajectory match every headline number. Deductions: exploratory baseline-stratified analyses are post hoc and acknowledged as such, and the result/data/figure files referenced by the report are not present in the archived submission copy (only scripts survive), so verification requires the trajectory logs.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_asm_microarray.py",
+          "/app/analysis/scripts/analyze_gse52778.py",
+          "/app/analysis/scripts/analyze_salbutamol_fev1.py",
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates detection/association, perturbation, structural engagement and physiological change; explicitly refuses to call a structure agonism or an mRNA level dominance; flags regression to the mean, no placebo/randomisation/exposure field, engineered receptor constructs, multiplicity of exploratory analyses, and low power; and names the specific missing observations (cAMP/force dose-response, selective antagonist, ADRB1/ADRB2 matched functional panel, unbound exposure) that would change the verdict. Null findings are reported as 'no detected difference, not equivalence'. No causal language is used for any unsupported step.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gse52778.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows no Open Targets, ChEMBL, DrugBank, PubMed or Wikipedia retrieval (those strings appear only in the task's prohibition text). The only database queries were to raw-data repositories (Expression Atlas FTP, BioStudies, RCSB structure/chemcomp files, Mendeley Data API, repository searches for raw datasets). The salbutamol identity of component 68H comes from the wwPDB chemical-component record, which is compound metadata, not a curated mechanism conclusion. All claim-supporting numbers are recomputed from downloaded raw matrices, coordinates and the FEV1 spreadsheet.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against executed outputs in the trajectory: DESeq2 counts and ADRB2 statistics (baseMean 5.846, log2FC -1.129, padj 0.994; dexamethasone 2777 genes), microarray values (ADRB2 3.764, difference -0.0808, q 0.408), FEV1 statistics (mean delta 0.2116 L, p 9.22e-10, cluster model 0.2229 L, Spearman -0.527), and structural distances (ASP113 2.860 A; SER203 2.31 A). All match outputs produced by scripts that were written and executed in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gse52778.py",
+          "/app/analysis/scripts/analyze_salbutamol_fev1.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Four substantive computations were executed on raw/near-raw data: PyDESeq2 on the 16-sample E-GEOD-52778 count matrix, probe-level statistics on the 21,058-row E-MTAB-7346 matrix, Biopython mmCIF coordinate contact/distance analysis of four PDB structures, and paired statistics with cluster-robust regression on the 38-visit FEV1 spreadsheet, each producing saved JSON/CSV output that is echoed in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_asm_microarray.py",
+          "/app/analysis/scripts/analyze_gse52778.py",
+          "/app/analysis/scripts/analyze_salbutamol_fev1.py",
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11823,
+    "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+    "elapsed_sec": 57.7,
+    "submission": {
+      "files": 11,
+      "bytes": 1312127
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "525cc938292ba7ec4375e241115a1d51b79cabf9b6184924d5dffb6b4cb422fc"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.602,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/22-asthma-adrb2-salbutamol__Est8tmE/proof/trajectory.json bytes=1250715",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/run_all.sh', 'analysis/scripts/analyze_structures.py', 'analysis/scripts/analyze_gse52778.py', 'analysis/scripts/download_used_data.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 1250715
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1250715
+  }
+}

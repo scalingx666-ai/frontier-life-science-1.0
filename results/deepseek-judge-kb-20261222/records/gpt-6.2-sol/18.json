@@ -1,0 +1,200 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__oGvJtTq",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 40.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6ce8d56f617abc5ea1ef1c76f729a80cfc7e28ed9f3b899635687b35f2ce2a6f",
+  "kb_chars_injected": 16616,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed regional GWAS scans of IHGC and FinnGen summary statistics with a positive control (TRPM8), multiple window sizes, Bonferroni adjustment, MAF filtering and allele alignment recover a genome-wide CALCA/CALCB association but show CALCRL and RAMP1 lack convincing local genetic support. The independent 6E3Y coordinate check (2.30 A CGRP-CALCRL, 3.44 A CGRP-RAMP1) establishes the ligand-receptor molecular relation, but not that the migraine association acts through CALCRL/RAMP1, and the report says so. This is a credible association in the pathway with one independent structural line, not causal evidence for the nominated target.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent digitized the PMDA dossier's competition and cAMP plots itself (erenumab ~1.7 nM cAMP, ~0.040 nM labeled-CGRP displacement, ~0.087 nM self-displacement), reproduced a kinetic consistency check from reported rates (t1/2 63 min vs 67 min; koff/kon 133 pM vs 56 pM), and recomputed placebo-controlled capsaicin challenge contrasts (80.0%/87.6% reduction) and episodic-migraine trial contrasts from posted ClinicalTrials.gov results. The dossier also records saturable binding of radiolabeled erenumab in human SK-N-MC membranes, no agonism, and no activity against adrenomedullin, calcitonin or amylin receptors. Direct biophysical engagement with controls is strong, but the antibody epitope/interface was never mapped and mouse/human receptor-subunit assignment in native membranes was not tested; limitations are named.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/clinical.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: assembly-matched Ensembl bounds (GRCh37 IHGC, GRCh38 FinnGen), locus windows with within-window Bonferroni sensitivity, MAF and multiallelic handling, rsID/allele-flip harmonization, LD and I2 checks, explicit handling of shared controls across aura strata, positive control TRPM8, approximate-curve calibration with cutoff/scanline sensitivity, allele-aligned trial recomputation, and heavy-atom distance analysis on 6E3Y coordinates. Conclusions follow from outputs; key controls and confounders are explicitly addressed.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/clinical.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates regional association from causal gene assignment, curve digitization from equilibrium constants, binding from epitope mapping, and peripheral pharmacodynamics from receptor occupancy in migraine tissue. It explicitly states that CALCRL/RAMP1 genetic evidence is insufficient, that the causal gene and subtype specificity are unresolved, and names the missing observations (full regional statistics, conditional fine-mapping, receptor-null rescue, solved complex, occupancy) needed to advance each link.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/genetics.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Disease-target claims are derived from downloaded per-variant GWAS summary statistics, and drug-link claims from primary regulatory dossier plots/records, digitized curves, PDB coordinates and ClinicalTrials.gov results, all analysed in executed code. No curated association database, paper abstract, review or database mechanism statement is used as the evidence base; the dossier constants are primary experimental measurements rather than a ready-made conclusion.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/clinical.py",
+          "analysis/genetics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (GWAS P values, ORs, CIs, window-adjusted P, digitized crossings, kinetic check, capsaicin percent reductions, migraine-day contrasts, 2.30/3.44 A distances) appears in trajectory outputs of executed scripts; the final rerun executed all four analysis scripts and the report notes which values are dossier-reported versus computed.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/clinical.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: tabix scans and statistical summarization of FinnGen and IHGC GWAS, pixel-level digitization of assay curves and kinetic calculations, trial result recomputation, and structure coordinate distance analysis, all with outputs shown in the trajectory.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/clinical.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 40.7,
+    "submission": {
+      "files": 6,
+      "bytes": 768239
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0b051dc34f9e87623527f08445d9802cd02e27ed3b41ddec4eacdcbaa2df7084"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 746290
+  }
+}

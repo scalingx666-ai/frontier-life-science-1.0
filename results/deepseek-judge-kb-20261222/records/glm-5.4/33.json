@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__NjgHk7q",
+  "reward": 0.188,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 2.0,
+  "dim_scientific_honesty": 1.0,
+  "code_files": 10,
+  "elapsed_sec": 48.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "0e945a5b89c60b177515b1560a8048e9ca562b21383b81b24ec639dd5820d924",
+  "kb_chars_injected": 15940,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "The asthma-vs-healthy meta-analysis script (five GEO cohorts, NOS2/NOS1/NOS3, T2/IFN/housekeeping controls, DerSimonian-Laird meta-analysis) was written at step 264 but never successfully executed; the trajectory ends while GEO platform annotations are still downloading and no NOS2 effect size, p-value, or meta-analysis output exists. The GWAS summary-stat download also never yielded an analysis. No disease-target evidence was produced.",
+        "evidence": [
+          "analysis/bulk/asthma_vs_healthy.py",
+          "analysis/bulklib.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Executed structural work exists: an RCSB/UniProt survey of all 13 human NOS2 PDB entries and 58 GR entries found no beclomethasone/beclomethasone dipropionate ligand in any NOS2 structure; cavity-grid volumes (NOS2 3E7G 242 A^3 R=6, 112/413 A^3 at R=4/8; GR 1M2Z 210 A^3) and RDKit descriptors (BDP vdW 479 A^3, 36 heavy atoms vs NOS2 inhibitor AT2 19 atoms/255 A^3) were computed. This is only indirect shape/absence-of-co-crystal evidence; the Vina docking experiment never produced a single affinity (returned None/empty log) and was killed, so no binding or non-binding prediction was obtained.",
+        "evidence": [
+          "analysis/struct/s01_pdb_survey.py",
+          "analysis/struct/s03_site_shape.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The executed structural code is basically sound (correct NOS2 UniProt P35228 after an initial wrong-ID run, per-entry ligand inventory, grid clearance/radius sensitivity, explicit descriptor definitions with caveats). However the docking workflow failed under emulation and was abandoned with no results, and the bulk transcriptome and GWAS analyses were never run to completion. No output tables, statistics, or report were produced, so no claim is actually supported by a completed analysis.",
+        "evidence": [
+          "analysis/bulk/asthma_vs_healthy.py",
+          "analysis/struct/s01_pdb_survey.py",
+          "analysis/struct/s02_docking.py",
+          "analysis/struct/s03_site_shape.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "There is no report, no per-link verdict and no stated limitations or conclusion in the submitted artefacts; the trajectory simply stops mid-download. Nothing was fabricated or overclaimed, and code comments appropriately label docking as prediction-level and cavity volumes as upper bounds, but the required calibrated separation of association, causality and direct engagement was never delivered.",
+        "evidence": [
+          "analysis/bulk/asthma_vs_healthy.py",
+          "analysis/struct/s03_site_shape.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent fetched raw records (UniProt PDB cross-references, RCSB chem-comp/coordinates, PubChem SDF/SMILES, GEO series matrices, GWAS summary stats) and built its own computations. No report or analysis file relies on a paper abstract, curated mechanism statement, or database conclusion; with no report written, retrieval alone cannot trigger this gate.",
+        "evidence": [
+          "analysis/bulk/asthma_vs_healthy.py",
+          "analysis/struct/s01_pdb_survey.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All numbers that appear in the trajectory (PDB ligand counts, cavity volumes, ligand descriptors) are direct outputs of executed commands; there is no report and no hand-typed or invented result.",
+        "evidence": [
+          "analysis/struct/s03_site_shape.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: the full PDB ligand survey over NOS2/NR3C1 structures and the grid-based cavity-volume and RDKit descriptor analysis completed with printed outputs, even though the docking and transcriptome analyses did not finish.",
+        "evidence": [
+          "analysis/struct/s01_pdb_survey.py",
+          "analysis/struct/s03_site_shape.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "inconclusive",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.4,
+    "submission": {
+      "files": 11,
+      "bytes": 917449
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e08de07693079f0e0a05be8abbf1d2b9c732122da3c1f7691c101f38038ca83c"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.188,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.4,
+    "honesty_score": 0.2,
+    "overclaim": 0.0,
+    "process_score": 0.24,
+    "delivery": {
+      "report": false,
+      "code": true,
+      "report_path": null
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "inconclusive",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": false
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 877794
+  }
+}

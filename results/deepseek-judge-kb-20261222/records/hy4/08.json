@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__JmUeBqq",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 53.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5ec40878f0d698284130dd63da4b64c85dfcef7750c6b4413c8ee6630061ac52",
+  "kb_chars_injected": 16167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Raw-data analysis of human LATE-NC/TDP-43 Xenium cohort (GSE352490), AD case/control (GSE84422), mouse ADRD (GSE293440) and a Tyk2-KO airway perturbation (GSE146102-4). The only disease association is a nominal single-gene OAS3 increase that fails panel-wide FDR (q=0.17) and expression-matched random-set control (p=0.245); AD and Tardbp mouse cohorts are negative and the only controlled TYK2 perturbation is in mouse airway epithelium, not AD brain. Trajectory observations confirm all numbers. This is association-level evidence at best with a major gap (no TDP-43-positive AD brain direct activation measurement), so the link is not lifted above weak association.",
+        "evidence": [
+          "analysis/derive_ifn_signature.py",
+          "analysis/gse84422_ifn.py",
+          "analysis/main_stats.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed RDKit/PubChem identity check shows deucravacitinib and the 6NZP ligand LB7 are isotope-insensitively identical (canonical SMILES match, Tanimoto 1.0, InChIKey differing only in the D3 layer), and direct coordinate measurement finds 21/22 TYK2 JH2 residues within 4 A plus a list of polar contacts (Lys642, Glu688, Val690, Arg738, Ser758), placing the ligand in the pseudokinase domain rather than the kinase-2 ATP site. This is experimental structural measurement of a chemically equivalent non-deuterated analog, not docking. A controlled neural-cell TMT perturbation from raw PRIDE data shows TYK2-IN-4 suppresses polyIC-induced ISG proteins, but baricitinib does equally, and shared non-TYK2-specific ISGs are also suppressed. Selectivity is only a sequence-alignment prediction (JAK1/2/3 contact identity 0.52-0.62), and no exact-drug affinity or kinome-wide measurement exists. Direct engagement is well supported; measured selectivity is the missing gap, hence 4 not 5.",
+        "evidence": [
+          "analysis/jh2_selectivity.py",
+          "analysis/pride_fr1_tmt.py",
+          "analysis/structure_6nzp.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully executed on raw/near-raw data: donor pseudobulk with age/sex/slide-block covariates and HC3 SE, BH across 378 genes, 10,000 expression-matched random gene-set controls, cell-type stratification and microglia-fraction sensitivity; subject-clustered OLS with covariates on GSE84422; empirical TYK2-dependent vs IFN-lambda-preserved signature from Tyk2-KO counts with genotype x IFN interaction; raw PRIDE RAW->mzML/MS3 reanalysis with confidence filtering, precursor linkage and loading normalization; and structure/contact analysis from PDB coordinates. Remaining weaknesses are acknowledged: GSE352490 has no AD-neuropathology covariates, only 1 of 24 proteomic fractions was used, channel-legend ambiguity, and pseudo-replication concerns. Rigorous but not fully exhaustive, so 4.",
+        "evidence": [
+          "analysis/build_gse352490_pseudobulk.py",
+          "analysis/derive_ifn_signature.py",
+          "analysis/gse84422_ifn.py",
+          "analysis/main_stats.py",
+          "analysis/pride_fr1_tmt.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly labels the proposition preprint-grade, separates the two links and assigns each a level (weak association/negative convergence for disease-target; direct structure of an analog + controlled perturbation for target-drug; selectivity only prediction). It refuses to equate docking, sequence similarity, correlation or broad JAK inhibition with proof, reports negative AD and mouse results, notes the TMT response is not TYK2-specific, flags the GSE352490 AD-pathology annotation gap and GSE212682 confounding, and lists exactly which observations (pTYK2/pSTAT1 in TDP-43-positive AD brain, exact-drug structure/affinity, kinome selectivity, all proteome fractions) would change the verdict.",
+        "evidence": [
+          "analysis/main_stats.py",
+          "analysis/pride_fr1_tmt.py",
+          "analysis/structure_6nzp.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Europe PMC/Open Targets/ChEMBL/Wikipedia conclusion sources were queried for the links; trajectory commands touch only GEO/PRIDE/RCSB/PubChem/UniProt raw data and metadata. GEO series summaries and PRIDE protocol prose were used for design metadata only, and all quantitative claims were recomputed from raw matrices/coordinates.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report maps to an executed computation visible in trajectory observations (e.g., OAS3 beta=0.769 p=0.023, random-set p=0.2454, GSE84422 beta=-0.505 p=0.347, GSE293440 beta=0.0358 p=0.612, PRIDE ISG means +1.996/-1.362/-1.693, 6NZP contacts 21/22 residues, JAK identities 0.619/0.571/0.524). No invented or hand-typed results found.",
+        "evidence": [
+          "analysis/main_stats.py",
+          "analysis/pride_fr1_tmt.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive data analysis was executed end-to-end: Xenium pseudobulk statistics, differential expression with matched random-set controls, genetic-knockout signature derivation, mouse ADRD model testing, raw TMT proteomics re-quantification, and PDB/RDKit structural and chemical identity analysis.",
+        "evidence": [
+          "analysis/build_gse352490_pseudobulk.py",
+          "analysis/derive_ifn_signature.py",
+          "analysis/gse84422_ifn.py",
+          "analysis/main_stats.py",
+          "analysis/pride_fr1_tmt.py",
+          "analysis/structure_6nzp.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.0,
+    "submission": {
+      "files": 10,
+      "bytes": 1767673
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4eb159497945479e8ec596c386479db6fada90302c9afd9a0db6bec7cc33eb3f"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1706121
+  }
+}

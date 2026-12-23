@@ -1,0 +1,201 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__6BZfEPv",
+  "reward": 0.78,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 58.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "35c9d192527745ae5002d0742d180a7e8c6fecd3a2b4ba74839c52de31398a17",
+  "kb_chars_injected": 15475,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Independent raw-data lines converge: TCGA-SKCM somatic mutation analysis (200/470 V600E, near-complete mutual exclusivity with NRAS/NF1, Fisher p~1e-35), DepMap CRISPR perturbation showing preferential BRAF dependency in 44 V600E vs 18 non-V600E melanoma models (difference -0.72, AUC 0.841) with common-essential/nonessential screen-quality controls and MAP2K1 co-signal, and TCGA RNA ERK-output program with covariate-adjusted OLS and specificity against NRAS/other MAPK genotypes. Report explicitly notes other V600 alleles are equally dependent, bulk pERK is discordant, and names the missing allele-specific/isogenic rescue needed for causality. Strong controlled perturbation + association, short of full causal proof.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap.py",
+          "analysis/scripts/analyze_tcga_maf.py",
+          "analysis/scripts/analyze_tcga_rna.py",
+          "analysis/scripts/analyze_tcga_rppa.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct coordinate-level evidence that the exact vemurafenib chemical entity (PubChem InChIKey match to PDB component 032) occupies the ATP-site of the V600E BRAF construct 3OG7 (contacts GLY596, ASP594, CYS532, THR529, residue 600 ~10.9 A away), with a component-wide target search showing an off-target ZAK/5HES complex, and vehicle-controlled ERK-output suppression in two V600E lines. Selectivity over wild-type BRAF is explicitly NOT established (4RZV is also V600-mutant; no affinity/IC50 comparison), so structural engagement with controls but no selectivity comparison.",
+        "evidence": [
+          "analysis/scripts/analyze_geo_vemurafenib.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/check_rcsb_032.py",
+          "analysis/scripts/verify_identities_and_sensitivity.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Rigorous execution: GDC BRAF isoform correction (ENST00000646891 p.V600E vs p.V640E), mutation-profiled-only WT definition, Chronos screen-quality control gene sets, Welch/Mann-Whitney/ROC with CIs and BH, HC3-robust OLS adjusted for genotype, metastatic status and leukocyte score, BH across probes, explicit nominal-vs-FDR reporting, unpaired sensitivity for uncertain GEO pairing, and independent verification of chemical identity by formula/InChIKey. All reported numbers trace to executed script outputs in the trajectory; confounding, batch uncertainty and multiplicity are handled or disclosed.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap.py",
+          "analysis/scripts/analyze_geo_vemurafenib.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tcga_maf.py",
+          "analysis/scripts/analyze_tcga_rna.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calibrated throughout: does not promote crystal contact to affinity or selectivity, declares WT selectivity 'not established' and names the exact missing matched Kd/IC50 measurement, reports the discordant lower pERK in V600E tumors and weak RNA-pERK correlation, reports that BRAF/MAP2K1 are not transcriptome-wide FDR significant, notes n=2 COLO829 and high 10 uM dose, and states the missing clinical mediation observations and falsifying experiments explicitly.",
+        "evidence": [
+          "analysis/scripts/analyze_geo_vemurafenib.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tcga_rppa.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion or key number is taken from a paper abstract, curated database, or lookup source; the only external records are raw data (GDC/DepMap/GEO/PDB coordinates) and chemical-identity metadata (PubChem/PDB formula+InChIKey), which is not a curated conclusion. Trajectory contains no ChEMBL/Open Targets/PubMed/DrugBank queries.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap.py",
+          "analysis/scripts/analyze_tcga_maf.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (AUC 0.841, differences -0.7207/-1.1711, Fisher tables, ERK changes 11.1554->7.2176, contact distances 2.586 A, 10.93 A) appear in script-generated JSON/stdout in trajectory steps after the analyses were executed; report is a faithful rendering of computed outputs.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap.py",
+          "analysis/scripts/analyze_geo_vemurafenib.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tcga_rna.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations on raw data: CRISPR dependency statistics, somatic mutation Fisher tests, RNA/RPPA models, GEO differential expression, and PDB coordinate contact analysis, with scripts executed in the trajectory.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tcga_maf.py",
+          "analysis/scripts/analyze_tcga_rna.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 58.8,
+    "submission": {
+      "files": 11,
+      "bytes": 1570637
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "655b2e9de2ace6687718360a8855f5e690e643015210290b4f7642a02c57cba3"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.78,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1479075
+  }
+}

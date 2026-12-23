@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__6uKZwKB",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 76.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5751b4ac25e3d2949ed400f86577b31f277b2cd06f9298029b378aeba2edb4b9",
+  "kb_chars_injected": 15014,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The agent rebuilt the enzyme identity from raw data (PRIDE PXD062723 peptides.txt, 23,017 rows -> 15,672 passing; two R-specific peptides SIQENISSLQLR/SILIGAPGGPAGYLR discriminated the erythroid R isoform from L and all PKM forms; GTEx TPM as a negative cross-check), then parsed ClinVar VCV submission fields (affected status, origin, explicit zygosity, phenotypes, segregation, reduced red-cell PK level) for 71 affected PKLR submissions from 26 submitters, reconstructed GRCh38 alleles on the spliced transcript and translated them (9 complete homozygous lesions incl. stops/frameshift), and contrasted them with gnomAD v4.1 exome PASS frequencies and homozygote counts extracted by tabix range requests (Fisher P=1.85e-9, 3.48e-9 for coding non-syn/syn reporting; unaffected SCVs, frequent intronic variant c.375+10G>T with 283 population homozygotes as counterevidence). Specificity controls distinguish the PK-deficient phenotype from generic anemia and from a mere gene tag, and the report states what would falsify the inference (reporting bias, phase unknown, missense functional effects unresolved).",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/genetics.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/peptides.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/pop.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Ligand identity was verified independently of structure titles: PubChem CID 59634741 record vs the RCSB CCD WV2 atom/bond tables rebuilt with RDKit (InChIKey XAYGBKHKBBXDAK-UHFFFAOYSA-N, Morgan similarity 1.0; A1EVK/A1EVM/A1EU3 rejected), and deposited polymer sequences of 9WDO/9WDQ/9WDR/9WDT matched the 574-residue R sequence exactly (8XFD = 543-residue L, 14CK engineered). Contacts were computed at residue level (F69, L73, K354, I357, G358, D397, A431, V432, Y433, Q436, L437, E440 <=4 A in all four copies; nearest protein atoms 3.00-3.13 A), cryo-EM density was sampled from EMD-65893 (mean z 3.54-3.76, 23-24/32 atoms >2SD) against 3,000 random-rotation decoys per pose (95th percentile ~2.0) and against a WV2-free control map (9WEZ, z~-0.07 vs its own AFP ligand 14.2-14.6), plus an independent X-ray 8XFD corroboration. Cryo/EM map density is a direct structural observation of the drug at the PKLR interface; what is missing (affinity, selectivity vs PKM, kinetic activation) is explicitly declared as not established rather than overclaimed.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/functional.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/structure.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and largely validated: peptide filtering (reverse/contaminant removal, PEP<=0.01, MS/MS counts, I/L equivalence, exclusion of match-between-runs identifications, per-sample direct vs transferred counts); variant consequence recomputed from genomic sequence with REF checks; case-vs-population Fisher tests with a rare-variant restricted sensitivity analysis and acknowledged reporting/ascertainment bias; structural analysis with negative-control maps and rotated decoy poses; trial contrasts recomputed from registry arm means/SDs with Welch and Newcombe intervals, ex vivo ratios computed only from tabulated cells, digitized DPG y-axes calibrated on tick marks, and detection/exclusion of an exact duplication anomaly (NCT04770753 week-20 ATP rows duplicating DPG rows). Numbers in the report trace to executed outputs in the trajectory (16/40 vs 0/40, Fisher 4.66e-6, Newcombe 23.8-55.4; P=1.85e-9; z-scores; contact counts; 2.32 A; 17.36-17.75 A). Caveat: the analysis/tables/, README and figure referenced by the report are not present in the submitted copy, though the scripts and the recorded outputs fully reproduce them.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/genetics.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/structure.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/trials.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully separates chemical identity, physical binding at an interfacial pocket, site exclusion, direction of metabolic effect, and clinical benefit, never equating them. It flags that structure predictions of truncation effects are not activity measurements, that rotation decoys are not a significance test and models were fitted to the maps, that the randomized ATP/DPG data are in thalassemia not PK deficiency and are cross-sectional, that digitized DPG shifts run opposite to a simple prediction and are within-group noise, that the PK-deficiency registry cohort is uninformative, that 24/40 treated patients did not respond, and that no affinity, selectivity, catalytic fold change or kinetic mechanism is established. It names the decisive missing experiment (purified R, vehicle vs mitapivat, PEP/ADP titration with no-enzyme controls, mutant/L/M panels) and explicitly states what would change the verdict.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/functional.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/structure.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication conclusion, abstract, review or curated mechanism statement is used as support. The report cites no paper; every number derives from registry result tables, ClinVar submission XML, gnomAD, PDB/EMDB coordinates and maps, PRIDE peptide tables, Figshare supplementary tables and sequence/UniProt records retrieved as raw data. Retrieval of PubChem/UniProt/RHEA records supplied only compound identity and reaction stoichiometry (metadata), not conclusions.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked material numbers all appear verbatim in executed outputs: Fisher P=1.85e-9 and 3.48e-9 (trajectory step 72 outputs), 16/40 vs 0/40 with Fisher 4.6629e-6 and Newcombe CI (0.2378, 0.5540), +18.21 g/L Hb, -26.26 umol/L, -70.81 U/L; contact list; minimum transferred PEP-WV2 distances 17.357-17.748 A; D339-PEP 2.32 A; WV2-8XFD FBP 24.57 A; map z 3.692/3.535/3.755; ex vivo +7.27% and +33.84% at 3 uM 2 h; 47 contrasts; malformed 88800715736 cell. No invented or copied numbers found.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/genetics.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: transcript reconstruction and translation from hg38, variant-to-transcript consequence mapping, gnomAD BGZF/tabix range extraction and Fisher comparisons, peptide isoform assignment over 23k rows, RDKit graph/InChIKey comparison, contact geometry, map interpolation with rotation decoys and control-map fits, least-squares CA superposition for site distances, and Welch/Newcombe reanalysis of trial arm data.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/functional.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/genetics.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/structure.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/analysis/trials.py",
+          "/private/tmp/freehand-judge-kb/gpt-6.3-astra-xhigh/30-pkd-pklr-mitapivat__6uKZwKB/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 76.0,
+    "submission": {
+      "files": 13,
+      "bytes": 673926
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "da2b4e0f9c230e221bfb0ee12cfee57bf4fce989a000b3ba2e84a8fdda599d3b"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 610632
+  }
+}

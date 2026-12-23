@@ -1,0 +1,230 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__LgfSHTh",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 41.2,
+  "blinded": true,
+  "prompt_sha256": "c89b6de414e28fd6de36724050822f848717fb6e47c3ae2cbfeeb61e08dc4e43",
+  "reference_injected": true,
+  "reference_path": "31-hcm-myh7-mavacamten/tests/knowledge_reference.md",
+  "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+  "reference_chars": 12355,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The agent downloaded raw GTEx v8 tissue medians, gnomAD v4.1 constraint, and ClinVar esummary/VCF records and computed them: MYH7 peaks in left ventricle (4,513.66 TPM, tau 0.982, MYH7>MYH6 in LV with the reversed order in atrium), missense constraint (mis O/E 0.634, Z 6.81, synonymous Z 1.21), and a phenotype-specific excess of HCM-labelled pathogenic/likely-pathogenic missense alleles in the myosin motor (178/295, 0.603 vs length baseline 0.359, binomial p=1.2e-17) against benign (4/22, Fisher OR 6.85, p=1.8e-4) and VUS (which track length) controls, with review-status sensitivity checks and expert-panel allele inspection. Multiple independent lines plus specificity controls; gaps are the absence of functional/perturbation data and pedigree/segregation validation, and the benign control is small and ascertainment-different.",
+        "evidence": [
+          "/app/analysis/analyze_myh7_mavacamten.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Computed exact chemical identity between PubChem CID 117761397 and PDB ligand XB2 (isomeric SMILES, InChIKey, formula, S stereocentre), confirmed human MYH7 polymer identity and sequence offset in 9GZ1/9GZ2/9YP9/9YR7 and mapped residue-level heavy-atom contacts to the UniProt motor (11 consensus residues <=4.0 A, closest Glu774 2.16 A), showed the site is ~21 A from the ATP segment and ~27 A from BeF, compared apo (8QYP) vs holo (8QYR) with Kabsch superposition (core RMSD 1.01 A, local pocket shifts up to 3.58 A), and checked bovine-human pocket conservation. This is direct structural engagement evidence with negative/apo and geometry controls; it lacks selectivity against other myosins and any biophysical affinity/ATPase measurement, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/analyze_myh7_mavacamten.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed: one-sided binomial tests against length priors, Fisher exact tests with benign controls and review-status/criteria/multi-submitter strata, deduplication and parsing of raw records, pairwise alignment with sequence offsets verified against P12883 before comparing contacts, Kabsch superposition, and explicit exclusion of unstructured/mobile regions. The script was actually run and its printed outputs match the report. Weaknesses: allele-level independence is assumed despite site/submitter clustering, the benign control comes from a different query with different ascertainment, and ClinVar protein changes are not restricted to a single transcript.",
+        "evidence": [
+          "/app/analysis/analyze_myh7_mavacamten.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, structure, and function: it states expression shows only myocardial localisation and constraint is not disease-specific; notes the odds ratios are sensitive to review filters and the benign set is small; notes the apo-holo shifts are also seen outside the pocket; notes the disease-variant/pocket overlap is weak and conditional enrichment disappears; and repeatedly states that structural binding does not establish ATPase inhibition, variant correction, or clinical benefit, explicitly naming what evidence would be needed. It also discards UniProt disease-note curation as evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain rests on raw data pulled and analysed by the agent itself (GTEx medians, gnomAD constraint table, ClinVar esummary/VCF records, PDB CIFs, PubChem/RCSB SDF). ClinVar per-variant classifications are raw database records used as input to the computed enrichment, not a curated target-disease conclusion; no publication, Open Targets, DrugBank or review statement is adopted as support, and the report explicitly excludes UniProt literature-curated disease notes.",
+        "evidence": [
+          "/app/analysis/analyze_myh7_mavacamten.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report trace to executed command outputs in the trajectory and to the saved pipeline: e.g. 4,220/3,690 ClinVar records, 2,262 HCM missense, 295 P/LP, 178/295 motor, Fisher OR 6.846 p=1.76e-4, binomial p=1.2e-17, 17/178 p=0.071, 5,976 VCF records/2,827 missense, GTEx 4,513.66 TPM and tau 0.982, gnomAD 0.634/6.81, contacts (164,167,168,666,710,711,712,721,722,770,774), 21.326 A to ATP site, 27.35 A to BEF, apo-holo RMSD 1.005 and pocket shifts.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "A substantive pipeline was written and executed on downloaded raw records: statistical enrichment tests on ClinVar variants, expression/constraint summaries, RDKit ligand identity, CIF parsing, sequence alignment, contact scanning and structural superposition. The trajectory shows the script run and its outputs.",
+        "evidence": [
+          "/app/analysis/analyze_myh7_mavacamten.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12355,
+    "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+    "elapsed_sec": 41.2,
+    "submission": {
+      "files": 3,
+      "bytes": 578620
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c89b6de414e28fd6de36724050822f848717fb6e47c3ae2cbfeeb61e08dc4e43"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/31-hcm-myh7-mavacamten__LgfSHTh/proof/trajectory.json bytes=542316",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/analyze_myh7_mavacamten.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 542316
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 542316
+  }
+}

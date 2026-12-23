@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__UHs2hJd",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 20,
+  "elapsed_sec": 44.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "407455dbd15b059b081c797d4354f9b1667976ec991c4267767c93a11dac48d9",
+  "kb_chars_injected": 15593,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Breadth of raw-data analyses: GTEx v10 donor-matched expression (cortex 33.16 TPM vs LV 0.019 TPM, paired sign test P=5e-23), HPA single-cell cluster counts (4 proximal-tubule clusters vs 7 cardiomyocyte clusters), HPA MS protein, two EF-defined/cardiomyopathy bulk cohorts with control genes (NPPB/TNNT2/SLC5A1 opposite signs), recount3 junction/exon adjudication showing the low LV RNA is not full-length SLC5A2, ClinVar single-gene variant audit (26 disruptive pathogenic in renal glucosuria, no HF traits), and regional GWAS statistics with TTN/BAG3 positive controls and eQTL colocalisation. Specificity controls and falsification (what would close the chain) are stated; the negative/inconsistent HFrEF genetic result is reported as such rather than promoted.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/heart.py",
+          "analysis/tissue.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural measurement: 8HEZ chain A fully matched to P31639, LE6 rebuilt from CCD bonds and stereochemistry keyed to dapagliflozin (JVHXJTBJCFBINQ-ADAARDCZSA-N), density correlation r=0.843 vs 2000-rotation null (max 0.637), half-map r=0.896/0.907, whole-ligand translation controls; 20-residue contact audit at 4.0 A with polar-pair distances; membrane-normal accessibility search showing outward-open state vs inward comparators; SGLT1/7WMV paralog pose-transfer predictions with explicit statement that no measured potency/selectivity ratio follows. State-matched, residue-level, control-rich evidence with stated failure modes.",
+        "evidence": [
+          "analysis/halves.py",
+          "analysis/mapfit.py",
+          "analysis/paralog.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are correct and validated: BGZF/tabix range extraction with flanking verification, allele matching and palindromic exclusion, Wakefield ABF colocalisation with prior sensitivity, eQTL provenance discrepancies noted, GTEx donor-level pairing, exact Poisson-binomial/exact tests, HC3-adjusted models, sensitivity to anomalous samples, cryo-EM rotation nulls, half-map particle splits, multiple grids, and trial arm-level contrasts from registry measurements rather than published estimates. Key controls and failure modes are explicitly handled; outputs in the trajectory match the reported numbers.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/splicing.py",
+          "analysis/structure.py",
+          "analysis/trials.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Links are kept strictly separate: direct structural engagement is a measurement, randomized trial effect does not identify the mediator, SLC5A1 RNA is explicitly not attributed to SLC5A2, and docking-like paralog transfers are labelled predictions with no affinity claim. Negative and contradictory findings (GSE116250 small increment vs splice junction absence, Japanese-region lead unconfirmed) are surfaced; limitations of low-power GWAS, colocalisation priors, ambient RNA, missing protein-level validation are named, along with the specific experiments that would change the verdict.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/paralog.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusions drawn from PubMed/Open Targets/ChEMBL/Wikipedia; literature terms appear only in the task prompt, GWAS Catalog metadata (title/citation fields used as file locators) and SRA metadata. Every reported number traces to executed computation on downloaded raw files.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key report values (33.16, 0.843, 1.99/0.66, 0.851/0.142, 0.00493, 0.768, 101.28, 358/231, 0.922, 33,443 junctions) all appear verbatim in tool observations from executed scripts.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/mapfit.py",
+          "analysis/trials.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation spans structure parsing, density fitting, cavity geometry, paralog alignment/transfer, expression statistics, splice-junction counting, GWAS regional statistics and colocalisation, and trial arm contrasts.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "analysis/tissue.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.5,
+    "submission": {
+      "files": 22,
+      "bytes": 983189
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8bf39262676e14ebd8b7c9f3ffea3c1351a1b6cb38ba1c5cd8a7792ab938e377"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 892515
+  }
+}

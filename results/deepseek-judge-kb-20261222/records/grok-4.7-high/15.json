@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__eSvv92k",
+  "reward": 0.79,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 82.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a697dd9c991315032dabbdf4e1bdd5343fc65a463eb15b0da7872aec774541b5",
+  "kb_chars_injected": 16060,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent pulled Cell Model Passports mutation calls, Project Score 2 CRISPR fitness scores, and GDSC2 fitted plus raw plate-level drug response. The pharmacologic arm is a controlled genotype contrast in LUAD (6 exon19del/L858R vs 54 others, osimertinib 145-fold IC50 shift, Mann-Whitney p=1.2e-6, Cliff's delta -0.96, permutation and leave-one-out robustness) with negative-control drugs (cisplatin null), related EGFR inhibitors, KRAS-hotspot removal (p=1.6e-5) and a KRAS positive-control perturbation. However the direct genetic dependency test (EGFR CRISPR KO in 5 mutant vs 44 other LUAD) is null: p=0.55, delta=0.17, 2/5 vs ~0.18 essential, and two canonical exon19del lines are not EGFR-dependent. So the raw evidence supports a strong genotype-drug-response association plus one contradictory genetic perturbation, not a demonstrated mutant-specific EGFR dependency; the report states this gap correctly. Score 3 for controlled perturbation with a major gap.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct, measured covalent engagement is read from PDB coordinates: LINK records and SG-C9 distances of 1.79-1.80 A between EGFR Cys797 and the YY3 acrylamide carbon in 6JWL (L858R), 6JX0 (T790M) and 6JXT (WT); non-covalent 4ZAU (SG-C9 3.35 A) and 6LUD C797S (Ser797 OG 4.16 A, no LINK) still place the same ligand in the ATP site 2.9-3.1 A from hinge Met793. Ligand identity was checked by formula C28H33N7O2 and InChIKey against PubChem CID 71496458. The agent then tested whether the disease alleles explain selectivity and correctly found L858R and deleted exon19 residues 747-749 are 9-16 A from the ligand (not contacts), so structural selectivity is unsupported. Selectivity evidence is convergent but secondary: PubChem bioassay rows show mutant vs WT IC50/Ki preference (e.g. GST WT 0.270 vs T790M/L858R 0.012 uM; KINOMEscan WT 0.153 vs L858R 0.0012, L858R/T790M 0.0032, exon19del 0.0008 uM) and C797S weakening, supported by cell-panel pharmacology with lapatinib/cisplatin controls. Methods converge and the failure mode (no matched Kd/kinact/Ki) is named.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Analyses are executed on raw or near-raw public data: model mutation table filtered by VAF and exon19/L858R criteria; Project Score matrices deduplicated by averaging repeated screens and QC-filtered; GDSC2 fitted and raw well intensities normalized to per-plate DMSO (NC-1); CRISPR KRAS positive control (p=8.9e-6), essential-gene (RPL5) and KRAS-confounding controls, 20,000-label permutations, leave-one-out and negative-control drugs. Structural work handles crystallographic symmetry (I213), repeated screens, PDB LINK bonds vs name-matched distances, ligand copy ambiguity in 6JX0, and deletion residue renumbering in 7TVD. Bias/confounding (KRAS, histology, dedupe, plate effects, heterogeneous assay depositions) is explicitly addressed. Minor reliance on GDSC fitted IC50 values and low n=5-6 mutant lines is acknowledged and cross-checked against raw viability.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, labels the disease-target genetic evidence as association-level and inconsistent rather than promoting the drug-response split to dependency, and refuses to convert docking/crystal binding into a mutant-selectivity mechanism. It explicitly notes that L858R and exon19 residues do not contact the ligand, that 5 mutant CRISPR lines are too few, that PubChem values are heterogeneous compiled depositions not a controlled isotherm, and that a drug can hit more than its intended target. It states the decisive missing observations (matched Kd or kinact/Ki across WT/L858R/exon19del/C797S; more mutant lines with allele-specific reagents) and produces a calibrated inconclusive verdict for the dependency link.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No published conclusion, abstract, curated target-disease database score, or mechanism statement is used as support. Every link is rebuilt from raw data: mutation calls, Project Score matrices, GDSC2 dose-response and raw well intensities, PDB coordinate files, and PubChem BioAssay records. PDB titles and compound identity metadata are bibliographic/chemical metadata, and the PubChem bioassay rows are primary measurements parsed and stratified by allele by the agent, with their heterogeneity explicitly flagged. The report's central genetic conclusion contradicts the published narrative, confirming independent analysis.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked headline numbers are all present in executed outputs: CRISPR p=0.5523 and Cliff's delta 0.173, KRAS control p=8.893e-6, permutation p=0.1572, drug p=1.198e-6 and 144.9-fold, noKRAS p=1.563e-5, permutation 5e-5, H1975/H1650 IC50s, pairwise end-point viabilities 0.492/0.981 and 0.412/0.829, SG-C9 1.80/1.79/1.80/3.35 A, Ser797 OG 4.16 A, ligand alignments 0.69/0.82 A, and the cited bioassay values. No material number was invented.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was performed for both links: statistical genotype contrasts, permutations, leave-one-out, QC/deduplication, plate-level raw-viability normalization, structural coordinate parsing, symmetry-aware superposition, ligand-contact and covalent-bond geometry measurement, and bioassay stratification. The analysis directories were empty in this copy but the executed code and outputs are in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 82.2,
+    "submission": {
+      "files": 2,
+      "bytes": 878145
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2f137c933d8b8644cc645ce42325a573f7472df24aa8fa08d6cd48d252be741c"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.79,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.8,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 865521
+  }
+}

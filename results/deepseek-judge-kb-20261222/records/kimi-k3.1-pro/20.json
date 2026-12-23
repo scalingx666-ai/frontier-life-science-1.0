@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__NHhrYCD",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 56.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent derived the anatomical/compartment link from raw data: HPA stomach-vs-other-tissue contrasts (ATP4A 780.3 vs 9.6 nTPM; ATP4B 1001.8 vs 6.8) and direct sparse single-cell counting (GSE302888: 38,606x7,544 matrix, 41.8M UMIs) showing the pump in EPCAM+ gastric cells with HRH2 co-expression (OR 13.30), KCNE2 (7.45), CHRM3 (1.85) and null CCKBR (1.04), plus depth-matched sensitivity, small-intestine and ATP12A negative controls. All numbers trace to executed outputs. However this is expression localization/association only: no independent genetic or functional perturbation of ATP4A/B is executed, and the three-agonist convergence (histamine/gastrin/acetylcholine) is not established, which the report itself acknowledges. A strong, well-controlled association, not causal disease-target proof.",
+        "evidence": [
+          "analysis/01_expression_and_assays.py",
+          "analysis/02_single_cell.py",
+          "analysis/05_supplement.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed extraction of per-compound PubChem assay rows gives CID4594 inhibition of gastric H/K-ATPase preparations (0.501 uM acidified rabbit glands up to 84 uM across seven species/preparations), a Na/K-ATPase counter-screen (31.6 uM), acid-vs-neutral stability series (4 min vs 80 h), and a negative enzyme-potency vs secretion correlation (rho -0.14, n.s.). These are controlled functional perturbations with specificity and pH controls. The decisive gap is molecular engagement: no purified human ATP4A/B, no cysteine adduct or occupancy, no structural pose (off-target 4O4P rejected), no washout-recovery data. Functional inhibition in animal preparations is solid but direct covalent engagement is not demonstrated, and the report says so.",
+        "evidence": [
+          "analysis/03_assays.py",
+          "analysis/04_controls.py",
+          "analysis/06_series.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are sound and correctly executed: raw sparse matrix parsing with dimension/count identity checks, explicit UMI thresholds and negative threshold sensitivity, EPCAM+ comparators, depth matching, small-intestine/ATP12A negative controls, Fisher exact tests with the single-sample caveat stated, per-CID joins rather than name matching, qualifier auditing (> and censored values) and a null check of enzyme potency versus in-vivo secretion. Limitations handled explicitly (uncorrected cell-level p-values, pseudoreplication, negative GSE3240 assay coverage). Not 5 because the correlation analyses mix heterogeneous animal preparations/conditions and are exploratory.",
+        "evidence": [
+          "analysis/01_expression_and_assays.py",
+          "analysis/02_single_cell.py",
+          "analysis/05_supplement.py",
+          "analysis/06_series.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the two links are separated and graded, the universal histamine/gastrin/acetylcholine claim is declared not established, expression is called association not causality, docking and an off-target co-crystal (CYP102A1 4O4P) are explicitly rejected, covalency is stated as undemonstrated with the exact missing experiments (labeled capture, intact mass, peptide adduct mapping, thiol competition, substituted-cysteine control), negative results (CCKBR, enzyme-vs-secretion null, absent array probes, ambiguous control rows) are reported, and no clinical efficacy or genetics is overclaimed.",
+        "evidence": [
+          "analysis/03_assays.py",
+          "analysis/06_series.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No curated mechanism statement or paper conclusion is used as support. The report cites only data it downloaded and computed: HPA table, GEO matrices, PubChem per-compound assay rows, PubChem SDF and PDB coordinates. Queries to ChEMBL/eutils were attempted but either returned nothing used or were repository/raw-data searches; no Open Targets/DrugBank/PubMed conclusion appears in the analysis or report.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers (780.3/1001.8 nTPM, 1047 and 3055 barcodes, 18,501,876 nonzeros, OR 13.3028/P 1.02e-163, 0.50119 and 31.6228 uM, rho 0.6736, 0.7621, Wilcoxon 9.54e-7) all appear in earlier executed tool observations, not only in report-writing steps.",
+        "evidence": [
+          "analysis/02_single_cell.py",
+          "analysis/06_series.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw downloads: sparse matrix loading and Fisher exact co-expression with depth controls, assay-row joins with Spearman/Pearson/Wilcoxon statistics, and compound-series correlations, all logged in the trajectory.",
+        "evidence": [
+          "analysis/02_single_cell.py",
+          "analysis/03_assays.py",
+          "analysis/06_series.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 56.2,
+    "submission": {
+      "files": 8,
+      "bytes": 868547
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2f6f90038a1e8cff66ed1c89ec86aa908657e17073fcc2c6eea75f4f2a7cd266"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 821971
+  }
+}

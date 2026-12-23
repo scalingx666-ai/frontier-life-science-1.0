@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__ukWQ72s",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 40.8,
+  "blinded": true,
+  "prompt_sha256": "e556e38bbe29302a3249ee624e800a6f25555732b4dcbbc06f50b736011dde83",
+  "reference_injected": true,
+  "reference_path": "02-psoriasis-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+  "reference_chars": 11855,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Three independent psoriasis GWAS releases (FinnGen R13, Pan-UKB EUR, Immunochip) were retrieved as raw summary statistics and analysed directly: four TYK2 coding alleles (P1104A, A928V, I684S, V362F) show replicated protective per-allele ORs matching the reported numbers in the trajectory output. Signed LD from phased 1000G genotypes was computed and used for approximate joint/conditional models, and specific competing variants (rs74956615, rs144309607) were tested against P1104A. An independent line comes from reanalysis of raw RNA-seq counts (GSE216458) of human T cells with IL-23/IL-1b perturbation and TYK2-null and IL12RB1-null negative controls, with a cross-fit donor-pair permutation to account for gene-panel selection. Not 5 because the functional line is observational and confounded (the IL-1b control was also low), and the conditional tests rely on external LD rather than in-cohort regression.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/tcell.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The 6NZP crystal structure was parsed directly: ligand heavy atoms were checked against the deposited electron-density map (median ~2.6 whole-map SD vs ~0.33 for 5 A random-translation controls), distances to pocket residues (Lys642 NZ, Val690 N, Arg738, Glu688) and wwPDB real-space correlations were computed, and the chem component was matched to the PubChem SDF scaffold (isotope labels differ). Paralog comparisons (JAK1 4L00/4L01, JAK2 4FVP/5UT3, JAK3 AlphaFold) with rigid pose transfer, positive TYK2 controls and an IK1 shared-ligand pose control provide selectivity rationale and negative controls. Not 5: a single crystal structure, no biophysical affinity/selectivity measurement, and the isotope identity of the crystallized material is not verified.",
+        "evidence": [
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and executed: BGZF range-tabix extraction of raw GWAS rows, allele/position reconciliation across builds, LD from phased 1000G, approximate joint models with stated assumptions, cross-fit permutation to remove feature-selection leakage, median-of-ratios normalisation with null-donor controls, map-density negative controls by random translation, and explicit provenance filtering of assay databases. Limitations (external LD approximation, donor/batch confounding, static pose transfer) are acknowledged in the methods themselves.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/spleen.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/tcell.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates replicated association, causal inference, cellular perturbation and direct structural engagement, flags the isotope mismatch between the drug SDF and deposited LB7 rather than claiming verification, reports that the IL-1b control undercuts a TYK2-specific attribution of the donor difference, reports that static pose transfer cannot establish selectivity, and names the exact missing experiments (authenticated deuterated material, matched JAK1/2/3 binding isotherms, isogenic allele edits with rescue). No unsupported causal or binding-language overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers were produced by executed analyses on raw GWAS summary statistics, 1000G genotypes, GEO RNA-seq counts, PDB/mmCIF and map files, and PubChem. Open Targets was probed only for connectivity (blocked) and not used; ChEMBL-derived assay records were explicitly excluded by provenance. Ensembl VEP used for amino-acid annotation and citation metadata in PDB headers are not conclusions. No paper abstract, curated mechanism or target-disease database statement is leaned on.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (ORs/CIs/P, LD r, joint Wald estimates, conditional P values, WT/P1104A/null induction medians and ranks, 16,711 reflections, Rwork/Rfree, real-space correlations, map SD scores, contact distances, RMSD, paralog contact counts) matches an observation in the trajectory from a script in /app/analysis. The only gaps are that the final .out files and reproduce.md are not present in the copied analysis directory, not that the numbers are unsupported.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/tcell.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed for both links: multi-cohort GWAS effect extraction and LD-conditioned models, RNA-seq differential-induction with permutation, and crystallographic coordinate/map/contact analysis with paralog superpositions. The trajectory shows scripts written and run with matching outputs.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/tcell.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11855,
+    "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+    "elapsed_sec": 40.8,
+    "submission": {
+      "files": 17,
+      "bytes": 527586
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e556e38bbe29302a3249ee624e800a6f25555732b4dcbbc06f50b736011dde83"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/02-psoriasis-tyk2-deucravacitini__ukWQ72s/proof/trajectory.json bytes=479380",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/tcell.py', 'analysis/assay_provenance.py', 'analysis/download2.py', 'analysis/pdb_discover.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 479380
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 479380
+  }
+}

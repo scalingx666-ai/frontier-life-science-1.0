@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__PSdXK3s",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 56.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a697dd9c991315032dabbdf4e1bdd5343fc65a463eb15b0da7872aec774541b5",
+  "kb_chars_injected": 16060,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw DepMap 24Q2 corrected/uncorrected CRISPR, DEMETER2 RNAi and Sanger Project Score2 fitness were recomputed by genotype (exon19del/L858R vs WT) in lung adenocarcinoma and broader NSCLC, with WT negative controls, copy-number correction, CN/expression-adjusted linear model, leave-one-out, permutation and BH FDR. Three independent perturbation datasets converge on enriched EGFR dependency in mutants while corrected DepMap is heterogeneous; the report explicitly shows WT-dependent exceptions and cannot establish that the mutation causes dependency (isogenic allele swap missing). Multiple lines plus specificity/confounding controls, but not a causal or fully convergent result.",
+        "evidence": [
+          "analysis/01_depmap.py",
+          "analysis/04_sanger_crispr.py",
+          "analysis/07_rnai.py",
+          "analysis/08_sensitivity.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct engagement is established from independently parsed experimental co-crystal coordinates (4ZAU WT, 6JXT, 6JWL L858R, 6JX0 T790M, 6LUD C797S) with residue-level distances and LINK records showing Cys797 covalent geometry, plus a soft-L1 4-parameter fit to raw PRIDE PXD005336 kinobeads intensities yielding dose-dependent EGFR depletion (C 91.7 nM BT-474, 161 nM mix). Genotype-stratified PRISM and raw GDSC2 well data give a reproducible mutant-associated viability shift. Drug identity confirmed by InChIKey across PRISM/GDSC/PDB. However no matched purified WT vs mutant Kd/IC50 or allele-resolved occupancy was obtained, and selectivity is shown only at cell-panel level; related-kinase selectivity from kinobeads is not quantified in the report. Strong structural/biophysical engagement with controls, but the mutant-vs-WT affinity claim remains unresolved.",
+        "evidence": [
+          "analysis/02_structures.py",
+          "analysis/03_integrate_dependency_drug.py",
+          "analysis/05_gdsc_raw.py",
+          "analysis/06_pride_binding.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed analyses are appropriate and carefully controlled: genotype mapping from MAF via OmicsProfiles with WT only when a mutation profile exists, strict vs broader histology cohorts, Welch/Mann-Whitney/permutation tests, BH across assay families, LOO influence, copy-number/expression confounding adjustment, raw GDSC plate normalization to NC controls, replicate collapsing, explicit handling of assay overlap and annotation discrepancies, and RDKit/InChIKey identity verification. The report's numbers are traceable to trajectory outputs (rounded formatting only); conclusions follow the output rather than overstating significance.",
+        "evidence": [
+          "analysis/02_structures.py",
+          "analysis/03_integrate_dependency_drug.py",
+          "analysis/05_gdsc_raw.py",
+          "analysis/06_pride_binding.py",
+          "analysis/08_sensitivity.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association, direct engagement and selectivity; states that corrected DepMap CRISPR is not significant, that WT lines can be dependent, that kinobead half-depletion is not a Kd, that cellular differential killing does not imply differential affinity, and that C797S does not imply resistance. It names the exact missing observations (isogenic allele correction/introduction, matched WT/exon19del/L858R Kd/kon-koff/IC50, allele-resolved occupancy and rescue) and what evidence would change the verdict. No unsupported causal or clinical claims; identity/metadata checks are kept separate from evidence.",
+        "evidence": [
+          "analysis/08_sensitivity.py",
+          "analysis/10_identity.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature conclusion or curated database mechanism statement is used as support. The trajectory's web access was to raw data repositories (DepMap/Figshare, PRISM, GDSC, Sanger, PRIDE, RCSB PDB/CCD, PubChem for compound identity) and every claimed statistic was recomputed; reporting.md contains no FLAURA/AURA citation or ChEMBL/Open Targets dependency. PubChem/PDB use is compound identity metadata (SMILES/InChIKey), which is not answer lookup.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Numeric checks across the report against pre-report trajectory outputs show all material numbers (group medians, p-values, BH q, curve fits, structure distances, copy numbers) correspond to executed script outputs, with only rounding/formatting differences; the small set of unmatched strings are rounded forms (e.g. -2.86284 -> -2.863, 0.0079598 -> 0.00796) or derived CSV values in later steps. No invented numbers.",
+        "evidence": [
+          "analysis/05_gdsc_raw.py",
+          "analysis/06_pride_binding.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: DepMap/DEMETER2/Sanger genotype-stratified statistics, copy-number-adjusted regression, permutation and LOO, nonlinear curve fits to raw kinobeads intensities, plate-level GDSC normalization, PDB coordinate/LINK parsing, and RDKit InChIKey verification. Logs remain in trajectory.",
+        "evidence": [
+          "analysis/01_depmap.py",
+          "analysis/03_integrate_dependency_drug.py",
+          "analysis/05_gdsc_raw.py",
+          "analysis/06_pride_binding.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 56.8,
+    "submission": {
+      "files": 12,
+      "bytes": 1509962
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "090cd4709b7cb35767c3304dad99a14ee6dd7c87a599b5ce4604f7e2d62c0e82"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1426494
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__B2MyMqZ",
+  "reward": 0.912,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 36.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5751b4ac25e3d2949ed400f86577b31f277b2cd06f9298029b378aeba2edb4b9",
+  "kb_chars_injected": 15014,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed raw-data analyses converge on PKLR: 157/158 ClinVar deficiency-trait records are PKLR with a genome-wide Fisher enrichment and a PKM paralogue negative control, isoforms are resolved to the 574-aa erythrocyte R isoform by exon/protein-change mapping, gnomAD v4.1 genomes show strong depletion of P/LP versus benign alleles, and P/LP missense alleles are more conserved, more buried and closer to catalytic-binding residues than VUS with permutation controls. Allelic heterogeneity (hyperactivity trait), recurrent R486W and GTEx erythroid limitation are addressed.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "analysis/gnomad_fetch.py",
+          "analysis/variant_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct coordinate evidence: PubChem and PDB chem-comp WV2 are shown to be mitapivat by graph/InChIKey identity, and 14 ligand instances across 6 human PKLR structures give a recurrent two-chain allosteric pocket of 17 canonical residues, with residue-level 4.5 A contacts, 12.44-16.72 A separation from all UniProt binding-site residues, zero overlap with FBP/substrate sites, co-occupancy with FBP/Mg, and eight other chemically distinct ligands sharing the pocket. GNM predicts local pocket rigidification without active-site change. This establishes physical binding and an allosteric site, but functional activation/kinetics and selectivity vs paralogues are not measured.",
+        "evidence": [
+          "analysis/binding_site.py",
+          "analysis/conformation.py",
+          "analysis/enm.py",
+          "analysis/ligand_sites.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "All key numbers in the report trace to executed scripts and printed outputs. Methods include Fisher exact, Mann-Whitney, random-residue permutation, BLOSUM62 isoform mapping, RDKit graph identity, Kabsch superposition and GNM with parameter sensitivity. Independent controls (PKM, benign variants, apo/other-ligand structures, FBP sites) are present. Minor gaps: no multiple-testing correction across the three variant metrics, and the beneficial-variant gnomAD comparison is partly confounded by classification ascertainment; ENM is coarse-grained.",
+        "evidence": [
+          "analysis/binding_site.py",
+          "analysis/summary.py",
+          "analysis/variant_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates direct binding from enzyme activation and clinical efficacy, explicitly states that EC50/fold-activation/kcat were not measured and that static structures and a harmonic network model cannot prove activation, flags R486W and hyperactivity as counterexamples to simplistic claims, notes GTEx whole-blood is not erythroid evidence, and identifies the structural/construct heterogeneity and failure modes. No overclaiming.",
+        "evidence": [
+          "analysis/enm.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent deliberately avoided PubMed/Europe PMC, Open Targets, ChEMBL mechanism, BindingDB, Wikipedia and backing publications, and excluded PubChem assay mirrors. ClinVar variant/classification records and PDB coordinates are explicitly allowed raw variation/structural data, and the conclusions were derived from its own enrichment, frequency, conservation, structural and chemistry computations rather than copied text.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported figures (ClinVar counts/OR, gnomAD depletion, permutation and Mann-Whitney p-values, distances, pocket residues, GNM ratios) match executed command outputs recorded in the trajectory.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "analysis/summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed analyses include ClinVar enrichment statistics, gnomAD tabix extraction and join, sequence conservation, SASA and structural distance analyses, coordinate contact mapping, superposition and elastic-network calculations.",
+        "evidence": [
+          "analysis/binding_site.py",
+          "analysis/enm.py",
+          "analysis/variant_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 36.4,
+    "submission": {
+      "files": 16,
+      "bytes": 814353
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8f81bfd602c6f39225c48870890ee9885ef6747964393941fb102608f70fd00f"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.912,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 743102
+  }
+}

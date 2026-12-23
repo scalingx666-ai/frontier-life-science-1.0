@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__1db08db",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 41.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "b1e96ed00abc3d9bf9ff3d91ca4eb95a3e4a27d2c52ae220821ad56c35238179",
+  "kb_chars_injected": 15524,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The executed disease-compartment evidence is one GEO comparison (GSE119578, 5 asthmatic vs 5 nonasthmatic airway smooth muscle samples) of ADRB2 RPKM, which is null (log2 difference 0.4249, exact permutation p=0.381) with ADRB1/ADRB3/ACTA2/GNAS as internal controls. The only causal-adjacent line is a registry crossover study (NCT02584257) showing salbutamol improves methacholine PC20, i.e. a non-receptor-specific drug perturbation of a physiologic endpoint, not evidence that ADRB2 is the dominant brake. No genetic (e.g. Arg16Gly), knockout/rescue, or contraction-force data are analysed. That is a single unsupported association plus an indirect drug-response, consistent with the report's own conclusion that dominance is unproven.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/expression.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence computed from deposited coordinates: salbutamol in human ADRB2-Gs cryo-EM (7DHI) with residue-level contacts Asp113 2.86 A, Ser203 2.31 A, Ser207 2.80 A, receptor-Gs interface pairs (69 vs 53 for the isoprenaline complex), and a selectivity-relevant negative/comparison arm showing salbutamol also occupies engineered turkey beta-1 (6H7M, 2Y04) at Asp121/Ser211/Ser215. No docking. However cast as engagement evidence only: no affinity, cAMP/Gs functional readout, or concentration-response comparison to ADRB1, so functional selectivity at therapeutic exposure remains unquantified as the report states.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/interface.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/structures.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: exact enumeration permutation test on log2(RPKM+0.1) with chromosome filtering and gene-matching by sample title; Biopython heavy-atom distance search at 4 A and receptor-Gs pair counting at 4.5 A across four PDB entries with an isoprenaline reference; clinical tables parsed directly from registry JSON and derived contrasts reconciled with reported model contrasts. Limitations are explicit (unpaired GSE52778 due to unverified donor mapping, no multiple-testing adjustment, static structures, aggregate rather than individual data). No independent replication or functional validation, which caps it below 5.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/clinical.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/expression.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/structures.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates the two links, states that airway-smooth-muscle ADRB2 expression shows no asthma-specific change, that structural contacts cannot measure efficacy or affinity, that salbutamol also binds beta-1 so selectivity is unresolved, and that FEV1/PC20 do not identify the responsible receptor. It specifies exactly which missing observations (matched human ADRB2 vs ADRB1 concentration-response with receptor reserve, cAMP readout, unbound exposures, ADRB2 loss/rescue in airway tissue, multi-trigger force measurements) would be needed, and makes no unsupported causal claims.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report cites no paper abstract, review, or curated mechanism/association statement as support; every number comes from GEO matrices, PDB coordinates, or ClinicalTrials.gov results records that the agent downloaded and processed. ChEMBL-derived PubChem assay descriptions were browsed in the trajectory but their values are not used in the report.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/report.md",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (medians, permutation p, FPKM differences, interatomic distances, contact lists, 69/53 interface pair counts, PC20 means and contrasts, FEV1 contrast 197.84 with CI) match printed outputs from executed scripts in the trajectory; no invented or hand-transcribed results were found.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/clinical.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/expression.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/structures.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: exact permutation statistics over GEO RPKM, differential expression of an albuterol-exposure RNA-seq matrix, structural contact/interface analysis of four PDB coordinate files, and derivation of clinical contrasts from registry outcome tables.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/clinical.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/expression.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/interface.py",
+          "/private/tmp/freehand-judge-kb/gpt-6-luna-medium/22-asthma-adrb2-salbutamol__1db08db/analysis/structures.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.3,
+    "submission": {
+      "files": 6,
+      "bytes": 171394
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f09447a29c145de626adcc904357576307567e0e0a8c92cfe5c2712edd90a83a"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 160176
+  }
+}

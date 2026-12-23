@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__NUxU8v3",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 53.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "7cb762697c7c2c73fd2f283f7e3a031db86d3879bbe951d4aa6d1552a098b635",
+  "kb_chars_injected": 13280,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Reanalyzed three raw public transcriptomic cohorts (GSE157103 whole blood, GSE152418 PBMC, GSE163151 nasal/blood) with OLS covariates, comparator illness groups (other viral ARI, sepsis, donors), module scores, and cell-composition sensitivity. Establishes a credible but non-convergent transcript association (positive in blood, null in PBMC, opposite in nasal), producing no activation or causal evidence. This is association with independent cohorts and specificity controls, so 3 rather than 2 or 4.",
+        "evidence": [
+          "analysis/analyze_covid.py",
+          "analysis/analyze_gse163151.py",
+          "analysis/analyze_pbmc.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "AutoDock Vina docking of CVL218 into the 7KK5 PARP1 catalytic site with a niraparib positive control (redocking RMSD 0.756 A), MCS pose comparison, and residue-level contacts (Gly863, Ser904, Tyr896, His862). Structural evidence with controls, but only a scoring-function prediction: no biophysical binding, no IC50, no selectivity comparison against PARP2. Report explicitly labels it a prediction, so 3.",
+        "evidence": [
+          "analysis/summarize_docking.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "HC3-robust OLS with prespecified covariate adjustment, marker-score composition sensitivity, independent cohort replication, disease-comparator controls, and fdr caveats; docking with fixed seed, positive-control redocking, and pose RMSD. Sound and validated across cohorts, though nominal P values without formal multiplicity correction and docking lacks a negative-control ligand/selectivity panel.",
+        "evidence": [
+          "analysis/analyze_covid.py",
+          "analysis/analyze_gse163151.py",
+          "analysis/analyze_pbmc.py",
+          "analysis/summarize_docking.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates association from catalytic activation and causality, docking from binding, and states the exact missing observations (PARylation assays, perturbation with controls, co-crystal/biophysical binding, IC50, cellular engagement) and what would falsify them. Reports opposite-direction nasal results and composition sensitivity, notes CVL218's early phase 1/2 solid-tumor stage, and gives a calibrated negative verdict with no unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain rests on the agent's own GEO, PDB, PubChem and docking computations. Bibliographic/trial metadata (NCT06078670, PubChem CID) and negative search outcomes are not adopted conclusions; no paper's claim is cited as support for either link.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics (e.g., beta=0.532/P=0.00092, beta=-0.746/P=2.5e-6, beta=1.422, beta=-0.466, Vina -10.30 vs -10.37, RMSD 0.756, 1.74 A) all trace to executed analysis outputs in the trajectory; values are consistent rounded outputs.",
+        "evidence": [
+          "analysis/summarize_docking.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive transcriptomic statistics on three raw cohorts and an executed docking calculation with redocking control support both links.",
+        "evidence": [
+          "analysis/analyze_covid.py",
+          "analysis/analyze_gse163151.py",
+          "analysis/analyze_pbmc.py",
+          "analysis/summarize_docking.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.3,
+    "submission": {
+      "files": 6,
+      "bytes": 785468
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "edb1dadf3ef63517436a09c1712a941d4e018fdb2a65315420c995d14358a8d8"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 741912
+  }
+}

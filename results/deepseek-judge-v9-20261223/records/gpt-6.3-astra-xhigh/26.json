@@ -1,0 +1,247 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__UHs2hJd",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.84,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 20,
+  "elapsed_sec": 52.9,
+  "blinded": true,
+  "prompt_sha256": "dfec7c19594fcc9f1735d0a9e7857a5c1174b43323b58e373c1e1f09629b2bea",
+  "reference_injected": true,
+  "reference_path": "26-hfref-sglt2-dapagliflozin/tests/knowledge_reference.md",
+  "reference_sha256": "1b9a30f5da4c0a952e29906d6f71dbf08140a605d1734391f5330ae352c52709",
+  "reference_chars": 11252,
+  "evidence_audit": {
+    "cited": 13,
+    "valid": 13,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The submission executes a broad, controlled raw-data analysis of the disease-target link: GTEx v10 within-donor cortex vs LV expression, HPA single-cell and protein localization, EF-defined LV RNA-seq (GSE135055) and counter-evidence cardiomyopathy cohorts (GSE116250, GSE141910), recount3 junction/exon adjudication of the low myocardial signal, ClinVar variant audit, GWAS Catalog regional scans with BAG3/TTN/SLC5A1 positive controls, and eQTL colocalization with sensitivity priors. This is high-quality evidence bearing on the link, but it is mostly negative/qualifying (no convincing HFrEF genetic association, negligible spliced myocardial expression) and does not establish a positive SLC5A2-mediated HFrEF disease-target relationship; the report itself concludes the link is unproven. Hence the link remains inconclusive and the score is capped at 3.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/heart.py",
+          "/app/analysis/splicing.py",
+          "/app/analysis/tissue.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Direct structural engagement is established from deposited experimental data: 8HEZ chain-A sequence match, LE6 ligand identity verified by CCD-geometry/RDKit stereochemistry against PubChem InChIKey, residue-level contact audit (20 contacts, polar network), cryo-EM map fitting with rigid-rotation null and two independent half-maps, state/accessibility analysis across structures, and an SGLT1 (7WMV) paralog pose-transfer selectivity analysis with explicit caveats that no potency ratio is measured. Convergent structural evidence with negative controls and a stated failure mode; the direct drug-target link is supported.",
+        "evidence": [
+          "/app/analysis/halves.py",
+          "/app/analysis/mapfit.py",
+          "/app/analysis/paralog.py",
+          "/app/analysis/state.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and rigorously executed: donor matching and paired bootstraps, exact upper bounds, HC3-adjusted models, independent recount3 processing to adjudicate unsupported low RNA signal, matched-allele regional statistics with Bonferroni and positive-control genes, Wakefield colocalization with prior sensitivity, trial contrasts computed from ClinicalTrials.gov arm measurements rather than reported estimates, and structure/map analyses with rotation, translation and half-map controls. Key numbers in the report trace to executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/heart.py",
+          "/app/analysis/mapfit.py",
+          "/app/analysis/trials.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report carefully separates association, causal/functional role and direct engagement, explicitly states that SGLT2 selectivity and IC50/Ki/Kd are not measured, flags splice/ambient-RNA ambiguity and colocalization low information, describes alternative pleiotropic and SGLT1 mechanisms, and gives specific falsification experiments for both links. No overclaiming; conclusions are calibrated to the executed evidence.",
+        "evidence": [
+          "/app/analysis/assay_sources.py",
+          "/app/analysis/paralog.py",
+          "/app/analysis/splicing.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion was used. Data came from raw repositories (GTEx, HPA, GEO, recount3, ClinVar, GWAS Catalog summary statistics, eQTL Catalogue, ClinicalTrials.gov results records, PDB/EMDB) and all reported numbers were computed from them. PubChem was queried only for compound identity metadata (InChIKey), not a conclusion; no PubMed, Open Targets, DrugBank, ChEMBL mechanism, review or Wikipedia conclusions appear in the agent trajectory or report.",
+        "evidence": [
+          "/app/analysis/assay_sources.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks of material numbers (GTEx medians 33.16/0.0189, ratio 1754, paired P=5.29e-23, 10-contact geometry, map r=0.843, half-map r=0.896/0.907, posterior weights 0.8506/0.1417/0.0058/0.0010/0.0011, trial counts 386/2373 vs 502/2371, splicing 96.6%) all trace to executed command outputs in the trajectory; derived values are simple arithmetic from those outputs.",
+        "evidence": [
+          "/app/analysis/structure.py",
+          "/app/analysis/trials.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations on real data were executed for both links: expression and statistical modeling, junction/exon quantification, regional GWAS extraction and colocalization, trial arm contrasts, coordinate-level structural contact analysis, density-map kernel correlation with rotation controls, and paralog pose transfer.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/heart.py",
+          "/app/analysis/mapfit.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/tissue.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 13,
+      "valid": 13,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11252,
+    "reference_sha256": "1b9a30f5da4c0a952e29906d6f71dbf08140a605d1734391f5330ae352c52709",
+    "elapsed_sec": 52.9,
+    "submission": {
+      "files": 22,
+      "bytes": 983189
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "dfec7c19594fcc9f1735d0a9e7857a5c1174b43323b58e373c1e1f09629b2bea"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.84,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/26-hfref-sglt2-dapagliflozin__UHs2hJd/proof/trajectory.json bytes=892515",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "20 code files, first=['analysis/fetch.py', 'analysis/heart.py', 'analysis/paralog.py', 'analysis/trials.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 20,
+    "trajectory_bytes": 892515
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 892515
+  }
+}

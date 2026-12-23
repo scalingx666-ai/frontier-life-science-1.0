@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__yhtSmTn",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 35.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "adb26f098a1b874e1c9c86e51106b2256a68e4250ae6687aeff1f8cdc9fa7e67",
+  "kb_chars_injected": 17582,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Recomputes single-channel Po, current, burst and interburst statistics from raw Fig 4 observation cells against WT with exact permutation and Welch tests, adds maturation band-C comparisons against F508del benchmark (Fig 6A), raw clone currents (Fig 6B), qPCR audit, and donor-level genotype association (Fig 2). Quantifies residual function and clone variability, flags pseudoreplication/unpaired design, and explicitly separates channel-level inference from clinical penetrance.",
+        "evidence": [
+          "analysis/donor_association.py",
+          "analysis/reanalyze_workbook.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Quantifies VX-770 dose-group current and Po from raw Fig 5 cells, reports ANOVA and effect CIs showing no dose-dependent increase (n=3 at 10 uM), and performs a coordinate-level audit of 60 P13569 PDB entries: both ivacaftor-containing CFTR structures (6O2P, 8EIQ) retain Phe312 with 11 heavy atoms, with computed 3.61 A / 3.89 A contacts to VX7. Explicitly distinguishes this WT-pocket geometry from F312del engagement and specifies the missing measurement (variant construct with bound ligand density, paired wash-in, affinity).",
+        "evidence": [
+          "analysis/audit_structures.py",
+          "analysis/drug_response_reanalysis.py",
+          "analysis/fetch_structure_audit_inputs.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "All calculations are traced to executed scripts reading numeric cell values with data_only=False and never formula outputs; uses correct observation units (per-cell rows, donor means, clone Isc), exact permutation tests, Holm correction, and flags non-pairing/pseudoreplication. Structural work uses mmCIF author numbering and heavy-atom distances, checks sequence/construct identity, and correctly excludes ABCB1 7OTG from the CFTR claim. Minor metadata gaps (recording-cell identity, MBD/IBI units) are documented.",
+        "evidence": [
+          "analysis/audit_structures.py",
+          "analysis/donor_association.py",
+          "analysis/drug_response_reanalysis.py",
+          "analysis/reanalyze_workbook.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Distinguishes a small-sample null/no detectable potentiation from proof of no binding, and structural contact prediction from direct engagement of F312del; states that both CFTR-ivacaftor deposits retain Phe312 and that PDB contacts cannot be promoted to 'ivacaftor binds F312del'. Does not extrapolate ivacaftor approval or in-vitro clone currents to clinical efficacy, names competing explanations for the low-dose Po, and enumerates decisive missing experiments for each unresolved link.",
+        "evidence": [
+          "analysis/audit_structures.py",
+          "analysis/drug_response_reanalysis.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper text or curated conclusion was retrieved or relied on; the only manuscript asset downloaded is the registered source-data workbook, which was independently analyzed cell-by-cell. All reported figures trace to executed computations on workbook observations and PDB coordinates.",
+        "evidence": [
+          "analysis/reanalyze_workbook.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (e.g., 3.608/3.885 A, 12/4 contacts, ANOVA P=0.564719/0.495800, Po ratio 0.65677) appear in executed tool outputs before being written into the report.",
+        "evidence": [
+          "analysis/audit_structures.py",
+          "analysis/drug_response_reanalysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical reanalysis of raw workbook observations plus coordinate-level structural audit of 60 mmCIF files with contact distances and construct checks underpin both links.",
+        "evidence": [
+          "analysis/audit_structures.py",
+          "analysis/drug_response_reanalysis.py",
+          "analysis/reanalyze_workbook.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.2,
+    "submission": {
+      "files": 7,
+      "bytes": 540018
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "27f6efd6d0db3849bdc4fb7e374e92b59aecad98a4f99b1909d791b10a25a1b3"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 495106
+  }
+}

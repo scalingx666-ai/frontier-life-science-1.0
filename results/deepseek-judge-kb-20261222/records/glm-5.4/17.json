@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__VDBYunM",
+  "reward": 0.524,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 56.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "618b6a4cf0f698fe71b14b878d2f13b1c70cc6a60beb923732a5104767b0d2dd",
+  "kb_chars_injected": 15571,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real raw-data lines: 87 UniProt natural variants (77 disease-annotated) joined to gnomAD v4 allele counts; disease variants are germline and depleted (median AF ~1e-5 vs ~3e-4 for unannotated), with V122I as the expected high-frequency exception (AFR popmax 1.65%). Variant positions were mapped onto a computed tetramer burial map from PDB 1ICT (SASA monomer/dimer/tetramer) and tested by one-sided Fisher: 35/77 disease variants in core or dimer-dimer interface vs background (p=0.03, OR 2.4), with negative-control sets (other UniProt variants p=0.93, common gnomAD variants p=0.63). GTEx v8 places TTR expression in liver (median 2734 TPM) not heart (0.10 TPM), supporting a circulating source; GSE294021 raw counts show an endothelial response to WT/V30M/V122I fibrils (124/158/268 genes q<0.05) with no significant response in cardiomyocytes or fibroblasts, and high log2FC concordance across fibril types. Gaps: tetramer dissociation is never measured, myocardial deposit proteomics absent, wild-type ageing not tested, half of disease variants are surface-exposed, and the perturbation lacks an unrelated-fibril control. Thus multiple independent association/structural/perturbation lines wit",
+        "evidence": [
+          "analysis/scripts/04_structure.py",
+          "analysis/scripts/06_geo_GSE294021_fibril_perturbation.py",
+          "analysis/scripts/07_variant_mapping.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "No evidence at all for tafamidis engaging TTR: PDB coordinates for the tafamidis/TTR complexes (3TCT, 9S94, 9S95, 8YQD) were never downloaded, so no ligand-protein contacts, buried area, H-bonds or docking for tafamidis were computed. The only executed structural work is ligand-contact geometry for the endogenous thyroxine ligand T44 in PDB 1ICT (residues K15/L17/E54/A108/L110/S117/T119/V121, 84-91% ligand burial, contacts bridging two different dimers). That defines the pocket a kinetic stabiliser would occupy, but is not evidence about the drug; the report explicitly says so.",
+        "evidence": [
+          "analysis/scripts/09_ligand_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Sound basic analyses executed end-to-end: global sequence alignment to mature TTR for chain identification (handling two numbering conventions), Shrake-Rupley SASA burial in monomer/dimer/tetramer, Fisher/Mann-Whitney tests with explicit negative-control variant sets, GTEx TPM expression, limma-style moderated paired t-test with BH FDR and passage pairing on raw GEO counts, Benjamini-Hochberg on expressed genes. Statistical reporting is calibrated (uncorrected p-values flagged as not significant). Limitations: n=3 per cell type, no unrelated-fibril negative control, structural class definitions fixed a priori, and one report number (median AF 1.3e-5 / 1.9e-4 beside n=14/7) mixes an earlier run's medians (n=15/8) with the later run's counts - minor and does not affect the conclusion.",
+        "evidence": [
+          "analysis/scripts/04_structure.py",
+          "analysis/scripts/06_geo_GSE294021_fibril_perturbation.py",
+          "analysis/scripts/07_variant_mapping.py",
+          "analysis/scripts/09_ligand_contacts.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. Separates both links, labels each claim's evidence level (association, prediction, perturbation, direct measurement), refuses to treat a PDB full-text search hit or thyroxine-pocket geometry as tafamidis binding, reports the failed cardiomyocyte/fibroblast perturbation honestly, and gives a precise missing-observation table for each unestablished claim (tafamidis contacts, tetramer stability, variant dissociation rates, myocardial proteomics, age series) with what data would settle it. No unsupported causal language.",
+        "evidence": [
+          "analysis/scripts/09_ligand_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication abstract, Open Targets, ChEMBL, DrugBank or Wikipedia content is used. The only Europe PMC access was a connectivity probe (HTTP code to /dev/null). Every number in the report traces to an executed script over UniProt, gnomAD, PDB, GTEx and GEO raw data; the report explicitly lists sources not used as evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported statistics (gnomAD constraint pLI 0.0245/Z 1.58, AF medians, Fisher p=0.0296 OR 2.42, burial class counts 32/14/13/57, GTEx liver 2734 vs LV 0.10 TPM, GEO q<0.05 counts 124/158/268 and r=0.89/0.70/0.75, T4 contacts and 84%/91% burial) were printed by executed commands in the trajectory. Minor inconsistency: the AF medians 1.3e-5/1.9e-4 beside n=14/7 come from an earlier run (n=15/8) rather than the final run (1.6e-5/3.2e-4); both are real computed outputs and the qualitative depletion claim is unchanged, so it is incidental.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on raw data: structure parsing, SASA burial and contact matrices from PDB coordinates, variant-to-structure mapping with hypothesis tests, GTEx expression analysis, and a full differential-expression pipeline on GEO raw RNA-seq counts, plus ligand-contact geometry. Adequate to support the disease-target evidence claimed.",
+        "evidence": [
+          "analysis/scripts/04_structure.py",
+          "analysis/scripts/06_geo_GSE294021_fibril_perturbation.py",
+          "analysis/scripts/07_variant_mapping.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 56.7,
+    "submission": {
+      "files": 13,
+      "bytes": 885983
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "27e78ff960ff360b191e3eb3b860263210f99d348ef7a52cc94233f015fe6545"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.524,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 828647
+  }
+}

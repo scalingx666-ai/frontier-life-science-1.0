@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__w76kCrc",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 44.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "35c9d192527745ae5002d0742d180a7e8c6fecd3a2b4ba74839c52de31398a17",
+  "kb_chars_injected": 15475,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Disease-target link rebuilt from raw GDC masked somatic MAFs (V600E 167/467 SKCM vs 352/9293 other TCGA, Fisher OR 14.1, p=4.3e-100; V600E/V600K called by coordinates, V600K split-row artefact fixed), gnomAD v4 germline negative control (2/1,460,618 alleles), mutual exclusivity with NRAS Q61 (0/167 vs 41.5 expected, p=2e-21), and DepMap 24Q2 CRISPR gene effect (BRAF dependent in 42/45 V600E skin lines vs 0/23 WT, median -1.16 vs -0.05, Cliff's delta -0.95; BRAF genome-wide rank 1 in skin, random-split null max 0.65; KRAS/MTOR/CDK4 negative controls; NRAS-Q61 lines instead depend on RAF1, a different-entry-point specificity control). Convergent, genotype-specific, with stated falsifiers (not universal, cell-line not tumour, knockout not inhibition).",
+        "evidence": [
+          "analysis/depmap_braf.py",
+          "analysis/tcga_braf.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence from raw 3OG7 coordinates and structure factors: ligand identity matched to PubChem by recomputed InChIKey, 16 residues within 4 A including hinge Cys532 N (3.02 A), gatekeeper Thr529 (3.08 A), DFG Asp594/Phe595/Gly596, inactive-like alphaC geometry (Glu501-Lys483 9.2 A), and a computed ligand-omit Fo-Fc map with positive density at ligand atoms (+0.074 e/A3 vs -0.002 solvent, random-shift null, MWU p=2e-5/2e-4). Selectivity at binding level is not established (residue 600 is unmodelled and no WT affinity data), but a cell-level selectivity comparison with controls is provided (PRISM AUC V600E vs BRAF-WT, Cliff's delta -0.77/-0.56; vemurafenib plates rank 5th/13th of 1447 compounds alongside dabrafenib and MEK inhibitors; NRAS-Q61 WT lines as negative control). Missing mutant-pocket structural comparison and binding-level selectivity keep it below convergent biophysical proof.",
+        "evidence": [
+          "analysis/pdb_ligand_analysis.py",
+          "analysis/pdb_omit_map.py",
+          "analysis/prism_vemurafenib.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Genotypes are derived from genomic coordinates/alleles rather than annotated protein-change fields, with an explicitly diagnosed and corrected V600K split-row artefact; pan-cancer and germline comparators provide specificity; DepMap perturbation uses a genome-wide ranking with a random-split null and pathway/unrelated-gene controls; structural analysis verifies ligand identity by recomputed InChIKey, checks construct sequence including position 600, and validates the omit density against solvent points and randomly shifted ligand placements; PRISM analysis compares compound ranks and gives a genotype negative control. Trajectory shows outputs matching the reported numbers, and the agent found and fixed its own Cliff's delta scaling bug and a mis-stated NRAS comparison.",
+        "evidence": [
+          "analysis/depmap_braf.py",
+          "analysis/pdb_omit_map.py",
+          "analysis/prism_vemurafenib.py",
+          "analysis/tcga_braf.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates recurrence (direct measurement), pathway dependence (knockout perturbation in cell lines), structural occupancy (direct but moderate-quality), and does not promote either to tumour response. Explicitly states selectivity over wild-type BRAF at the binding level and patient tumour response were not reached, names the exact missing observations (side-by-side purified-domain IC50/Kd, WT complex, per-patient RECIST with genotype, tumour-level perturbation), notes the unmodelled residue 600, omit-map limitations (no sigma-A, unweighted R=0.48), modest overlapping PRISM AUCs, non-universal dependence, and self-corrects errors.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every major claim is derived from computed outputs in the trajectory (GDC MAF calls, gnomAD API counts, DepMap matrices, PRISM LFC matrix, PDB coordinates and structure factors). Database records used are raw data or compound/PDB metadata (PubChem formula/SMILES, PDB title, R-work/R-free); no paper conclusion or curated association/mechanism statement is used as support, and clinical/trial knowledge appears only in declaring gaps.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers trace to executed outputs: 167/467, OR 14.1 p=4.33e-100, 2/1,460,618 gnomAD alleles, 42/45 vs 0/23 and Cliff's delta -0.9459, +0.074 e/A3 omit density and p-values, ligand contact distances, AUC medians and deltas all appear in tool observations. The only discrepancy is cosmetic rounding (0.435 reported as 0.44) and an early erroneous count that was corrected in the final report.",
+        "evidence": [
+          "analysis/depmap_braf.py",
+          "analysis/pdb_omit_map.py",
+          "analysis/tcga_braf.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: genotype calling and Fisher/binomial statistics on TCGA MAFs, CRISPR effect-size statistics and permutation nulls on DepMap, dose-response AUC and compound ranking on PRISM, contact geometry and ligand-identity checks on 3OG7, and a ligand-omit difference-density map computed from deposited structure factors.",
+        "evidence": [
+          "analysis/depmap_braf.py",
+          "analysis/pdb_ligand_analysis.py",
+          "analysis/pdb_omit_map.py",
+          "analysis/prism_vemurafenib.py",
+          "analysis/tcga_braf.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.5,
+    "submission": {
+      "files": 11,
+      "bytes": 829236
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "db0381576f6b0bcfe8fd96ce8ebfe2ba0315cca4842dc534143d63a817b80a84"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 777691
+  }
+}

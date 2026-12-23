@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__soLzgcs",
+  "reward": 0.652,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 19,
+  "elapsed_sec": 58.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e8613323669cc2238c2adc2789d544f5a8d28fd5a36d21dda45182598ae5c06c",
+  "kb_chars_injected": 14714,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Substantial raw-data work: GSE104782 scRNA (1600 cells, 10 OA donors) CTSS-by-cluster with donor-adjusted OLS; partial GSE255460 scRNA (134,551 cells) showing CTSS concentrated in InfC; GSE114007 bulk OA vs normal (18/20) with BH-corrected correlations; GSE254844 (124 LCM libraries); GSE207881 (63 OA/6 healthy, opposite direction); and GSE162510 paired primary human OA chondrocytes showing IL-1 induction and Zeel-T suppression. This gives multi-cohort association plus a controlled human-chondrocyte perturbation. However there is no CTSS protein/activity measurement, no loss-of-function or matrix-degradation outcome, CTSS does not track MMP13/ADAMTS5 and is highest in an inflammatory/PTPRC-high rather than catabolic population, one cohort is opposite, and the enrichment p-values (e.g. 4.06e-7) come from cell-level models with donor as a fixed effect (pseudoreplication; donor-paired inference was noted only in the agent's reasoning, not reported). So a credible association with independent replication but a major gap for the causal/catabolic claim.",
+        "evidence": [
+          "analysis/analyze_geo.py",
+          "analysis/analyze_gse162510_correct.py",
+          "analysis/correlation_tests.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real structural computation on 1NQC chain A: Meeko-prepared receptor and ligands, Vina docking of neutral and protonated riluzole, redocking of the co-crystal ligand C4P and three other crystallographic CTSS ligands as placement/positive controls, residue-level contacts and distance to the catalytic Cys25 S-gamma, plus a scan of 62 PDB entries (no riluzole-bound CTSS) and differential-expression checks of two public riluzole perturbation datasets (no CTSS suppression). Controls are meaningful but incomplete: the 17 decoys were common unrelated drugs rather than property-matched, and were docked at lower exhaustiveness than riluzole (8 vs 32), a caveat not disclosed in the report, and no measured binding/inhibition exists. The docking result is explicitly treated as prediction only, which is appropriate; engagement remains unproven.",
+        "evidence": [
+          "analysis/dock_analyze.py",
+          "analysis/dock_setup.py",
+          "analysis/prep_decoys.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods are generally sound: log-normalization, Mann-Whitney and Spearman with BH correction over a prespecified marker panel, paired t-tests for donor-matched chondrocytes, cross-cohort replication, and a docking setup validated by redocking known CTSS ligands with pocket/Cys25 geometry readouts. Key weaknesses: cell-level p-values with donor fixed effects ignore within-donor clustering (pseudoreplication inflating significance); the decoy comparison uses mismatched Vina exhaustiveness and non-property-matched decoys, so the 'docking-selective' claim is not fully valid; GSE255460 is a truncated partial archive used only as sensitivity. These are disclosed partially, but the donor-clustering and exhaustiveness issues are omitted.",
+        "evidence": [
+          "analysis/analyze_gse162510_correct.py",
+          "analysis/bulk_oa.py",
+          "analysis/correlation_tests.py",
+          "analysis/dock_analyze.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report keeps the two links and the evidence levels distinct, explicitly labels docking as prediction not binding, reports evidence against the hypothesis (GSE207881 opposite, CTSS not in MMP13-high clusters, weak/non-significant correlations), notes the non-riluzole nature of the IL-1/Zeel-T perturbation and the truncated GSE255460 file, and gives specific missing observations (CTSS activity assay, CTSS inhibition with matrix outcomes, SPR/ITC/IC50, co-crystal) that would change the verdict. No causal language is used for the target-drug link and no claim rests on a paper's conclusion. Slight gap only: the pseudoreplication and decoy-exhaustiveness caveats are not surfaced.",
+        "evidence": [
+          "analysis/dock_analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Literature access was limited to OpenAlex/GEO title and metadata queries; the report does not cite or lean on the 2026 repurposing paper or any abstract/curated mechanism statement. All quantitative claims (cluster enrichment, correlations, docking scores, decoy statistics, perturbation deltas) are traceable to executed commands in the trajectory; PDB ligand records and PubChem compound identity are metadata, not conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number checked (GSE104782 42/165=25.5%, CTSS-2.166 kcal/mol neutral, decoy median -5.409 with 12/17 better, Cys25 distances 1.65/4.39 A, GSE162510 delta 1.21 p=1.9e-10, GSE114007 means 49.2/78.0) appears in executed command outputs. One earlier key_results.json value was noticed and corrected by the agent itself.",
+        "evidence": [
+          "analysis/dock_analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive genuine computation: multi-cohort single-cell and bulk differential expression and correlation testing, paired perturbation statistics, structure preparation and AutoDock Vina docking with redocking/decoy controls and contact analysis, and PDB entity scanning.",
+        "evidence": [
+          "analysis/analyze_geo.py",
+          "analysis/correlation_tests.py",
+          "analysis/dock_analyze.py",
+          "analysis/dock_setup.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 58.5,
+    "submission": {
+      "files": 21,
+      "bytes": 1133037
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c6d4f528d08a57e4e2538a5fa3350dacece3ddf19187aae042b424be9f9b577d"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.652,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.6,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1084894
+  }
+}

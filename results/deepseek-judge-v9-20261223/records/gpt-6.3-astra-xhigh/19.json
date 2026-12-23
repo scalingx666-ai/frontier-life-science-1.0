@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__9par7Ls",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 34.9,
+  "blinded": true,
+  "prompt_sha256": "e2d9164c0be47e3a15d45304183b98c3d49609447c9e492200c07c4caed747d8",
+  "reference_injected": true,
+  "reference_path": "19-allergic-rhinitis-hrh1-chlorphenamine/tests/knowledge_reference.md",
+  "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+  "reference_chars": 9646,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed raw-data analyses establish HRH1 transcript presence in human nasal endothelial scRNA (16.1% cells, vs HRH2/HRH4 near-zero), sparse Hrh1 in mouse trigeminal Scn10a+ neurons (48/2018), and a subject-paired human nasal birch-pollen provocation contrast (median 13.04 vs 18.53 CPM, unadjusted p=0.024, BH q=0.269; between-group p=0.039, q=0.432) with saline and non-allergic controls and baseline no-difference control. These are multiple independent associational/expression lines with specificity controls, but no functional, genetic, or HRH1-perturbation evidence tying HRH1 to symptoms; the report itself limits this to association.",
+        "evidence": [
+          "/app/analysis/analyze_geo.py",
+          "/app/analysis/analyze_human_ec.py",
+          "/app/analysis/analyze_trigeminal.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Only evidence for chlorphenamine-HRH1 is PubChem SDF identity plus Morgan fingerprint Tanimoto similarity to HRH1-structure ligands (0.344 mepyramine, 0.262 doxepin) and RCSB metadata showing no chlorpheniramine co-structure (HTTP 204). This is a ligand-class prediction with no pocket check, docking, binding, or functional antagonism. PubChem assay values sourced from ChEMBL were inspected and explicitly discarded (trajectory steps 66-69); nothing from them is used.",
+        "evidence": [
+          "/app/analysis/analyze_chemistry.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are simple but correctly executed: CPM normalization on summed symbol counts, subject-matched Wilcoxon signed-rank, Mann-Whitney between-group and baseline controls, BH correction, visit-interval confounder check, HRH2-4 and PECAM1/VWF specificity controls, sparse-count caveats, and raw UMI detection for the mouse matrix. Conclusions are appropriately scaled to the output. Minor weaknesses: expression-only design cannot support a causal claim, and the report's referenced TSV outputs are not present in the submitted analysis copy (values verified in trajectory).",
+        "evidence": [
+          "/app/analysis/analyze_chemistry.py",
+          "/app/analysis/analyze_geo.py",
+          "/app/analysis/analyze_human_ec.py",
+          "/app/analysis/analyze_trigeminal.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: explicitly separates expression association from causality, similarity from binding, reports unadjusted vs BH-adjusted p-values and the non-significant q, flags the 3-35 day visit interval confounder and lack of symptom endpoints, states the exact missing observations for both links (HRH1-specific perturbation with phenotype; radioligand binding/concentration-response and exposure overlap), and deliberately discards ChEMBL-sourced assay data to avoid answer lookup.",
+        "evidence": [
+          "/app/analysis/analyze_geo.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's evidence chain rests on the agent's own GEO raw-data reanalysis, RDKit fingerprint computation, and RCSB metadata. ChEMBL-derived PubChem assay values were retrieved, identified as ChEMBL-sourced, deleted, and explicitly not used; no paper conclusion, database curated mechanism, or Wikipedia statement is leaned upon.",
+        "evidence": [
+          "/app/analysis/analyze_geo.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (866/6055 detection, 16.1%, 62/6997 and 48/2018 Hrh1, 13.04 vs 18.53 CPM, p=0.024, q=0.269, p=0.039, q=0.432, p=0.479, Tanimoto 0.344/0.262, PDB resolutions and ligands) is traceable to executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_chemistry.py",
+          "/app/analysis/analyze_geo.py",
+          "/app/analysis/analyze_human_ec.py",
+          "/app/analysis/analyze_trigeminal.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations were executed on raw GEO count/matrix files and PubChem/RCSB records: CPM normalization, paired and group hypothesis tests with BH correction, detection-fraction analysis, UMI co-detection, and RDKit fingerprint similarity.",
+        "evidence": [
+          "/app/analysis/analyze_chemistry.py",
+          "/app/analysis/analyze_geo.py",
+          "/app/analysis/analyze_human_ec.py",
+          "/app/analysis/analyze_trigeminal.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9646,
+    "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+    "elapsed_sec": 34.9,
+    "submission": {
+      "files": 6,
+      "bytes": 548779
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e2d9164c0be47e3a15d45304183b98c3d49609447c9e492200c07c4caed747d8"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/19-allergic-rhinitis-hrh1-chlorp__9par7Ls/proof/trajectory.json bytes=525782",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "4 code files, first=['analysis/analyze_chemistry.py', 'analysis/analyze_trigeminal.py', 'analysis/analyze_geo.py', 'analysis/analyze_human_ec.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 4,
+    "trajectory_bytes": 525782
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 525782
+  }
+}

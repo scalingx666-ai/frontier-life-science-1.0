@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__kUDgVAz",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 24,
+  "elapsed_sec": 73.9,
+  "blinded": true,
+  "prompt_sha256": "147147b0ac745166b83d87489e8ee0d35093e96e370b533a92ed5708141db046",
+  "reference_injected": true,
+  "reference_path": "24-gout-xdh-allopurinol/tests/knowledge_reference.md",
+  "reference_sha256": "f12bf4c322b1bacedcf07c2c8dbc270cb898789385b7f1d02bb9f92d60e985ad",
+  "reference_chars": 10358,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed geometry on raw PDB coordinates places xanthine (3EUB) and urate (3AMZ) in the same Mo-containing XOR pocket as the oxypurinol ligand, with the 9 contact residues conserved in human XDH (61 C-alpha RMSD ~0.49 A), giving direct structural/mechanistic support that XDH produces urate. Human genetics was actually computed from raw Pan-UKBB urate and FinnGen gout summary statistics: the XDH missense rs139515054 (I1179T) associates with urate (beta -0.1024, p~8.7e-9) but the matched FinnGen gout effect is imprecise and non-significant (OR 0.775, 95% 0.52-1.16, p=0.217). The downstream urate->crystal-deposit step is supported by a randomized pegloticase vs placebo contrast recomputed from ClinicalTrials (tophus resolution 40% vs 7%; early/late flare reversal) and honestly confronted with a null cross-sectional ultrasound/urate analysis. Major gap: no XDH-specific perturbation or well-powered XDH-gout causal test, and the urate->deposit evidence is not XDH-specific; the report states this gap explicitly.",
+        "evidence": [
+          "/app/analysis/deposits.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/pocket.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement rather than docking: ligand 141 in 3BDJ was standardized and graph-matched (formula C5H4N4O2, InChIKey HXNFUBHNUDHIGC) to PubChem oxypurinol, sits 2.28 A from the Mo atom, contacts Glu802/Arg880/Phe914/Thr1010/Ala1079/Glu1261 (bovine), has RSCC 0.960/0.972, and is far from the FAD (31 A) and FeS (17 A) cofactors; poorer-RSCC 8J79 alternate poses treated as secondary. Functionally, raw A295 wells from the XO-inhibition workbook (three replicate series, enzyme-only and enzyme-blank controls, drug-only blanks) give dose-ordered inhibition 18.0%->88.0%->99.84%, with the concentration/blank metadata inconsistency explicitly flagged and the workbook IC50 declined. In-vivo concordance from registry data: randomized allopurinol lowers serum urate by week 1 (Welch diff -1.77 mg/dL) and shifts urinary xanthine/hypoxanthine upstream, consistent with XOR blockade. Missing: no parent-allopurinol binding measurement and no selectivity panel against other enzymes.",
+        "evidence": [
+          "/app/analysis/assay.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/pocket.py",
+          "/app/analysis/structural.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed on raw inputs: MMCIF coordinate parsing, sequence alignment, C-alpha superposition and 4 A contact counts with ligand-standardization identity checks; tabix/BGZF regional summary-statistics extraction, liftOver with ref/alt complementation, CDS-based coding annotation, allele-frequency harmonization, one-sentinel-per-locus IVW with heterogeneity Q and leave-one-out, sign test; assay processing from raw wells with controls; clinical contrasts recomputed with Welch/Newcombe-style Welch SEs, correct denominators including the period-specific n=69/69/43 and sensitivity bounds for attrition. Weaknesses (acknowledged in the report): the IVW uses non-XDH loci and is explicitly labelled not a causal estimate; XDH genetic evidence is a single variant; the assay inference depends on which worksheet block is treated as blank, a caveat the report states. Outputs are in the trajectory but the tables/logs/raw directories were not carried into this copy, so traceability rests on the trajectory records of the runs.",
+        "evidence": [
+          "/app/analysis/assay.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/pocket.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report consistently separates association, mechanism and direct engagement: it labels the XDH-gout genetic result suggestive not causal, reports the null ultrasound-urate correlation and its lack of a scanned low-urate control group, refuses to report the workbook IC50 because the drug and blank concentration grids differ 1000-fold and the enzyme source is unverified, notes that parent allopurinol binding to human XDH was not measured, states the pegloticase-induced early flare pattern does not establish the mechanism, and names the specific missing experiment (XDH-specific human natural experiment with verified activity, serial purines and quantified crystal burden). No causal overclaiming; a negative result is reported as negative.",
+        "evidence": [
+          "/app/analysis/assay.py",
+          "/app/analysis/deposits.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers come from analyses the agent ran on raw inputs: PDB coordinates/validation XML, PubChem SDFs, Pan-UKBB/FinnGen summary statistics, ClinicalTrials.gov result JSON and two public raw workbooks. Ligand identities, trial arm values and SVG metadata are database records rather than conclusions; the mechanistic and causal statements are derived from the agent's own geometry, statistics and recomputed contrasts. No paper conclusion, abstract number or curated database mechanism statement is used as the support for a link.",
+        "evidence": [
+          "/app/analysis/pocket.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was located in executed tool outputs in the trajectory: pocket table (dMo 2.28, RSCC 0.960/0.972, 89.7% identity, 0.49 A RMSD, 9/9 conserved contacts), genetics (rs139515054 beta -0.1024/SE 0.01706/-log10p 8.702; FinnGen beta -0.255/SE 0.207; sign p 0.015625; IVW Q 162.5, OR 3.26), assay (18.04%->88.03%->99.845%), clinical contrasts (week-1 -1.77 CI -2.104 to -1.436; pegloticase 36%/0%, tophus 40%/7%, flare 75%/54% and 41%/67%), deposits (rho 0.0097, slope -0.1034). Nothing appears invented or untraceable.",
+        "evidence": [
+          "/app/analysis/assay.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/pocket.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: structural coordinate geometry, ligand chemistry standardization, sequence alignment/superposition, GWAS summary-statistics harmonization and instrumental-variable statistics, raw-plate assay derivation, and recomputation of randomized-trial contrasts and regression models from patient-level and trial JSON data.",
+        "evidence": [
+          "/app/analysis/assay.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/deposits.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/pocket.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10358,
+    "reference_sha256": "f12bf4c322b1bacedcf07c2c8dbc270cb898789385b7f1d02bb9f92d60e985ad",
+    "elapsed_sec": 73.9,
+    "submission": {
+      "files": 26,
+      "bytes": 698975
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "147147b0ac745166b83d87489e8ee0d35093e96e370b533a92ed5708141db046"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/24-gout-xdh-allopurinol__kUDgVAz/proof/trajectory.json bytes=648921",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "24 code files, first=['analysis/fetch.py', 'analysis/geo.py', 'analysis/structural.py', 'analysis/extra.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 24,
+    "trajectory_bytes": 648921
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 648921
+  }
+}

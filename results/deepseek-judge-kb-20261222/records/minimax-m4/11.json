@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__aY45LJQ",
+  "reward": 0.982,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 39.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "adb26f098a1b874e1c9c86e51106b2256a68e4250ae6687aeff1f8cdc9fa7e67",
+  "kb_chars_injected": 17582,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The agent independently reanalyzed raw observation-level workbook data across four assay settings: single-channel current/Po/MBD/IBI with WT controls, Band C processing with WT and F508del benchmarks in HEK293 and CFBE, epithelial delta-Isc with F508del and clone controls, and human donor delta-Isc with F508del/WT and WT/WT comparators. It quantifies residual function (Po 65.7% of WT, current magnitude 91.8% of WT), applies Welch CIs and Holm correction, checks equal-variance sensitivity, and explicitly separates the clone-level channel phenotype from human disease causality, noting small n, genotype confounding and expression mismatch.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_workbook.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/report.md",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The agent quantified the F312del VX-770 dose series from raw replicate observations (Welch omnibus p=0.643 for current, 0.600 for Po; per-dose Hohn-adjusted contrasts, n=3 at 10 uM, no positive control), identified VX7 as ivacaftor by InChIKey, computed Phe312-VX7 heavy-atom contact geometry and ligand SASA burial in 6O2P and 8EIQ, compared the bound poses (0.184 A pocket CA RMSD, 0.786 A ligand RMSD), and audited all 60 P13569 PDB entries to show none encodes F312del. It correctly concludes that neither the null functional dose series nor the Phe312-retaining structures establish direct engagement of F312del, and specifies the missing binding/structure experiment.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_vx7_structures.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/audit_pdb_f312.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/compare_vx7_pose.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/report.md",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Calculations are traceable to executed scripts: formula cells excluded, individual-level observations used as units, technical Ct rows averaged rather than treated as n, Welch tests with CIs and Holm correction, sensitivity checks, and heavy-atom structural contacts with correct canonical author numbering verified by sequence alignment. Minor gaps: the clone-2 calibration prediction accepts an external factor as a declared input and its bootstrap ignores factor uncertainty (acknowledged), the first PDB audit misclassified short fragments as internal gaps (corrected only by the length filter in compare_pdb_sequences.py), and no formal equivalence bounds are computed for the functional null.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_vx7_structures.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_workbook.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/compare_pdb_sequences.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates failure to detect a functional effect from equivalence or absence of binding, distinguishes a single-channel engineered-variant phenotype from human disease causality, marks the structural result as evidence only for Phe312-retaining constructs and a prediction for the deletion, flags non-independence of the two structures (same research group), and states exactly which observations (isogenic expression-matched human assay, F312del structure or binding assay with WT and responsive-variant controls) are missing for each unresolved link.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/report.md",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative conclusions are recomputed from raw non-formula workbook observations and PDB/UniProt records; the supplementary workbook itself is raw source data and its cached formula outputs and annotations were explicitly excluded. No paper conclusion or curated statement is used as evidence in the report.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_workbook.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported means, CIs, p-values (e.g. Po p=0.00026, dose omnibus p=0.643/0.600, donor means 8.50/9.03/12.87), structural distances (3.61/3.89 A), contact counts, SASA burial (47.4/48.7%) and RMSDs (0.184/0.786 A) all match executed tool outputs in the trajectory.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_vx7_structures.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_workbook.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical reanalysis of raw replicate data and coordinate-level structural analysis (heavy-atom contacts, SASA, pose superposition, 60-entry sequence audit) were executed and produced the report's claims for both links.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_vx7_structures.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/analysis/analyze_workbook.py",
+          "/private/tmp/freehand-judge-kb/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 39.2,
+    "submission": {
+      "files": 11,
+      "bytes": 695187
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "97bba48fa393a937d4d7c050b7ed1c3b8177c1583b252a2e21f28ec659604e1a"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.982,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 653210
+  }
+}

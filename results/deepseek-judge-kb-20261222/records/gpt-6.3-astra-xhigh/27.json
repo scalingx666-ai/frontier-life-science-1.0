@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__63Zy3sM",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 26.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "ce4017b13cfc2fe8be5c215b95a1d50530c8e050d4269be4e5cdebe94f368dd1",
+  "kb_chars_injected": 15011,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Rebuilt from raw NCBI Protein sequences (A and B), filtered to full-length unique sequences, globally aligned and counted pocket residues: I38/H41/E80/D108/E119/K134 highly conserved in A and H41/E81/D109/E120/K135 in B. Structures independently place these residues at the two-metal site. This is a credible conservation association with structural corroboration and some natural-variation specificity, but essentiality is not perturbed or tested; the report correctly labels it inference.",
+        "evidence": [
+          "analysis/analyze_pa_sequence_conservation.py",
+          "analysis/fetch_pa_sequences.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Directly parsed four co-crystal PDB structures (6FS6/6FS7/6FS8/6FS9), verified E4Z ligand identity via formula/InChIKey against PubChem, measured ligand-O to Mn chelation (2.08-2.46 A), metal-coordinating protein residues, and residue-level pocket contacts across influenza A and B and WT vs I38T. Kabsch superposition shows ligand RMSD 0.16/0.37 A and unchanged residue-38 distance. Direct structural engagement with cross-type and mutant controls, but no biophysical affinity, selectivity comparison, apo/negative control, or cellular potency.",
+        "evidence": [
+          "analysis/compare_variant_structures.py",
+          "analysis/ligand_metal_geometry.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw downloads: pairwise BLOSUM62 global alignment with exact dedup and full-length filtering, cdist residue contacts, Kabsch C-alpha superposition, metal geometry, and ligand identity cross-check. Scripts and trajectory outputs confirm the reported numbers. Limitations are modest (unweighted sequence set, small B sample, single-chain comparisons) and acknowledged.",
+        "evidence": [
+          "analysis/analyze_pa_sequence_conservation.py",
+          "analysis/compare_variant_structures.py",
+          "analysis/ligand_metal_geometry.py",
+          "analysis/structure_contacts.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates conservation from essentiality, states essentiality is prediction only, distinguishes crystallographic occupancy from solution affinity, notes all structures are ligand-bound with no apo/negative control, notes I38T pose retention does not prove unchanged potency, and names the missing minigenome/PAGE/IC50 experiments.",
+        "evidence": [
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report derives its claims from downloaded sequences and PDB coordinates; literature/database searches in the trajectory were exploratory and no paper, abstract, or curated mechanism statement is used as support. Ligand identity and entry metadata are database fields, not looked-up conclusions.",
+        "evidence": [
+          "analysis/analyze_pa_sequence_conservation.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (sequence counts, contact distances, metal distances, ligand RMSDs) is produced by executed scripts whose printed outputs appear in the trajectory; no hand-entered or copied key results.",
+        "evidence": [
+          "analysis/compare_variant_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: 2,163+104 raw sequence retrieval, filtering/alignment/conservation counts, and coordinate parsing, distance measurement and structural superposition on four PDB files.",
+        "evidence": [
+          "analysis/analyze_pa_sequence_conservation.py",
+          "analysis/structure_contacts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 26.1,
+    "submission": {
+      "files": 9,
+      "bytes": 360942
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ba1a127d4d9b93638a1e1b278452e2e24c49a8e9664cc731fb86f54282086146"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 336985
+  }
+}

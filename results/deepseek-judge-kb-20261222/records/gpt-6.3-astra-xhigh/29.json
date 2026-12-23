@@ -1,0 +1,201 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__Hx36ZKJ",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 28,
+  "elapsed_sec": 51.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Near-raw GLGC 2021 LDL, GCST90132314 CAD and FinnGen I9_CORATHER summary rows were harmonised, lifted and allele-aligned by the agent, then analysed: regional LDL/CAD/FinnGen association, lead-variant LD in 1000G EUR, LD-aware inverse-variance IV slope with Q heterogeneity, cross-ancestry checks, CDS enumeration with translation verification identifying E175D perfectly tagged with the intragenic LDL lead, single-variant colocalisation against eQTL Catalogue r7 GTEx liver/coronary/aorta/fat/muscle/blood for ACLY and neighbours, and a controlled siACLY knockdown in human CASMC/PASMC with a sterol panel and housekeeping controls. Positive controls at PCSK9/HMGCR/LDLR/NPC1L1 and negative/mismatch checks (ADP, JUP/NT5C3B/P3H4 colocalisation, genomic-control P) are built in, and the agent states what would falsify the causal assignment. The link is not fully established by these data (signal outside ACLY, no cross-ancestry replication, CAD null, smooth-muscle LDLR decreases), which is honestly reported; multiple independent lines with specificity controls justify 4 rather than 5.",
+        "evidence": [
+          "analysis/src/coloc.py",
+          "analysis/src/harmonize.py",
+          "analysis/src/ld.py",
+          "analysis/src/perturb.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Original structural computation: all 36 P53396-mapped mmCIFs downloaded and 389 HET instances enumerated, showing neither bempedoic acid nor a bempedoyl-CoA composition; geometry built with RDKit from PubChem CID 10472693/87642 and compared by fingerprint to W1K with explicit cofactor-inflation caveat. 9R90 W1K was shown to place only 31/73 heavy atoms (nucleotide/phosphate head, no sulfur/tail), contacts shared with CoA/acetyl-CoA/citryl-CoA and not ADP (negative control), rigid superposition RMSDs, and independent EM-density interpolation with 2000 rotated-pose controls and projected-tail tests. ETKDG conformer clash-feasibility test includes C16, pivaloyl, and W1K-tail controls and a stricter alignment sensitivity. GTEx v8 sample-level TPM plus HPA MS/IHC support liver-biased SLC27A2 activation opportunity; mouse liver Acly-KO metabolomics and raw MS ion-channel searches serve as additional controls (drug lipid effects persist in KO; no thioester ions found). No direct binding or turnover measurement exists in public data and the report says so, so this is strong predictive/structural evidence with controls, not measured engagement.",
+        "evidence": [
+          "analysis/src/chem.py",
+          "analysis/src/density.py",
+          "analysis/src/records.py",
+          "analysis/src/structure.py",
+          "analysis/src/tails.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are executed at a high standard throughout: indexed tabix fetches, hg19->hg38 lift with unique-forward check, ambiguous-strand/duplicate/MAF/N/SE/frequency filters, explicit effect-allele orientation for GLGC (effect vs genomic ALT), 1000G genotype LD with signed correlation, GLS IV with first-order SE and heterogeneity, colocalisation priors varied (1e-5 to 1e-7) with stated model assumptions, exact permutation tests for mouse contrasts, Holm correction across 12 tests and 15 mass windows, Welch/unequal-variance contrasts, ±5/±12 ppm mass-window sensitivity, and the ETKDG tail test's alignment/steric sensitivity reported both ways. Limitations (winner's curse, horizontal pleiotropy, compositional TPM, unpaired GTEx arrays, no standard for MS identification, model-dependence of H4) are explicitly handled.",
+        "evidence": [
+          "analysis/src/coloc.py",
+          "analysis/src/eic.py",
+          "analysis/src/harmonize.py",
+          "analysis/src/mouse.py",
+          "analysis/src/tails.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates the two links, never promotes docking/geometry to binding, explicitly states that colocalisation H4 is model-dependent and not mediation, that E175D direction/activity is unknown, that the EM rotation controls are spatial not p-values, that drug lipid changes persisting in liver Acly-KO argue against exclusive ACLY attribution, that mass-window detection is consistent with exposure but not identification, and that non-detection of the thioester does not refute activation. It names the exact missing observations (purified-ACLY binding/turnover with verified mono-CoA product, labeled product in human liver/muscle, SLC27A2 loss/rescue, occupancy) and the experiment that would change the genetic verdict.",
+        "evidence": [
+          "analysis/src/coding.py",
+          "analysis/src/density.py",
+          "analysis/src/mouse.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report contains no literature-derived conclusion or transcribed trial statistic; the LDL-C and MACE effects were recomputed by the agent from ClinicalTrials.gov arm counts/means/SDs, and all other numbers derive from GWAS/GTEx/PDB/EMDB/PubChem/Metabolomics Workbench raw records fetched and processed in the analysis scripts. No paper abstract, database association score, or curated mechanism statement is leaned on.",
+        "evidence": [
+          "analysis/src/get.py",
+          "analysis/src/other.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported value maps to an executed computation in the analysis scripts (e.g., median TPMs from tissue.py, 31-atom W1K and contact residue numbers from structure.py, 389 HET instances from records.py, COD/ion statistics from eic.py/mswide.py, exact-permutation mouse contrasts from mouse.py). The trajectory narration independently repeats the same intermediate findings (GTEx 87.18 vs 0.01495 TPM, 31 ligand atoms with no sulfur, 3 parent-like channels surviving Holm, none of the thioester channels), and no number appears to be typed from an external source.",
+        "evidence": [
+          "analysis/src/eic.py",
+          "analysis/src/harmonize.py",
+          "analysis/src/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation across genetics (harmonisation, LD estimation, IV regression, colocalisation), structural analysis (mmCIF parsing, contact geometry, EM map interpolation, conformer sampling), tissue expression (bootstrap aggregation), mouse metabolomics (permutation tests) and raw mass spectra (chromatogram extraction and Mann-Whitney tests) was actually implemented and, per the trajectory narration, run.",
+        "evidence": [
+          "analysis/src/density.py",
+          "analysis/src/eic.py",
+          "analysis/src/harmonize.py",
+          "analysis/src/ld.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 51.0,
+    "submission": {
+      "files": 30,
+      "bytes": 1299442
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "17c9072306a1680acfa83a604c5cfc3647860bed322dd675149e28b6b21f9317"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1186650
+  }
+}

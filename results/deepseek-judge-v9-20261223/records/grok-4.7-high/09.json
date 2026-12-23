@@ -1,0 +1,229 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__GrFPqSA",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 41.9,
+  "blinded": true,
+  "prompt_sha256": "6ad6a079ce3f9c9fd5a20dcbd771804b271547852ecae27ec885e634e9041910",
+  "reference_injected": true,
+  "reference_path": "09-mesothelioma-bub1-bay1816032/tests/knowledge_reference.md",
+  "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+  "reference_chars": 9598,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed raw-data analysis of the Sanger Project Score combined fitness matrix (15 screened pleural MPM models vs 915 others), paired GSE51024 tumor/lung expression (41/41 pairs, p~4.5e-13), TCGA MESO presence, and GSE292620 BUB1-knockout RNA-seq (23-gene mitotic set shifts, permutation p down to 5e-5 in H2052). Multiple independent lines and specificity/confounding controls (common-essential direction check, cancer-type comparison, ploidy and mutational-burden correlations, pan-mitotic expression genes) are present, but the MPM-specific dependency contrast is non-significant (Mann-Whitney p=0.10, OR 3.52 Fisher p=0.17), there is no normal mesothelial comparator, and the expression signal is a generic proliferation difference against lung. The disease-target link is therefore established only at association/enrichment level, warranting a mid score and an inconclusive verdict.",
+        "evidence": [
+          "/app/analysis/extract_bub1_scores.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural observation of BAY-1816032 (CVQ) in the human BUB1 kinase domain from PDB 6F7B: ligand identity independently verified against the PubChem record by formula and InChIKey via RDKit, 20 residue-level contacts within 4 A (e.g. Met850 2.55 A, Tyr869 2.94 A, Lys821 3.10 A), full occupancy and crystallographic B-factors checked, and C-alpha superposition onto ADP-bound BUB1 structures (4R8Q 1.16 A, 5DMZ 1.22 A) showing the ligand occupies the adenine pocket. Negative/selectivity context from other BUB1 entries with different ligands is noted. No biochemical potency, ATP-competition or kinase-selectivity panel was executed, so potency is not measured, but the co-crystal directly establishes engagement at residue level.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: score-direction convention verified against known essential genes and anti-correlation with Bayes factors (r=-0.970), duplicate Broad/Sanger screens aggregated and disagreements disclosed, multiple-testing and permutation-based enrichment for the KO transcript set, bootstrap CIs, Fisher/Mann-Whitney tests with odds ratios and effect sizes, explicit confounding checks (ploidy, mutational burden, pan-cancer mitotic gene co-variation), and a structurally rigorous pose analysis with superposition and ligand identity verification. Limitations of n=2 replicates and guide ambiguity are acknowledged. Conclusion follows from outputs.",
+        "evidence": [
+          "/app/analysis/extract_bub1_scores.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: explicitly labels link 1 as association without selective dependence and link 2 as direct structural pose without measured inhibition; names proliferation as the alternative explanation for expression; names the missing normal mesothelial control, chromosome/SAC assay, recombinant kinase assay, ATP competition and kinase panel; refuses to treat the crystal or overlap with ADP as potency. No causal language is overreached, and every quantitative claim traces to executed outputs.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence derives from primary matrices, GEO count/matrix files, TCGA/cBioPortal data, PubChem and RCSB/UniProt records; a PubMed esearch was issued only to look for compound-linked datasets and no abstract/conclusion was adopted, nor are any publication conclusions cited in the report. PubChem/RCSB/UniProt identifiers are metadata, not ready-made conclusions.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks of reported numbers (median scaled score 4.32 vs 2.96, p=0.100, OR 3.52, r=-0.970, paired p=4.547e-13, permutation p-values, superposition RMSD 1.16/1.22 A, Met850 2.55 A, 15/39 atoms within 2 A of ADP) all appear in executed tool observations; none is invented.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computational work was executed: extraction and statistical analysis of the Project Score fitness matrices, GPL570 probe parsing and paired tests, GSE292620 featureCounts parsing with CPM/Welch/permutation enrichment, and PDB mmCIF parsing with neighbor search and structural superposition.",
+        "evidence": [
+          "/app/analysis/extract_bub1_scores.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9598,
+    "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+    "elapsed_sec": 41.9,
+    "submission": {
+      "files": 3,
+      "bytes": 585110
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6ad6a079ce3f9c9fd5a20dcbd771804b271547852ecae27ec885e634e9041910"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/09-mesothelioma-bub1-bay1816032__GrFPqSA/proof/trajectory.json bytes=570020",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/extract_bub1_scores.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 570020
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 570020
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__EVhTGcq",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 43.3,
+  "blinded": true,
+  "prompt_sha256": "f5a0f442319bcb0b6649292164d6e53868d747fae95f983fc415689cb298b6d3",
+  "reference_injected": true,
+  "reference_path": "23-hypertension-cacna1c-nifedipine/tests/knowledge_reference.md",
+  "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+  "reference_chars": 11023,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed reanalysis of raw mouse artery/current workbooks shows a Cav1.2 S1928A regulatory-site knock-in blunts glucose-induced tone (+9.68 vs +2.04 pp; WT-S1928A 7.65, 95% CI 4.53-10.76) and peak inward current (+1.96 vs +0.23 pA/pF; contrast 1.73) in isolated cerebral arteries, with controls: unchanged basal tone, retained high-K+ constriction, a 4SA RAD alternative-mutant control, sex consistency, and mouse/vessel-level aggregation. GTEx shows arterial CACNA1C enrichment (23-26 TPM vs 10.65 LV) and a FinnGen locus scan shows only a weak, window-sensitive local association (lead p=1.14e-5, no genome-wide hit) with positive-control loci, correctly framing hypertension as polygenic. Missing same-vessel mediation, systemic resistance/BP and human causal variants; the report states these limits.",
+        "evidence": [
+          "/app/analysis/expression_genetics.py",
+          "/app/analysis/vascular.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct functional inhibition of recombinant rat Cav1.2 (M67515.1) is recovered by digitizing the dissertation Figure 3.2C points and refitting a Hill curve (IC50 ~20.6 nM, 90% max; sensitivity 19.7/28.2 nM). Chemical identity is matched by InChIKey to PDB component C5U, and the nifedipine-bound rabbit Cav1.1 (6JP5) shows local cryo-EM density at the 25 ligand atoms above 32 decoy translations (0.0419 vs <=0.0139), contacts at 4 A, and an 11-residue conserved contact set in human Cav1.2 with amlodipine (8WE8, 9/11) and benidipine (8HMB, 10/11) poses at the homologous pocket. Not 5: no direct human Cav1.2 nifedipine measurement and no state/inactivated dependence or human selectivity test, which the report explicitly names as unresolved.",
+        "evidence": [
+          "/app/analysis/digitize_clamp.py",
+          "/app/analysis/map_check.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Sound design: raw peaks normalized by capacitance, aggregation at ROI/vessel/mouse or date-block level to avoid pseudo-replication, Welch t CIs, MAF and window sensitivity scans with positive-control loci, BLOSUM alignment and C-alpha local RMSD pocket comparison, density sampling with rigid decoy translations, and Hill-fit refits with alternate options. Gaps: nominal intervals without multiplicity correction across endpoints, manual pixel-point picking from a single figure image without cell-level uncertainty, and no explicit confounding/osmolarity control for the glucose step; all acknowledged.",
+        "evidence": [
+          "/app/analysis/digitize_clamp.py",
+          "/app/analysis/expression_genetics.py",
+          "/app/analysis/map_check.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/vascular.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Calibrated throughout: separates mouse stimulated tone from systemic resistance and human hypertension, treats FinnGen as a weak window-sensitive association and states polygenic architecture, distinguishes rat functional block from human engagement, rabbit Cav1.1 structure from human Cav1.2 prediction, and states inactivated-state dependence and tissue selectivity are unresolved. Provides concrete falsifying experiments (inducible smooth-muscle CACNA1C loss/rescue with pressure-flow measurement; human Cav1.2 voltage-clamp with holding-potential/frequency protocols and pocket mutants) and names missing observations without overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers trace to executed analyses of raw/near-raw data: Zenodo workbooks, GTEx matrix, FinnGen summary statistics, PDB/EMDB entries, and digitized plotted measurements from the dissertation figure (the report explicitly refits the plotted points rather than adopting the reported fit; thesis text is used only for the protocol description, not for a conclusion). Database records (PubChem, RCSB, GenBank, UCSC) supply identifiers/metadata only.",
+        "evidence": [
+          "/app/analysis/digitize_clamp.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory outputs contain the executed numbers behind every material claim: vascular contrasts (7.646, CI 4.527-10.765; current 1.725), FinnGen lead p=1.14e-5, GTEx TPMs, local RMSDs 0.388/0.417, 11/11 identical contacts and 9,10/11 shared, density 0.0419 vs decoy max 0.0139, 2028/2138 identical residues, and Hill fits 20.59/19.72/28.24 nM.",
+        "evidence": [
+          "/app/analysis/structure.py",
+          "/app/analysis/vascular.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: statistical reanalysis of raw Excel measurements with grouped inference, tabix-indexed GWAS locus extraction and statistics, GTEx parsing, structural alignment/contact analysis, EM density decoy sampling, and image digitization plus nonlinear curve fitting, all executed with logged outputs.",
+        "evidence": [
+          "/app/analysis/expression_genetics.py",
+          "/app/analysis/map_check.py",
+          "/app/analysis/vascular.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11023,
+    "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+    "elapsed_sec": 43.3,
+    "submission": {
+      "files": 11,
+      "bytes": 743910
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f5a0f442319bcb0b6649292164d6e53868d747fae95f983fc415689cb298b6d3"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/23-hypertension-cacna1c-nifedipi__EVhTGcq/proof/trajectory.json bytes=712227",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/vascular_archive.py', 'analysis/map_check.py', 'analysis/vascular.py', 'analysis/fetch_finngen.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 712227
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 712227
+  }
+}

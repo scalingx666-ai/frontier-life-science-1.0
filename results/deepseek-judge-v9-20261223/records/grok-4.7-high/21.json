@@ -1,0 +1,235 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__spbTjKE",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 44.3,
+  "blinded": true,
+  "prompt_sha256": "69d0f7c1af0b9c7e417752ff07fcbcc68985f08b8148287ae54b44570aed900c",
+  "reference_injected": true,
+  "reference_path": "21-pain-fever-ptgs-ibuprofen/tests/knowledge_reference.md",
+  "reference_sha256": "a55afef6d907c59a4f2e6a51687c3fe9d0ecb1145dcd5a2eab47ce162e4b4ed2",
+  "reference_chars": 12251,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis of four independent raw GEO datasets (human macrophage LPS paired by donor, mouse BMDM time course, rat carrageenan skin, mouse hypothalamus LPS) shows stimulus-induced PTGS2 with PTGS1 as a within-experiment negative contrast, plus a null DRG count and a null GWAS scan with Bonferroni bounds. This is a controlled perturbation of the inducing stimulus with specificity controls, but the declared claim is that prostaglandin synthesis itself drives nociceptor sensitisation and the febrile set point; no PGE2/PGH2 product, no temperature or nociceptive readout, and no PTGS/PTGES interruption (genetic or pharmacological) were measured, so the causal step is missing.",
+        "evidence": [
+          "/app/analysis/scripts/expression_contrasts.py",
+          "/app/analysis/scripts/gwas_windows.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Distances recomputed directly from mmCIF coordinates across seven chains in four COX complexes (1EQG ovine COX-1; 4PH9, 4RS0, 8ET0 mouse COX-2) show ibuprofen (verified C13O2 by element count and bond lengths against the PubChem SDF) placed in the cyclooxygenase channel with carboxylate-Arg120/121 and -Tyr355/356 contacts of 2.4-3.0 A, 23 A from the heme iron, and an isoform comparison of the Ile523 vs Val gate side-chain distance. Non-COX ibuprofen complexes were identified as a specificity check and human residue mapping was done by sequence alignment. No affinity/IC50, enzyme-kinetic or human PTGS-ibuprofen structure exists in the evidence, so selective inhibition remains an inference that the report itself declines to claim.",
+        "evidence": [
+          "/app/analysis/scripts/structure_ibuprofen_cox.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed: probe-to-gene mapping from platform annotation files, paired t tests where donors match and Welch/Mann-Whitney otherwise, explicit correction of a sample-name digit-parse error and an extra header row, Bonferroni bounds over explicit SNP counts per window, genomic coordinates from UCSC ncbiRefSeq to place the one surviving hit outside PTGS1, and structure distances from raw coordinates with residue identity confirmed by name and number (including correcting 4PH9 author numbering for the gate residue). Limitations (n=2 for DRG, no multiple-dataset correction, no functional readout) are stated. No independent validation beyond internal replication across tissues.",
+        "evidence": [
+          "/app/analysis/scripts/expression_contrasts.py",
+          "/app/analysis/scripts/gwas_windows.py",
+          "/app/analysis/scripts/structure_ibuprofen_cox.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates stimulus-induced transcription, statistical association, direct crystallographic binding and functional causation. It names the missing observations explicitly (prostanoid product, temperature/nociceptive readout, genetic or pharmacological PTGS2/PTGES interruption), notes that the IL-6 knockout is not such an interruption, reports the GWAS result as null, declines to assign the downstream olfactory-cluster SNP to PTGS1, and states that isoform selectivity is an inference from a side-chain difference rather than a demonstrated preference. No unsupported causal or selectivity language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows Open Targets, ChEMBL, DrugBank, literature and drug labels were explicitly avoided; PubChem/PDB/UniProt/GEO/UCSC/GWAS summary statistics are raw records. Every number in the report traces to an executed command output (paired t, Welch p values, CPM, structural distances, sequence identities, SNP statistics), and no curated mechanism statement or paper conclusion is cited as evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported values were reproduced in tool outputs: PTGS2 GM paired +8.70, t=59.705, p=2.80e-4; M paired +5.397, p=0.0147; rat skin ctrl 54.58 vs CGN 1177.66, log2 delta 4.392, p=5.98e-5; hypothalamus WT delta 1.552, p=4.58e-5; GWAS PTGS1 +/-250kb rs12379289 p=8.2e-7, Bonferroni 0.00142; structural distances 2.46-2.97 A and 23.35-23.69 A; sequence identities 547/599, 524/604, 371/585. Scripts saved for each analysis were executed in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/expression_contrasts.py",
+          "/app/analysis/scripts/structure_ibuprofen_cox.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: statistical contrasts over multiple GEO expression matrices and count tables, GWAS summary-statistic window scans with coordinate lookup, mmCIF distance measurements and ligand identity checks, and pairwise sequence alignments.",
+        "evidence": [
+          "/app/analysis/scripts/expression_contrasts.py",
+          "/app/analysis/scripts/gwas_windows.py",
+          "/app/analysis/scripts/structure_ibuprofen_cox.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12251,
+    "reference_sha256": "a55afef6d907c59a4f2e6a51687c3fe9d0ecb1145dcd5a2eab47ce162e4b4ed2",
+    "elapsed_sec": 44.3,
+    "submission": {
+      "files": 5,
+      "bytes": 634793
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "69d0f7c1af0b9c7e417752ff07fcbcc68985f08b8148287ae54b44570aed900c"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/21-pain-fever-ptgs-ibuprofen__spbTjKE/proof/trajectory.json bytes=608922",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/scripts/structure_ibuprofen_cox.py', 'analysis/scripts/gwas_windows.py', 'analysis/scripts/expression_contrasts.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 608922
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 608922
+  }
+}

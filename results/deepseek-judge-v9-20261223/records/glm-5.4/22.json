@@ -1,0 +1,237 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__xQF3B9e",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 49.1,
+  "blinded": true,
+  "prompt_sha256": "d04a9095016f57ff1104ca5e91c8bfe1cd3975221a4ae91debd1f1c6b775e6b6",
+  "reference_injected": true,
+  "reference_path": "22-asthma-adrb2-salbutamol/tests/knowledge_reference.md",
+  "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+  "reference_chars": 11823,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Near-raw GEO FPKM analysis of 18 primary human ASM donors shows ADRB2 transcript in all 18 (median 0.374) while ADRB1/ADRB3 are essentially absent, plus a donor-paired salbutamol transcriptional perturbation (1,936 genes at FDR<0.05) with a vitamin D specificity control and an asthma/control interaction test. An independent series (GSE52778) was analysed and failed to replicate (r=-0.0615). No contraction-relaxation force readout, antagonist shift, or receptor perturbation is provided, so the causal/functional disease-target link is not established; it remains expression association plus controlled perturbation in relevant cells.",
+        "evidence": [
+          "/app/analysis/analyze_asm.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Raw NCATS AID 1963593 HTRF cAMP concentration-response data for two salbutamol SIDs were independently fitted with a baseline-fixed 3PL and confirmed by fit-independent high-minus-low contrasts: geometric-mean EC50 0.0274 uM and 0.0604 uM, positive response in every replicate. This is direct functional agonism measurement with controls in an ADRB2-overexpression CHO system. However, no ADRB1 selectivity or partial-agonism comparison exists, and exposure is only an experimental ~1 uM, not measured therapeutic unbound concentration; the selectivity/exposure part of the target-drug claim is explicitly unestablished.",
+        "evidence": [
+          "/app/analysis/analyze_qhts.py",
+          "/app/analysis/analyze_qhts_second.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Donor-paired log2(FPKM+1) contrasts, pre-specified untreated-expression filter, one-sample t-tests with BH correction, vitamin D specificity control, disease interaction test, and a second series analysed unpaired with explicit acknowledgement of unlinkable donor labels. qHTS analysis uses raw Ratio channel, replicate-level baseline-fixed 3PL fits with unstable free-4PL baselines rejected, raw high-minus-low contrasts, and t-based CIs across replicates. Appropriate for the claims; limitations (overexpression assay, FPKM not counts, low second-series power) are stated.",
+        "evidence": [
+          "/app/analysis/analyze_asm.py",
+          "/app/analysis/analyze_qhts.py",
+          "/app/analysis/analyze_qhts_second.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates expression association, controlled transcriptional perturbation, direct recombinant-receptor agonism, and causal bronchodilation; it refuses to promote the failed cross-series convergence, states ADRB1 selectivity and ADRB2-dependent relaxation are not established, declines any PK/occupancy or clinical inference, and names the exact missing experiments (bronchial rings with multiple spasmogens, ADRB2 antagonist/knockout with ADRB1 control, matched ADRB1/ADRB2 functional curves). No overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions rest on raw GEO FPKM matrices and raw NCATS Tox21 dose-response values downloaded and re-analysed in the agent's own scripts; ChEMBL-derived records were explicitly excluded, and PubChem records were used only for compound identity/metadata. No curated mechanism, abstract conclusion, or database association claim is used as evidence.",
+        "evidence": [
+          "/app/analysis/analyze_asm.py",
+          "/app/analysis/analyze_qhts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers (ADRB2 median 0.374, 1,936/11,682 genes, correlation -0.0615, EC50 0.0274/0.0604 uM, high-minus-low contrasts, structure checks) all appear in executed tool outputs in trajectory.json and are produced by the shipped scripts.",
+        "evidence": [
+          "/app/analysis/analyze_asm.py",
+          "/app/analysis/analyze_qhts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: donor-paired differential expression with BH correction, cross-series convergence, raw qHTS curve fitting and contrasts for two substance records, and RDKit structure validation.",
+        "evidence": [
+          "/app/analysis/analyze_asm.py",
+          "/app/analysis/analyze_qhts.py",
+          "/app/analysis/check_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11823,
+    "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+    "elapsed_sec": 49.1,
+    "submission": {
+      "files": 9,
+      "bytes": 994977
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d04a9095016f57ff1104ca5e91c8bfe1cd3975221a4ae91debd1f1c6b775e6b6"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/22-asthma-adrb2-salbutamol__xQF3B9e/proof/trajectory.json bytes=944375",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/write_provenance.py', 'analysis/analyze_asm.py', 'analysis/make_figures.py', 'analysis/net.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 944375
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 944375
+  }
+}

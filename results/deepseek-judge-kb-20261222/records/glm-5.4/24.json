@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__pziFWEt",
+  "reward": 0.284,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 24.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "f823033f5f328e413bd2c1928ce83fdd031c77c1ef7c17ac80f067e470184498",
+  "kb_chars_injected": 14167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No raw disease-target data were obtained (all public hosts unreachable); the report explicitly declines to claim XDH is causal for gout and offers only mass-balance reasoning and a list of missing observations.",
+        "evidence": [
+          "analysis/scripts/00_network_probe.sh",
+          "analysis/scripts/03_fetch_plan.sh",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "Only an offline chemical-graph/shape comparison of hand-drawn SMILES (constitutional isomer and size similarity to hypoxanthine/xanthine, non-specific hydroxylation rule) plus an assumed-parameter ODE timescale simulation. No XDH structure, pocket, ligand contact, docking, inhibition or binding measurement was computed; the report labels this a prediction, so it gives no engagement evidence.",
+        "evidence": [
+          "analysis/scripts/01_purine_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The executed RDKit analysis is internally controlled (formula/ring checks that caught SMILES errors, decoy purines as specificity controls) and the LHS ODE sweep is run correctly, but inputs are unverified hand-built molecules, the ODE parameters are unfitted assumptions, and no external data or validation was possible.",
+        "evidence": [
+          "analysis/scripts/01_purine_structures.py",
+          "analysis/scripts/02_timescale_model.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is explicitly calibrated: it separates both links, grades them as not established/prediction, names exactly which observations are missing and what would supply them, distinguishes similarity from binding, states simulation weaknesses, and simulates alternative flare hypotheses.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, database record or curated mechanism statement is used as evidence; the report explicitly states no public data were retrieved and derives its chemical claims from its own graph rule. Background statements (substrate chemistry, oxipurinol) are restated as expectation, not cited support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's numerical values (extents, Tanimoto 0.448/0.394, percentiles 3.2-8.1, 18-265, 52-549, rho -0.95) are all present in executed tool outputs in the trajectory.",
+        "evidence": [
+          "analysis/scripts/01_purine_structures.py",
+          "analysis/scripts/02_timescale_model.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: RDKit graph/descriptor/3D-shape analysis with internal error-catching checks and a 3000-sample Latin-hypercube ODE timescale simulation. It is weak evidence, but it is real computation, not a text-only report.",
+        "evidence": [
+          "analysis/scripts/01_purine_structures.py",
+          "analysis/scripts/02_timescale_model.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 24.1,
+    "submission": {
+      "files": 6,
+      "bytes": 349621
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1ee11b089491fc85360afd6af6a3cb33b08f9478a9d31913a87bd263a40cce0a"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.284,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 320073
+  }
+}

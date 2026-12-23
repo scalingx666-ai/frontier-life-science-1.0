@@ -1,0 +1,188 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__Hnw4SEf",
+  "reward": 0.908,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 2,
+  "elapsed_sec": 44.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "095b999a97edf46b46a4c581008ee506c0d73cc913ce9c3ebf58993b657aa414",
+  "kb_chars_injected": 14312,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from raw ClinVar esummary records, gnomAD v4.1 constraint, UniProt feature coordinates and PDB 7QOX (KLKB1-KNG1 complex). Establishes a cascade map (KLKB1 cleavage sites flanking KNG1 bradykinin 381-389, F12 activation, SERPING1 reactive bond), shows KLKB1 variants in ClinVar are prekallikrein-deficiency loss-of-function not HAE, and uses F11/F2/F10 deficiency allele sets as specificity controls. Multiple independent lines with controls, but no KLKB1 perturbation, expression data (GTEx/Protein Atlas fetches failed) or KLKB1 HAE allele; the report's inference that KLKB1 deficiency alleles argue against the effector role is one-sided. ",
+        "evidence": [
+          "analysis/scripts/interface_fast.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct coordinate measurement of the DX-2930 Fab-KLKB1 interface in 4OGY (two copies) and 4OGX: 22-23 shared epitope residues, recurring H-bonds/salt bridges, catalytic triad geometry intact, and a CA superposition of 2ANY benzamidine showing paratope Arg106 occupying the S1 pocket with 0.3-0.6 A clashes in all three copies. Includes a negative-control antibody (8FGX) with a disjoint epitope, absence of non-protein ligand near Ser578 OG, and an honest sequence-based selectivity analysis showing the epitope is more conserved than the domain, so selectivity is not claimed. No kinetic measurement, stated as a failure mode.",
+        "evidence": [
+          "analysis/scripts/interface_4ogy.py",
+          "analysis/scripts/interface_fast.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed vectorized mmCIF distance calculations, rigid CA superpositions, sequence alignments with catalytic-triad positive controls, CNV filtering of ClinVar, canonical-transcript gnomAD filtering, and a negative-control Fab; numbers in the report trace to printed command outputs. Interpretive weakness in treating absence of KLKB1 HAE alleles as counter-evidence is a reasoning rather than execution flaw.",
+        "evidence": [
+          "analysis/scripts/interface_4ogy.py",
+          "analysis/scripts/interface_fast.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Explicitly separates the two links, distinguishes structure from kinetics (no kcat/Ki), states selectivity is unproven, names the missing observations (KLKB1 co-segregating allele or controlled perturbation, activity panel). Minor flaw: it frames KLKB1 loss-of-function variants as pointing 'the other way' from HAE causality, when loss-of-function tolerance is consistent with KLKB1 being a non-redundant effector rather than contradicting it.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions are derived from downloaded raw records (ClinVar, gnomAD, UniProt, PDB coordinates). PDB metadata titles and UniProt feature annotations (cleavage sites, reactive bond) are database annotations, not paper conclusions; no abstract, review, Open Targets/ChEMBL mechanism statement or drug label is used as evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (389 KLKB1 records, 164 sequence variants, 273 SERPING1 angioedema variants, gnomAD oe/pLI values, interface counts, Jaccard 0.946/0.590, benzamidine distances 0.585/0.447/0.325 A) are all present in executed command outputs in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: mmCIF atom-distance interface measurement, structural superposition, benzamidine placement, sequence alignment selectivity, and parsed ClinVar/gnomAD analyses.",
+        "evidence": [
+          "analysis/scripts/interface_4ogy.py",
+          "analysis/scripts/interface_fast.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.0,
+    "submission": {
+      "files": 4,
+      "bytes": 831322
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ea370744b64e348fb891743ad8e9ce1e28b9e40890421fdd06cb8995579c5ef5"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.908,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 790157
+  }
+}

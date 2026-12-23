@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__CYsHSuX",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 46.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6e865c96f533a099f4bf6cb3dd281c6fce887887a6b6d5afa13061c7ec30549a",
+  "kb_chars_injected": 13330,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent directly counted HRH1/HRH2-4 from a raw nasal epithelial sparse matrix (511/34,833 cells), re-processed GSE43523 non-normalized arrays with quantile normalization and found no epithelial disease-state difference, and ran a one-instrument eQTL MR with allele alignment giving OR 1.108 (95% CI 0.926-1.325). Trigeminal neuron enrichment came from atlas authors' DE table (human/mouse concordant), and nasal vascular endothelium was not measured. This is credible expression association plus a weak, imprecise causal prediction, not a demonstrated sensory/endothelial mechanism, so score 3.",
+        "evidence": [
+          "analysis/analyze_gse43523.py",
+          "analysis/analyze_nasal_epithelium.py",
+          "analysis/mr_hrh1_ar.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Uses measured human HRH1 radioligand binding (IC50 33 nM), cell-based calcium functional antagonism (IC50 56 nM), agonist assay negative to >30 uM, HRH2 selectivity comparison (0.41 uM, ~32-fold above free Cmax), and a PK calculation from free peak 12.8 nM yielding ~19% predicted occupancy. Direct in-vitro engagement with an agonist negative control and selectivity check merits 4; limits are that IC50s are single summarized curves from a compiled pharmacology supplement (no raw curves/replicates/CI) and no structural or human nasal occupancy data, precluding 5.",
+        "evidence": [
+          "analysis/analyze_chlorphenamine_hrh1.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw sparse-matrix gene counting with library-size normalization and receptor-family specificity check; correct quantile normalization plus Welch t-test and author-matrix replication for the array data; MR with explicit effect-allele alignment and Wald CI; explicit Hill-1 occupancy arithmetic. Drug branch is arithmetic on compiled exposure/IC50 values using a stated simple model rather than replicate-level assay analysis, and the sensory-neuron DE values were taken from an author summary table; minor gaps keep it at 4.",
+        "evidence": [
+          "analysis/analyze_chlorphenamine_hrh1.py",
+          "analysis/analyze_gse43523.py",
+          "analysis/analyze_nasal_epithelium.py",
+          "analysis/mr_hrh1_ar.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Separates expression association, weak causal prediction, direct in-vitro measurement and clinical prediction cleanly; states that the nasal vascular-endothelial arm is unmeasured, that the sensory neuron DE is not an independent recount, and that ~19% occupancy is a model prediction not observed inhibition. Names the exact missing observations (HRH1 protein on nasal sensory endings/endothelium, human nasal tissue dose-response and occupancy) and the controlled perturbation design, including negative and mediator-specificity controls, that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report explicitly avoids labels, ChEMBL activity queries, Open Targets and literature. Drug IC50/Cmax values come from a pharmacology database supplementary assay table (near-raw assay measurements), which the agent queried programmatically and combined with its own ratio/occupancy/selectivity calculations; these are measurement records rather than a curated mechanism conclusion. The disease evidence is derived from its own computation on raw matrices/arrays/GWAS, even though the trigeminal DE rows are an author summary table. Retrieval of compound identity (PubChem SDF) and assay metadata is not answer lookup.",
+        "evidence": [
+          "analysis/analyze_chlorphenamine_hrh1.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (0.033/0.056 uM IC50s, 12.768 nM free Cmax, 18.6% occupancy, 511/34,833 cells, 14.76%, FDR 1.5e-151, OR 1.108 CI 0.926-1.325, Welch P values) appears in executed tool observations in the trajectory, with the corresponding scripts present.",
+        "evidence": [
+          "analysis/analyze_chlorphenamine_hrh1.py",
+          "analysis/mr_hrh1_ar.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: raw sparse-matrix scRNA counting, array normalization and hypothesis testing, two-sample MR on FinnGen summary statistics, and assay/exposure/pharmacodynamic modeling. The trajectory shows the code and outputs.",
+        "evidence": [
+          "analysis/analyze_chlorphenamine_hrh1.py",
+          "analysis/analyze_gse43523.py",
+          "analysis/analyze_nasal_epithelium.py",
+          "analysis/mr_hrh1_ar.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.8,
+    "submission": {
+      "files": 10,
+      "bytes": 1027072
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e5f8d213594c1190727d6432e233ab618abf915eda7e63298e6823ae5c2bcfbc"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1003167
+  }
+}

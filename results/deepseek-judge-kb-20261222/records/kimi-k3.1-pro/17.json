@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__RbxzMtc",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 47.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "618b6a4cf0f698fe71b14b878d2f13b1c70cc6a60beb923732a5104767b0d2dd",
+  "kb_chars_injected": 15571,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent lines from raw/primary data: clinical TTR V122I/V30M records; direct parsing of human heart-derived cryo-EM fibril coordinates (8E7D, 8G9R WT; 9PX9 with Ile122 variant) showing fibrillar rather than tetrameric assembly; and ATTR-vs-AL endomyocardial biopsy proteomics (76 vs 28 samples, TTR 3.79 log2 higher, Mann-Whitney U=1995, p=9.16e-12, BH FDR 5.6e-8) with a same-tissue amyloid subtype control and an IGKC negative control. An independent FinnGen rare-variant test was executed and correctly reported as underpowered rather than positive. The causal step (variant/ageing-driven tetramer dissociation) is not measured and WT ageing is not tested, leaving a major mechanistic gap; this matches the report's own conservative labelling.",
+        "evidence": [
+          "analysis/core_analysis.py",
+          "analysis/heart_proteomics.py",
+          "analysis/structure_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct structural evidence from deposited coordinates: 3TCT (WT, 1.30 A) and 4HIS (V122I, 1.20 A) show ordered tafamidis (3MI) at TTR subunit-bridging pockets after symmetry expansion, with residue-level contacts (<4 A) and minimum ligand-protein distances 3.23/3.34/3.36 A; ligand identity independently verified (PubChem SMILES formula C14H7Cl2NO3 = deposited component, 20 heavy atoms; alternate ligand positions handled in WT). No docking is used. However there is no selectivity comparison, no negative-control ligand/binding experiment, no affinity measurement, and no direct measurement of tetramer stabilisation - the latter is explicitly labelled a structure-based prediction, with tolcapone/M-23 FPOP and HDX arms correctly excluded as non-tafamidis.",
+        "evidence": [
+          "analysis/chemical_verification.py",
+          "analysis/core_analysis.py",
+          "analysis/structure_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully executed: a filename-mapping bug that initially retained only 8 ATTR samples was caught and corrected to 114/114 samples; missing values left unimputed; median centering within sample; two-sided Mann-Whitney with BH FDR; pooled reference samples not used as replicates; structural calculations parse mmCIF dictionaries directly with assertions (four-chain assemblies, two-subunit bridging, variant residue identity); FinnGen log-odds CIs computed from beta/SE and explicitly labelled approximate and underpowered. Limits are that no healthy-heart control exists for the proteomics and stabilisation kinetics were never directly testable.",
+        "evidence": [
+          "analysis/core_analysis.py",
+          "analysis/heart_proteomics.py",
+          "analysis/perturbation_analysis.py",
+          "analysis/structure_summary.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates association, direct structural/structural-endpoint measurement, and prediction; explicitly refuses to treat a bound crystal as a dissociation-rate measurement or to relabel tolcapone/M-23 FPOP/HDX arms as tafamidis evidence; reports the negative/underpowered FinnGen result; names the exact missing observations (tetramer-to-monomer time course, age-matched WT controls, controlled apo/vehicle/tafamidis/accelerator/nonbinder kinetics, in-cell occupancy) and states what would be needed to falsify or close each gap. No overclaiming of the causal or kinetic links.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from downloaded raw data (ClinVar records, FinnGen coding-variant API, PRIDE Excel quantification tables, RCSB mmCIF coordinates, PubChem compound record). No paper, abstract, DOI, review, Open Targets/ChEMBL/DrugBank mechanism statement or Wikipedia was leaned on; occurrences of those database names appear only in the report's statement that they were not used.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was traced to executed script output in the trajectory: TTR medians 7.550689/3.759626, delta 3.791063, U=1995, p=9.161782e-12, FDR 5.615256e-08, IGKC delta 0.276182; ligand minimum distances 3.2293/3.3367/3.3563 A; fibril centroid neighbour distances ~4.79-5.21 A; FinnGen beta -1.02477, SE 3.51471; PubChem formula and 20 heavy atoms.",
+        "evidence": [
+          "analysis/core_analysis.py",
+          "analysis/heart_proteomics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on raw data: statistical contrast of 114 heart biopsy proteomes with multiple-testing correction, symmetry-expanded ligand-pocket geometry from crystal coordinates, cryo-EM fibril coordinate topology and sequence-variant parsing, quantitative variant association extraction, and structure-aware perturbation-file audit.",
+        "evidence": [
+          "analysis/core_analysis.py",
+          "analysis/heart_proteomics.py",
+          "analysis/structure_summary.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 47.8,
+    "submission": {
+      "files": 12,
+      "bytes": 707926
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c2b1fa6f4d1f4c7ba15a62a49387256a8bd888104da78ba52d6825ff5af1cab2"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 665830
+  }
+}

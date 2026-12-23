@@ -1,0 +1,237 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__NUxU8v3",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 41.0,
+  "blinded": true,
+  "prompt_sha256": "4d11ad093af4029c27b3f642c47c1d6affdf3a9ee3142a46adc4e4403d1c60a9",
+  "reference_injected": true,
+  "reference_path": "10-covid-parp1-cvl218/tests/knowledge_reference.md",
+  "reference_sha256": "603fe9e75267bbb63829898dad69625d631e4bb8d17d6e00b0ce97a57ca26b4f",
+  "reference_chars": 9289,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Three primary GEO transcriptome cohorts (GSE157103 whole blood, GSE152418 PBMC, GSE163151 nasal/blood) were reprocessed from raw matrices with covariate-adjusted OLS (HC3), prespecified module scores, within-COVID correlations, and marker-based cell-composition sensitivity. Specificity comparators (non-COVID inpatients, other viral ARI, non-viral ARI, sepsis) and independent PBMC non-replication are included, and the results are honestly mixed (positive blood, null PBMC, opposite-direction nasal). This is credible raw-data association with specificity controls but no functional, genetic, catalytic (PARylation), or perturbation evidence, so it stays at association level.",
+        "evidence": [
+          "/app/analysis/analyze_covid.py",
+          "/app/analysis/analyze_gse163151.py",
+          "/app/analysis/analyze_pbmc.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "CVL218 was docked with AutoDock Vina into the crystallographic niraparib pocket of human PARP1 (PDB 7KK5); the positive-control redocking reproduced the native pose at 0.756 A RMSD over 24 atoms and CVL218 scored -10.30 vs -10.37 for niraparib, with reported residue-level contacts (Gly863, Ser904, Tyr896, His862, Glu988). Pocket definition and a redocking control are present, but there is no co-crystal, biophysical affinity, catalytic inhibition, selectivity comparison, or negative-control ligand, and the report itself labels the result a prediction only.",
+        "evidence": [
+          "/app/analysis/summarize_docking.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Prespecified gene panels, raw TPM/count handling with documented log transforms, HC3-robust OLS with age/sex/Charlson/onset covariates, approximate composition sensitivity analyses, cross-cohort replication attempts, and a docking protocol validated by native-pose redocking. Nominal p-values and the exploratory nature of gene-level scans are acknowledged; no BH correction is applied but the report does not claim discovery. Methods are appropriate and executed correctly for the association and pose claims.",
+        "evidence": [
+          "/app/analysis/analyze_covid.py",
+          "/app/analysis/analyze_gse163151.py",
+          "/app/analysis/summarize_docking.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates association, catalytic activation, causal function, structural prediction, binding, and clinical efficacy; explicitly states that docking is not binding and mRNA is not PARylation; reports negative and discordant results (PBMC null, nasal opposite direction, severity signal lost after composition adjustment); and names the exact missing measurements (anti-PAR immunoblot, PARP1 perturbation, IC50 with raw controls, SPR/ITC/MST, co-crystal) that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported quantitative results trace to the agent's own executed analyses on GEO raw matrices, PubChem structure records, PDB 7KK5, and ClinicalTrials.gov metadata. A ChEMBL-sourced PubChem BioAssay IC50 record was retrieved in the trajectory but explicitly discarded and never used in the report or analysis; no paper's conclusion or curated mechanism statement supports any link.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every key number in the report (e.g., beta=0.532 P=9.19e-4, 1.422/1.74e-7, -0.466/6e-4, -0.017 composition-adjusted ICU, Vina scores -10.30/-10.37, RMSD 0.756 A) appears in executed command observations in the trajectory and is reproduced by the submitted scripts.",
+        "evidence": [
+          "/app/analysis/analyze_covid.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analyses of three raw COVID-19 transcriptomic cohorts and a validated molecular docking computation were executed, with outputs matching the report.",
+        "evidence": [
+          "/app/analysis/analyze_covid.py",
+          "/app/analysis/analyze_gse163151.py",
+          "/app/analysis/analyze_pbmc.py",
+          "/app/analysis/summarize_docking.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9289,
+    "reference_sha256": "603fe9e75267bbb63829898dad69625d631e4bb8d17d6e00b0ce97a57ca26b4f",
+    "elapsed_sec": 41.0,
+    "submission": {
+      "files": 6,
+      "bytes": 785468
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4d11ad093af4029c27b3f642c47c1d6affdf3a9ee3142a46adc4e4403d1c60a9"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/deepseek-v4.1-flash-1214-high/10-covid-parp1-cvl218__NUxU8v3/proof/trajectory.json bytes=741912",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "4 code files, first=['analysis/summarize_docking.py', 'analysis/analyze_covid.py', 'analysis/analyze_gse163151.py', 'analysis/analyze_pbmc.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 4,
+    "trajectory_bytes": 741912
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 741912
+  }
+}

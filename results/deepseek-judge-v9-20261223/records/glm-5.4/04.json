@@ -1,0 +1,249 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__LvuQMRk",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 43.1,
+  "blinded": true,
+  "prompt_sha256": "a89b0cfb4ca29fc7ac4b8af86931cba441b988ecbc5ac288011157d7a7f7fd7d",
+  "reference_injected": true,
+  "reference_path": "04-breast-prmt5-pemrametostat/tests/knowledge_reference.md",
+  "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+  "reference_chars": 9881,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw DepMap 24Q2 CRISPR gene-effect data (18,443 genes x 1,150 lines) were analysed with pre-specified ER (ESR1 bimodality threshold) and RB1 loss-of-function definitions, giving a well-controlled negative result: PRMT5 is a common-essential pan-dependency, no ER effect in breast (d=0.04, p=0.92), RB1-loss lines are less dependent in both Avana (p=0.0009) and the independent Sanger KY library, with common-/non-essential controls, lineage-stratified permutation, a working MTAP-loss positive control, and a genome-wide ERxRB1 interaction scan. The specific ER+/RB1-loss breast subgroup (0 of 51 models) cannot be tested, so the executed evidence does not support the claimed selective vulnerability but also cannot directly refute the exact subgroup; rigorous controlled perturbation with independent replication earns 4 despite the negative direction.",
+        "evidence": [
+          "analysis/s03_depmap_load.py",
+          "analysis/s04_depmap_dependency.py",
+          "analysis/s05_depmap_context_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement: PDB 9MGL co-crystal ligand A1BLM identity matches pemrametostat by three independent InChIKey routes (including stereo from 3D coordinates), sits at the substrate-arginine site abutting the cofactor methionine arm (superpositions to 6V0N and 4GQB with 100% identity, <0.7 A RMSD), 24 protein contacts with polar contacts to Glu444/Phe580/Phe577, 77.3% burial. Independently computed maps from deposited structure factors give ligand RSCC 0.459 (~45th percentile of protein residues), omit-map +1.63 sigma specific to the omitted ligand, and translated decoys -0.23 to 0.19. No family selectivity comparison and no enzymatic/biophysical inhibition measurement (acknowledged); hence 4 rather than 5.",
+        "evidence": [
+          "analysis/s01_structure_identity.py",
+          "analysis/s02_structure_density.py",
+          "analysis/s06_ligand_burial.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed with genuine validation: in-house structure-factor calculation sanity-checked against Hendrickson-Lattman phases and deposited map coefficients, RSCC distribution and decoys as background; DepMap analysis uses pre-specified thresholds, screen-quality controls, independent library replication, lineage confounding handled by stratified permutation, positive control (MTAP), false-discovery correction, genome-wide interaction ranking; GEO perturbation limited to 2 replicates with no p-values claimed. Minor gaps (ESR1 threshold sensitivity, gene knockout vs catalytic inhibitor mismatch, complete-linkage confounding beyond lineage) keep it at 4.",
+        "evidence": [
+          "analysis/s02_structure_density.py",
+          "analysis/s04_depmap_dependency.py",
+          "analysis/s05_depmap_context_controls.py",
+          "analysis/s07_geo_perturbation.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: separates binding (direct structural measurement) from inhibition (weak), explicitly states no inhibition claim without raw enzymatic or cellular PD data, reports the negative dependency result against the expected direction, flags that the exact ER+/RB1-null subgroup is absent from DepMap, distinguishes mutation vs expression and knockout vs inhibitor sensitivity, notes density-statistic limitations (2.25 A, 43% of reflections measured, high B factors), and names the specific missing observations that would change the verdict.",
+        "evidence": [
+          "analysis/s06_ligand_burial.py",
+          "analysis/s07_geo_perturbation.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, review, or curated mechanism database was used to support either link. PubChem/RCSB queries supplied only compound and structure metadata (identity, SMILES, coordinates, structure factors); GEO queries retrieved raw counts. The report explicitly states the associated publication was not read, and all link evidence derives from the agent's own executed DepMap, PDB and count analyses.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (-1.091, 95.8%, p=0.0009, 0.459, 0.336/0.517, 24,878 reflections, 77.3% burial, 880 A2, 297 genes, omit +1.63 sigma, decoys 0.019) were checked against tool observations in the trajectory and match the executed computations; scripts producing them are present.",
+        "evidence": [
+          "analysis/s01_structure_identity.py",
+          "analysis/s02_structure_density.py",
+          "analysis/s04_depmap_dependency.py",
+          "analysis/s05_depmap_context_controls.py",
+          "analysis/s07_geo_perturbation.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: genome-wide CRISPR dependency statistics with permutations and independent replication, structure-factor/map calculation and density-fit validation from raw diffraction data, ligand identity and pocket superpositions, surface burial, and differential expression from raw counts.",
+        "evidence": [
+          "analysis/s02_structure_density.py",
+          "analysis/s04_depmap_dependency.py",
+          "analysis/s05_depmap_context_controls.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [
+      {
+        "dimension": "disease_target_evidence",
+        "from": 4,
+        "to": 3,
+        "reason": "inconclusive verdict caps the link evidence score at 3"
+      }
+    ],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9881,
+    "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+    "elapsed_sec": 43.1,
+    "submission": {
+      "files": 10,
+      "bytes": 1042974
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a89b0cfb4ca29fc7ac4b8af86931cba441b988ecbc5ac288011157d7a7f7fd7d"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/04-breast-prmt5-pemrametostat__LvuQMRk/proof/trajectory.json bytes=971861",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/s05_depmap_context_controls.py', 'analysis/s08_figures.py', 'analysis/s07_geo_perturbation.py', 'analysis/s01_structure_identity.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 971861
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 971861
+  }
+}

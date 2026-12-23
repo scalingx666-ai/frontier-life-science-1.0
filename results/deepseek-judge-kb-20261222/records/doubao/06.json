@@ -1,0 +1,200 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__d4yKo2U",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 77.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "dc60995b43bbb4409a3cf41c33dd8f2c1a0996d406cafb55775039865b8e8ef5",
+  "kb_chars_injected": 17193,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent downloaded and re-analysed raw GEO matrices from four independent bulk brain cohorts with Braak/NFT staging (GSE131617, GSE106241, GSE1297, GSE84422), fitting covariate-adjusted HC3/donor-random-intercept models, testing every GLS probe separately, running leave-one-out and robust regressions, and a 13,630-gene transcriptome-wide BH scan (GLS q=0.27). It added a cell-type-resolved cohort of 113 sorted-cell libraries (GSE125050) and explicitly controlled for neuronal/oligodendrocyte composition when testing astrocyte-reactivity and glutamatergic marker proxies, with BH correction. This is convergent, independently replicated raw-data evidence with composition specificity controls and an explicit falsification statement; the reproducibility caveat is that the stated analysis/results/ output tables are not present in the submitted copy (values verified only in the trajectory). Protein/activity and fully causal perturbation data are rightly flagged as missing.",
+        "evidence": [
+          "analysis/ad_stage_analysis.py",
+          "analysis/cell_type_ad_analysis.py",
+          "analysis/gls_probe_sensitivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No affinity, catalytic-inhibition, or cellular-engagement measurement exists. The agent performed an enumeration of ligands in all 50 human GLS PDB entries (non-polymer entity records, crizotinib/VGH lookup) and intersected with an RCSB crizotinib full-text hit list (33 entries): zero overlap, verified in the trajectory. It also produced controlled crizotinib treatment contrasts (GSE77320, GSE59340/42) and LINCS GLS-shRNA landmark signatures with permutation-based AD-reversal and drug-vs-knockdown gene-set tests, all inconsistent. That is a well-controlled negative structural search plus perturbation signature comparisons, but it supplies no pocket definition, residue contacts, or biophysical binding data, so it remains at the 'perturbation/absence-of-co-complex only' level.",
+        "evidence": [
+          "analysis/ad_signature_connectivity.py",
+          "analysis/check_gls_structures.py",
+          "analysis/crizotinib_signatures.py",
+          "analysis/lincs_gls_signature.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: raw GEO series matrices processed with log2 checks, platform-to-symbol mapping from Bioconductor/NCBI, probe-level sensitivity, donor random intercepts for repeated-region arrays, HC3 small-sample inference, leave-one-out and Huber robust fits, BH within-family, cell-composition adjustment, sorted-cell stratification, permutation nulls with stated 1000/500 label draws, and an explicitly fixed control-matching bug. Confounding (age, sex, PMI/RIN, pH, region, composition) and LINCS plate structure are handled. Residual limits are acknowledged rather than hidden: permutation p-value floor, only 978 landmark genes, unverified GLS knockdown efficiency, and non-preserved results directory in the submission copy.",
+        "evidence": [
+          "analysis/ad_signature_connectivity.py",
+          "analysis/ad_stage_analysis.py",
+          "analysis/gse1297_hc3_scan.py",
+          "analysis/msbb_gls_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, refuses to promote co-expression to excitotoxicity, bulk inverse correlation to astrocyte biology (composition-adjusted and null in sorted cells), or transcriptional reversal to target engagement. It states that the stage up-regulation hypothesis was not reproduced, that absence of a co-complex is not proof of non-binding, that the LINCS negative phenocopy is not definitive because knockdown efficiency was unmeasured, and that brain Kp,uu / unbound exposure is an unaddressed third gap. It lists the exact biophysical, cellular and rescue experiments that would change the verdict, and explicitly declines to generate or interpret any docking score. No library-derived mechanism assertion is used.",
+        "evidence": [
+          "analysis/ad_signature_connectivity.py",
+          "analysis/check_gls_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No Europe PMC/PubMed/Open Targets/ChEMBL/Wikipedia retrieval appears anywhere in the trajectory; the agent's own reasoning states it avoided literature conclusions. External calls were raw-data or metadata only: GEO series matrices, LINCS Level-2 GCT/GCTX, Bioconductor probe annotation SQLite databases, NCBI gene_info, UniProt accession/PDB list and binding-residue annotation (used as an annotation field, not as a conclusion), PubChem compound identity, and RCSB ligand entity records enumerated by the agent's own code. Every quantitative claim in the report was recomputed by its scripts.",
+        "evidence": [
+          "analysis/check_gls_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported values trace to printed computation output in the trajectory: GSE131617 beta 0.022319 (p 0.805), GSE1297 beta -0.198378 (p 0.0021 HC3; q 0.271836 transcriptome-wide), GSE106241 -0.068142, GSE77320 crizotinib GLS beta 1.338333 (p 3.1e-5), reversal scores -2.7203/-3.4832/-7.0819, astrocyte rho -0.2415 p 0.000376 and -0.5355, drug-vs-GLS-knockdown rho -0.275, PC3 +0.950 (z 4.111), plus the structure search returning zero VGH/crizotinib hits among GLS entries and zero intersection with 33 crizotinib PDB entries. No material number was hand-typed.",
+        "evidence": [
+          "analysis/ad_stage_analysis.py",
+          "analysis/crizotinib_signatures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed: four AD bulk cohorts modelled with mixed/HC3 regressions and probe and transcriptome-wide scans, sorted-cell RNA-seq cell-type models, LINCS Level-2 h5 parsing and plate-adjusted GLS-shRNA contrasts, crizotinib treatment contrasts and permutation-based connectivity tests, and an RCSB ligand enumeration. This far exceeds the trivial-computation threshold.",
+        "evidence": [
+          "analysis/ad_signature_connectivity.py",
+          "analysis/ad_stage_analysis.py",
+          "analysis/lincs_gls_signature.py",
+          "analysis/msbb_gls_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 77.3,
+    "submission": {
+      "files": 12,
+      "bytes": 1415138
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "469def3776b34d3fbb18d87c44c92d8ff7fe580e7406c5a7ee825080017928b2"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1342625
+  }
+}

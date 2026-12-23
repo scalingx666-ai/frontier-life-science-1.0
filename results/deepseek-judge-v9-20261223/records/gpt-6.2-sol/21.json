@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__aKweUb9",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 43.6,
+  "blinded": true,
+  "prompt_sha256": "02e2ce13028c85e614e0922a99af2a7946bc9e10a99427f650efc9b0696cfbb2",
+  "reference_injected": true,
+  "reference_path": "21-pain-fever-ptgs-ibuprofen/tests/knowledge_reference.md",
+  "reference_sha256": "a55afef6d907c59a4f2e6a51687c3fe9d0ecb1145dcd5a2eab47ce162e4b4ed2",
+  "reference_chars": 12251,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Raw-data reanalysis gives controlled perturbation evidence for PGE2 sufficiency in cultured sensory axons (Fig 1C/6 digitized with calibration), central PGE2 sufficiency and EP3 receptor/neuron dependence for fever (eLife and Nature source workbooks, permutation p calculated), plus human PBMC paired PTGS2 vs PTGS1 changes (GSE120596) and mouse brain LPS induction stratified by age (GSE3253). However all causal perturbations act downstream of COX (PGE2, EP3) or use exogenous PGE2; the submissions own data only associate PTGS1/PTGS2 transcription with the disease states, and the report explicitly identifies the missing isoform-specific loss/rescue febrile/behavioural outcome experiment. Credible association with independent supporting lines, but the causal synthesis step and isoform necessity remain unestablished, so the link is only associational/indirect.",
+        "evidence": [
+          "/app/analysis/expression.py",
+          "/app/analysis/physiology.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Ligand-omitted Fo-Fc difference maps computed from deposited diffraction data (1EQG sheep COX-1 2.61 A, 4PH9 mouse COX-2 1.81 A) recover ligand density >3 SD at 15/15 and 14/15 (COX-1 chains) and 15/15 (both COX-2 chains) atom centres vs ~0.6-1.1 SD at retained pocket atoms, with RSCC 0.93 and carboxyl contacts to the channel Arg/Tyr, human residue correspondence by alignment, and 12-13/15 heavy atoms within 2 A of substrate in aligned arachidonic-acid COX structures. Independent cell-free concentration-response data (SPD original deposit, filtered to PTGS assays and ibuprofen InChIKey) show finite human COX-2 inhibition (1.34 and 5.5 uM) and right-censored >30 uM human/rat COX-1, with active comparator compounds verifying assay responsiveness. Structural engagement of both isoforms converges with biochemical COX-2 inhibition; limits (non-human crystals, unmatched readouts, one of six COX-2 curves) are stated, so strong but not complete isoform-resolved potency evidence: score 4.",
+        "evidence": [
+          "/app/analysis/activity.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are executed correctly and validated: structure-factor based omit maps with per-atom z-scores and pocket-atom negative reference, chain replicates treated as internal checks not replicates, sequence-aligned human residue mapping, substrate-overlap geometric test; animal-level averaging before Welch intervals and exact label permutations; paired within-subject GSE120596 design with median-of-ratios normalization and IL1B/GAPDH comparator handling; age-stratified GSE3253 contrasts; censoring retained in activity data and assay responsiveness checked with other compounds; plot extraction calibrated with multiple consistency checks. All outputs visible in the trajectory match the report numbers, and approximations (published phases, no occupancy refinement, digitized figures) are disclosed.",
+        "evidence": [
+          "/app/analysis/activity.py",
+          "/app/analysis/expression.py",
+          "/app/analysis/physiology.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report consistently separates sufficiency, receptor dependence, necessity and association; states that exogenous PGE2 bypasses COX and does not prove prostaglandin synthesis is causal, that no isoform-specific loss/rescue fever outcome data were obtained, that crystal density is not affinity/kinetics or isoform selectivity, that apparent 22x/5.5x ratios are non-matched readout bounds, that >30 uM does not prove zero COX-1 inhibition, and that non-human crystals map to human only by sequence. It names the specific discriminating observations that would change the verdict and explicitly declines to use paper prose conclusions or imported mechanism annotations.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every claim is derived from raw datasets downloaded and reanalyzed in the trajectory (PDB/mmCIF and structure-factor files, GEO GSE120596/GSE3253/GPL1261, eLife and Nature source workbooks, SPD measured assay table, figures digitized from PDF). ChEMBL target IDs appear only in PubChem assay metadata; papers are consulted for source-data locations and methods, and the report explicitly declines to count conclusions from prose or attachments it could not obtain outcome data from. No curated mechanism or association-database conclusion is adopted as support.",
+        "evidence": [
+          "/app/analysis/activity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (difference-map z-scores, RSCC, substrate overlap counts, Welch CIs and permutation p-values, GSE120596/GSE3253 log2 changes, SPD IC50/censoring values, figure digitizations) are present in executed command outputs recorded in the trajectory and traceable to the scripts shipped in /app/analysis.",
+        "evidence": [
+          "/app/analysis/physiology.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: crystallographic difference-map reconstruction and density quantitation, sequence alignment/structural superposition, permutation and Welch inference on animal-level temperature data, normalization and paired differential expression, and concentration-response dataset filtering and bounds computation.",
+        "evidence": [
+          "/app/analysis/activity.py",
+          "/app/analysis/expression.py",
+          "/app/analysis/physiology.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12251,
+    "reference_sha256": "a55afef6d907c59a4f2e6a51687c3fe9d0ecb1145dcd5a2eab47ce162e4b4ed2",
+    "elapsed_sec": 43.6,
+    "submission": {
+      "files": 8,
+      "bytes": 803243
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "02e2ce13028c85e614e0922a99af2a7946bc9e10a99427f650efc9b0696cfbb2"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/21-pain-fever-ptgs-ibuprofen__aKweUb9/proof/trajectory.json bytes=771438",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/fever_figure.py', 'analysis/discover.py', 'analysis/activity.py', 'analysis/physiology.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 771438
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 771438
+  }
+}

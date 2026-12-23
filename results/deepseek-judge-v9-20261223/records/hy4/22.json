@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__gxwnSNo",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 36.0,
+  "blinded": true,
+  "prompt_sha256": "fea67f9fa4afedc18441238623a88dbfeda6e80e16de9805b402bfeb571d5d8e",
+  "reference_injected": true,
+  "reference_path": "22-asthma-adrb2-salbutamol/tests/knowledge_reference.md",
+  "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+  "reference_chars": 11823,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Multiple independent lines from raw data: own recomputation of posted group-level results from four randomised, placebo-controlled crossover trials (methacholine, exercise, ozone+exercise, baseline tone) gives dose-dependent bronchodilation/bronchoprotection (e.g. 9.0x-14.6x PC20 shift, diff -16.17% FEV1 fall, p~1e-15); own Hill fits of raw Tox21 ADRB2-overexpressing cAMP titrations show salbutamol is a potent activator (~0.019 uM EC50) with isoprenaline/forskolin positive and muscarinic/viability negative controls; single-cell counts and GWAS provide negative controls against expression dominance and genetic causality. These lines establish that beta-2 agonism is causal for airway relaxation with a functional contraction-relaxation readout, though the report honestly notes no target-level antagonist/KO control in human ASM exists, so 'dominance' over other relaxant pathways stays prediction.",
+        "evidence": [
+          "/app/analysis/01_pubchem_tox21.py",
+          "/app/analysis/03_trials.py",
+          "/app/analysis/04c_census_soma.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct engagement is established by raw concentration-response cAMP data (six own 4-parameter Hill fits, EC50 geometric mean 0.019 uM, Emax 79-94% of isoprenaline -> quantitative partial agonism) plus parsed mmCIF coordinates of salbutamol-bound beta2AR-Gs (7DHI: 12 pocket residues within 4.0 A, active-state TM6 geometry 15.52 A vs 8.40 A inactive 2RH1, 315 receptor-Gs contacts). Selectivity is directly assessed and found unfavourable/weak: salbutamol also binds beta1AR in 2Y04/6H7M and all 12 pocket residues are conserved by BLOSUM alignment; matched beta1/beta2 potency and therapeutic exposure were not measurable from allowed data and are explicitly reported as gaps. Strong convergent structural/functional evidence, with negative selectivity controls, but selectivity at therapeutic exposure remains unmeasured, so not 5.",
+        "evidence": [
+          "/app/analysis/01_pubchem_tox21.py",
+          "/app/analysis/02_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed on raw records: bounded 4-parameter Hill fits with R2 and a poor-fit control compound, positivity/negativity and viability counter-screens; independent SE-derived z/tests, Welch and Fisher tests from posted trial tables (crossover SEs treated conservatively, trial model results shown as consistency checks); direct atom-contact and C-alpha activation-distance geometry with sequence alignment; sparse raw-count normalisation; 31-mer read counting with paralog k-mer masking; regional Bonferroni on harmonised GWAS. Limitations (partial 10 MB FASTQ prefix, species/construct differences, no multiple-testing correction across trials, non-exhaustive trigger set) are stated. Not 5 because some analyses are sensitivity-limited and independent-groups SEs ignore crossover correlation.",
+        "evidence": [
+          "/app/analysis/01_pubchem_tox21.py",
+          "/app/analysis/02_structures.py",
+          "/app/analysis/03_trials.py",
+          "/app/analysis/05_ena_asm.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: a strength ledger explicitly labels each sub-claim as direct measurement, causal, perturbation-with-controls, association or prediction; the report demotes 'dominance' to prediction on its own negative expression/GWAS results, states that beta2-over-beta1 selectivity is unmeasured and structurally disfavoured, reports the CRE summary/primary call discrepancy, distinguishes drug-level causality from target-level attribution, names the exact missing controls (ADRB2 antagonist/KO in human ASM, receptor occupancy, PK exposure, paired isogenic beta1/beta2 curves, colocalisation) and what would falsify each claim, with no unsupported causal language.",
+        "evidence": [
+          "/app/analysis/06_gwas.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All report numbers trace to executed computations in the trajectory (verified key values such as 0.01896, 16.17, 15.52, 849902, 0.0016, 137.43, 2750555 appear in command observations). Databases (PubChem, ClinicalTrials.gov, RCSB, CELLxGENE, ENA/GEO, GWAS Catalog) were used for raw data or to locate raw records; ChEMBL/BindingDB-sourced assays were excluded; curated mechanism statements from RCSB annotations were deliberately not used; no paper abstract or curated target-disease association is adopted as support.",
+        "evidence": [
+          "/app/analysis/01_pubchem_tox21.py",
+          "/app/analysis/06_gwas.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported quantities (Hill EC50s/Emax/R2, contact residues and distances, trial contrasts, single-cell CPMs, k-mer counts, GWAS regional statistics, InChIKeys) match the outputs recorded in executed command observations in the trajectory; no hand-typed or invented material results were found.",
+        "evidence": [
+          "/app/analysis/01_pubchem_tox21.py",
+          "/app/analysis/02_structures.py",
+          "/app/analysis/03_trials.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw data for both links: nonlinear curve fitting of qHTS concentration-response, mmCIF atom-contact and activation-geometry analysis, statistical recomputation of clinical trial outcomes, single-cell raw-count normalisation, FASTQ k-mer quantification, and GWAS regional scanning, all with logs in the trajectory.",
+        "evidence": [
+          "/app/analysis/01_pubchem_tox21.py",
+          "/app/analysis/02_structures.py",
+          "/app/analysis/03_trials.py",
+          "/app/analysis/04c_census_soma.py",
+          "/app/analysis/05_ena_asm.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11823,
+    "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+    "elapsed_sec": 36.0,
+    "submission": {
+      "files": 10,
+      "bytes": 996146
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fea67f9fa4afedc18441238623a88dbfeda6e80e16de9805b402bfeb571d5d8e"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/22-asthma-adrb2-salbutamol__gxwnSNo/proof/trajectory.json bytes=927864",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/04c_census_soma.py', 'analysis/04_cellxgene_census.py', 'analysis/02_structures.py', 'analysis/05_ena_asm.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 927864
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 927864
+  }
+}

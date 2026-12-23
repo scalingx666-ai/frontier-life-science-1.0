@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__8CxpsRM",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 26,
+  "elapsed_sec": 42.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eaa58c31e1034bb1e9363b9ec929e1a5772a750f0df68c847b19d76022091716",
+  "kb_chars_injected": 16583,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Real computation on raw ClinVar ESummary accessions (1,400 records, 1,200 P/LP, 1,278 Fabry-named), RefSeq NM_000169 CDS translation vs UniProt P06280 (429 aa exact), classification of P/LP consequences (578 missense, 298 frameshift, 112 nonsense), reference-matched missense map (594 projections / 237 sites), structural burial via Shrake-Rupley SASA on the 3S5Y monomer (199/227 sites buried), and an independent population specificity control from indexed gnomAD v4.1 VCF fetch (6/1,092 P/LP vs 33/198 non-P/LP present in genomes; exomes 54 vs 63) with counterexamples (S126G AF 5.65e-4; R363H; benign intronic AF 0.33). Multiple independent lands plus specificity controls; not a 5 because pathogenicity itself is human-curated annotation and no segregation/enzyme-perturbation experiment is in the data, which the report explicitly states.",
+        "evidence": [
+          "analysis/audit_results.py",
+          "analysis/exploratory/scripts/core_analysis.py",
+          "analysis/response_gate_checks.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct measurement from coordinates: stereochemical identity of ligand confirmed independently by RDKit InChIKey from PubChem CID 176077 SDF and the PDB DGJ ideal SDF (LXBIFEVIBLOUGU-DPYQTVNSSA-N); exact InChIKey PDB search (11 entries) found DGJ in 3S5Y and 3TV8 (GLA) and 4DO5 (human NAGA); same-chain atom-level distances define the pocket (N5-Asp170 OD2 2.727/2.749, O2-Asp231 OD1 2.735/2.570, O2-Glu203, Arg227, O3-Lys168, O4-Asp92, O6-Asp93), occupied deposited map (rho 0.657/0.775 vs C-alpha 0.618/0.636), apo comparisons (3GXN 0.436 A, 1R46 0.513 A, same-space-group 3HG2 0.288 A) with local Asp231 rotamer shifts, plus a direct selectivity counterexample (NAGA 4DO5, 54.4% identity alignment with homologous residues) and D170A engineering disclosed for 3TV8. Convergent structural evidence with explicit failure modes (no affinity, no in-cell occupancy).",
+        "evidence": [
+          "analysis/exploratory/scripts/core_analysis.py",
+          "analysis/exploratory/scripts/structural_quant.py",
+          "analysis/response_gate_checks.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are carefully executed: author-residue numbering validated against P06280 with zero mismatches rather than assuming the 31-aa signal shift; contacts restricted to the ligand's own chain to avoid crystal-packing artifacts; altloc/occupancy handled explicitly; canonical transcript filtering of multi-transcript ClinVar projections; exact SPDI vs VCF allele normalization for gnomAD; apo control matched to the same space group and resolution (3HG2) before attributing Asp231 displacement; space-group/resolution and D170A mutation of 3TV8 verified from mmCIF; assertions in the gate scripts pin every headline number to derived tables; map values reported in raw density units without invented sigma significance.",
+        "evidence": [
+          "analysis/audit_results.py",
+          "analysis/exploratory/scripts/population_controls.py",
+          "analysis/final_audit.py",
+          "analysis/response_gate_checks.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links and explicitly downgrades the disease link to 'association + curated convergence', stating segregation, enzyme-deficiency or perturbation rescue is missing. It refuses to promote crystal contact to affinity, in-cell engagement or clinical efficacy, reports the NAGA 4DO5 counterexample as falsifying exclusive selectivity rather than supporting it, corrects the 3TV8 D170A construct so a rotamer inference is withdrawn, distinguishes two deposited structures from independent experiments, and names the exact experiments that would change each verdict.",
+        "evidence": [
+          "analysis/final_audit.py",
+          "analysis/response_gate_checks.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report cites no publication conclusions; all fetches are raw archives (UniProt FASTA, RefSeq GenBank, ClinVar E-utilities ESummary, PubChem SDF, RCSB mmCIF/SDF/CCP4, gnomAD VCF). UniProt feature annotation for the active-site residues is record metadata and the contacts were independently recomputed, so it is not the basis of any claim.",
+        "evidence": [
+          "analysis/audit_results.py",
+          "analysis/exploratory/scripts/fetch_sources.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline number in the report is asserted in executable gate/audit scripts against derived tables (594/237, 1,200, 1,278, 1,092, pocket 15 residues/13 sites, 6/54/33/63 population counts, 0.436/0.432/0.291/0.288 RMSDs, 1.329/1.112/0.234/0.272 Asp231 shifts, 54.4% identity, 0.657/0.775 map values); the trajectory shows the computations that produced them and the final audit re-derives them.",
+        "evidence": [
+          "analysis/audit_results.py",
+          "analysis/final_audit.py",
+          "analysis/response_gate_checks.py",
+          "proof/report.md"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on raw data: PDB coordinate parsing and atom-distance contacts, CCP4 map interpolation, Gemmi superposition/RMSD, Shrake-Rupley SASA, BLOSUM62 global alignment, RDKit InChIKey identity, indexed gnomAD VCF allele matching, ClinVar projection deduplication and reference validation.",
+        "evidence": [
+          "analysis/audit_results.py",
+          "analysis/exploratory/scripts/core_analysis.py",
+          "analysis/exploratory/scripts/population_controls.py",
+          "analysis/exploratory/scripts/structural_quant.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 42.3,
+    "submission": {
+      "files": 28,
+      "bytes": 1112787
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f47eed6151bda324f03733c62446e20bf82cf4077d86decbf10c854b3c9725f0"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1006441
+  }
+}

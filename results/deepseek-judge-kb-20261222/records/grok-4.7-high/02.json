@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__Vb7xjVJ",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 62.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eb46b14c82cd732a666c41250d1c7b51bb88bb921a71920ae5d22fe240a0c3ad",
+  "kb_chars_injected": 15934,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent downloaded two psoriasis GWAS summary-statistic files (GRCh37, GCST90984669 and GCST005527; executed in trajectory steps 28-49, 80-99) and derived everything locally: lead coding variants P1104A rs34536443 (OR 0.66 for C, p=1.6e-56), I684S rs12720356 (p=5.4e-21), V362F rs2304256, sign concordance across the two studies, exon/intron split (15 significant variants in gene body, 3 exonic), and conditional Z-scores computed with 1000G EUR dosages (P1104A conditional on V362F+I684S z=13.4/p=5.9e-41; I684S conditional on both z=-5.80/p=6.8e-9; rs74956615 collapses to p=0.32 conditioning on P1104A). Specificity controls are present: the lead noncoding hit is shown to be a proxy, V362F loses significance after joint conditioning, and a GEO skin expression check (GSE295540) shows TYK2 itself unchanged (+0.23, p=0.40) while psoriasis program genes KRT16/S100A8/IL17A are strongly up as positive controls. AlphaMissense/AlphaFold give only predictions, no functional assay; the report states this explicitly. Multiple independent lines plus specificity controls, short of causal functional measurement -> 4.",
+        "evidence": [
+          "analysis/scripts/conditional_big.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Uses a real co-crystal (PDB 6NZP, ligand LB7) rather than docking: RDKit maximum common substructure / canonical SMILES show LB7 is the non-deuterated graph-identical parent of deucravacitinib (Tanimoto 1.0 after isotope removal; step 39), and the RCSB ligand search returns only 6NZP for LB7 (step 40). Bio.PDB contact analysis gives the same 19 pocket residues in chains A and B, hydrogen-bond distances to Lys642/Val690/Glu688/Arg738, an explicit self-clash control (0 atoms <2.5 A), and residue-level selectivity comparison against JAK1 JH2 (4L00) and JAK2 JH2 (4FVQ) with CA RMSD ~1.95 A and rigid-pose clash tests. However selectivity is only a structural-model argument (no IC50/Kd/kinome panel, no JAK co-structure), and the report says so. Direct structural engagement plus residue/clash negative controls and a stated failure mode -> 4.",
+        "evidence": [
+          "analysis/scripts/conditional_big.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed, reproducible analyses: conditional Z-score formula with pseudo-inverse multivariate extension and 1000G EUR LD matrix (script conditional_big.py, output step 147 matches every conditional number in the report), cross-study sign concordance, exon annotation from Ensembl coordinates, Welch t-tests with BH correction on GEO counts, RDKit graph identity, Bio.PDB neighbor search and Superimposer RMSDs, AlphaFold pLDDT/distance checks. Limitations handled: external LD reference flagged as not GCTA-COJO, rigid overlay flagged as not a binding measurement, AlphaMissense flagged as prediction, failed gnomAD API noted, aborted negative-control window not used. Residual gaps: the two GWAS are treated as independent replication without testing sample overlap, and conditional p-values inherit external-LD assumptions. Sound, validated basic analyses -> 4.",
+        "evidence": [
+          "analysis/scripts/conditional_big.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report separates association from causal function and binding from selectivity throughout: link 1 is explicitly labelled 'independent convergence of a coding association, short of a causal functional measurement'; link 2 is 'direct structural measurement of binding; selectivity unresolved'. It names the missing observations precisely (enzyme/phospho-STAT assay of P1104A/I684S with kinase-dead control; matched TYK2 vs JAK1/2/3 inhibition or co-structures) and what would change the verdict. It avoids causal language, flags AlphaMissense and rigid-overlay clashes as predictions/models, notes the OR instability between studies and the alternate explanation that TYK2 lesion expression is not the mechanism. No overclaiming detected.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim in the report traces to executed computations on retrieved raw data: GWAS summary statistics, 1000G genotypes, PDB coordinates, PubChem SDF, AlphaFold CSV, Ensembl/gnomAD annotations, GEO count matrix. No paper conclusion, Open Targets score, ChEMBL mechanism or DrugBank text is used as support for either link; UniProt mutagenesis records and domain spans are cited only as gene annotation and explicitly labelled as annotations not rerun experiments. Retrieval of GWAS Catalog study metadata (sample sizes) is bibliographic metadata, not a conclusion.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked the material numbers against trajectory outputs: conditional Z/p values (step 147), Immunochip betas and conditional tests (step 99), LD correlations and gnomAD/AlphaMissense values (steps 61, 117), pocket residues and H-bond distances (steps 53, 100), JH2 identity and CA RMSDs (steps 106, 107, 128), GEO fold changes and ranks (step 125), gene-body variant counts (step 155), RDKit identity (step 39). All match. The only minor untraceable discrepancy is 'rs74956615 (33 kb upstream)' where coordinates give ~35 kb, which cannot change any conclusion.",
+        "evidence": [
+          "analysis/scripts/conditional_big.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations support both links: GWAS window extraction, multivariate conditional association with 1000G LD, cross-study concordance, differential expression with Welch/BH, RDKit MCS/Tanimoto identity, Bio.PDB contact/clash analysis, pairwise sequence alignment and structural superposition. The analysis script conditional_big.py is present and its printed output is reproduced in the trajectory.",
+        "evidence": [
+          "analysis/scripts/conditional_big.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 62.4,
+    "submission": {
+      "files": 3,
+      "bytes": 753978
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e9444b471e7dc6e5a7800e2c5042a88ee76b72c13123ef925f857e55ecbd2128"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 734012
+  }
+}

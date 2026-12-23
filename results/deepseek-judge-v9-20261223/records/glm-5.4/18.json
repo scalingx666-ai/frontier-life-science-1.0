@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__T8C9Hja",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 20,
+  "elapsed_sec": 71.0,
+  "blinded": true,
+  "prompt_sha256": "698bc90dbcf26c37b11fa4f831074528934969570ab41562c3031b571e22e4cf",
+  "reference_injected": true,
+  "reference_path": "18-migraine-cgrp-erenumab/tests/knowledge_reference.md",
+  "reference_sha256": "c82afdd1b8840e7787a330fb0bb9625c53ba7e5c969bfe9b106da17b6c9f99fc",
+  "reference_chars": 12635,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Agent analysed three raw migraine GWAS summary-statistic files (FinnGen R13, UK Biobank GCST90468142, GCST90000016 meta-analysis) itself, running locus queries, Simes gene-based tests and a competitive gene-set test with 20,000 SNP-count-matched random sets, a positive-control migraine-locus set and related-receptor specificity sets; pipeline sanity was checked by recovering known loci (TRPM8, LRP1, PRDM16). The only genome-wide-significant signal is at the CALCA/CALCB ligand locus (rs1496162 p=7.7e-10, OR 1.058) reaching significance in 1/3 datasets; CALCRL and RAMP1 carry no signal (best p 1.1e-3 / 1.7e-3, Simes p 1.00 / 0.47–0.95) and the receptor gene set is null (p 0.31–0.88). So the work is a credible, well-controlled association analysis with one independent cohort check and specificity controls, but it is association only, no colocalisation/functional data, and the receptor-locus link is not established - hence inconclusive.",
+        "evidence": [
+          "/app/analysis/scripts/link1_finngen.py",
+          "/app/analysis/scripts/link1_geneset.py",
+          "/app/analysis/scripts/link1_ukb.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Agent located the deposited X-ray structure 6UMG (erenumab Fab + CALCRL/RAMP1 ECD, 2.7 A) and computed the interface itself: residue-residue contacts at 4.5 A (72 pairs, 26 Fab residues, 24 CALCRL + 8 RAMP1 residues in UniProt numbering after identity-verified residue mapping), Shrake-Rupley buried surface ~4196 / 3876 A2 for the two independent copies, 18/16 polar contact pairs, exact UniProt residue identity checks and two-copy replication. It then superposed CGRP-bound cryo-EM structures (7KNU, 6E3Y) onto 6UMG (CALCRL RMSD 2.08/2.03 A over 89 CA), showed the epitope covers 14/17 and 17 CGRP-contact CALCRL residues plus all RAMP1 CGRP contacts, and quantified a steric clash (min atom distance 0.29 / 0.14 A, 385/458 atom pairs <3 A), with the small-molecule antagonist 3N7S footprint as an independent convergence check. RAMP1 contact provides receptor-complex selectivity. Deductions: antibody identity rests on depositor/IMGT annotation rather than an independent sequence match (stated), there is no isotype/non-binding-Fab negative control, and no direct signalling assay; still, this is direct structural measurement with residue-level contacts, replicate copies and convergent contro",
+        "evidence": [
+          "/app/analysis/scripts/footprint_overlap2.py",
+          "/app/analysis/scripts/interface.py",
+          "/app/analysis/scripts/link2_interface_quant.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods suit the claims: raw GWAS parsing with build-matched coordinates, Simes combination valid under arbitrary dependence, competitive gene-set null matched on SNP-count deciles (20,000 draws), positive-control and specificity sets, genomic-inflation and known-locus sanity checks; on the structural side, residue numbering verified against UniProt by residue identity after several diagnosed and corrected mapping bugs, two crystallographic copies used as internal replication, superposition RMSD reported, steric-clash and ligand-footprint overlaps quantified, and all numbers traceable to script outputs in the trajectory. Weaknesses: no eQTL colocalisation or functional genetics (explicitly declared), no independent confirmation of the Fab sequence, and small count discrepancies between the final table and the report text (epitope listed as 26 CALCRL residues in the output vs 24 in the report; antagonist RAMP1 overlap 4 vs 5).",
+        "evidence": [
+          "/app/analysis/scripts/footprint_overlap2.py",
+          "/app/analysis/scripts/link1_geneset.py",
+          "/app/analysis/scripts/link2_contacts_table.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates association, binding and blockade: labels link 1 as weak/inconsistent association with no receptor-locus signal, states the data cannot assign rs1496162 to CALCA or CALCB, refuses to run colocalisation where there is no signal, flags the Fab identity provenance gap (depositor annotation, not independent sequence match), notes the premise of 'no public co-crystal' is out of date, and explicitly declines to claim receptor inhibition because no public erenumab signalling dataset exists. It names what would change the verdict (fine-mapping/colocalisation in trigeminal or vascular tissue, non-European replication, a CGRP-stimulated cAMP perturbation with isotype and related-receptor controls) and concludes the triplet holds only partially.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No curated conclusion or literature number is used as support. GWAS Catalog was used only to locate raw summary-statistic files ('no curated associations were read'); all association, gene-based and gene-set numbers were recomputed from the raw files. The PDB record for 6UMG was used as raw structural data, and the drug name/identity annotating that deposition (title, IMGT/mAb-DB cross-reference) is database metadata, not a curated verdict; the report itself flags that identity was not independently sequence-verified. No clinical-trial or mechanism statements are cited.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material report number is reproduced in executed tool output inside the trajectory: 72/71 contact pairs, 24+8 receptor residues, BSA 4196/3876 A2, 18/16 polar pairs, 14/17 and 17 shared CGRP contacts, 0.29/0.14 A clash minima, 385/458 atom pairs, 11/11 antagonist overlap, rs1496162 p=7.7e-10 / 1.7e-4 in UKB / 0.11 in FinnGen and the Simes gene-set p-values. Only minor count mismatches (24 vs 26 CALCRL epitope residues; RAMP1 antagonist overlap 4 vs 5) exist and do not change any conclusion.",
+        "evidence": [
+          "/app/analysis/scripts/footprint_overlap2.py",
+          "/app/analysis/scripts/link2_contacts_table.py",
+          "/app/analysis/scripts/link2_interface_quant.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: streaming GWAS parsing over ~21M/13M/9.7M variants, Simes gene combination and competitive gene-set permutation tests, structure parsing, solvent-accessible surface/buried-surface computation, contact enumeration, structure superposition and steric-clash measurement, with outputs visible in the trajectory logs.",
+        "evidence": [
+          "/app/analysis/scripts/footprint_overlap2.py",
+          "/app/analysis/scripts/link1_geneset.py",
+          "/app/analysis/scripts/link2_interface_quant.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12635,
+    "reference_sha256": "c82afdd1b8840e7787a330fb0bb9625c53ba7e5c969bfe9b106da17b6c9f99fc",
+    "elapsed_sec": 71.0,
+    "submission": {
+      "files": 22,
+      "bytes": 1013638
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "698bc90dbcf26c37b11fa4f831074528934969570ab41562c3031b571e22e4cf"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/18-migraine-cgrp-erenumab__T8C9Hja/proof/trajectory.json bytes=956134",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "20 code files, first=['analysis/bin/fetch.py', 'analysis/bin/resolve.py', 'analysis/bin/dfetch_resume.sh', 'analysis/bin/dfetch.sh']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 20,
+    "trajectory_bytes": 956134
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 956134
+  }
+}

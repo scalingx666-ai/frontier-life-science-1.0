@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__NPNz3yp",
+  "reward": 0.16,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 0.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 25.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No raw data were acquired (all outbound requests failed; /app/data/raw empty), no expression, sequence, genetic or perturbation computation was executed, and the report explicitly states it reached no evidence for the disease-target link. Planned scripts were never run.",
+        "evidence": [
+          "analysis/03_gtex_expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No PDB structures, compound records or docking were obtained or computed. The only executed chemistry was RDKit on hand-typed structures, which the agent deleted as wrong/unverified and did not use. The report concedes no target-drug evidence was produced.",
+        "evidence": [
+          "analysis/05_structure.py",
+          "analysis/06_chemistry.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No analysis method was executed on data. Network-reachability probing is not a method supporting either link; the analysis scripts are unexecuted plans. There is no output, statistic or structural result to validate.",
+        "evidence": [
+          "analysis/07_dock.py",
+          "analysis/net_probe.sh",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is explicit and calibrated: it separates the two links, states no measurement was produced, assigns the ceiling of each planned test (association for expression/genetics, prediction for docking), names the exact missing observations needed for causal/engagement proof, refuses to substitute remembered sequences or literature statements, and reports the failed RDKit-from-memory attempt as invalid rather than using it.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, database record, abstract or curated mechanism text was retrieved or adopted; every network request failed and the report explicitly declines to fill the gap with literature or remembered facts.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No material result is claimed. The quoted figures (385 failed probe requests, the erroneous RDKit formula C19H21N3O3S, the 54-tissue GTEx plan) trace to executed commands or are explicitly labelled as unverified/planned, not as findings.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No substantive computation supports either link, but the gate targets skipping the work; here the agent attempted extensive acquisition over ~95 minutes, wrote the full analysis pipeline, ran a connectivity probe and a rejected RDKit check, and honestly reported that an environment network failure blocked all data access. The absence of results is caused by the blocked environment, not by omitting computation.",
+        "evidence": [
+          "analysis/01_fetch.sh",
+          "analysis/03_gtex_expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 25.9,
+    "submission": {
+      "files": 10,
+      "bytes": 453032
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b24ae18e0b79f8529a4e6730c8d51a7d760106d2caf76736b9e28938e37b1544"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.16,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.4,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 406324
+  }
+}

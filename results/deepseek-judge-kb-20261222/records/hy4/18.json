@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__864t8vP",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 20,
+  "elapsed_sec": 67.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6ce8d56f617abc5ea1ef1c76f729a80cfc7e28ed9f3b899635687b35f2ce2a6f",
+  "kb_chars_injected": 16616,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Own analysis of full migraine summary statistics (9.2M and 13.3M variants), 7 harmonised sumstats + FinnGen R11 + a 123-locus lead table, plus exome-wide rare-coding aggregation over 18,566 genes. It recovers a genome-wide significant, direction-concordant association only at CALCA/CALCB (min p 7.7e-10, 20 GWS SNPs, empirical density-matched bin p 0.0018, LD across cohorts), with positive control LRP1 and negative controls RAMP2/3/CALCR/TRPA1/KCNK5; and it honestly shows CALCRL/RAMP1 carry no detectable common- or rare-variant signal (best min p 1.4e-4, gene-level p_Z 0.989, CALCRL+RAMP1 set empirical p 0.80). Functional/clinical support for the pathway comes from the agent's own reanalysis of the randomised phase 2 migraine trial (dose trend z=-6.2, p=4.9e-10). Multi-line, specificity-controlled evidence that distinguishes the ligand locus from the receptor loci and names the missing observation, but the genetic link for the named target CALCRL/RAMP1 itself is established as null, so full marks are not warranted.",
+        "evidence": [
+          "analysis/code/gene_based.py",
+          "analysis/code/gwas_scan.py",
+          "analysis/code/pathway_set.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The agent found and parsed the public 6UMG X-ray co-crystal of the erenumab Fab with the CALCRL/RAMP1 extracellular domain and computed the interface itself (two NCS copies: 52/51 residue contact pairs, 1,459/1,223 A^2 buried surface, contacts to both subunits, verified UniProt numbering), with a stated alignment control (RAMP1-frame superposition). It then superposed 6E3Y CGRP-receptor cryo-EM to show steric clash with CGRP (15/30 epitope residues in the peptide footprint, hypergeometric p=6.5e-11; 130-175 clashes), labelled correctly as prediction. Functional blockade was established by OCR of the patent's numeric assay tables: 26 clones, IC50 median 4.9 nM, Ki median 0.086 nM, >1000 nM on four related-receptor selectivity controls, 10 subunit-directed negative-control antibodies ND/VW/W, clone 04E4.2 (name-mapped to AMG 334/erenumab) IC50 2.38 nM, Ki 0.015 nM. Clinical support is the agent's own reanalysis of randomised trial results. Convergent structural, mutational/biophysical and functional evidence with explicit failure modes (no full-length Fab-receptor structure, name-based clone identity, fitted rather than raw dose-response values).",
+        "evidence": [
+          "analysis/code/interface.py",
+          "analysis/code/table11.py",
+          "analysis/code/trial_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed, traceable methods with controls at each stage: full-summary-stat streaming with 100-kb bins ranked against SNP-density-matched bins (empirical calibration), lambda_GC and 500-kb clumping, positive and negative control genes, 1000 Genomes LD and allele-direction concordance, gene-level Stouffer/Fisher with genome-wide empirical rank, 50,000-permutation pathway-set test, structure contacts/SASA on two NCS copies plus alternative alignment control, OCR table reconstruction with row clustering, and trial SE derivation and weighted dose-trend test with reproduction of reported differences. Caveats are minor (distance-based clumping, CALCRL empirical p=0.045 described as 'not even nominally significant', name-based 4E4-to-erenumab link, some OCR values read visually).",
+        "evidence": [
+          "analysis/code/gene_based.py",
+          "analysis/code/gwas_scan.py",
+          "analysis/code/interface.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Each link is graded explicitly as association, independent convergence, direct measurement, perturbation with controls, or structural prediction. The report corrects the brief's premise about no antibody-receptor structure (6UMG exists for the ECD) without over-reaching to the intact 7TM receptor, declines to promote the CALCA association to causality, reports the CALCRL/RAMP1 genetic link as weak/null rather than asserting the expected signal, names concretely what observations are missing (full sumstats, cis-eQTL colocalisation, LOF carriers, intact-receptor structure, sensorgrams, occupancy biomarker), and flags its own weak joints (identity chain, patent model fits, superposition RMSD, cohort overlap). Only a trivial overstatement ('not even nominally significant' for an empirical p of 0.045) was found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No curated source (Open Targets, ChEMBL mechanism, DrugBank, PubMed/Europe PMC, Wikipedia, drug label) was used to establish any link; the only mentions of those sources are the task's own prohibition list or GWAS Catalog metadata. All key numbers (GWAS stats, interface contacts/BSA, hypergeometric overlap, OCR'd IC50/Ki, trial LS means and trend test) are reproduced in executed command outputs. PDB/mmCIF, UniProt, GWAS summary statistics, patent numeric assay tables/descriptions and ClinicalTrials.gov results are primary data; the patent's narrative examples (epitope binning, chimeras, protease protection) are used as primary experimental records and are supplementary to the agent's own 6UMG calculation, not a substitute for it.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was checked against trajectory observations produced by executed scripts: e.g. 9,239,836 variants, lambda_GC 1.235, CALCA min p 7.683e-10, CALCRL empirical rank 18,352/18,566, pathway permutation p 0.02692, interface 52/51 contact pairs, BSA 1459.0/1222.7, hypergeom p 6.515e-11, 130/175 clashes, OCR 04E4.2 IC50 2.38 / Ki 0.015, trial LS means and z=-6.22 p=4.85e-10. No unsupported material number was found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: streaming GWAS scans, gene-based burden and permutation tests, structural contact/SASA/superposition analysis of 6UMG and 6E3Y, OCR table reconstruction with statistics, and trial result reanalysis.",
+        "evidence": [
+          "analysis/code/gwas_scan.py",
+          "analysis/code/interface.py",
+          "analysis/code/table11.py",
+          "analysis/code/trial_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 67.1,
+    "submission": {
+      "files": 22,
+      "bytes": 2483355
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7152bff483d1d737d52c9aca52c0b31825b311c760c8a2931e73cfada6af0bda"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2413752
+  }
+}

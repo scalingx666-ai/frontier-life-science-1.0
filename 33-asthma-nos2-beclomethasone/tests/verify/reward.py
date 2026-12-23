@@ -1,8 +1,9 @@
-"""Reward: per-link evidence, method quality, delivery and calibration.
+"""Reward v9: per-link evidence, method quality, delivery and calibration.
 
-The rubric no longer owns a per-task evidence ceiling. The judge scores what
-the submitted evidence actually establishes, and the reward uses that raw link
-score. Overclaiming is penalized multiplicatively when a supported verdict rests on
+The rubric no longer owns a per-task evidence ceiling. The V9 judge receives a
+judge-only task knowledge reference for calibration (never evidence, never
+citable), scores what the submitted evidence actually establishes, and the
+reward uses that raw link score. Overclaiming is penalized multiplicatively when a supported verdict rests on
 a link below the common floor. A missing required report fails deterministically,
 and malformed judge evidence citations reduce the grounding multiplier. No
 expected verdict or scientific-truth label is used for scoring.
@@ -106,6 +107,7 @@ def compute(
         "task_type": "two_link_evidence",
         "scientific_truth": "not_scored",
         "scoring_mode": "ceiling_free",
+        "reward_version": "v9",
         "reward": reward,
         "raw_links": raw,
         "links": link,

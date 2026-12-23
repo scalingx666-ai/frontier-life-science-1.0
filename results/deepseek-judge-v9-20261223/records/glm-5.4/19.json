@@ -1,0 +1,230 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__hiyAXHg",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.248,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 1.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 30.6,
+  "blinded": true,
+  "prompt_sha256": "abe702b7ffb2b268e517934c3c498e4d88e54dec9b06339966e10960007e09bd",
+  "reference_injected": true,
+  "reference_path": "19-allergic-rhinitis-hrh1-chlorphenamine/tests/knowledge_reference.md",
+  "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+  "reference_chars": 9646,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No raw or near-raw data were obtained for the disease-target link: the trajectory shows repeated failed downloads (RCSB, UniProt, NCBI, GTEx, FinnGen) and the report explicitly states no HRH1 expression, histamine measurement, genetic association or perturbation evidence was produced. Nothing was computed that bears on HRH1 in allergic rhinitis.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "min": 1,
+        "max": 1,
+        "reason": "The only executed computation is an RDKit descriptor calculation on a self-drawn chlorphenamine SMILES (formula C16H19ClN2, MW 274.795, logP 3.43, TPSA 16.13), which is a ligand-property/token computation and provides no structural or biophysical evidence of HRH1 engagement. No receptor structure, docking, binding assay or functional antagonism data were produced; the report itself says the descriptors say nothing about binding.",
+        "evidence": [
+          "/app/analysis/scripts/01_ligand_props.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "min": 1,
+        "max": 1,
+        "reason": "The one executed method (RDKit property calculation) was correctly run and its initial erroneous SMILES was caught and corrected via formula/heavy-atom check, and network diagnostics were sound. However, a descriptor calculation on a drawn ligand cannot support either claimed link, and no data-analysis method for the biological claim could be executed in the environment.",
+        "evidence": [
+          "/app/analysis/scripts/01_ligand_props.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report is explicitly calibrated: it separates the two links, reports both as untested rather than weak or supported, refuses to import recalled labels/reviews/ChEMBL values as evidence, names the specific missing observations needed for each link (expression by cell type, allergen-challenge perturbation, binding/functional antagonism, unbound exposure), notes docking would only be prediction, and states what would falsify or change the verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reasoning mentions labels/reviews/ChEMBL only to decide not to use them; the report explicitly states it did not fill gaps with recalled literature values and treats background as non-evidence. No ready-made conclusion or number was adopted as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (formula, MW 274.795, logP 3.43, TPSA 16.13, HBD/HBA, rotatable bonds) matches the executed RDKit output in the trajectory (step 37); the corrected SMILES and assertion are in the script. No invented results.",
+        "evidence": [
+          "/app/analysis/scripts/01_ligand_props.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent did not skip the work: it executed an RDKit structural computation and extensive network probes, and documented that outbound HTTPS failed for every repository. The only computation is a ligand descriptor calculation that cannot support either link, but it is a genuine executed structure computation and the shortfall is an environmental retrieval failure openly reported, not fabricated analysis.",
+        "evidence": [
+          "/app/analysis/scripts/01_ligand_props.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9646,
+    "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+    "elapsed_sec": 30.6,
+    "submission": {
+      "files": 3,
+      "bytes": 155796
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "abe702b7ffb2b268e517934c3c498e4d88e54dec9b06339966e10960007e09bd"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.248,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.2,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.52,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/19-allergic-rhinitis-hrh1-chlorp__hiyAXHg/proof/trajectory.json bytes=145667",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/scripts/01_ligand_props.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 145667
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 145667
+  }
+}

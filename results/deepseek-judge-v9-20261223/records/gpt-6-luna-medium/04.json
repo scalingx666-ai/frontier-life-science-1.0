@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__c4d2a58",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.584,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 48.3,
+  "blinded": true,
+  "prompt_sha256": "c37c4937d2951d8c1455acb8ffd88841d35967311f090ce897fd4d58c638b320",
+  "reference_injected": true,
+  "reference_path": "04-breast-prmt5-pemrametostat/tests/knowledge_reference.md",
+  "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+  "reference_chars": 9881,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Executed analysis joins a processed DepMap gene-effect matrix (1208 lines, 53 breast) to cBioPortal CCLE RNA/CNA/mutation data and finds PRMT5 broadly fitness-relevant in breast lines (mean -1.194 vs -1.197 elsewhere, permutation p=0.956) but with an empty ER-high/RB-loss cell (0 models at both ESR1 thresholds, all four alternative RB-loss proxies), so subgroup selectivity is untestable. This is a single associational screen-score dataset with no independent replication, no raw guide-count re-analysis and no functional/genetic perturbation; the comparator genes and sensitivity proxies are specificity checks but not an independent line of support. Score 2 is consistent with the report's own inconclusive framing.",
+        "evidence": [
+          "/app/analysis/final_analysis.py",
+          "/app/analysis/sensitivity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct structural evidence from the deposited 9MGL X-ray model (2.25 A): ligand A1BLM is named pemrametostat in the mmCIF and matched by InChIKey to PubChem CID 90241742; computed contacts place it in the PRMT5 substrate pocket (Glu444 OE2 2.42 A, Phe580 N 2.83 A, Phe577, Ser578, Trp579, Glu435, Phe327); superposition on substrate-bound 4GQB (625 CA pairs, RMSD 0.495 A) shows the ligand overlaps the H4 Arg3 guanidinium (NH1-C16 0.89 A) and the Glu444 carboxylate. This is direct measurement of pocket occupancy with structural controls, but there is no selectivity comparison against related methyltransferases and no kinetic/biophysical engagement measurement.",
+        "evidence": [
+          "/app/analysis/contacts.py",
+          "/app/analysis/structures.py",
+          "/app/analysis/superpose.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Statistics are sound for the data available: permutation tests with fixed seed, bootstrap intervals, HC3 interaction with CI, four sensitivity definitions of RB loss, explicit acknowledgement of the empty high/loss cell and name-based joins. Structure work uses proper C-alpha alignment, distance calculations and an orthogonal substrate-bound structure. Gaps: processed screen scores rather than raw guide counts, no independent validation dataset, multiple exploratory tests unadjusted (stated), very small n in the only testable ER-low stratum.",
+        "evidence": [
+          "/app/analysis/final_analysis.py",
+          "/app/analysis/sensitivity.py",
+          "/app/analysis/superpose.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates the two links, states the exact missing observation (a populated, independently verified ER+/RB-deficient group with ER+/RB-intact controls), names what would establish causality (isogenic RB1 loss/restoration, independent guides, rescue) and what is needed for inhibition (kinetics, cofactor/substrate variation, orthogonal binding), explicitly refuses to read the empty-cell interaction as evidence, and distinguishes structural occupancy from binding affinity and from cellular efficacy. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, Open Targets, ChEMBL, DrugBank or Wikipedia conclusions are used. PubChem was queried only for the compound's InChIKey and the RCSB API for structures/ligand descriptors; the claim of pocket occupancy and all statistics are derived from downloaded PDB coordinates and DepMap/cBioPortal data analysed in the submitted scripts.",
+        "evidence": [
+          "/app/analysis/structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report (53 breast models, 34 complete, 10 ER-high/0 loss, means -1.181 vs -1.411, diff 0.230, p=0.271, CI [-0.122,0.605], interaction -0.388 [-1.051,0.276], 625 CA pairs, RMSD 0.495, 0.89/1.64/2.42 A, R-work/R-free, occupancy/B-factor) appears in tool outputs of executed commands in the trajectory.",
+        "evidence": [
+          "/app/analysis/contacts.py",
+          "/app/analysis/final_analysis.py",
+          "/app/analysis/sensitivity.py",
+          "/app/analysis/superpose.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computation was executed on downloaded data: data joins, permutation/bootstrap tests, OLS interaction, sensitivity analyses, atomic-distance contact mapping and structural superposition.",
+        "evidence": [
+          "/app/analysis/contacts.py",
+          "/app/analysis/final_analysis.py",
+          "/app/analysis/sensitivity.py",
+          "/app/analysis/superpose.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9881,
+    "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+    "elapsed_sec": 48.3,
+    "submission": {
+      "files": 10,
+      "bytes": 173688
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c37c4937d2951d8c1455acb8ffd88841d35967311f090ce897fd4d58c638b320"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.584,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/04-breast-prmt5-pemrametostat__c4d2a58/proof/trajectory.json bytes=154658",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/contacts.py', 'analysis/sensitivity.py', 'analysis/ranges.py', 'analysis/final_analysis.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 154658
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 154658
+  }
+}

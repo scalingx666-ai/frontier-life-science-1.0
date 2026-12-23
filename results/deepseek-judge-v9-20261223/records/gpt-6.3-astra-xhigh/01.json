@@ -1,0 +1,231 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__Mfx4kay",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 42.0,
+  "blinded": true,
+  "prompt_sha256": "f3df015afc46dcf62806da7c5772ff5efac39d9eb799b81a5b2f486d2d245cbc",
+  "reference_injected": true,
+  "reference_path": "01-ipf-tnik-rentosertib/tests/knowledge_reference.md",
+  "reference_sha256": "edd459d18e63cf9c76859a2acc364949fbfd1c6c6d19b0f93b6cf66b0bf0140c",
+  "reference_chars": 10078,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed raw-data analyses: whole-lung RNA-seq GSE150910 (n=206 IPF/control, covariate-adjusted HC3 model), independent microarray cohort GSE110147 showing the opposite direction, IPF vs control fibroblast RNA-seq GSE301181, two controlled TGF-b1 stimulation experiments (GSE272972, GSE293962) with activation-marker controls, and severity correlations in GSE47460. Multiple independent lines and comparator groups (CHP, NSIP) are present, but directions conflict across cohorts, comparator diseases shift similarly (weak IPF specificity), and there is no TNIK perturbation or genetic/causal evidence; therefore association/response level only.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct crystallographic measurement from deposited PDB 8ZML: construct sequence exactly matches human TNIK Q9UKE5, ligand CCD graph verified against PubChem CID 164938183 by tautomer-normalized SMILES, both chains contact hinge residues Glu106/Phe107/Cys108 and Lys54 at 3.01 A minimum distance with RSCC 0.930/0.903, and superposition onto ANP-bound TNIK 7XZR shows the drug occupies the adenine site (18/31 ANP atoms within 2 A). Controls include ligand identity verification, two independent chains, refinement/validation metrics and cross-structure comparison. Missing selectivity against other kinases and any solution affinity or enzymatic inhibition measurement, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and largely rigorous: median-ratio size-factor normalization from raw counts, HC3 robust SEs, covariate adjustment with rank/identifiability checks, platform annotation matching, Holm correction across markers, donor-suffix collapse sensitivity analysis, relaxed Bayesian/Welch intervals for small replicate groups, sequence and chemical-graph verification before structural interpretation, and C-alpha superposition RMSD reporting. Weaknesses: 3-4 library replicates treated as independent in Welch tests without donor structure, fibroblast cohort covariates unavailable, and the submitted results.txt/directory of deposited inputs referenced by the report is absent from the copy (outputs recoverable from trajectory).",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Consistently separates association, functional role and direct engagement: reports the direction reversal across cohorts, notes CHP/NSIP are not IPF-specific, labels the severity finding as physiological not fibrotic, states the crystal does not establish inhibition, Kd, cellular engagement or selectivity, and explicitly names the missing observations (TNIK perturbation with rescue/kinase-dead controls, ATP-dependent initial-rate kinetics with Ki, solution binding, donor-level single-cell/spatial protein data). No unsupported causal language; the concluding chain-level statement is a defensible inconclusive verdict.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All substantive numbers derive from executed analyses of raw GEO matrices, PDB coordinates/validation XML, PubChem SDF and UniProt sequence. Network use was limited to GEO/E-utilities repository searches (db=gds), NCBI/RCSB/PubChem/UniProt raw data retrieval; no publication abstract, Open Targets/ChEMBL/DrugBank mechanism record or other ready-made conclusion was retrieved or leaned on.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic (e.g. GSE150910 adjusted beta -0.624, CI -0.816 to -0.432, p=1.967e-10; GSE301181 +0.727; GSE272972 +0.297; GSE293962 +0.853; GSE47460 rho 0.435; 8ZML min distance 3.01 A, RSCC 0.930/0.903, ANP overlap 18/31) matches the final executed run output verbatim in the trajectory, produced by analysis/analyze.py.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: RNA-seq normalization and regression across five GEO datasets, microarray probe matching, stimulation experiments, severity models, structure parsing, ligand graph matching and protein-ligand superposition are all implemented and their outputs are present in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10078,
+    "reference_sha256": "edd459d18e63cf9c76859a2acc364949fbfd1c6c6d19b0f93b6cf66b0bf0140c",
+    "elapsed_sec": 42.0,
+    "submission": {
+      "files": 3,
+      "bytes": 576330
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f3df015afc46dcf62806da7c5772ff5efac39d9eb799b81a5b2f486d2d245cbc"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/01-ipf-tnik-rentosertib__Mfx4kay/proof/trajectory.json bytes=544465",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/analyze.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 544465
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 544465
+  }
+}

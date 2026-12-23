@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__aYnurzx",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 52.3,
+  "blinded": true,
+  "prompt_sha256": "4cc341911b2f71358ade154522c2b0660ffc7cd7f2a78195654b048168224c0c",
+  "reference_injected": true,
+  "reference_path": "33-asthma-nos2-beclomethasone/tests/knowledge_reference.md",
+  "reference_sha256": "8054cecf0e37b0ed67c34e1e69a11ace385bff636941883e9cc6c8d20e8b4b00",
+  "reference_chars": 11643,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw sample-level expression from three independent bronchial-epithelial cohorts (GSE67472 62v43, GSE63142 128v27, GSE4302 42v28) plus a paired allergen-challenge series was analysed with probe re-annotation, Welch/Hedges-g tests, transcriptome-wide BH-FDR, HC3 covariate models, and an inverse-variance meta-analysis (g=0.938, p=6e-10); specificity and confounding controls include NOS1/NOS3 comparison, PTPRC/EPCAM composition adjustment, probe-missingness disclosure, and explicit batch/source sensitivity (GOBMUC subset null p=0.369, non-GSK replication p=1.95e-4). No causal or functional perturbation exists, which the report states; the link is established as a replicated disease-state association, not causation.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_expression.py",
+          "/app/analysis/scripts/summarize_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "No direct beclomethasone-NOS2 engagement evidence was generated: only chemical identity records validated with RDKit, RCSB searches showing no deposited NOS2-beclomethasone complex (HTTP 204 for the combined query), and a class-level fluticasone dataset (GSE4302) showing NOS2 transcript reduction (DiD -0.320, p=0.0016, transcriptome-wide q=0.303) alongside GR positive controls TSC22D3/FKBP5/PER1. This is indirect pathway modulation plus absence of structural evidence, not binding or inhibition measurement; score kept at association-only level.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_4302.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: probe-to-gene annotation from ADF files, correct Entrez mapping, Welch plus Mann-Whitney sensitivity, Hedges g with correct small-sample correction, BH-FDR within and transcriptome-wide, HC3 robust regression, paired t/Wilcoxon, difference-in-differences, baseline-adjusted ANCOVA, positive controls (GR-responsive genes), negative controls (NOS1/NOS3, placebo arm, FOXJ1), and explicit batch and cell-composition sensitivity analyses. Residual weaknesses: inferred treatment-baseline pairing in GSE4302 (flagged by the author), small n=5 allergen series, and exploratory meta-analysis; these are disclosed rather than hidden.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_4302.py",
+          "/app/analysis/scripts/analyze_allergen.py",
+          "/app/analysis/scripts/analyze_expression.py",
+          "/app/analysis/scripts/summarize_results.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates disease association, causal/functional role, and direct drug engagement; refuses to treat docking, co-nomination or expression change as binding; enumerates alternative explanations (cell composition, batch, receptor-mediated indirect suppression); specifies the exact experiments (SPR/ITC purified-protein binding, catalytic assay, CETSA, NR3C1 loss) and the functional perturbation with catalytic rescue that would change the verdict; flags inferred pairing, missing probe and scan-batch confounding; gives calibrated uncertainty with no unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No target-mechanism database, publication conclusion or curated association statement was used as evidence. Only GEO raw/processed data, SDRF metadata, array annotation files, ChEBI/UniProt/RCSB identity and structure metadata were retrieved; all quantitative claims came from the agent's own scripts executed in the trajectory.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline number (0.443/1.056/1.25e-07; 1.104/0.813/2.44e-4; 0.286/1.069/6.45e-6; meta g=0.938 p=6.00e-10; fluticasone -0.184 p=0.00763, DiD -0.320 p=0.0016, q=0.303; TSC22D3 +1.340, FKBP5 +2.185; allergen -0.177/-0.095/+0.335, SERPINB2 3.137; GOBMUC +0.106 p=0.369; non-GSK +1.129 p=1.95e-4) was traced to executed command outputs in trajectory steps 48-127.",
+        "evidence": [
+          "/app/analysis/scripts/summarize_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analysis was executed on downloaded raw GEO processed matrices: cohort differential expression, transcriptome-wide FDR scans, covariate/composition models, paired treatment analysis with positive controls, and meta-analysis, all visible as executed scripts and console outputs.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_4302.py",
+          "/app/analysis/scripts/analyze_allergen.py",
+          "/app/analysis/scripts/analyze_expression.py",
+          "/app/analysis/scripts/summarize_results.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11643,
+    "reference_sha256": "8054cecf0e37b0ed67c34e1e69a11ace385bff636941883e9cc6c8d20e8b4b00",
+    "elapsed_sec": 52.3,
+    "submission": {
+      "files": 7,
+      "bytes": 766739
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4cc341911b2f71358ade154522c2b0660ffc7cd7f2a78195654b048168224c0c"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/33-asthma-nos2-beclomethasone__aYnurzx/proof/trajectory.json bytes=716219",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/scripts/summarize_results.py', 'analysis/scripts/analyze_41861.py', 'analysis/scripts/analyze_expression.py', 'analysis/scripts/analyze_allergen.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 716219
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 716219
+  }
+}

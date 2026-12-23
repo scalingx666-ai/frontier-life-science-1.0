@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__pm3ExAd",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 61.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "fd0e0af17368f1caf04961057037de0e0c0ec8e4999719403e29197160ae9e99",
+  "kb_chars_injected": 14212,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent re-analysed raw GEO series matrices for three independent whole-lung IPF cohorts (GSE32537, GSE47460, GSE53845) plus four primary-fibroblast RNA-seq collections (GSE301181, GSE185492, GSE180415, GSE293962 TGF-beta perturbation) and built a donor-pseudobulk single-cell test from the raw GSE135893 Matrix Market archive (33,694 x 220,213, counts summed per donor/fibroblast subtype, min-cell filters, Vanderbilt-only batch sensitivity). Controls are unusually thorough: covariate models with HC3 robust SEs, transcriptome-wide BH, explicit exclusion of 84 LT donors shared between GSE32537 and GSE47460, probe/platform cross-checks, and reporting of null/opposite-direction cohorts. This is multiple independent observational lines with specificity checks (compartment-level pseudobulk rather than bulk tissue; pre-specified activation panels). It stops short of 5 because no perturbation of TNIK itself, no genetic/MR evidence, and the lines are not convergent in direction (bulk down, fibroblast cohorts split, single-cell null), so the functional disease-target link remains association-level.",
+        "evidence": [
+          "analysis/bulk_analysis.py",
+          "analysis/fibroblast_analysis.py",
+          "analysis/program_correlations.py",
+          "analysis/single_cell_analysis.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent verified compound identity by InChIKey match between PubChem CID 164938183 and PDB chemical component A1D8H, then directly measured from the deposited 8ZML coordinates (gemmi): two independent TNIK copies each with one A1D8H ligand, occupancy 1.0, residue-level contacts Cys108 N-O01 (3.04/3.19 A) and Lys54 NZ-N27 (3.37/3.40 A), wwPDB validation RSCC 0.930/0.903, RSR 0.089/0.119, and sequence identity 0/301 mismatches to TNIK. Superposition on the ANP-bound 7XZR (298 CA, RMSD 1.286 A) puts the ligand atom within 0.38 A of ANP with 17 shared pocket residues, giving a controlled argument for ATP-site occupancy. This is direct structural measurement with identity and validation controls, not docking. No biophysical affinity/kinetics, no kinome selectivity and no cellular engagement, so not 5.",
+        "evidence": [
+          "analysis/verify_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are correctly matched to the claims: median-ratio size factors over genes positive in all libraries for RNA-seq and microarray analysed as supplied; Welch and Mann-Whitney plus HC3 OLS with age/sex/smoking/RIN covariates; BH FDR over 11,950 transcripts; donor-level pseudobulk with Simpson/replicate handling for single-cell rather than treating cells as replicates; sample-overlap and biopsy-vs-transplant sensitivity; normalization across all 16 TGF-beta libraries before subsetting. Errors found in the trajectory (a regex bug that produced an empty overlap set giving identical 'nonoverlap' numbers, and a crashed gemmi call) were detected by the agent and fixed/re-run, and the final numbers quoted in the report match the re-run outputs. Not 5 because no permutation/negative-control null distributions, no composition adjustment for bulk tissue, and severity associations replicate in only one of two cohorts.",
+        "evidence": [
+          "analysis/bulk_analysis.py",
+          "analysis/fibroblast_analysis.py",
+          "analysis/program_correlations.py",
+          "analysis/single_cell_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report is explicitly calibrated: it states the bulk association is observational and directionally opposite to a naive pro-fibrotic claim, reports the single-cell null and the conflicting fibroblast cohorts, distinguishes a controlled TGF-beta response (expression follows stimulus) from TNIK driving activation, refuses to promote the structural superposition to measured ATP-competitive inhibition, and names the exact missing experiments (TNIK knockdown/kinase-dead rescue in IPF fibroblasts with viability controls; ATP-matrix purified-kinase kinetics with competitive-model fitting, Ki, SPR/ITC and kinome selectivity). It concludes the full chain is not rebuilt end to end. No causal language, no docking-to-binding or correlation-to-cause promotion.",
+        "evidence": [
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication, abstract, Open Targets, ChEMBL mechanism/activity, DrugBank or Wikipedia content is used as support. Every quantitative claim in the report traces to a command output in the trajectory (GEO series matrices, GEO metadata, PubChem property record, RCSB 8ZML coordinate/validation files, 7XZR coordinates, UniProt sequence). The only records touched were raw data endpoints and compound-identity metadata (InChIKey/formula), which are not conclusions; the trajectory shows the agent explicitly declining to use series-summary conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Checked the key reported figures against executed outputs: GSE47460 adjusted beta -0.3201 / p 9.96e-10, overlap 84 LT donors and non-overlap beta -0.3050 (n=61/91), GSE32537 transcriptome beta -0.1452 p 0.115 rank 7001, GSE301181 +0.7267 log2 p 3.3e-4, GSE180415 -1.333, GSE293962 +0.852, single-cell pseudobulk +0.0209 p 0.740 and myofibroblast +0.1509, ligand contacts 3.036/3.371 A, RSCC 0.930/0.903, 0/301 sequence mismatches, ANP superposition RMSD 1.286 / min 0.383 A / 4.342 A centroid / 17 shared residues, 195,947 extracted nonzeros. All appear in command outputs; no hand-typed or publication-copied numbers.",
+        "evidence": [
+          "analysis/bulk_analysis.py",
+          "analysis/verify_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on both links: statistical re-analysis of raw microarray and RNA-seq matrices across nine GEO/PDB datasets, donor-level single-cell pseudobulk from the raw Matrix Market archive, and coordinate-level structural analysis of the 8ZML and 7XZR entries with sequence verification and dpocket contact statistics. Scripts are saved in analysis/ and were re-run at the end of the trajectory.",
+        "evidence": [
+          "analysis/bulk_analysis.py",
+          "analysis/fibroblast_analysis.py",
+          "analysis/single_cell_analysis.py",
+          "analysis/verify_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 61.3,
+    "submission": {
+      "files": 9,
+      "bytes": 1486233
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c9ab27321147917f49a19caaf96cb000d35491d417ae3de9a5ea53da97f636bc"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1429054
+  }
+}

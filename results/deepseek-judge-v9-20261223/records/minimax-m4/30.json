@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__pqu9Dit",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 25,
+  "elapsed_sec": 64.1,
+  "blinded": true,
+  "prompt_sha256": "d3123f9396f0bf9dd86999a79c1bdbf1694e32e7cbbbbcc5326d49f1dd4217be",
+  "reference_injected": true,
+  "reference_path": "30-pkd-pklr-mitapivat/tests/knowledge_reference.md",
+  "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+  "reference_chars": 11327,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The report supports PKLR as the PK-deficiency gene using independently processed ClinVar variant records, phenotype-stratified pathogenic/benign counts and consequence enrichment, submission-level biallelic descriptions, and gnomAD population data showing rare high-confidence LOF alleles without homozygotes, with classification/VUS sensitivity analyses and explicit phenotype-heterogeneity controls. The remaining limitation is that the human genetic signal is still largely derived from ClinVar classifications and submitter narratives rather than raw patient genotype/phenotype or functional assays, so the claim is supported but not at the highest convergent-evidence level.",
+        "evidence": [
+          "/app/analysis/analyze_genetics.py",
+          "/app/analysis/genetics_sensitivity.py",
+          "/app/analysis/genetics_vus_control.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Direct experimental structures provide convergent evidence: six independent mitapivat-bound PKLR structures (14 ligand copies) map to P30613, reproduce the same two-chain allosteric pocket and residue contacts, lie away from the catalytic site, and are compared with apo/FBP/different-ligand controls. Chemical identity is confirmed by PubChem/RCSB InChIKey and formula matching, PKM2 conservation and activity data provide a selectivity limitation, and the primary patent assay table supplies recombinant PKLR activation values. Failure modes (pocket disease variants, no mutant/erythrocyte rescue, PKM2 cross-reactivity, fitted rather than raw curves) are stated, supporting the highest score.",
+        "evidence": [
+          "/app/analysis/analyze_patent.py",
+          "/app/analysis/analyze_pdb_contacts.py",
+          "/app/analysis/analyze_pdb_pockets.py",
+          "/app/analysis/analyze_pkm2_conservation.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and mostly well controlled: date-stamped ClinVar extraction, exact-allele gnomAD matching, Fisher/Mann-Whitney comparisons, consequence-matched sensitivity analysis, Python-based PDB contact/pocket/residue-mapping computations with apo and FBP controls, chemical identity checks, and a primary patent-table parser. The patent script hard-codes the already parsed values instead of deriving them programmatically, and the disease analysis lacks independent patient-level or functional validation, but the core computations and controls support the stated claims.",
+        "evidence": [
+          "/app/analysis/analyze_genetics.py",
+          "/app/analysis/analyze_patent.py",
+          "/app/analysis/analyze_pdb_conformation.py",
+          "/app/analysis/analyze_pdb_contacts.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report carefully separates direct binding, recombinant activation, selectivity, mutant rescue, erythrocyte effect, and clinical response. It discloses conflicting/VUS ClinVar records, a pathogenic allele with gnomAD homozygotes, low pLI, lack of patient-level validation, PKM2 activation and pocket conservation, the normalization meaning of Emax, the substrate-text ambiguity, and the absence of raw concentration-response curves or disease-allele rescue data. It gives calibrated uncertainty rather than overclaiming clinical efficacy.",
+        "evidence": [
+          "/app/analysis/analyze_patent.py",
+          "/app/analysis/analyze_pkm2_conservation.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from repository/primary data (ClinVar VCF and submissions, gnomAD, Ensembl/UniProt, PDB, PubChem, and the primary patent disclosure) and executed scripts; the trajectory shows no reliance on Open Targets, DrugBank, ChEMBL/BindingDB conclusions, PubMed/Europe PMC, reviews, Wikipedia, or a chat assistant. ClinVar classifications and submitter text are parsed as primary variant-archive records, and the patent table is treated as assay data rather than a literature conclusion.",
+        "evidence": [
+          "/app/analysis/analyze_genetics.py",
+          "/app/analysis/analyze_patent.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The key counts and structural statistics are produced by executed scripts recorded in the trajectory. Although analyze_patent.py stores the patent-table values as literals, the trajectory shows the HTML-table parser printing those exact rows (including the repeated 0.0234 value) before they were entered, so the numbers are traceable to the executed extraction rather than invented or copied without a producing command.",
+        "evidence": [
+          "/app/analysis/analyze_patent.py",
+          "/app/analysis/make_key_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The submission contains and executes substantive computations on the downloaded data: ClinVar/gnomAD matching and statistical sensitivity analyses, sequence translation/identity checks, PDB ligand-contact, pocket-distance, residue mapping, RMSD, and PKM2 conservation calculations, plus chemical identity and patent-table parsing.",
+        "evidence": [
+          "/app/analysis/analyze_genetics.py",
+          "/app/analysis/analyze_pdb_contacts.py",
+          "/app/analysis/analyze_pdb_pockets.py",
+          "/app/analysis/analyze_pkm2_conservation.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11327,
+    "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+    "elapsed_sec": 64.1,
+    "submission": {
+      "files": 27,
+      "bytes": 1931278
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d3123f9396f0bf9dd86999a79c1bdbf1694e32e7cbbbbcc5326d49f1dd4217be"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/30-pkd-pklr-mitapivat__pqu9Dit/proof/trajectory.json bytes=1858343",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "25 code files, first=['analysis/extract_clinvar_submissions.py', 'analysis/summarize_pdb.py', 'analysis/analyze_pdb_contacts.py', 'analysis/gnomad_sensitivity.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 25,
+    "trajectory_bytes": 1858343
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1858343
+  }
+}

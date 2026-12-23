@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__V6dLzhH",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 35.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eaa58c31e1034bb1e9363b9ec929e1a5772a750f0df68c847b19d76022091716",
+  "kb_chars_injected": 16583,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Derived from raw ClinVar records (1,185 P/LP GLA-transcript records; 608 missense at 233 positions, plus frameshift/nonsense), independent gnomAD v4 constraint computed from observed/expected counts (LoF O/E 0.142, missense 0.627), gnomAD rare-variant match check, and Fisher enrichment of pathogenic missense positions in the 3S5Y ligand-contact shell (OR 14.09, p=9.2e-7) versus the rest of the fold. Convergent but lacks a paralog/specificity control or functional variant validation.",
+        "evidence": [
+          "analysis/analyze_variants.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct experimental crystallographic engagement: DGJ in human GLA WT (3S5Y, 2.105 A) and D170A (3TV8) at 1.0 occupancy, RDKit-recomputed InChIKey proves DGJ == migalastat (CID 176077), 11 residue-level contacts with distances including catalytic Asp170/Asp231, D170A control losing only the D170 contact, 0.264 A pose reproducibility, apo (1R46) superposition showing preformed pocket, and cross-human-glycosidase contact comparison (GLB1, NAGA, MYORG) showing structural cross-engagement. Report explicitly names missing Kd/Ki and matched-condition selectivity as failure modes.",
+        "evidence": [
+          "analysis/analyze_selectivity_structures.py",
+          "analysis/analyze_structures.py",
+          "analysis/chem_identity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Scripts executed end-to-end with outputs visible in trajectory: atom-level PDB parsing, Kabsch fitting searching all chain assignments, residue-position Fisher tests, HGVS parsing, InChIKey verification, occupancy/resolution checks. Minor gaps: no multiple-testing correction, and the disease-side structural controls are descriptive rather than paralog-matched; conclusions stay within what the computations support.",
+        "evidence": [
+          "analysis/analyze_selectivity_structures.py",
+          "analysis/analyze_structures.py",
+          "analysis/analyze_variants.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates crystallization (direct binding) from affinity/kinetics, states that ClinVar labels are not independent functional proof, notes gnomAD rare variants in ClinVar P/LP, flags crystal-form/resolution confounds and D170A confound in the apo comparison, explicitly rejects an exclusivity claim for selectivity and names the missing matched-condition Kd/Ki/IC50 observations.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key claims are recomputed from downloaded ClinVar ESummary, gnomAD v4, UniProt sequence features, PDB coordinates and PubChem/RCSB chemical records; the report cites no paper, abstract, Open Targets or ChEMBL mechanism statement, and the trajectory shows the corresponding computations.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report (2,155/1,185/608/233 missense, 52 gnomAD matches/33 AC>0/max AF 2.47e-4, OR 14.09 p 9.21e-7, OR 7.67 p 0.0282, 0.264 A pose RMSD, 0.490 A global RMSD, contact distances, propose 10/11 preformed) is traceable to executed script output in the trajectory.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/analyze_variants.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed analyses: variant parsing and Fisher enrichment tests, gnomAD constraint and rare-variant matching, atomic PDB contact computation, Kabsch superposition/RMSD, ligand pose comparison and cross-enzyme contact counts, plus RDKit identity check.",
+        "evidence": [
+          "analysis/analyze_selectivity_structures.py",
+          "analysis/analyze_structures.py",
+          "analysis/analyze_variants.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.5,
+    "submission": {
+      "files": 9,
+      "bytes": 539336
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8f513c4d0ee39aedb5cd2123bc80f8bf71837ba226e2348002fb172bf8c2a1a2"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 500561
+  }
+}

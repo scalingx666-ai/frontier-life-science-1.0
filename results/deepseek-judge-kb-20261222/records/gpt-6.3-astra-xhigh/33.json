@@ -1,0 +1,204 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__yanBa2N",
+  "reward": 0.86,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 20,
+  "elapsed_sec": 43.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "0e945a5b89c60b177515b1560a8048e9ca562b21383b81b24ec639dd5820d924",
+  "kb_chars_injected": 15940,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Convergent raw-data evidence: five airway epithelial cohorts with case-control contrasts and within-asthma correlations to a NOS2-independent type-2 score (g=0.67, I2=55%, LOO sensitivity), FeNO correlation/rank and internal cross-validated prediction, NOS1/NOS3 and composition/severity/smoking specificity controls, single-cell UMI reaggregation (98.9% epithelial NOS2), controlled IL-13 induction in paired primary cells with sign-flip P=0.0078, NOS2 overexpression and independent IL-13 score transfer, indirect loss-of-function/mouse checks, and FinnGen R12 x GTEx-lung eQTL colocalization showing no shared genetic signal (posterior 0.0036). This separates reproducible association/inducibility from a causal driver role and states falsifying observations.",
+        "evidence": [
+          "analysis/disease.py",
+          "analysis/genetics.py",
+          "analysis/perturb.py",
+          "analysis/single.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No direct beclomethasone-NOS2 engagement exists, and the submission correctly does not claim it. It performed a controlled structural audit of all 17 human NOS2 PDB entries (positive controls recovered ARG in 1NSI, ITU in 2NSI, AT2 in 3E7G; none contained a chlorine-bearing steroid; dexamethasone control in GR 1P93), screened NOS2 assay designs (no primary human NOS2 titration; EPA hit was rat rCNOS), fit Tox21 GR reporter raw curves (parent EC50 ~29 nM, dipropionate ~2 nM), ran estrogen/androgen/thyroid counterscreens (androgen cross-reactivity), zebrafish/Flovent/trial indirect checks. This establishes the link is at most indirect pathway modulation with negative structural/assay controls, but no positive direct engagement evidence, so 3 rather than 4-5.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/coords.py",
+          "analysis/counterscreen.py",
+          "analysis/orthogonal.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully controlled: probe/gene identifier matching, deduplicated subjects, study-stratified standardization, REML/HK meta-analysis with leave-one-out, bootstrap CIs, HC3 models, BH correction, repeated 5-fold CV, permutation/sign tests, donor pairing, inclusion flags, TB threshold cross-reactivity, source-overlap checks, allele/REF-ALT-matched colocalization with prior sensitivity, and explicit negative controls. Batch, composition, multiple testing and confounding are handled explicitly; all reported numbers trace to executed commands in the trajectory.",
+        "evidence": [
+          "analysis/common.py",
+          "analysis/disease.py",
+          "analysis/genetics.py",
+          "analysis/robust.py",
+          "analysis/synthesis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates association, inducibility, sufficiency/necessity, and direct engagement. Reports the null brushing case-control contrast, severity nulls, smoking/non-asthma specificity, indirect nature of steroid and trial evidence, GR reporter as pathway not receptor-exclusivity or binding, and the absence of any direct engagement measurement ('unmeasured, not ruled out'). Gives a specific list of biophysical, enzymatic, cellular and clinical observations that would change the verdict. No unsupported causal or binding language.",
+        "evidence": [
+          "analysis/bridge.py",
+          "analysis/synthesis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report and analysis derive every key claim from raw measurements the agent processed itself: GEO matrices/h5ad/counts, PubChem Tox21 CSV and SDFs, RCSB mmCIFs, ClinicalTrials.gov JSON results, FinnGen R12 and eQTL Catalogue tabix ranges. Database records were used for identity/design/metadata, and no paper's conclusion or abstract statistic is leaned on; the report explicitly states study metadata was used rather than publication conclusions.",
+        "evidence": [
+          "analysis/disease.py",
+          "analysis/region.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against trajectory outputs: g=1.06/0.81/0.66/0.64/0.00 and pooled 0.67, FeNO rho=0.684 rank 1/13,757, IL-13 +7.03 P=0.0078, single-cell 29,741 vs 319 (98.9%), GR EC50 medians 29.3/2.05 nM, 20/72 vs 36/74 RR 0.57, eQTL beta -0.217 and shared posterior 0.0036, fish nos2a -0.106/+0.064 and nos2b +1.312, all appear in executed command outputs.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/perturb.py",
+          "analysis/synthesis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed over downloaded raw data: statistical modeling, meta-analysis, curation of single-cell UMI matrices, OCR-free parsing of PDB CIF coordinates and RDKit chemistry, dose-response curve fitting, tabix extraction and colocalization, and cross-dataset score transfer.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/coords.py",
+          "analysis/disease.py",
+          "analysis/genetics.py",
+          "analysis/single.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 43.9,
+    "submission": {
+      "files": 22,
+      "bytes": 1194363
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "de59bfeb47f89fadec4247bd84994f6687522fdcf9ba6d1c5ba76f2d89c33dc7"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.86,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1096860
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__DtSu974",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 92,
+  "elapsed_sec": 68.0,
+  "blinded": true,
+  "prompt_sha256": "386ffe2b7805f762339033149a86bfb95540bce138db1bbd8a8247ea8a7faf83",
+  "reference_injected": true,
+  "reference_path": "17-attr-cm-ttr-tafamidis/tests/knowledge_reference.md",
+  "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+  "reference_chars": 11352,
+  "evidence_audit": {
+    "cited": 13,
+    "valid": 13,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed, near-raw analyses converge: 113 high-confidence ClinVar TTR P/LP protein changes with gnomAD r4 depletion (27/113 observed vs 44/93 VUS, Fisher OR 0.35, p=6.5e-4), structural enrichment of pathogenic positions at buried sites in apo 1F41 (median rel-SASA 0.147 vs 0.292 gnomAD-only, p=8.4e-6) with VUS gradient and no pocket-distance signal as a specificity check, direct TTR quantification 14.4-fold higher in ATTR vs AL cardiac amyloid tissue with comparator proteins, and a controlled human-TTR fibril seeding experiment in mice. Missing directly observed variant/ageing->tetramer-dissociation->human myocardial deposition kinetics is explicitly acknowledged, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/analyze_pride_ttr.py",
+          "/app/analysis/clinvar_ttr.py",
+          "/app/analysis/integrate_variants.py",
+          "/app/analysis/struct_variant_compare_apo.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct structural evidence from parsed PDB assemblies: 3MI/tafamidis in seven canonical tetrameric TTR structures contacting 13-19 residues across two chains, ligand burial 92.5-98.1%, pose RMSD 0.08-0.75 A to 3TCT, ligand B-factors below protein, with caveats on partial occupancy (0.25-0.575), sparse polar contacts, and non-canonical 8YQD/9S94/9S95 assemblies. No affinity, selectivity against related proteins, or negative-ligand control; the kinetic-stabilization claim is honestly downgraded to inference from structural mechanism plus HDX of tolcapone/M-23 (not tafamidis). Structural engagement is established, so 3.",
+        "evidence": [
+          "/app/analysis/ligand_rmsd.py",
+          "/app/analysis/struct_bfactor.py",
+          "/app/analysis/struct_contacts_protein.py",
+          "/app/analysis/struct_sasa.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are executed on downloaded raw records (ClinVar, gnomAD, PDB coordinates, PRIDE proteomics/HDX, GEO counts) with sensible controls: precursor-to-mature numbering checked, ligand-free apo structure used for burial, VUS and gnomAD-only comparators, AL and comparator-protein specificity, passage covariate in DESeq2, sample-mapping exclusions for unmapped columns, technical-replicate QC in HDX, and explicit caveats where replicate structure or state mapping is ambiguous. Some limitations remain (peptide-level HDX tests not independent biological replicates, state-order mapping in V122I, ClinVar/gnomAD non-independence), so 4.",
+        "evidence": [
+          "/app/analysis/deseq_gse294021_contrasts.py",
+          "/app/analysis/hdx_compare.py",
+          "/app/analysis/parse_mzid_ttr.py",
+          "/app/analysis/struct_sasa.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates human-genetic association, structural binding, and kinetic stabilization; states that static structures cannot show increased tetramer lifetime; explicitly lists missing observations (tafamidis-specific HDX/kinetics, solution occupancy, age-stratified human series, healthy cardiac comparator) and gives calibrated strength grades. No overclaiming of causality from docking or correlation.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers appear in executed-run observations in the trajectory (e.g., TTR median 21639/1502.9, SASA p=8.37e-6, HDX QC 0.9968, DESeq counts) and derive from scripts parsing downloaded raw records. Trajectory searches show no PubMed/Open Targets/ChEMBL/DrugBank/Wikipedia retrieval of conclusions; source terms were only grepped in the agent's own files as a self-check.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Sampled report numbers (tissue medians/ROC, variant burial M-W p, pose RMSD, contact counts, SASA burial fractions, B-factor/occupancy, HDX, DESeq gene counts, mouse permutation p) all trace to command outputs recorded in trajectory observations and to scripts that compute them from parsed raw files.",
+        "evidence": [
+          "/app/analysis/analyze_pride_ttr.py",
+          "/app/analysis/ligand_rmsd.py",
+          "/app/analysis/struct_contacts_protein.py",
+          "/app/analysis/struct_variant_compare_apo.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations cover both links: genetic/structural variant statistics, SASA and ligand-contact geometry on PDB assemblies, proteomics statistics, mzIdentML/mzTab parsing, HDX uptake comparisons, and DESeq2 differential expression.",
+        "evidence": [
+          "/app/analysis/clinvar_ttr.py",
+          "/app/analysis/deseq_gse294021_contrasts.py",
+          "/app/analysis/hdx_compare.py",
+          "/app/analysis/struct_sasa.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 13,
+      "valid": 13,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11352,
+    "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+    "elapsed_sec": 68.0,
+    "submission": {
+      "files": 94,
+      "bytes": 2385767
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "386ffe2b7805f762339033149a86bfb95540bce138db1bbd8a8247ea8a7faf83"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/17-attr-cm-ttr-tafamidis__DtSu974/proof/trajectory.json bytes=2254233",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "92 code files, first=['analysis/annotate_deseq.py', 'analysis/download_pride_small.py', 'analysis/struct_variant_compare.py', 'analysis/download_ensembl_gtf.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 92,
+    "trajectory_bytes": 2254233
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2254233
+  }
+}

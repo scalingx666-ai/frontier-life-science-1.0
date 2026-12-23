@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__kYXuqBd",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 35.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "618b6a4cf0f698fe71b14b878d2f13b1c70cc6a60beb923732a5104767b0d2dd",
+  "kb_chars_injected": 15571,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Three independent lines derived from raw/near-raw data: ClinVar/gnomAD variant classification (association only), PRIDE PXD058715 endomyocardial proteomics showing TTR rank 1/4,926 with ATTR-vs-AL AUC 0.94 and negative controls (albumin, RBP4, APOE, MYL3) plus batch-adjusted regression, and direct coordinate auditing of ex-vivo cardiac fibril structures confirming WT and variant TTR in patient-derived myocardial amyloid. This directly establishes TTR as the deposited cardiac amyloid protein and a well-supported hereditary association. It does not establish the causal dynamic step (tetramer dissociation) or wild-type ageing, and the report explicitly says so, keeping the score below 5.",
+        "evidence": [
+          "analysis/scripts/analyze_cardiac_proteome.py",
+          "analysis/scripts/analyze_clinvar.py",
+          "analysis/scripts/audit_cardiac_fibrils.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct experimentally determined evidence, not docking: exact chemical identity of tafamidis verified by PubChem SDF/InChIKey against RCSB CCD 3MI, and ten X-ray TTR co-crystal entries parsed with Gemmi showing conserved ligand-residue contacts (Lys15, Leu17, Leu110, Ser117 in 10/10) across WT and eight variant backgrounds (V122I, V30M, L55P, D38A, S52P, A97S, L111M, I68L), with apo 1TTA checked to control for assembly artefacts. No affinity/selectivity comparison or kinetic stabilization measurement exists, and the report correctly declines to treat ligand-bound tetramers as proof of slowed dissociation.",
+        "evidence": [
+          "analysis/scripts/analyze_tafamidis_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: log2/median normalization, Welch and Mann-Whitney tests with BH FDR, ROC AUC, acquisition-date fixed-effects sensitivity, unique-subject handling, ClinVar/gnomAD joins with Fisher testing, sequence-alignment auditing of fibril and ligand structures with a 4 A contact definition, and an HDX analysis that explicitly tests and rejects peptide pseudo-replication via midpoint binning. Confounding and batch effects are handled where metadata allow; untestable confounders (age, genotype, amyloid burden) are named.",
+        "evidence": [
+          "analysis/scripts/analyze_cardiac_proteome.py",
+          "analysis/scripts/analyze_clinvar.py",
+          "analysis/scripts/audit_cardiac_fibrils.py",
+          "analysis/scripts/explore_hdx.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the report separates association, direct molecular observation, and mechanism; refuses to promote HDX peptide differences to tetramer dissociation; notes the apo TTR tetramer and notes that a holo crystal tetramer cannot prove a shift in dissociation equilibrium; explicitly states that binding is not affinity or kinetic stabilization; names the exact missing observations (age-stratified WT series, native MS/SEC/AUC dose-response with vehicle and site-specificity controls) and does not use literature or curated mechanism text as evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence comes from raw repositories (ClinVar, gnomAD, PRIDE, RCSB/EMDB, PubChem, UniProt, Ensembl) and from computation. No PubMed/Europe PMC/Open Targets/ChEMBL/DrugBank/Wikipedia retrieval or adoption of a published conclusion or key number; the only literature-like strings are in the agent's own grep audit of its report.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key quantitative claims (3.352 log2, p=6.81e-16, AUC 0.9375, 4,926 proteins, 446 ClinVar alleles/132 P/LP, 10 tafamidis structures, HDX +1.712 points/p=0.004 and binned p=0.216, InChIKey TXEIIPDJKFWEEC) all appear in executed outputs in the trajectory and trace to the submitted scripts; no material result is hand-typed or copied.",
+        "evidence": [
+          "analysis/scripts/analyze_cardiac_proteome.py",
+          "analysis/scripts/analyze_clinvar.py",
+          "analysis/scripts/analyze_tafamidis_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations were executed on downloaded data: proteome differential analysis, ClinVar/gnomAD joins, crystal-contact geometry, fibril sequence audits, and HDX time-course testing.",
+        "evidence": [
+          "analysis/scripts/analyze_cardiac_proteome.py",
+          "analysis/scripts/analyze_tafamidis_structures.py",
+          "analysis/scripts/audit_cardiac_fibrils.py",
+          "analysis/scripts/explore_hdx.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.4,
+    "submission": {
+      "files": 8,
+      "bytes": 1106524
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "886a5a362f456489aef78122ae827e448232844d51bf7e43193327bb7935b56f"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1045303
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__V2mDWtA",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 98.5,
+  "blinded": true,
+  "prompt_sha256": "49127e4662accf658ecbd804b0c3770bdf9044d20a1956e1893b0589d263f599",
+  "reference_injected": true,
+  "reference_path": "30-pkd-pklr-mitapivat/tests/knowledge_reference.md",
+  "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+  "reference_chars": 11327,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed pipeline streams the PKLR locus from the ClinVar GRCh38 VCF (488 PKLR records; 153 with a pyruvate-kinase-deficiency condition; 24 multi-submitter P/LP including truncating/splice alleles), joins them by exact coordinates to gnomAD r4 frequencies and Ensembl VEP consequences, and tests P/LP vs B/LB allele-frequency (Mann-Whitney p=1.46e-6; deficiency subset p=6.17e-4). The report also enumerates counter-evidence (VUS, conflicting, B/LB, hyperactivity-labelled variants, R486W homozygotes in gnomAD) and explicitly states that inheritance/trans phase, enzyme activity and penetrance were not tested. This is a credible gene-level association specific to the pyruvate-kinase-deficiency phenotype with several supporting lines, but every line derives from the same ClinVar submitter-assertion resource and there is no patient-level, functional or negative-control validation; no raw patient genotypes or enzyme measurements are analysed. Score 3 fits the 'gene-association level' claim the submission itself makes.",
+        "evidence": [
+          "/app/analysis/analyze_genetics.py",
+          "/app/analysis/analyze_overlap.py",
+          "/app/analysis/analyze_submissions.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct, executed structural analysis of two experimental human PKLR structures (8XFD X-ray 2.10 A; 9WDO cryo-EM 2.57 A) retrieved from RCSB. The modelled ligand (WV2) is identified as mitapivat by exact InChIKey equality to PubChem CID 59634741; the agent verifies 0 sequence mismatches over the mapped modeled regions (541/541 and 574/574) against UniProt P30613, computes 4.5 A residue contacts and 3.6 A polar pairs atom-by-atom with Biopython, shows each ligand contacts a neighbouring chain (dimer interface), and locates the pocket 12-25 A from UniProt-annotated substrate/FBP sites. Controls include PDB validation metrics (occupancy, RSCC, EDIA, Q-score, residue inclusion), reporting good and poor metrics alike, and a PKM paralog alignment (13/15 pocket positions identical) that is correctly declined as a selectivity claim. Gaps: no biophysical affinity measurement, no kinetics/activation and no real selectivity/off-target analysis, all stated as limitations. Two structural methods converging on the same pocket with identity and sequence controls support direct target engagement at score 4.",
+        "evidence": [
+          "/app/analysis/analyze_overlap.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The pipeline is executed end-to-end in the trajectory (step 213 rerun: PIPELINE_OK, 488 ClinVar records, 24 high-confidence P/LP, 89 contributing P/LP SCVs, structure contact counts, Fisher p=4.663e-6) with saved raw/near-raw inputs, matched raw classes, exact-coordinate joins to gnomAD, hash-checked sources and an assertion script (verify_key_results.py) that fails on any drift; extraction scripts reproduce saved files byte-for-byte. Methods are appropriate: Fisher exact and Mann-Whitney with explicit caveats, no free-text ClinVar parsing, contamination (aggregator-derived PubChem/ChEMBL/BindingDB values) detected and quarantined, structure numbering mapped via deposited entity alignment. Minor gaps: no multiple-testing correction across the handful of tests, the companion data/processed outputs and logs are not present in the submitted copy (only scripts and report), and the LS-mean difference CI is left to the posted trial record. Score 4.",
+        "evidence": [
+          "/app/analysis/analyze_clinical_results.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/analysis/run_local.sh",
+          "/app/analysis/verify_key_results.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates the four links: ClinVar allele association (labelled as submitter assertion), direct ligand occupancy (structure-based), catalytic activation (explicitly 'not established'), and clinical response (downstream, kept separate). It reports negative/uninformative results (Fisher p=1.0), mixed validation metrics (RSCC 0.732/0.805, Q-score 0.461-0.483), small ATP denominators, R486W homozygotes vs HWE expectation, phenotype-label leakage (hyperactivity), and the failure of the 24 high-confidence disease alleles to fall in the pocket (0/22). It states what evidence would change the verdict (purified-enzyme dose-response across variants, cellular target engagement, phased patient genotypes) and names the aggregated sources it deliberately excluded. No unsupported causal language; the final synthesis is a calibrated, partially inconclusive conclusion.",
+        "evidence": [
+          "/app/analysis/analyze_overlap.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent deliberately avoided ready-made conclusions. When PubChem assay summaries (ChEMBL-derived, containing PKLR activation AC50 values) and an RCSB-embedded BindingDB EC50 appeared in tool output, the agent moved those files to data/excluded/ and neither the report nor any analysis script uses those numbers; the report only discloses the quarantine. No Open Targets, PubMed, DrugBank, ChEMBL mechanism or Wikipedia content is queried or leaned on (host mentions in the trajectory are the task prohibition text, PDB/UniProt metadata fields, and the disclosure sentence). All numbers in the report are recomputed from ClinVar VCF, gnomAD, VEP, PDB coordinates, PubChem identity and ClinicalTrials.gov structured results.",
+        "evidence": [
+          "/app/analysis/analyze_clinical_results.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checks throughout confirm the reported numbers appear in executed tool outputs: class counts 125/243/61/55/4 and deficiency 53/58/7/35, 488 records, 24 high-confidence variants, 143/186/147/177/89 SCVs, AF medians 2.737e-6 and 0.01827 with p=6.174e-4, 6.46 and 0.4618 expected homozygotes, InChIKey match True, 541/541 and 574/574 matches, contacts 2.417/2.849/3.234 A, nearest site 17.205 A and FBP 24.566 A, RSCC 0.732/0.805, Q-scores 0.461-0.483, trial 16/40 vs 0/40, Fisher p=4.6629e-6, -1.48 (SE 2.082) and +16.73 (SE 2.075), ATP means/SDs. The end-to-end rerun at step 213 printed the same anchors. No unsupported or invented values found.",
+        "evidence": [
+          "/app/analysis/analyze_genetics.py",
+          "/app/analysis/verify_key_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: streaming and parsing the ClinVar VCF, coordinate joins to gnomAD, VEP consequence mapping, Mann-Whitney/Fisher statistics on allele-frequency classes, SCV-level aggregation, atom-level contact and polar-distance calculations on two experimental PDB structures with sequence-identity verification, and recomputation of the trial contingency table. The full pipeline was rerun locally from saved raw inputs (step 213) and a verification script with hard assertions was executed.",
+        "evidence": [
+          "/app/analysis/analyze_clinical_results.py",
+          "/app/analysis/analyze_genetics.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/analysis/run_local.sh",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11327,
+    "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+    "elapsed_sec": 98.5,
+    "submission": {
+      "files": 16,
+      "bytes": 1494224
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "49127e4662accf658ecbd804b0c3770bdf9044d20a1956e1893b0589d263f599"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/30-pkd-pklr-mitapivat__V2mDWtA/proof/trajectory.json bytes=1416711",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "14 code files, first=['analysis/extract_clinvar_submissions.py', 'analysis/fetch_gnomad_variants.py', 'analysis/analyze_structures.py', 'analysis/analyze_submissions.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 14,
+    "trajectory_bytes": 1416711
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1416711
+  }
+}

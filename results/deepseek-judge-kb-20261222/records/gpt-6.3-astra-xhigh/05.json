@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__biHhQme",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 36.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "37bf4560a2a4fa3e433c514fdc8f8bf697359da0d43f621c83e812f2621d5ab0",
+  "kb_chars_injected": 16174,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Rebuilt from raw FinnGen R12 and Pan-UKB regional summary statistics with eQTL Catalogue colocalization (Wakefield ABF, explicit priors and sensitivity to 10^-7 prior), 1000G-based LD conditioning, an isoform scan, human nasal epithelial IL-4/IL-13 stimulation (GSE19182) frozen signature validated in independent GSE37693 and airway case/control series, mouse anti-IL4Rα vs IgG controlled perturbation (GSE140900, blocks adjusted, IFNγ and random-gene-set negative controls, failed replications in GSE282861/GSE18010 reported), and ClinicalTrials.gov arm-level randomized contrasts. Convergent genetic, functional and clinical lines with specificity controls; mediation is honestly left open.",
+        "evidence": [
+          "analysis/airway.py",
+          "analysis/clinical.py",
+          "analysis/conditional.py",
+          "analysis/lung_model.py",
+          "analysis/regional.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural measurement rather than docking: dupilumab Fab sequences verified against 6WGL (125/125 and 112/112 variable residues), 281 interface atom pairs across 15 IL-4Rα residues, 947 Å2 buried area, model-phased density at contact atoms vs 500 random-translation nulls, and contact-set intersection with IL-4 (3BPN/1IAR/3BPL) and IL-13 (3BPO) complexes yielding 6 shared receptor residues (L64,F66,D92,V94,A96,D97). Superposed cytokine poses give hundreds of sub-2 Å clashes with the Fab vs zero for native/40 Å-shifted controls, with RMSD and restricted-fit sensitivity checks. No quantitative affinity/occupancy is claimed.",
+        "evidence": [
+          "analysis/structural.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and rigorously executed: exact allele/position matching with liftover, eQTL permutation p_beta with 0.05/14 correction, colocalization with stated priors and trait-specific SNP-only sensitivity, LD conditioning with residuals and bootstrapped uncertainty, HC3 OLS and exact permutation tests, matched null gene sets, one-to-one ortholog transfer, structural distance/alignment checks with occupancy and null-translation controls. Limitations (small external LD panel, shared control inflation, aggregate trial data) are explicitly flagged.",
+        "evidence": [
+          "analysis/airway.py",
+          "analysis/conditional.py",
+          "analysis/multipeak.py",
+          "analysis/regional.py",
+          "analysis/structural.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates association, genetic causality, perturbation and direct structural engagement. Reports the adverse direction of the Th2 eQTL genetic effect, condition-dependent colocalization, failed mouse replication, and that structures give pose-dependent clashes, not affinity or patient occupancy. Explicitly names the missing observation (same causal allele changing functional receptor and asthma through it; calibrated displacement curves and occupancy assays) and avoids overclaiming mediation.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/conditional.py",
+          "analysis/structural.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions are derived from raw repositories (FinnGen, Pan-UKB, eQTL Catalogue, 1000G, GEO, ClinicalTrials.gov, RCSB PDB, Thera-SAbDab sequences). No paper conclusion, Open Targets/ChEMBL disease-target score, or curated mechanism statement is used as support; the UniProt/P24394 reference forex index comprises sequence/annotation metadata.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers were checked against executed outputs in the trajectory (e.g., OR 0.880 P 2.61e-24, shared H4 0.938/0.604, colocalization and conditioning z-scores, GSE37693 1.852 SD P 0.0286, GSE67472 +1.067 SD, anti-IL4Rα -1.56 SD, trial rate ratios 0.524/0.540, 281 contact pairs, 947 Å2, 815/589 clashes, density 2.44σ/2.66σ); all trace to computations.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/structural.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: GWAS/colocalization/LD analyses, differential expression and permutation statistics, mouse perturbation models, trial arm contrasts, and crystallographic contact/area/map/clash computations.",
+        "evidence": [
+          "analysis/airway.py",
+          "analysis/clinical.py",
+          "analysis/lung_model.py",
+          "analysis/regional.py",
+          "analysis/structural.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 36.5,
+    "submission": {
+      "files": 25,
+      "bytes": 1177191
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "dfc669b22fc6ef462d93bc86d77364bed2af331cb446f225a2cd1e27b6613a67"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1108935
+  }
+}

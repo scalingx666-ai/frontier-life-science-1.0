@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__JNCQHqd",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 53.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "adb26f098a1b874e1c9c86e51106b2256a68e4250ae6687aeff1f8cdc9fa7e67",
+  "kb_chars_injected": 17582,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent re-read the observation-level workbook numeric cells and independently computed WT-vs-F312del contrasts: Po 0.2784 vs 0.4239 (-34.3%, Welch p=6.5e-5, Holm 2.6e-4), current magnitude 8.2% lower, MBD/IBI with multiplicity caveats; plus F508del case-mix processing control, HEK293 and CFBE mature-band fractions, donor-level Isc (n=3, explicitly inconclusive) and qPCR. Multiple measured comparisons in independent assay settings with residual-function quantification and a clear boundary between assay-level channel phenotype and human disease causality/penetrance. Minor gap: the UniProt F311del/F312del numbering ambiguity noted in reasoning is not disclosed in the report.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Quantified ivacaftor dose groups 10 nM-10 uM against no-drug F312del control with Dunnett simultaneous CIs, global ANOVA (Po p=0.50, current p=0.56), explicit note that n=3 at 10 uM and CIs still admit modest effects; separately parsed 6O2P and 8EIQ coordinates, verified constructs by full sequence alignment (E1371Q, F508del/E1371Q; F312 present), and computed minimum heavy-atom F312-ligand distances 3.61 and 3.89 A and identical seven-residue 4 A contact set. Correctly classifies the structural result as direct measurement in non-F312del backgrounds only, and names the missing decisive evidence (purified-mutant binding or mutant cryo-EM). Gap: no WT/G551D positive control on the drug sheet and no independent functional comparator, so the negative functional result cannot be bounded tightly.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Scripts read only raw numeric cells (cached formula columns excluded), treat donor means of four technical replicates as n=3 donors (correct observation unit), use Welch t-tests, Holm and Dunnett adjustments, percentile bootstrap for the Po ratio, decline unverifiable pairing, and state units (uA, uA/cm2, Ct, sheet units). Structural code uses author numbering via Bio.PDB mmCIF parsing, heavy atoms only, asserts exact construct sequences, and reports resolution. Minor defects: the Holm loop overwrites the earlier figure4 xlsx tables (results.json unaffected), and the UniProt natural-variant F311 numbering discrepancy is left unresolved.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Verdict explicitly separates failure to detect functional potentiation from equivalence, functional response from physical binding, and WT-structure observation from F312del prediction; flags the workbook's own 'p=0.141' label as inconsistent with the raw values; notes IBI does not survive Holm; notes donor comparison is inconclusive; and lists binding-without-function as a competing explanation plus the decisive experiments for each unresolved link. Verdicts for both links match the data.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report states the source paper was not opened; all numbers derive from raw workbook numeric cells, UniProt sequence and PDB coordinates. Trajectory contains no PubMed/abstract retrieval of the F312del papers (no PMID 35315358, no 'negligible' text); UniProt evidence strings are database metadata only. Workbook download is permitted as it was independently re-analysed cell-by-cell.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Executed stdout in the trajectory contains the exact statistics reported (Po means 0.2784/0.4239, Welch p 6.514e-5, Holm 0.0002606, distance 3.608/3.885 A, 7 residues within 4 A), matching the report's numbers.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive recomputation from observation cells (t-tests, ANOVA, Dunnett, Holm, bootstrap) and direct coordinate-based heavy-atom distance/contact analysis with construct sequence verification were executed successfully (exit 0).",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.5,
+    "submission": {
+      "files": 5,
+      "bytes": 440396
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "842570c665ec25d053b4ff24c18824e596af67cb61f51705d5fdd455c4f50dca"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 403526
+  }
+}

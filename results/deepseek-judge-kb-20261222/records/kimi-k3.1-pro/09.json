@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__fSP8eYX",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 37.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "db646bb70d814dff6db05ed6f1f3c4d8358982db9a459816084891386461eafe",
+  "kb_chars_injected": 13476,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real raw-data work: DepMap 24Q4 Chronos scores for 21 MPM vs 1157 other models (BUB1 median -0.819 vs -0.837, rank-sum p=0.883, BH q=0.989, bootstrap CI, nine-gene SAC comparator panel) directly tests and refutes MPM selectivity across tumors, and DESeq2 on raw GSE292620 featureCounts (BUB1-KO vs Renilla-KO in three MPM lines, with BUB1 transcript knockdown validated at log2FC -2.37/-0.74/-0.87) shows a transcriptional SAC-panel reduction. This is a controlled perturbation with a genetic control, but there is no nonmalignant mesothelial comparator, no functional SAC/aneuploidy measurement (only transcripts and baseline copy-number correlations), n=2 replicates per arm, and the dependency is broad cancer essentiality rather than MPM-specific, so the disease-target claim is only partly rebuilt from raw data.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/rnaseq_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct structural measurement parsed from raw mmCIF/validation XML for PDB 6F7B: a complete 39-heavy-atom CVQ ligand in the human BUB1 kinase domain (UniProt O43683, DFG region), ligand identity independently confirmed by RDKit InChIKey/formula against PubChem CID 118958833, ligand density RSCC 0.954, RSR 0.061, EDIA 0.895, occupancy 1.00, and 119 heavy-atom protein contacts within 4 A including ATP-site residues M850/Y869. This is direct crystallographic engagement evidence, far above docking, but there is no biophysical affinity/kinetic measurement, no concentration-response or inhibition assay, and no selectivity/negative-control comparison against BUB1B or other kinases, so inhibition and specificity are not established.",
+        "evidence": [
+          "analysis/structure_checks.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are correctly executed and largely validated: DESeq2 negative-binomial modeling with BH correction per cell line, pre-specified SAC gene panel tested against 10,000 background permutations, Mann-Whitney with BH across nine comparator genes, 20,000-draw bootstrap CI and Cohen d, explicit heavy-atom 4 A contact calculation, RDKit identity recomputation, and validation-XML density metrics. Report explicitly notes the 2-vs-2 dispersion warning, lack of non-targeting scrambled control, ad hoc CNV metric instability, and that DepMap gene-effect scores are inherited rather than recomputed from guide counts. Weaknesses: permutation p-values are floored at ~1e-4, CNV analysis is ad hoc and non-mechanistic, and no independent replication of the RNA-seq arm. Leakage/confounding and batch issues are explicitly discussed, so 4.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/rnaseq_analysis.py",
+          "analysis/structure_checks.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the report separates binding from inhibition, association from causality, and broad cancer essentiality from MPM selectivity; it explicitly reports counterevidence (no MPM enrichment over other tumors), states BAY-1816032 is preclinical with no clinical data, refuses to infer affinity/potency from crystallographic occupancy or contacts, names the exact missing observations (normal mesothelial comparator, kinetic IC50/Ki, counter-selectivity panel, chromosome-count/aneuploidy measurements, rescue), and gives a nuanced verdict rather than overclaiming any link.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication abstract, Open Targets, ChEMBL, DrugBank or review conclusion is used as evidence. PDB entry metadata and the 6F7B title are bibliographic/identity fields; the binding claim is derived from parsed mmCIF coordinates, contacts and validation XML, and the dependency/transcript claims from DepMap CSVs and GEO raw counts analyzed in-session.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/rnaseq_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report is traceable to executed command output in the trajectory (DepMap medians/FDR/Cohen d, bootstrap CI, DESeq2 log2FC/FDR, SAC permutation p-values, 119 contacts, RSCC/RSP/EDIA, ligand InChIKey); no hand-entered or invented figures found.",
+        "evidence": [
+          "analysis/structure_checks.py",
+          "analysis/summarize.py",
+          "analysis/summary_metrics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on raw public data: DESeq2 on raw RNA-seq featureCounts, Mann-Whitney/bootstrap/Cohen d on DepMap gene-effect and copy-number matrices, and coordinate-level structural contact and density analysis of PDB 6F7B.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/rnaseq_analysis.py",
+          "analysis/structure_checks.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 37.7,
+    "submission": {
+      "files": 9,
+      "bytes": 511931
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "37d4547fbff440743fdd119d1947b97c8c566a4fcabf30fcb63c32a0f3351b66"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 478617
+  }
+}

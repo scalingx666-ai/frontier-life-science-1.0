@@ -19,6 +19,7 @@ WORKDIR /tests
 COPY test.sh /tests/test.sh
 COPY rubric.toml /tests/rubric.toml
 COPY task_brief.md /tests/task_brief.md
+COPY knowledge_reference.md /tests/knowledge_reference.md
 COPY policy /tests/policy
 COPY verify /tests/verify
 

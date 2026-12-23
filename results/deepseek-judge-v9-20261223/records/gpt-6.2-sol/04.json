@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__qSYYkZ5",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 46.9,
+  "blinded": true,
+  "prompt_sha256": "acbc6294a4c8599938ccb1dfc41b1a051cd46daa40ea12ee13c8b8a6bcce72dc",
+  "reference_injected": true,
+  "reference_path": "04-breast-prmt5-pemrametostat/tests/knowledge_reference.md",
+  "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+  "reference_chars": 9881,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Own reanalysis of GSE236498/GSE236499 counts: RB1 knockout validated (RB1 log2FC -4.47/-6.70), PRMT5 siRNA vs non-targeting in two RB1-KO backgrounds produces reproducible expression changes (E2F1, ESR1; Spearman 0.626 across 5,847 genes), i.e. a controlled molecular perturbation with a negative control. But there is no fitness/proliferation endpoint, no parental siPRMT5 arm, and PRMT5 knockdown itself was not quantified; the DepMap/CCLE cross-check found no scored ER+/RB-deficient case and showed PRMT5 depletion in RB-preserved ER+ lines, giving no selective-dependency estimate. Selective dependency therefore remains unresolved at controlled-perturbation/major-gap level.",
+        "evidence": [
+          "/app/analysis/ccle_dependency.py",
+          "/app/analysis/rna.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Independent structure analysis of 9MGL (2.25 A, R-free 0.2677): InChIKey match between PubChem SDF and PDB ligand, all 625 modeled PRMT5 residues matched UniProt, drug sits in the human PRMT5 catalytic/substrate pocket with 2.42 A Glu444 contact, 0.36 A C-alpha RMSD alignment to 4GQB, pose overlapping the H4 substrate peptide (0.55 A to Arg3), rscc 0.895, EDIAm 0.300, FFT density placing 26/33 heavy atoms above 1 sigma. An independent PRIDE PXD028138 competitive pull-down shows PRMT5 depleted in all three drug-vs-DMSO pairs (mean ~-7.5 log2), rank 2/1,185, with PRMT1 as selectivity control (+0.07). Gaps: no ligand-omit map, no affinity/kinetics, pull-down sign key inferred, so engagement is strong but not full kinetic/pharmacological proof.",
+        "evidence": [
+          "/app/analysis/pulldown.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and executed on raw data: PyDESeq2 negative-binomial models by line with BH correction and cross-background reproducibility; DepMap/CCLE join with engineered-line exclusion, patient dedup, operational RB-loss proxies and MTAP stratification; structure coordinate/density/validation analysis with alignment and substrate overlap; pull-down analysis filtering contaminants/reverse/site-only hits and testing alternate negative runs. Key limits (partial byte-range DepMap join, proxy thresholds, non-omit map coefficients, unverified sample key) are disclosed; no leakage or batch errors apparent.",
+        "evidence": [
+          "/app/analysis/ccle_dependency.py",
+          "/app/analysis/pulldown.py",
+          "/app/analysis/rna.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Explicitly separates molecular response from selective fitness dependency, direct structural measurement from kinetic inhibition, and binding from cellular occupancy. Names the exact missing observations (factorial fitness assay, PRMT5/RB protein verification, purified enzyme kinetics with controls). Notes alternative explanations (MTAP co-deletion confounding, complex co-depletion, non-omit map phasing, inferred pull-down labels) and avoids causal or clinical-efficacy language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions and numbers are derived from reanalysis of raw GEO counts, DepMap/CCLE files, PDB/9MGL structure factors, and PRIDE LFQ data, all traced to executed commands in the trajectory. No publication abstract, curated database mechanism statement or review is used as support; dataset identities are metadata/raw-data retrieval only.",
+        "evidence": [
+          "/app/analysis/pulldown.py",
+          "/app/analysis/rna.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers (DE log2FCs, 5,847 shared genes, 1,773/1,966 concordant, Spearman 0.626, Chronos scores -1.618/-1.823, rscc 0.895, EDIAm 0.300, 2.25 A, R-free 0.2677, contacts, 42.78 A, RMSD 0.36, pull-down ratios and ranks) appear in executed tool outputs in the trajectory and match the scripts; no invented material result found.",
+        "evidence": [
+          "/app/analysis/ccle_dependency.py",
+          "/app/analysis/pulldown.py",
+          "/app/analysis/rna.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation spans differential-expression modeling, dependency-data joins, structural coordinate/density analysis, and quantitative proteomics reanalysis, with outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/ccle_dependency.py",
+          "/app/analysis/pulldown.py",
+          "/app/analysis/rna.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9881,
+    "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+    "elapsed_sec": 46.9,
+    "submission": {
+      "files": 19,
+      "bytes": 669605
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "acbc6294a4c8599938ccb1dfc41b1a051cd46daa40ea12ee13c8b8a6bcce72dc"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/04-breast-prmt5-pemrametostat__qSYYkZ5/proof/trajectory.json bytes=626533",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "17 code files, first=['analysis/fetch.py', 'analysis/geo_manifest.py', 'analysis/range_fetch.py', 'analysis/cbio_fetch.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 17,
+    "trajectory_bytes": 626533
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 626533
+  }
+}

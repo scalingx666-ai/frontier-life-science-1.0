@@ -1,0 +1,201 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__7AzyzBo",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 40.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "fd0e0af17368f1caf04961057037de0e0c0ec8e4999719403e29197160ae9e99",
+  "kb_chars_injected": 14212,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw GEO series matrices (GSE47460, GSE32537, GSE53845) were re-analysed with covariate-adjusted OLS, BH correction and DerSimonian-Laird meta-analysis (d=-0.70, 95% CI -1.22 to -0.19) plus severity correlations and specificity contrasts (COPD, paralogues, housekeeping controls). Independent single-cell re-clustering/pseudobulk (GSE136831, GSE135893) and TGF-beta perturbation with vehicle controls show only weak activation association and no induction. Multiple independent lines with specificity controls, but association-level only (no TNIK perturbation/causal evidence) and the bulk direction is inverse to the published claim, so not 5.",
+        "evidence": [
+          "analysis/bulk_01_GSE47460.py",
+          "analysis/bulk_02_replication.py",
+          "analysis/bulk_03_tgfb.py",
+          "analysis/scrna_03_stromal.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Ligand identity verified independently from PubChem InChIKey and coordinate connectivity; crystal structure 8ZML shows rentosertib in the ATP cleft with hinge contact and tyrosine-gatekeeper/lysine contacts; deposited structure factors were recomputed into 2mFo-DFc maps showing ligand real-space correlation (0.85) comparable to pocket protein and above a bulk-solvent control; ATP-site occupancy shown by superposition with adenosine and other TNIK ligands; blind redocking reproduces the crystal pose (0.41 A RMSD) and a five-kinase panel is presented only as an uncalibrated prediction. Direct structural measurement with controls, but no biophysical affinity/IC50 or kinetic ATP-competition measurement.",
+        "evidence": [
+          "analysis/docking/rmsd.py",
+          "analysis/docking/run_panel.sh",
+          "analysis/struct_01_pocket.py",
+          "analysis/struct_02_map.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Sound, traceable design: platform annotation and probe collapsing, covariate adjustment (age/sex/smoking/RIN), BH FDR, random-effects meta-analysis, subject-level pseudobulk rather than cell-level tests, independent Leiden re-clustering with marker annotation, expression controls in every model, deposited diffraction maps recomputed with model-vs-observed real-space correlation and bulk-solvent negative control, and a self-dock positive control. Confounding, batch and multiple-testing are explicitly handled; limitations (dissociation bias, uncalibrated docking across receptors, low power) are stated.",
+        "evidence": [
+          "analysis/bulk_01_GSE47460.py",
+          "analysis/bulk_02_replication.py",
+          "analysis/geo_tools.py",
+          "analysis/scrna_03_stromal.py",
+          "analysis/struct_02_map.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report clearly separates the bulk association (inverse to the claim), weak fibroblast activation association, absence of perturbational support, and direct structural binding versus inferred ATP competition and unmeasured kinetics/selectivity. It gives calibrated per-link strength labels, names alternative explanations (cell composition, dissociation bias, embryonic fibroblast lines), and specifies exactly which experiments would move each link (TNIK knockdown/inhibition in primary IPF fibroblasts, Kd/IC50 at varied ATP, ITC/SPR).",
+        "evidence": [
+          "analysis/bulk_03_tgfb.py",
+          "analysis/docking/run_panel.sh",
+          "analysis/struct_02_map.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication abstract, Open Targets/ChEMBL/DrugBank conclusion or review text is used as support. PubChem/PDB/UniProt were queried only for compound identity, structure coordinates and annotation; all claims (differential expression, severity, single-cell, TGF-beta perturbation, density-map validation, docking) are derived by executed scripts from raw data. Trajectory contains no literature-conclusion retrieval.",
+        "evidence": [
+          "analysis/bulk_01_GSE47460.py",
+          "analysis/struct_01_pocket.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers are outputs of the supplied analysis scripts (no hardcoded result constants found), and the agent's intermediate observations in the trajectory track the reported values. Logs/tables referenced by the report were not included in the artefact copy, but the code demonstrably computes each figure and nothing indicates invention.",
+        "evidence": [
+          "analysis/bulk_01_GSE47460.py",
+          "analysis/bulk_02_replication.py",
+          "analysis/scrna_03_stromal.py",
+          "analysis/struct_02_map.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: genome-wide regressions and meta-analysis on raw GEO matrices, single-cell extraction/reclustering and subject-level statistics, differential perturbation analysis, crystallographic map recomputation from structure factors, pocket contact analysis, and Vina docking with self-dock validation and a kinase panel.",
+        "evidence": [
+          "analysis/bulk_01_GSE47460.py",
+          "analysis/bulk_02_replication.py",
+          "analysis/docking/run_panel.sh",
+          "analysis/scrna_03_stromal.py",
+          "analysis/struct_02_map.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 40.6,
+    "submission": {
+      "files": 19,
+      "bytes": 1126616
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a7fd51e5d98ad0203da6c5ea2919c0dd6273e358adb4b824c85dd7e62aac38a2"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1023772
+  }
+}

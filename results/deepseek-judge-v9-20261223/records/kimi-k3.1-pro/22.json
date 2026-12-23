@@ -1,0 +1,237 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__bLqrLdn",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 70.9,
+  "blinded": true,
+  "prompt_sha256": "4ce041bdbe596d0259ec1cd489e3187c44c606395d07ec5674e5a20508d35b1b",
+  "reference_injected": true,
+  "reference_path": "22-asthma-adrb2-salbutamol/tests/knowledge_reference.md",
+  "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+  "reference_chars": 11823,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed parsing of raw/near-raw ASM expression (GSE52778 FPKM donors, GSE58434 study-level, GSE35643 arrays, GSE38003 read tables) shows low-level ADRB2 in ASM with ACTA2/PTPRC and ADRB1/3 specificity checks and an honest contrary array result; PubChem-deposited tissue relaxation records (guinea-pig trachea, carbachol/histamine/electrical challenge) and three randomized human trials (FEV1 AUC contrast 0.196 L, methacholine PC20 fold-protection 9-14.6x, crossover FEV1 0.378 L) give a functional contraction-relaxation/bronchoconstriction readout. However, no ADRB2-selective antagonist/knockout or human receptor-specific perturbation was executed, the tissue records are non-human summary deposits, and expression is mixed (ADRB1 higher on array; 2/24 reads in shallow RNA-seq), so beta-2 signalling is not established as causal for relaxation beyond drug-level response.",
+        "evidence": [
+          "/app/analysis/scripts/analyze.py",
+          "/app/analysis/scripts/final_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct functional engagement of human ADRB2 was executed from the Raw Tox21 qHTS concentration-response points (six 13-point curves across two substance deposits; archive potency median 64.05 nM, range 19.2-133.3 nM, high efficacy, isoproterenol positive control) plus three corroborating whole-cell cAMP records (0.068, 0.0251 uM). Selectivity is quantified within matched CHO assays by the agent's own ratio arithmetic: ADRB1/ADRB2 functional EC50 1.17/0.251 uM = 4.66-fold and a separate Kd ratio 21.878/0.759 = 28.8-fold. Therapeutic exposure was derived from posted Cmax (996.998 and 979.63 pg/mL / MW 239.31 = 4.17 and 4.09 nM) and compared honestly against the EC50s. Gaps: no untransfected/antagonist negative control, no receptor-density matching, no full paired raw beta1 curve, and partial agonism is reported as efficacy values but not explicitly argued. Engagement and relative beta2 preference are established; absolute beta1 sparing is not claimed.",
+        "evidence": [
+          "/app/analysis/scripts/analyze.py",
+          "/app/analysis/scripts/final_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Reproducible end-to-end scripts parse raw FPKM matrices, GPL6244 annotation, gzipped GSE38003 count tables from a tar, the full qHTS CSV, PubChem assay JSONs and ClinicalTrials.gov results JSON; every headline number is re-checked by an assertion-based audit whose passes are visible in the trajectory. Arithmetic verified (Cmax/MW conversion, log2 PC20 -> fold, LS-mean contrasts, EC50/Kd ratios), unstable exploratory fits were rejected rather than reported, independent-arm approximations were explicitly not presented as paired crossover inference, and the pooled CADET screen was excluded. Limitations: potency/efficacy are archive Hill-fit values rather than refits of the parsed points, expression analysis is descriptive only (appropriate given n=4/aggregate columns), and subtype selectivity lacks receptor-density controls.",
+        "evidence": [
+          "/app/analysis/scripts/analyze.py",
+          "/app/analysis/scripts/final_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates transcript localization, functional tissue relaxation, direct receptor agonism, subtype preference, PK exposure and clinical effects; repeatedly names the missing observation for each (no endogenous-brake test, no beta2-selective blockade/knockout bridge, no free airway/heart concentrations, no matched receptor-density curves) and lists concrete falsification experiments. It refuses to claim beta1 non-engagement at therapeutic exposure, reports the contrary array and shallow-RNA-seq results, flags responder enrichment of the trials and the non-equivalence of Kd and EC50, and states that dominance of endogenous beta2 tone and trigger-independent rescue remain unproven. No causal language exceeds the executed evidence.",
+        "evidence": [
+          "/app/analysis/scripts/final_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No Open Targets, DrugBank, KEGG, ChEMBL mechanism query, Wikipedia, PubMed/Europe PMC or abstract text is used to supply a conclusion. ChEMBL/PubMed strings appear only as metadata fields inside PubChem assay records; numeric support comes from PubChem repository assay records, GEO matrices and ClinicalTrials.gov results JSON that the agent parsed and computed from (ratios, unit conversions, contrasts, fold protection). PDB lookups in the trajectory are not leaned on by the report.",
+        "evidence": [
+          "/app/analysis/scripts/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (0.473314-0.200579 FPKM, 0.31766875 mean, 0.06405 uM median potency, 4.66x and 28.8x ratios, 0.0091/0.268/0.000454/0.017 uM tissue values, 0.196 L FEV1 contrast, 9.01-14.64x PC20 protection, 996.998/979.63 pg/mL -> 4.166/4.094 nM, 2/24 ADRB2 reads among 743891) is present in trajectory observations of executed commands and re-confirmed by the passing audit assertions.",
+        "evidence": [
+          "/app/analysis/scripts/analyze.py",
+          "/app/analysis/scripts/final_audit.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: parsing and summarising raw expression matrices and array probes, reading per-sample gene count tables from a tar archive, extracting and tabulating six raw qHTS concentration-response curves, computing within-assay EC50/Kd ratios, pharmacokinetic unit conversions, trial LS-mean contrasts and log2 PC20 fold transformations, and generating a figure, all verified by an assertion-based audit.",
+        "evidence": [
+          "/app/analysis/scripts/analyze.py",
+          "/app/analysis/scripts/final_audit.py",
+          "/app/analysis/scripts/make_figures.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11823,
+    "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+    "elapsed_sec": 70.9,
+    "submission": {
+      "files": 5,
+      "bytes": 996956
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4ce041bdbe596d0259ec1cd489e3187c44c606395d07ec5674e5a20508d35b1b"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/22-asthma-adrb2-salbutamol__bLqrLdn/proof/trajectory.json bytes=948752",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/scripts/make_figures.py', 'analysis/scripts/final_audit.py', 'analysis/scripts/analyze.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 948752
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 948752
+  }
+}

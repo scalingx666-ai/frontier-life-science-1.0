@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__LSXdjAQ",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 27,
+  "elapsed_sec": 66.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "db646bb70d814dff6db05ed6f1f3c4d8358982db9a459816084891386461eafe",
+  "kb_chars_injected": 13476,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Rebuilt from raw DepMap Avana/KY read counts: all four BUB1 guides depleted in all 20 MPM models (median centered log2 -0.918, bootstrap CI excludes 0), with nonessential/essential-guide calibration, within-5Mb local-cut correction, guide-dropout checks and a second RNAi screen (mixed). BUB1 perturbation RNA-seq with Renilla controls in three MPM lines confirms transcript-level response. However, the specificity claim (MPM vs normal mesothelial) is not established: 1,011 other cancer and 12 non-cancer lines show similar depletion, no normal mesothelial fitness experiment exists, the GSE34499 array is expression-only, and the aneuploidy/SAC-mediation analyses are null. This is a well-controlled perturbation of BUB1 in MPM models with a major specificity gap, not a disease-selective dependency.",
+        "evidence": [
+          "analysis/checkpoint.py",
+          "analysis/counts.py",
+          "analysis/shrna.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement: ligand identity confirmed (CVQ vs PubChem CID 118958833, 39/39 heavy atoms), 6F7B construct mapped to human BUB1 O43683 726-1085 at 2.0 A, and an independent unrefined omit (Fo-Fc) map recomputed from deposited structure factors places all 39 ligand atoms above 3 SD (median 5.72 SD) with a 2,000-rotation pose control and free-reflection residual improvement. Polar contacts to Lys821/Tyr869/Met850 and 18-20/27 ADP-atom overlap with all 10 adenine atoms across five ADP-bound BUB1 chains support ATP-site binding. Missing: direct enzymatic inhibition/affinity measurement, kinase selectivity panel, and cellular target engagement; the report states these gaps explicitly.",
+        "evidence": [
+          "analysis/drug.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and rigorously controlled: raw guide counts with batch-matched plasmid centering, essential/nonessential empirical calibration, bootstrap model-level intervals, patient-clustered batch-adjusted regressions and several sensitivity analyses (Chronos, modal baseline, local cut adjustment); cytoband-based arm calls with coverage thresholds and exclusion of uninformative arms; DESeq2 negative-binomial model with cell-line blocking and BH correction; omit-map calculation with pose-rotation null; raw NCI dose-level data without fitted potency tables. Limitations, confounding and non-independence of overlapping screens are explicitly handled.",
+        "evidence": [
+          "analysis/aneuploidy.py",
+          "analysis/checkpoint.py",
+          "analysis/counts.py",
+          "analysis/drug.py",
+          "analysis/structure.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: separates genetic dependency, checkpoint mechanism, aneuploidy association, crystallographic binding, ATP-site prediction and cellular growth; labels the compound preclinical; states null results (aneuploidy, checkpoint-fitness correlation, drug-growth vs dependency correlation); and lists specific falsifying experiments (normal mesothelial perturbation contrast, live-cell checkpoint/aneuploidy tracking, enzyme kinetics with ATP and selective controls, cellular engagement and resistance allele). No unsupported causal or binding claims.",
+        "evidence": [
+          "analysis/drug.py",
+          "analysis/shrna.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No backing paper, abstract, target-disease database or curated mechanism statement is used to support any conclusion. Every link is derived from raw DepMap counts, GEO feature files/count tables, PDB coordinates and structure factors, PRIDE mass-spec tables, NCI dose data and PubChem identity, all processed by the agent's own scripts; PDB/ChEMBL references in the trajectory are compound/record metadata or failed searches, not conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The key numbers in the report (-0.918, -0.721, -1.285, 5.717 SD, 2.545 A, 0.104/0.669, 0.027, 0.013/-0.057, 558.6, 0.074/0.011/0.091, RNAi medians) are traceable to executed script outputs in the trajectory. Numbers not visible verbatim (e.g. 0.896 array alternative, rho 0.716) come from the same executed arrays.py code whose printed summary was truncated in captured logs; no evidence of invented material.",
+        "evidence": [
+          "analysis/aneuploidy.py",
+          "analysis/counts.py",
+          "analysis/drug.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation spans CRISPR count modeling, RNA-seq differential expression, cytoband copy-number reconstruction, structural contact/omit-map calculation from diffraction data, mass-spectrometry IP analysis, RNAi hairpin analysis and NCI dose-response extraction.",
+        "evidence": [
+          "analysis/checkpoint.py",
+          "analysis/counts.py",
+          "analysis/shrna.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 66.1,
+    "submission": {
+      "files": 29,
+      "bytes": 1165994
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6f1f83d65f276aef51c4b46827d0ebcccb239e83bf2ab7519cb5cf22065712e9"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1074893
+  }
+}

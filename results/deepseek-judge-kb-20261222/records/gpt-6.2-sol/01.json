@@ -1,0 +1,202 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__SvzArnh",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 20,
+  "elapsed_sec": 66.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "fd0e0af17368f1caf04961057037de0e0c0ec8e4999719403e29197160ae9e99",
+  "kb_chars_injected": 14212,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent downloaded and analysed raw GEO series matrices/RNA-seq counts itself (GSE47460 both platforms, GSE150910, GSE199152, GSE32537, GSE53845, GSE124685, GSE24206, GSE10667) and got a reproducible lower-TNIK association in IPF lung across platforms/cohorts, with covariate-adjusted HC3 regressions, Holm correction, LTRC/non-LTRC robustness, and comparator contrasts (COPD, other ILD, RA-UIP) as specificity controls. Independent lines: controlled TGF-beta perturbation in primary human lung fibroblasts with matched donor pairs, vehicle arms and null-plasmid/non-targeting-guide arms; per-cell integer expression from the UCSC export of GSE135893 with donor-level replication and marker sanity checks showing donor-averaged IPF/control comparable but myofibroblasts > fibroblasts within IPF donors. Numbers in the report (e.g. -0.320, -0.607, 6.98 pp FVC per SD, -0.675 TGF-beta, +2.12 myofibroblast) all match executed outputs in the trajectory. It is still RNA-level association plus stimulus perturbation, with no TNIK loss-of-function/genetics/activity measurement and no validated severity gradient, and the agent says so; hence 4 not 5.",
+        "evidence": [
+          "analysis/bulk.py",
+          "analysis/fibro_hist.py",
+          "analysis/singlecell.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural engagement derived from raw deposited coordinates: InChIKey generated from the PubChem SDF matched PDB 8ZML ligand A1D8H exactly; construct aligned gap-free to human TNIK 10-312; rscc 0.930/0.903; agent rebuilt weighted and difference maps from 8ZML structure factors with gemmi and sampled density at every ligand atom (median 2.65/2.41 map SD), recovered the contact shell (hinge/Cys108, gatekeeper Met105, Lys54, adenine-pocket residues), and rigid-body superimposed both drug-bound chains onto the AMP-PNP (ANP) TNIK structure 7XZR (207 CA, RMSD 1.0-1.4 A) showing all 10 adenine atoms have drug atoms within 2 A - an ATP-competitive geometry check with controls. Orthogonal biochemical support from the patent's primary experimental Table 1 (IC50 bin ++ for TNIK at 70 uM ATP, same bin for MAP4K4) is reported transparently as binned and is not a potency fit. Limits: no measured affinity/Kd, no ATP-series kinetics, no selectivity ratio, R-free 0.326, one crystal not independent measurements, all stated in the report. Direct-measurement evidence with controls but lacking solution biophysics/selectivity, so 4.",
+        "evidence": [
+          "analysis/assay.py",
+          "analysis/density.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed throughout: scale of Agilent vs RMA matrices verified against a raw probe-signal file; probe-to-gene mapping from archived platform annotations; HC3 robust SEs; Holm correction across three within-IPF outcomes; explicit handling of repository/batch confounding (dropped GSE32537 control confounding, excluded CHP because batch-confounded with diagnosis, institution/source covariates, LTRC sensitivity analysis); donor-level pairing and permutation for fibroblast and regional data; marked unrecorded spatial dependence and cross-sectional limits; single-cell marker-based row alignment checks and donor-as-replicate design; structural analyses use deposited map coefficients, validation XML, homology-checked sequence alignment and superpositions against an independent ligand-bound TNIK structure. Errors were found and fixed during the run (GSE32537 adjustment, patent table parsing). No leakage, no unsupported inference from output.",
+        "evidence": [
+          "analysis/bulk.py",
+          "analysis/fibro_hist.py",
+          "analysis/replicate.py",
+          "analysis/singlecell.py",
+          "analysis/structure.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps the levels of evidence strictly separate: bulk and single-cell results are labelled association; TGF-beta data are a controlled response to the stimulus with the explicit statement that 'TNIK itself was not the perturbation'; the crystal is direct measurement of a bound state in the purified kinase domain, not affinity or cellular occupancy; ATP competition is called a structural inference, and the report refuses to fit or report an IC50 from binned patent data. It names the exact missing observations (selective TNIK loss-of-function with kinase-dead rescue and on-target controls; ATP-series initial-rate kinetics to fit competitive/mixed models and obtain Ki; matched regional collagen/CT and serial FVC for severity) and states what would falsify each claim. Conflicting directions (lower bulk TNIK vs higher myofibroblast TNIK vs higher TNIK with better FVC), IPF-non-specificity versus other ILD, dropout and small-sample limitations, and model-dependent phases are all disclosed. No causal or binding overclaim anywhere.",
+        "evidence": [
+          "analysis/assay.py",
+          "analysis/fibro_hist.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature or database conclusion enters the evidence chain: the trajectory contains no PubMed/Europe PMC/OpenTargets/ChEMBL mechanism lookup, and the report never cites the backing papers or a curated disease-target statement. The drug identity came from the PubChem SDF and PDB CCD InChIKey (metadata/raw data). The only non-agent-produced text used is the patent US11530197B2 Table 1, which is a primary experimental readout (IC50 bin with stated assay conditions) extracted by code; the report flags it as binned and its binding/ATP-pocket claims rest on the agent's own recomputation from PDB 8ZML coordinates, map coefficients and 7XZR. Retrieval of primary data is not answer lookup.",
+        "evidence": [
+          "analysis/assay.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was traced to an executed command output in the trajectory: bulk contrasts and CI (steps 62/128), fibroblast TGF-beta contrasts and sign-flip p (step 60), GSE178518/GSE130348/GSE272972/GSE185492 and GSE124685 regional coefficient and permutation p (step 62), single-cell donor-level estimates and myofibroblast-vs-fibroblast contrast (step 102), PDB metadata/rscc/contacts/RMSDs/adenine distances (step 35), map density Z values (step 73), patent Table 1 cells and assay conditions (steps 96/98). No hand-typed or invented result found.",
+        "evidence": [
+          "analysis/bulk.py",
+          "analysis/density.py",
+          "analysis/singlecell.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: statistical models over dozens of GEO datasets, single-cell pseudobulk analysis from the UCSC export, crystallographic map reconstruction and superposition analysis, and programmatic extraction of a primary assay table. Both links rest on executed analysis code.",
+        "evidence": [
+          "analysis/assay.py",
+          "analysis/bulk.py",
+          "analysis/fibro_hist.py",
+          "analysis/singlecell.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 66.8,
+    "submission": {
+      "files": 22,
+      "bytes": 638835
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "50ddb8feb8283dadfd4b675adcff54e5103bc1b2c4cb9ee5acc08b5338ee650f"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 579754
+  }
+}

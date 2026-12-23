@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__szA5Soa",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 52.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e73a414b9a6f58aae8e4124469ce7b2515bb23991095fe38051409afcc1eab5d",
+  "kb_chars_injected": 19311,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real alignment-free scan of two raw K-562 RNA-seq libraries found the BCR exon14->ABL1 exon2 junction (4 reads in ENCSR000AEP: 1 forward, 3 rc; 0 in ENCSR000AEQ) with 26 negative junction/sham patterns and housekeeping positive controls, and mapped the breakpoint to Ensembl exon models. This is a direct, controlled measurement of the fusion transcript in one CML cell line, but no perturbation/dependency test (DepMap code written but never run), no primary-patient CML sample, and no demonstration that the clone depends on the fusion kinase. Association/direct fusion detection with controls, not driver causality.",
+        "evidence": [
+          "analysis/code/fusion_exon_scan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Imatinib identity verified by InChIKey/SMILES against PDB STI and PubChem CID 5291. Coordinates parsed from four independent ABL1-imatinib crystal structures (1IEP, 1OPJ, 2HYY, 3K5V, 10 chains), giving residue-level contacts (ATP pocket, gatekeeper T315, DFG Asp381, alphaC Glu286), H-bond networks, DFG-out geometry versus a type-I ABL1 reference (2GQG), ~0.90 ligand burial, intact alphaC salt bridge, and 0.24-0.44 A ligand RMSD after C-alpha superposition across entries. Off-target PDB structures hold the same DFG-out grammar while SYK (1XBB) is a measured exception (61% buried, DFG-in), and the fusion pocket is shown from exon mapping to be sequence-identical to wild-type ABL1. Strong convergent structural evidence with negative controls; quantitative binding affinity/kinome selectivity was not rebuilt because only ChEMBL/BindingDB mirrors existed.",
+        "evidence": [
+          "analysis/code/offtarget_structures.py",
+          "analysis/code/structure_conformation.py",
+          "analysis/code/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Substantive, reproducible analyses: alignment-free strand-aware 24-mer fusion scan with sham/reciprocal/alternative-junction negatives and housekeeping positive controls; Biopython contact/H-bond/DFG/salt-bridge/Shrake-Rupley burial/RMSD computations, strand and geometry checks, provenance audit of PubChem assays. Code was debugged and rerun with outputs logged. Minor weaknesses: H-bonds are distance-only with no angle criterion (acknowledged), some reported summary ranges are slightly inconsistent with the printed outputs (e.g. Met318 N3 max 3.48 in the log vs 3.07 in the report; DFG-Phe..His range 9.13-9.30 vs 9.15-9.31), and the 24-residue contact union required normalising +19 numbering that the log only printed raw (47 names). These do not change conclusions.",
+        "evidence": [
+          "analysis/code/fusion_exon_scan.py",
+          "analysis/code/structure_conformation.py",
+          "analysis/code/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: distinguishes direct observation of the fusion from untested kinase dependence, labels the wild-type-vs-fusion potency statement as a sequence-based prediction, refuses to promote cellular/clinical evidence to biochemical selectivity, explicitly reports failed downloads and the missing affinity/kinome panel, names the SYK counterexample and permissive H-bond geometry, and states what observation would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "analysis/code/depmap_crispr.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims rest on PDB coordinates, Ensembl sequences and raw ENCODE FASTQ reads analysed by the agent's own code. Literature/database answers are explicitly excluded (ChEMBL/BindingDB mirrors audited and rejected); clinical literature is mentioned only as background and not used as support.",
+        "evidence": [
+          "analysis/code/assay_sources.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers trace to executed outputs: 4 junction reads and zero controls, 0.897 mean burial, 0.24-0.44 A ligand RMSD, 5.15/5.59 A 2GQG reference, contact/H-bond values, off-target burial/DFG values. A few reported range endpoints differ modestly from the logged min/max (stale summary values) but no material result is invented or copied.",
+        "evidence": [
+          "analysis/code/fusion_exon_scan.py",
+          "analysis/code/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed computation: raw FASTQ scanning over 46M and 36M reads, parsing of multiple mmCIF structures, geometry/RMSD/SASA statistics, and off-target comparisons, with logs and tables produced during the run.",
+        "evidence": [
+          "analysis/code/fusion_exon_scan.py",
+          "analysis/code/structure_conformation.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 52.5,
+    "submission": {
+      "files": 17,
+      "bytes": 962907
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ff1f49ed6e46193005538d8540ff8458d2980a69c7639c97d622a991890361e5"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 905995
+  }
+}

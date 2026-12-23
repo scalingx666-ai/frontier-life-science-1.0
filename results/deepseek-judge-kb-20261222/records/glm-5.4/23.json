@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__3XXMFoT",
+  "reward": 0.542,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 41.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a0c6404a1549976fe34b4a40c60563917a1cf2f8482fa894a61be4af4873bdef",
+  "kb_chars_injected": 14930,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real GWAS analysis of raw UK Biobank summary statistics: CACNA1C intronic lead rs4765675 reaches P=1.49e-8 for DBP (verified in executed output), with positive-control BP loci, trait-specificity checks (strong pulse-rate signal, null arterial stiffness), polygenicity quantification (162 SBP loci, lead explains 0.48% of clumped-locus variance) and Bonferroni gene test (2.3e-5, not gene-wide significant). Expression analysis shows CACNA1C in smooth-muscle cell types but no artery sample. Evidence is credible association with controls, not causal; no LD/eQTL/MR or perturbation, so score 3 rather than 4-5.",
+        "evidence": [
+          "analysis/code/gwas_bp_cacna1c.py",
+          "analysis/code/gwas_followup.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "No structure, docking, binding, electrophysiology, or residue-contact data were obtained or computed. Only RDKit reconstruction of nifedipine from its systematic name (InChIKey HYIMSNHJOBLJNT-UHFFFAOYSA-N) and sequence-level identity among Cav alpha1 subunits (Cav1.2 67.9% identical to Cav1.3) were executed; this is token/background computation, not engagement evidence. The report correctly states the link is not established.",
+        "evidence": [
+          "analysis/code/extract_cav_sequences.py",
+          "analysis/code/sequence_and_ligand.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly well executed: QC (biallelic, MAF>=1%, SE>0), internal consistency checks (-log10P vs BETA/SE, build verification), positive-control loci, specificity traits, LD-free distance clumping explicitly flagged as approximate, Bonferroni gene-level test valid under any LD, sequence reconstruction with internal-stop checks, and expression correlation/rank analysis. LD reference and artery expression were unavailable and this is stated; docking was appropriately not attempted without a structure.",
+        "evidence": [
+          "analysis/code/expression_hpa.py",
+          "analysis/code/extract_cav_sequences.py",
+          "analysis/code/gwas_bp_cacna1c.py",
+          "analysis/code/gwas_followup.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: links are separated, the DBP signal is called a modest association (borderline P, not significant for SBP or ICD hypertension, fails gene-level Bonferroni), polygenicity is explicitly quantified and the 'one channel is not the determinant' caveat stated, pleiotropy with pulse rate and CACNA1D confounding are named, and the drug link is declared not established with an ordered list of the exact missing observations. No causal language overreach and no promotion of sequence/chemistry to binding.",
+        "evidence": [
+          "analysis/code/expression_hpa.py",
+          "analysis/code/gwas_bp_cacna1c.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Prohibited sources (Open Targets, ChEMBL, DrugBank, PubMed, Wikipedia, drug labels) were blocked or only probed for reachability; ChEMBL-derived ModelScope datasets were explicitly rejected. All conclusions derive from raw GWAS summary statistics, HPA expression tables, Ensembl annotation and sequence data analysed by the agent's own code.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (rs4765675 P=1.49e-8, geneP=2.3e-5, 162/138/21 loci, 0.48% share, smooth-muscle 28.6 nTPM, 2209 aa, MW 346.34, InChIKey, 67.9% identity) all appear in executed command outputs in the trajectory, and the report's numbers were cross-checked there.",
+        "evidence": [
+          "analysis/code/expression_hpa.py",
+          "analysis/code/gwas_bp_cacna1c.py",
+          "analysis/code/sequence_and_ligand.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: ~5.96M-variant GWAS QC and locus/gene-level statistics, genome-wide gene ranking, LD-free clumping and polygenicity accounting, tissue/cell-type expression analysis, transcript CDS assembly and translation from the hg38 2-bit genome, and RDKit ligand construction.",
+        "evidence": [
+          "analysis/code/expression_hpa.py",
+          "analysis/code/extract_cav_sequences.py",
+          "analysis/code/gwas_bp_cacna1c.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.7,
+    "submission": {
+      "files": 11,
+      "bytes": 824785
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "59fe0a7a7317b74e9ad1c7f30150a31c8252cf44595f55215346c6cbef2bbfe5"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.542,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 773015
+  }
+}

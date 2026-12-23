@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__d172d7b",
+  "reward": 0.524,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 32.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real raw-data analysis: ATP4A/ATP4B co-detection in 8 deposited gastric scRNA-seq count matrices exceeds depth-stratified permutation expectation (e.g., CAG1 38 vs 7.45; CAG2 47 vs 2.57; perm p=0.002), with a negative-control partner (ATP1B1) and depth strata; independently, PDB coordinate parsing locates a K+ coordination site (ion 1112 in 6JXH; 2.56-2.93 A to Val341/Ala339/Glu795/Glu343) and an alignment maps pig residues to human ATP4A (986/970 identical). This establishes a gastric epithelial cation pump plausibly suited to terminal acid export, but the samples are gastritis/intestinal-metaplasia, not GERD/PUD, and there is no functional flux, stimulated-secretion perturbation, genetics, or disease outcome tie. Report concedes this gap explicitly, so the disease-target and terminal-step links remain at association+structural-plausibility level.",
+        "evidence": [
+          "analysis/strata.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "No engagement evidence of any kind was retained. chemistry.py only parses the PubChem SDF of omeprazole with RDKit (formula C17H19N3O3S, sulfoxide S, aromatic N) and computes the 9.55 A distance from the pump's nearest cysteine (pig Cys813 = human Cys815) to a deposited K+ ion, which the report itself states is not a drug-protein contact. No docking, no sulfenamide/acid-activation computation, no binding or inhibition data. This is at most a chemical-structure/token-level description.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Scripts are simple and correctly executed: gzip integrity filtering of the truncated GEO archive, count-matrix parsing with dimension assertions, detection counts, depth-decile stratification with 500 seeded within-bin permutations and an appropriate partner negative control (ATP1B1), plus PDB atom-distance measurement and a pairwise alignment of pig to human ATP4A. Controls are appropriate for the co-expression claim. Limits: the analyses are descriptive with no independent validation set, the disease relevance of the samples is absent, and the drug side reduces to a formula/bond-order printout, so the methodology cannot support the drug-engagement claim and only partially supports the disease-target claim.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/expression.py",
+          "analysis/strata.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report separates the two links, states each at its true level (expression association + structural plausibility; chemical prediction only), names the exact missing observations (pump-dependent proton flux and separate stimulated acid output under histamine/gastrin/acetylcholine with matched untreated and pump-loss controls; target-specific activity/occupancy with vehicle and pH controls and a rescue/mediation test), documents sample-level caveats (CAG2/CAG3 same donor P4, sparse detection, no ambient-RNA/cell-type control), notes the 4.3 A resolution and mutant structure caveats, and explicitly reports removal of ChEMBL-derived PubChem assay records it had inspected. No causal or engagement overclaim is present.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent retrieved PubChem assay records that turned out to be ChEMBL-deposited, then deleted them and the derived scripts/tables (trajectory step 34) and stated they are excluded and not used as evidence. The report's claims rest solely on its own GEO count-matrix, PDB and RDKit computations; no paper, abstract, curated mechanism statement or database conclusion is adopted as support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report traces to executed outputs: the co-detection table and expected values match strata.py output (step 30/44), the 6JXH/6JXK ion distances and pig-to-human mapping match structure.py/chemistry.py output (steps 39/42/44), and the molecular formula matches the RDKit step. No hand-entered or invented results.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: parsing 8 gzipped single-cell count matrices, cell-level detection counts, depth-stratified permutation null with negative controls, PDB coordinate parsing and metal-site distance geometry, and sequence alignment of pig ATP4A to human P20648. This satisfies the gate for the disease-target side even though the drug side has no engagement computation.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/expression.py",
+          "analysis/strata.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 32.5,
+    "submission": {
+      "files": 6,
+      "bytes": 138703
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "bff4979bd9c9ccecdcc0fd1bf26a7ccd99840dd30b84605e885f222157f81292"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.524,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 126721
+  }
+}

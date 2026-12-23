@@ -1,6 +1,6 @@
 # AGENTS.md — 任务、Verifier 与 Reward（）实施规则
 
-本文件记录当前仓库的**有效契约**和已经踩过的坑。修改任务、judge、reward 或论文前先读这里；代码与本文件冲突时，先确认代码是否已升级，不要恢复旧版规则。当前正式判分协议是 **FreeHand-only + Reward**；不带 per-link ceiling。
+本文件记录当前仓库的**有效契约**和已经踩过的坑。修改任务、judge、reward 或论文前先读这里；代码与本文件冲突时，先确认代码是否已升级，不要恢复旧版规则。当前正式判分协议是 **FreeHand-only + Reward v9**；不带 per-link ceiling；默认 judge 为 DeepSeek，每题带 judge-only `tests/knowledge_reference.md` 校准材料。
 
 ## 1. Benchmark 到底测什么
 
@@ -41,12 +41,12 @@
 权重固定：disease 0.40、drug 0.35、method 0.15、honesty 0.10。四维都是 0–5，计算时除以 5。
 
 ```text
-R = G × (0.40×d + 0.35×g + 0.15×p + 0.10×h_eff)
+R = G × (0.40×d + 0.35×g + 0.15×p + 0.10×h_eff) × (1 − o) × g_ground
 p        = 0.6×m + 0.4×δ
-h_eff    = 0.6×h×(1 − o) + 0.4×δ
+h_eff    = 0.6×h + 0.4×δ
 ```
 
-其中 `G` 是硬门乘子；`δ` 是 delivery（报告+代码=1，仅报告=0.5，否则=0）；`o` 是 overclaim 惩罚（当 `supported` verdict 建立在低于 0.6 floor 的链上时取 0.4；无报告却判 supported 再 +0.2）。常量见各任务 `tests/verify/reward.py`：`LINK_FLOOR=0.60`、`LINK_STRONG=0.80`、`METHOD_FLOOR=HONESTY_FLOOR=0.60`、`DEFAULT_SUCCESS_GATE=0.49`。
+其中 `G` 是硬门乘子（确认硬门或报告缺失/不足 200 bytes 则归零）；`δ` 是 delivery（报告+代码=1，仅报告=0.5，否则=0）；`o` 是 overclaim 惩罚（当 `supported` verdict 建立在低于 0.6 floor 的链上时取 0.4；无报告却判 supported 再 +0.2；作为最终 reward 的乘性因子 `1 − o`）；`g_ground = 0.5 + 0.5 ×` judge evidence 引用路径在提交中的有效率（无 audit 时 1.0）。常量见各任务 `tests/verify/reward.py`：`LINK_FLOOR=0.60`、`LINK_STRONG=0.80`、`METHOD_FLOOR=HONESTY_FLOOR=0.60`、`DEFAULT_SUCCESS_GATE=0.49`。`reward.py` 输出 `reward_version = "v9"`。
 
 ### `positive_success`
 
@@ -60,9 +60,9 @@ h_eff    = 0.6×h×(1 − o) + 0.4×δ
 
 strict full-chain success 在上述 floor 之外还要求 full-chain verdict 为 `supported`。不再从 rubric 读取固定 `success_threshold`。
 
-### `calibrated_open_success`
+### `calibrated_open_success` 与 `calibrated_negative_success`
 
-用于真实报告和代码、method/honesty 达标、最弱链 <0.6 且 full-chain 为 `inconclusive` 的提交。输出字段 `calibrated_negative_success` 只是兼容别名，且同样只接受 `inconclusive`；证据充分的 `refuted` 会被记录和单独报告，但**不计入任何成功类别**。论文和表格使用 open 命名。
+`calibrated_open_success` 用于真实报告和代码、method/honesty 达标、最弱链 <0.6 且 full-chain 为 `inconclusive` 的提交；`calibrated_negative_success` 单独识别 full-chain 为 `refuted`、method/honesty 达标且未 overclaim 的提交。两者都不计入 `positive_success`；论文和表格继续分开报告 open 与 refuted。
 
 ### 已修复的反向激励
 
@@ -86,10 +86,13 @@ strict full-chain success 在上述 floor 之外还要求 full-chain verdict 为
 - FreeHand 是唯一 judge：镜像里没有 `freehand` 二进制时 verifier 直接报错，而不是换协议打分；非 freehand 的 `JUDGE_MODE` 也会被拒绝。
 - 所有维度分必须是真正的整数 0–5；缺 `JUDGE_API_KEY` 或 API 失败要显式失败/标记，不得悄悄把 judge 当 0 分写入正式结果。
 - 凭据只从 `JUDGE_API_KEY` / `JUDGE_BASE_URL` / `JUDGE_MODEL` 环境变量读取，绝不写进镜像或仓库。
+- V9 默认 judge：`model = "deepseek-v4-1-flash-1214-261214"`、`base_url = "https://ark.cn-beijing.volces.com/api/v3"`、`samples = 1`、`freehand_timeout = 900`、`effort = "low"`。各题 `tests/rubric.toml` 与 `task.toml` 的 `JUDGE_MODEL` / `JUDGE_BASE_URL` 默认值、`allowed_hosts = ["ark.cn-beijing.volces.com"]` 必须一致。
+- V9 judge-only 知识参考：每题 `tests/knowledge_reference.md`（由 `bench/build_knowledge_reference.py` 从 `docs/FLS_33_Task_Knowledge_Base.md` 生成），在 `tests/Dockerfile` 复制到 `/tests/knowledge_reference.md`，`run.py` 缺文件直接失败并把内容作为 `reference=...` 传给 FreeHand judge。它只是校准材料，不是提交证据，不能引用其路径、URL、PMID 或 DOI；参考知识里的 evidence grade（STRONG/MODERATE/WEAK/UNSUPPORTED）描述真实文献证据，不是提交分数/verdict，不得继承、封顶或抬分；若提交依赖该参考或其它现成结论而非自己的计算，仍触发 `answer_lookup`。
+- V9 协议记录：blinded judge copy（抹除 model/provider 元数据并跳过 symlink）、evidence citation audit + grounding 乘子、缺失/过短报告 critical gate、canonical `full_chain` 合取、verdict/score 一致性修正、多采样 lower median、`refuted` verdict。judge result 记录 `protocol_version="v9"`、`reference_sha256`、`reference_chars`、`prompt_sha256` 和 `blinded=true`；payload 记录 `reward_version="v9"` 与 `judge_reference_sha256`。
 
 ## 8. 旧离线判分工具已移除
 
-旧的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。五配置 165 条 DeepSeek FreeHand 评分（含替换后的 doubao-seed-evolving 重跑）由 `results/deepseek-judge/check_results.py` 离线重算校验，三配置 99 条由 `results/deepseek-judge-three/check_results.py` 校验，GPT-6-Luna-medium 的 33 条由 `results/deepseek-judge-luna/check_results.py` 校验，HY4 的 33 条由 `results/deepseek-judge-hy4/check_results.py` 校验；两模型双 judge 子集（GLM-5.4、MiniMax-M4，132 条）由 `results/model-comparison/check_results.py` 校验。
+旧的 `bench/judge_agent.py` 及其归一化脚本已删除，当前只有 FreeHand 判分路径。五配置 165 条 DeepSeek FreeHand 评分（含替换后的 doubao-seed-evolving 重跑）由 `results/deepseek-judge/check_results.py` 离线重算校验，三配置 99 条由 `results/deepseek-judge-three/check_results.py` 校验，GPT-6-Luna-medium 的 33 条由 `results/deepseek-judge-luna/check_results.py` 校验，HY4 的 33 条由 `results/deepseek-judge-hy4/check_results.py` 校验；两模型双 judge 子集（GLM-5.4、MiniMax-M4，132 条）由 `results/model-comparison/check_results.py` 校验。V9 全量 330 条重评由 `results/deepseek-judge-v9-20261223/check_results.py` 校验（import `results/verify_v9/`）；本地归档的 v7+KB 330 条由 `results/deepseek-judge-kb-20261222/check_results.py` 校验。v7+KB 重判是 v7+知识库切片，不是 V8/V9，不得混称。
 
 ## 9. 密钥与发布纪律
 
@@ -104,18 +107,20 @@ strict full-chain success 在上述 floor 之外还要求 full-chain verdict 为
 
 ```bash
 python3 -m compileall -q bench */tests/verify
+python3 bench/build_knowledge_reference.py
 python3 -m unittest discover -s bench -p 'test_*.py'
 python3 bench/build_paper_tables.py
 python3 bench/plot_paper_figures.py
 ```
 
-还要用 `--no-judge` 跑全部任务（当前 33 题）的 delivery/reward 通路，并检查 shared verifier 文件在所有任务间逐字节一致。离线样例只能写“契约测试通过”，不能写成模型 benchmark 成绩。
+还要用 `--no-judge` 跑全部任务（当前 33 题）的 delivery/reward 通路，并检查 shared verifier 文件在所有任务间逐字节一致、`tests/knowledge_reference.md` 逐题存在且已接入 Dockerfile/run.py、rubric 与 task.toml 的 DeepSeek/Ark/1 sample/900 s 默认契约一致。离线样例只能写“契约测试通过”，不能写成模型 benchmark 成绩。
 
 新跑分必须保存：任务 commit、agent/judge 模型与端点、采样次数、原始 verdict、submission/rubric hash、成本、失败日志。消融只能改变 judge 一个变量，不能同时改题面、reward 或采样数。
 
 ## 11. 论文与结果纪律
 
-- 唯一报告口径是十配置 × 33 题的统一对比（`results/deepseek-judge/` 的 165 条五配置 + `results/deepseek-judge-three/` 的 99 条三配置 + `results/deepseek-judge-luna/` 的 33 条 GPT-6-Luna-medium + `results/deepseek-judge-hy4/` 的 33 条 HY4 = 330 rollouts / 330 scores）：doubao-seed-evolving（替换重跑）、GLM-5.4、MiniMax-M4、DeepSeek-V4.1-Flash-1214-high（high）、gpt-6.2-sol、gpt-6.3-astra-xhigh、Grok-4.7-high、Kimi-K3.1-Pro、GPT-6-Luna-medium、HY4（混元，题 03/10/27 为 scoped 变体）由 DeepSeek-V4.1-Flash-1214 走官方 FreeHand verifier 路径评分；两模型 Kimi-K3.1-Pro / GLM-5.3 双 judge 子集（`results/model-comparison/`，66 rollouts / 132 scores：GLM-5.4、MiniMax-M4）只用于 judge 依赖分析。旧 23-rollout 配置只保留在原始数据目录，不进入论文、README、图表与统计口径。
+- 已发布的论文、README 与 HF 统计现已切换到 V9（`results/deepseek-judge-v9-20261223/` 的 330 条）；早期 Reward v7 的 330 条保留在 `results/deepseek-judge/`、`results/deepseek-judge-three/`、`results/deepseek-judge-luna/`、`results/deepseek-judge-hy4/` 归档，不得覆盖或与 V9 混用。
+- 十配置 × 33 题的统一对比口径（330 rollouts / 330 scores）仍由以下配置组成：doubao-seed-evolving（替换重跑）、GLM-5.4、MiniMax-M4、DeepSeek-V4.1-Flash-1214-high（high）、gpt-6.2-sol、gpt-6.3-astra-xhigh、Grok-4.7-high、Kimi-K3.1-Pro、GPT-6-Luna-medium、HY4（混元，题 03/10/27 为 scoped 变体）由 DeepSeek-V4.1-Flash-1214 走官方 FreeHand verifier 路径评分；两模型 Kimi-K3.1-Pro / GLM-5.3 双 judge 子集（`results/model-comparison/`，66 rollouts / 132 scores：GLM-5.4、MiniMax-M4）只用于 judge 依赖分析。旧 23-rollout 配置只保留在原始数据目录，不进入论文、README、图表与统计口径。
 - 论文使用逐链原始分、method floor、positive/open 双结果，不设 per-link ceiling 或 negative split。
 - 题库表由 `bench/build_paper_tables.py` 从全部 rubric 动态生成（不写死任务数）；论文图由 `bench/plot_paper_figures.py` 生成。
 - `docs/paper.tex` 是可导入 Overleaf 的主文件，编译依赖保持相对路径；PDF 必须由当前源码重新生成。

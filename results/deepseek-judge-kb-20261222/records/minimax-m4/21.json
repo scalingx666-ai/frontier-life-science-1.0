@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__48Wenkx",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 45.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "75d94a460797dd33d5f3a3d970e94fce3819d2b8e35f050f721be291ae2c3416",
+  "kb_chars_injected": 16141,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw datasets were analysed: paired whole-DRG vs Nav1.8 TRAP mouse data (Ptgs1/2 depleted in nociceptors, PGE2 receptors enriched), human DRG single-nucleus data (1,837 nuclei; PTGS2 0, PTGER3 35.8% in nociceptor-marker nuclei), cerebral endothelial/microglial LPS time course (Ptgs2 log2FC up to 7.67), hypothalamic Il6/LPS factorial data, HUVEC ROBO4/TNFa siRNA, and an IRE1a-knockout dendritic cell perturbation (genotype-by-LPS interaction). These establish cell-specific inducible PTGS2 and receptor localisation with paired designs, genotype interactions and transcriptome-wide FDR. However no direct Ptgs1/Ptgs2 loss-of-function, PGE2 rescue, nociceptor excitability, temperature or pain-behaviour measurement exists in the data, so causality for sensitisation and fever is not established; the report correctly stops at association plus anatomical localisation.",
+        "evidence": [
+          "analysis/scripts/analyze_gse131404.py",
+          "analysis/scripts/analyze_gse155517.py",
+          "analysis/scripts/analyze_gse155676.py",
+          "analysis/scripts/analyze_gse34673.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct crystallographic observation of S-ibuprofen in the substrate channels of ovine COX-1 (1EQG) and murine COX-2 (4PH9, 4RS0, 8ET0): seven copies, occupancy 1.0, 15/15 heavy atoms, RSCC 0.918-0.949, RSR 0.069-0.136, buried surface 385-402 A^2, conserved Arg120/Tyr355 carboxylate contacts and Tyr385 distance, active-site alignment and Jaccard 0.917 contact concordance. Substrate occlusion was tested against arachidonic-acid complexes with a 10,000-rotation orientation null (100th percentile atoms within 3 A, 97.2-99.1th percentile vdW overlap). This is direct structural engagement with controls, not docking. Gaps acknowledged: S-enantiomer only, ovine/murine not human, no enzyme-activity IC50/Ki, so inhibition and quantitative isoform selectivity remain unresolved; binding itself is directly measured.",
+        "evidence": [
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/ligand_from_cif.py",
+          "analysis/scripts/parse_structure_validation.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully controlled: paired tests for animal-matched TRAP/input, within-subject baseline-to-post changes for the ibuprofen/placebo PBMC study, explicit factorial contrasts with pooled residual variance, BH FDR across the tested gene space, marker modules fixed before inspecting target genes, donor-aware or descriptive handling of nuclei, and no pseudo-replication for the single pooled preoptic library. Structural analysis uses canonical-site alignment with documented PDB numbering offset, 4 A contact definition, SASA after stripping waters/detergents, and a deterministic random-rotation null for the substrate-overlap claim. Small-n log-normal linear models instead of negative-binomial count models are explicitly flagged as a limitation. Minor residual weakness: the structures are orthologs and no functional assay exists, but this is disclosed and does not invalidate the executed analysis.",
+        "evidence": [
+          "analysis/scripts/analyze_gse155676.py",
+          "analysis/scripts/analyze_gse168243.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/audit_pubchem_assay_sources.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report rigorously separates association, perturbation, direct structural measurement and mechanistic inference. It states that the pain link is cellularly plausible but lacks nociceptor electrophysiology, pain behaviour, tissue PGE2 or EP-receptor rescue; that fever evidence reaches localisation/induction but no set-point measurement; that 'inhibition' is a structural inference because no raw activity curve was available; and that isoform selectivity is unresolved despite similar poses. It explicitly notes S-ibuprofen vs clinical racemate, ovine/murine vs human proteins, non-significant interactions where relevant (zymosan IRE1a, ROBO4xTNFa, celecoxib/SC-560/indomethacin), and lists the specific experiments and falsifying observations needed. No unsupported causal language was found.",
+        "evidence": [
+          "analysis/scripts/audit_pubchem_assay_sources.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's claims rest on locally executed analyses of GEO expression datasets and PDB coordinates; no paper conclusion, abstract number or curated database mechanism statement is used as support. PubChem assay records were audited only to demonstrate that all PTGS1/PTGS2 activity data were sourced from excluded databases, and the report explicitly states no activity values from them were used. No queries to Open Targets, Wikipedia, DrugBank or literature engines are used to derive conclusions.",
+        "evidence": [
+          "analysis/scripts/audit_pubchem_assay_sources.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers (RSCC 0.918-0.949, buried surface 385-402 A^2, 12.21 TPM Ptger1 TRAP, 6.409 Ptgs2 log2FC, 3.375 PTGS2 HUVEC log2FC, Jaccard 0.917, substrate distances 0.56/0.46 A, etc.) were confirmed present in the trajectory's tool observations produced by the executed scripts, and the scripts compute them from downloaded raw PDB/GEO records. No material result was invented.",
+        "evidence": [
+          "analysis/scripts/analyze_gse155517.py",
+          "analysis/scripts/analyze_gse155676.py",
+          "analysis/scripts/analyze_structures.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data for both links: structural parsing, contact/SASA/alignment/random-rotation analysis of seven PDB ligand copies and two substrate complexes, plus multiple RNA-seq/microarray/single-nucleus statistical analyses with factorial models and BH FDR. Scripts and trajectory outputs document the executions.",
+        "evidence": [
+          "analysis/run_analyses.sh",
+          "analysis/scripts/analyze_gse131404.py",
+          "analysis/scripts/analyze_gse155517.py",
+          "analysis/scripts/analyze_structures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 45.4,
+    "submission": {
+      "files": 25,
+      "bytes": 1748302
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9aff6aed714d4ea35087877eefb59e7d103adc80bdc350dacb1bda6869219024"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1671595
+  }
+}

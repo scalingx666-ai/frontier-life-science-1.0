@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__AtKKDAF",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 36,
+  "elapsed_sec": 44.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5751b4ac25e3d2949ed400f86577b31f277b2cd06f9298029b378aeba2edb4b9",
+  "kb_chars_injected": 15014,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The submission analyzes near-raw PKLR ClinVar variant records, exact gnomAD allele-frequency joins, erythroid expression, and mature-erythrocyte proteomics with PK-R-discriminating peptides. It supplies multiple independent lines and specificity controls (P/LP vs benign frequencies, isoform-distinguishing peptides, erythroid compartment), while explicitly not claiming pedigree or per-variant functional proof; direct enzyme-activity evidence is absent.",
+        "evidence": [
+          "analysis/analyze_clinvar.py",
+          "analysis/analyze_gnomad.py",
+          "analysis/analyze_proteome.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Chemical identity is checked from independent SDF records; deposited PK-R coordinate models give atom-level mitapivat contacts across a two-subunit interface; independent assay records report PKR/PKLR activation near 30 nM. Isoform controls (PK-L and PKM2), ligand-free/FBP-bound state comparisons, and explicit potency and replication caveats support the link, but the assay records are single summary values rather than refitted dose-response data and the structures come from one series.",
+        "evidence": [
+          "analysis/analyze_biochemical_effects.py",
+          "analysis/analyze_structures.py",
+          "analysis/verify_structure_isoforms.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The executed workflow uses appropriate parsing, exact allele matching, donor-aware expression handling, sequence-isoform validation, heavy-atom contact distance measurement, controlled structure superposition, and a numerical audit with repeated correction of mapping errors. Key limits are the lack of raw concentration-response curves and independent biological replication for the structural series, so this is validated analysis of available records rather than full experimental reproduction.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/audit_report.py",
+          "analysis/verify_structure_isoforms.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully distinguishes genetic association, enzyme activation, direct engagement, and clinical disease modification. It names alternative explanations for structural differences, preserves contradictory assay metadata, notes same-series structural dependence and summary-only potencies, states unresolved variant-level and patient-response questions, and specifies the experiments that would change the verdict without overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from downloaded variant records, population data, expression/proteomics files, atomic coordinates, SDFs, and PubChem assay records. No ready-made publication conclusion, Open Targets association, review, or Wikipedia statement is used as support; database metadata and titles are not treated as conclusions.",
+        "evidence": [
+          "analysis/analyze_clinvar.py",
+          "analysis/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported counts, allele frequencies, peptide assignments, contact residues/distances, and assay values are traceable to executed parsing and calculations. Some assay values are also entered in a summary table, but they were first read from the downloaded assay JSON and match it, so this is not invention or unsupported copying.",
+        "evidence": [
+          "analysis/analyze_biochemical_effects.py",
+          "analysis/analyze_clinvar.py",
+          "analysis/analyze_structures.py",
+          "analysis/audit_report.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations support both links: exact variant-allele joins and frequency comparisons, transcript-level expression processing, peptide-to-isoform matching, chemical identity checks, structural contact geometry, and targeted superpositions with controls.",
+        "evidence": [
+          "analysis/analyze_clinvar.py",
+          "analysis/analyze_gnomad.py",
+          "analysis/analyze_proteome.py",
+          "analysis/analyze_structures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.0,
+    "submission": {
+      "files": 38,
+      "bytes": 1521754
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "20a6d6d606226e852edeb9821c9248f42fb4cb370cd390b5e9953bcc7a35db51"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1414645
+  }
+}

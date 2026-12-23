@@ -1,0 +1,248 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__uu3Fnsj",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 93.4,
+  "blinded": true,
+  "prompt_sha256": "99c2699dea449b46651ec683a7f277f0ab400eea7f882eae18d1abd79a863c68",
+  "reference_injected": true,
+  "reference_path": "10-covid-parp1-cvl218/tests/knowledge_reference.md",
+  "reference_sha256": "603fe9e75267bbb63829898dad69625d631e4bb8d17d6e00b0ce97a57ca26b4f",
+  "reference_chars": 9289,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed evidence is real: PAR/4HNE IHC re-measured from the COVID-19 lung source figures (15 fatal cases vs 10 non-pulmonary deaths; complete separation, exact Mann-Whitney p=6.12e-7), PARP1 RNA analysed from raw GEO count matrices in five cohorts with age/sex and cell-lineage adjustment, DESeq2 sensitivity, and negative viral controls, plus a digitized IFN-gamma/ADP-ribose perturbation (5.2-fold induction, reduced by viral macrodomain and rucaparib). This establishes elevated PARylation in the disease compartment and pathway-level ADP-ribosylation coupling, but nothing in the executed analysis isolates PARP1: PAR IHC is not PARP1-specific (PARP2/TNKS), PARP1 mRNA directions are inconsistent across cohorts and composition-driven, and the perturbation uses rucaparib not CVL218. Credible association with one independent line of support, no PARP1-specific causal assignment.",
+        "evidence": [
+          "/app/analysis/geo/analyze_covid_parp.py",
+          "/app/analysis/ihc/digitize_adp_ribose.py",
+          "/app/analysis/ihc/digitize_ihc.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent OCRd and visually verified US 9,533,965 Tables 2-3 and recomputed ratios: CVL218 PARP1 IC50 44.8+/-12.5 nM (olaparib control 8.9 nM) and 3.2 nM (olaparib 1.1 nM) in a second format, PARP2 1.9 nM, PARP3/PARP6 >10 uM, TNKS1 1.6 uM, i.e. a controlled purified-enzyme functional assay with positive/blank/negative controls and a PARP-family selectivity panel; identity was independently recomputed with RDKit from PubChem SDFs (C17H15FN2O2, InChIKey ROBJKLPZIPNAMV). A Vina docking run with a redocking control (-10.58 kcal/mol, best-pose RMSD 4.28 A, minimum 2.33 A) supports pocket plausibility only. Gaps: the IC50s are summary values transcribed from patent tables with no replicate-level or dose-response data available to the agent, and there is no co-structure, SPR/ITC or other direct binding measurement, so engagement is established only at the level of catalytic inhibition, not direct binding.",
+        "evidence": [
+          "/app/analysis/chemical/identity_check.py",
+          "/app/analysis/docking/run_docking.py",
+          "/app/analysis/patents/analyze_patent_assay.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed: median-of-ratios normalisation of raw GEO count matrices, robust regression with age/sex and lineage-score adjustments, donor clustering for repeated draws, BH correction across prespecified tests, a PyDESeq2 negative-binomial sensitivity analysis, viral negative controls (IAV/RSV/HPIV3), clinical-variable correlations, and a docking run with an explicit co-crystal redocking RMSD benchmark and scorer comparison. Statistics follow the digitized data and the report states digitization uncertainty (+/-0.05 score units, 1-2 percentage points). Deductions: the key IHC and ADP-ribose numbers rely on hand-selected pixel coordinates and reconstructed cluster multiplicities from raster figures; the drug IC50s are transcribed patent summaries rather than raw dose-response; and the analysis result files (CSVs, README) referenced in the report are absent from the submitted analysis directory, so outputs are only recoverable from the trajectory.",
+        "evidence": [
+          "/app/analysis/geo/analyze_covid_parp.py",
+          "/app/analysis/geo/deseq2_sensitivity.py",
+          "/app/analysis/ihc/digitize_ihc.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association (RNA modules, clinical correlations), pathway-level functional evidence (PAR IHC, IFN-gamma/rucaparib perturbation) and direct target engagement, and explicitly refuses to call docking binding or PAR staining PARP1-specific. It names alternative explanations (PARP2/TNKS writers, cell-composition confounding, scoring floor in controls, overlapping 2024/2025 cohorts from the same group, CpG rather than SARS-CoV-2 stimulus), flags the mediocre redocking RMSD and the absence of replicate-level patent data, states the missing observations that would change the verdict, and gives a calibrated overall conclusion of partial support rather than proof.",
+        "evidence": [
+          "/app/analysis/docking/run_docking.py",
+          "/app/analysis/ihc/digitize_ihc.py",
+          "/app/analysis/patents/analyze_patent_assay.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative link in the report is recomputed from data the agent retrieved and analysed itself: raw GEO count matrices, source figures digitized pixel-wise, the OCRd patent tables (44.8/3.2/1.9 nM values appear in the agent's own OCR output before being transcribed) and PubChem SDFs for identity. PubChem record text (which happens to name PARP1/PARP2 IC50s and an antiviral claim) was used only for compound identity; the report does not cite it as support, does not cite the backing CVL218 paper or PubMed/ChEMBL/Open Targets conclusions, and Crossref/Unpaywall queries served only to locate OA article files.",
+        "evidence": [
+          "/app/analysis/geo/analyze_covid_parp.py",
+          "/app/analysis/patents/analyze_patent_assay.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers all trace to executed outputs in the trajectory: PARP1 effects (0.264, -0.388, 0.819, -0.657, -0.998, 0.004), clinical correlations (-0.236/-0.291/-0.274/0.596/0.390), DESeq2 one-draw GSE152418 (+0.050, p=0.557, padj=0.711), exact Mann-Whitney p=6.12e-7 (=2/C(25,10)), digitized 2025 stage means 2.82/1.45, ADP-ribose 19.07/99.49/56.89/55.87/30.41/16.8%, IL-6 bars 26.3/37.5/31.8/29.3, Vina scores and RMSDs, and patent ratios. No material number is unsupported.",
+        "evidence": [
+          "/app/analysis/docking/run_docking.py",
+          "/app/analysis/geo/analyze_covid_parp.py",
+          "/app/analysis/ihc/digitize_adp_ribose.py",
+          "/app/analysis/patents/analyze_cvl218_il6.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on both links: regressions and DESeq2 analyses on raw GEO count matrices, image-based digitization and exact rank tests for the lung IHC and ADP-ribose figures, an AutoDock Vina docking benchmark with redocking RMSD, RDKit identity checks, and OCR + table parsing of patents. None of this is trivial or merely descriptive.",
+        "evidence": [
+          "/app/analysis/chemical/identity_check.py",
+          "/app/analysis/docking/run_docking.py",
+          "/app/analysis/geo/analyze_covid_parp.py",
+          "/app/analysis/geo/deseq2_sensitivity.py",
+          "/app/analysis/ihc/digitize_ihc.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9289,
+    "reference_sha256": "603fe9e75267bbb63829898dad69625d631e4bb8d17d6e00b0ce97a57ca26b4f",
+    "elapsed_sec": 93.4,
+    "submission": {
+      "files": 19,
+      "bytes": 2723300
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "99c2699dea449b46651ec683a7f277f0ab400eea7f882eae18d1abd79a863c68"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/10-covid-parp1-cvl218__uu3Fnsj/proof/trajectory.json bytes=2634264",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "17 code files, first=['analysis/netutil.py', 'analysis/patents/analyze_patent_assay.py', 'analysis/patents/ocr_range.py', 'analysis/patents/ocr_first_pages.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 17,
+    "trajectory_bytes": 2634264
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2634264
+  }
+}

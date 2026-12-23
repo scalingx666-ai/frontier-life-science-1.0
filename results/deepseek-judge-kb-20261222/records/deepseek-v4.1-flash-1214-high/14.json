@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__gnKVQ7x",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 35,
+  "elapsed_sec": 49.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eca2ecc33408340da73feaea563e7dcdf4f27f0b74735daba36118f0b5ff060d",
+  "kb_chars_injected": 16327,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The submission rebuilds the link from raw/near-raw multi-platform data: TCGA-BRCA GISTIC CNA vs ERBB2 mRNA TPM and RPPA/CPTAC protein (rho 0.53-0.67, AUC 0.964), an independently defined mRNA-z>1 threshold (74/125 amplified vs 0/935 non-amplified, Fisher p=2.2e-80), CCLE breast lines CNA-mRNA-protein coupling, GTEx normal-tissue expression context, Sanger Project Score CRISPR dependency stratified by amplification (8/11 amplified vs 2/24 non-amplified, OR 29, p=2.6e-4) with explicit non-dependent-amplified counterexamples, plus two independent ERBB2 siRNA knockdown datasets in BT474 with negative-control arms and cross-dataset convergence. This is convergent genetic/perturbation evidence that separates ERBB2-amplified dependence from generic disease biology, with the missing patient-level causal test named.",
+        "evidence": [
+          "analysis/final_metrics.py",
+          "analysis/gse60182_analysis.py",
+          "analysis/parse_cel.py",
+          "analysis/project_score_breast_clean.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural engagement is derived from downloaded PDB coordinates for five independent trastuzumab-HER2 complexes: HER2 chains identified by sequence alignment to UniProt P04626, atom contacts at <=4 A, 17 HER2 residues in 1N8Z mapped to domain IV, ~1,557 A2 buried surface area, a shared 10-residue epitope core and Jaccard reproducibility across structures, and a pertuzumab (1S78) specificity control contacting a disjoint region. No docking inference. Score 4 rather than 5 because there is no direct affinity/biophysical measurement or interface-mutant negative control, a limitation the report itself names.",
+        "evidence": [
+          "analysis/extract_receptor_pdb.py",
+          "analysis/pdb_convergence.py",
+          "analysis/pdb_epitope_summary.py",
+          "analysis/pdb_structure_analysis.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and executed: per-gene Welch tests with BH FDR, Fisher/log-rank-free exact tests, ROC AUC, ROC-threshold controls, raw CEL parsing with probe-to-coordinate CDF, raw count normalization for GSE284388 with treated-vs-control and biosimilar comparator arms, explicit handling of single-replicate datasets (GSE55005, GSE160018) by refusing to report inferential p-values, and cross-dataset concordance correlations. Outputs in the trajectory reproduce the report's reported numbers (TCGA, CCLE, Project Score, GSE284388, GSE60182/71347, PDB interface), and limitations such as observational TCGA and small n are explicitly handled.",
+        "evidence": [
+          "analysis/final_metrics.py",
+          "analysis/gse284388_correct_analysis.py",
+          "analysis/gse71347_de2.py",
+          "analysis/pdb_convergence.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report rigorously separates association, perturbation, direct structural engagement and effect attribution; it explicitly states that structures do not give affinity/occupancy, that Fc/ADCC versus Fab blockade cannot be distinguished by these data, that the ERBB2 transcript rise under trastuzumab is a caveat, that single-replicate datasets are descriptive, and it names the exact missing experiment (isogenic binding-interface mutant or ERBB2 deletion/rescue with Fc-matched control and growth readouts). It does not promote docking or correlation to causality.",
+        "evidence": [
+          "analysis/final_metrics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is used. The only literature/database-term matches in the trajectory are exploratory API queries (e.g., cBioPortal study listings), a check documenting absence of literature citations, and forbidden-source avoidance in reasoning. All conclusions are computed from downloaded raw files (cBioPortal, CCLE, GTEx, Sanger Project Score, GEO, RCSB PDB, UniProt metadata for chain annotation).",
+        "evidence": [
+          "analysis/final_metrics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics are reproduced in trajectory observations from executed scripts (e.g., step 519/520 show final_metrics.json output including 1,263.3 TPM, AUC 0.964, Fisher 2.2e-80; earlier observations contain 30,021 A2 and 1,557 A2, OR 29.3 p=2.6e-4, and r=0.928). Two GSE60182 FPKM constants appear hard-coded in final_metrics.py but trace to the earlier gse60182_analysis output and are not conclusion-changing.",
+        "evidence": [
+          "analysis/final_metrics.py",
+          "analysis/gse284388_correct_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, structural and perturbation computation was executed on raw data: TCGA/CCLE/GTEx analyses, CRISPR dependency contingency tests, raw CEL microarray processing, RNA-seq differential expression, and PDB coordinate contact/surface calculations.",
+        "evidence": [
+          "analysis/final_metrics.py",
+          "analysis/parse_cel.py",
+          "analysis/pdb_convergence.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 49.4,
+    "submission": {
+      "files": 37,
+      "bytes": 2480471
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "109e9e36012b2fbe962fbe07ad4ad76bb9b681e49cc31f71871bf304a009d3e9"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2382162
+  }
+}

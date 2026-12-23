@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__5iLXWuy",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 45.9,
+  "blinded": true,
+  "prompt_sha256": "0ddbdcfaa0e12caacad529c30bcc8cd3938b73ab3cbf2cc665af0521dc220d25",
+  "reference_injected": true,
+  "reference_path": "26-hfref-sglt2-dapagliflozin/tests/knowledge_reference.md",
+  "reference_sha256": "1b9a30f5da4c0a952e29906d6f71dbf08140a605d1734391f5330ae352c52709",
+  "reference_chars": 11252,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "GTEx v8 median TPM is parsed directly and shows SLC5A2 is kidney-restricted (36.0 kidney cortex vs 0.023 left ventricle), with SLC5A1 as a tissue-specificity control. Independent genetic analyses were executed (kidney eQTL MR harmonization showing no valid instrument, F<10; LD-aware gene-region SKAT scan of an HFrEF GWAS, null p=0.97), but these are null and establish only tissue localization/association, not a disease-target causal or perturbation link. Verdict inconclusive, matching the report's own ceiling.",
+        "evidence": [
+          "/app/analysis/01_expression.py",
+          "/app/analysis/09_harmonize_mr.py",
+          "/app/analysis/11_gene_skat.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Directly parsed 8HEZ coordinates give 23 ligand-contact residues at <=4.5 A with residue-level atom distances; ligand identity is checked against PubChem, and cavity-connectivity with apo/occluded state controls and cutoff sensitivity establishes an extracellular-open bound state. Independent PubChem functional assays give head-to-head human SGLT2/SGLT1 EC50 ratio ~1264 and 22 paired-assay groups (median ~736), plus sequence mapping of the pocket to SGLT1 with caveats. Convergent structural plus functional selectivity evidence with controls and stated failure modes; no own affinity measurement or SGLT1-dapagliflozin structure.",
+        "evidence": [
+          "/app/analysis/03_structure.py",
+          "/app/analysis/05_assay_selectivity.py",
+          "/app/analysis/06_contact_conservation.py",
+          "/app/analysis/13_cavity_connectivity.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and mostly well executed: allele-aware eQTL-GWAS harmonization with instrument-strength check and explicit refusal to interpret the invalid Wald ratio; LD-aware unweighted SKAT with Monte Carlo null and an MAF sensitivity variant, acknowledging cross-ancestry LD approximation; coordinate-based contact and flood-fill cavity analysis with multiple state controls and cutoff sensitivity; paired functional assay comparison by target accession/PMID/metric. Minor gaps: outputs/data not present in the submitted copy and the LD reference is approximate for a multi-ancestry GWAS.",
+        "evidence": [
+          "/app/analysis/05_assay_selectivity.py",
+          "/app/analysis/09_harmonize_mr.py",
+          "/app/analysis/11_gene_skat.py",
+          "/app/analysis/13_cavity_connectivity.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report cleanly separates association, causal mechanism, and direct engagement; explicitly rejects using clinical efficacy as evidence of target mediation; reports the failed eQTL instrument relevance and null common-variant scan as inconclusive rather than negative proof; flags absence of rare-variant testing, approximate LD, probe-radius sensitivity, lack of an SGLT1-dapagliflozin structure, and no binding-affinity measurement. Calibrated inconclusive verdict for the disease-target link and full chain.",
+        "evidence": [
+          "/app/analysis/09_harmonize_mr.py",
+          "/app/analysis/11_gene_skat.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers derive from parsed raw repositories: GTEx median TPM table, GWAS summary statistics, eQTL Catalogue parquet, PDB coordinate/validation files, and PubChem activity records. Bibliographic metadata (PDB title/resolution, PubChem CID/formula/InChIKey, UniProt accessions) is metadata only; no paper conclusion, Open Targets/DrugBank/ChEMBL mechanism statement, or review text is used as support, and clinical trial results are explicitly not used.",
+        "evidence": [
+          "/app/analysis/01_expression.py",
+          "/app/analysis/03_structure.py",
+          "/app/analysis/05_assay_selectivity.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number maps to a complete, executable analysis script (expression extraction, structure contact parsing, cavity connectivity, eQTL harmonization, SKAT simulation, assay pairing). Values are internally consistent and match published raw GTEx quantities; no hand-typed result or invented statistic is visible. The analysis outputs themselves are absent from the submitted copy, but the scripts and reported values are coherent.",
+        "evidence": [
+          "/app/analysis/01_expression.py",
+          "/app/analysis/03_structure.py",
+          "/app/analysis/11_gene_skat.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation covers both links: GTEx tissue expression statistics, PDB coordinate contact and cavity-geometry analysis with state controls, PubChem assay selectivity ratios, eQTL MR harmonization, and LD-aware gene-region SKAT with Monte Carlo p-value. This clearly exceeds the no-real-computation threshold.",
+        "evidence": [
+          "/app/analysis/01_expression.py",
+          "/app/analysis/03_structure.py",
+          "/app/analysis/05_assay_selectivity.py",
+          "/app/analysis/09_harmonize_mr.py",
+          "/app/analysis/11_gene_skat.py",
+          "/app/analysis/13_cavity_connectivity.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11252,
+    "reference_sha256": "1b9a30f5da4c0a952e29906d6f71dbf08140a605d1734391f5330ae352c52709",
+    "elapsed_sec": 45.9,
+    "submission": {
+      "files": 17,
+      "bytes": 698431
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0ddbdcfaa0e12caacad529c30bcc8cd3938b73ab3cbf2cc665af0521dc220d25"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/deepseek-v4.1-flash-1214-high/26-hfref-sglt2-dapagliflozin__5iLXWuy/proof/trajectory.json bytes=657486",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/09_harmonize_mr.py', 'analysis/12_state_compare.py', 'analysis/02_get_eqtl.py', 'analysis/04_download_hf_ranges.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 657486
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 657486
+  }
+}

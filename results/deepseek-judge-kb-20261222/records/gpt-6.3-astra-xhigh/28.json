@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__p9iRAJ4",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 57.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "095b999a97edf46b46a4c581008ee506c0d73cc913ce9c3ebf58993b657aa414",
+  "kb_chars_injected": 14312,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Convergent raw-data evidence: ClinVar XML parsing across 713 VCVs/1168 RCVs with single-gene/single-condition filters shows SERPING1/F12/KNG1/PLG HAE variants and zero KLKB1 HAE variants (specificity/negative control), while KLKB1 disruptive alleles are captured under prekallikrein deficiency; HMWK cleavage mapped to the exact RPPGFSPFR product and B2 receptor contact geometry; KLKB1-vs-FXI kininogen recruitment surfaces compared with matched control 7QOT; donidalorsen 20-mer reverse-complement screen is a unique perfect KLKB1 match with F11 6 mismatches; and randomized trial arm-level data are recomputed (Welch CIs, exact Fisher tests, attack-rate ratios) for two independent KLKB1-targeting modalities showing prekallikrein/cHMWK lowering and attack reduction, plus a negative boundary population with normal C1-INH and an FXII comparator. This distinguishes KLKB1 from generic coagulation proteases and states what would falsify it.",
+        "evidence": [
+          "analysis/checkpoints.py",
+          "analysis/clinical.py",
+          "analysis/genetics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural measurement from 2.1 A/2.4 A crystal structures 4OGY/4OGX: Fab identity independently verified by matching GSRS-registered lanadelumab sequences to PDB SEQRES, residue-level interface (182/137/169 atom pairs; 34/23/32 contacting antigen residues; buried area 1213 A^2), recurring 22-residue epitope and paratope, Arg106 bidentate salt bridge to S1 Asp572 (2.74/2.81 A) with wwPDB RSCC support, active-site triad mapping via UniProt/5F8T, geometric exclusion of the co-crystallized peptide (52/79 atoms clash <2 A) and benzamidine, and an ecotin/FXIa homologous control showing nonproductive pose. Selectivity assessed by BLOSUM alignment and rigid-body clash projection across 10 human proteases with exchanged-Fab negative controls, and the report explicitly limits this to a structural hypothesis without demonstrated cross-reactivity exclusion. Gaps (no kinetics/affinity, no native HMWK) are named.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/crosscheck.py",
+          "analysis/selectivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: geometry computed from raw coordinates (Bio.PDB, Shrake-Rupley, least-squares superposition, clash tests) with sequence-verified constructs and negative controls (exchanged Fab pairings, apo 4PUB, homologous proteases, ligand overlays); ClinVar filtering with condition/gene/review criteria and excluded multi-trait records; trial statistics computed from registry arm denominators with explicit variance formulas and Bonferroni correction, and a stated caveat that adjusted means are fitted estimates; hash-verified replay script regenerates outputs. Limitations of each computation (small n, multiple endpoints, aggregate data, rigid-body approximation) are acknowledged.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/genetics.py",
+          "analysis/replay.py",
+          "analysis/selectivity.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates the two links, distinguishes measured structural geometry from prediction (selectivity is called a prediction; no affinity, Kd or fold-selectivity claimed), notes that genetics do not establish KLKB1 as the inherited cause, reports the negative NCT04206605 boundary result and non-monotonic dose response, names exact missing observations (plasma depletion/add-back, enzyme kinetics, native substrate), and discloses that an RCSB citation title exposed a proposed mechanism before the coordinate analysis while showing all claims derive from recomputed data.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, abstract, Open Targets, ChEMBL mechanism, DrugBank or Wikipedia text was used. Only RCSB primary-citation titles were returned as metadata (disclosed in the report) and a Europe PMC/PRIDE title search for raw datasets; no conclusion leans on retrieved text, and every key number is recomputed from coordinates, ClinVar XML, GSRS sequences and ClinicalTrials.gov arm data.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (interface counts 182/137/169, 1213 A^2 burial, 0.512 A RMSD, RSCC 0.966, ClinVar table 365/280, Fisher p=0.000893, attack-rate ratios 0.244/0.267/0.131, Welch CIs) appear verbatim in executed command observations in the trajectory, and the scripts that produce them are present.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/clinical.py",
+          "analysis/genetics.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: coordinate-level contact/surface/superposition analysis of multiple PDB structures, protease sequence alignment and clash projection, ClinVar XML parsing and filtering, antisense sequence matching, and trial arm recalculations with inferential statistics.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/clinical.py",
+          "analysis/selectivity.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 57.0,
+    "submission": {
+      "files": 15,
+      "bytes": 633453
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8191bfe8142197d365b2d2ec7f5ba4eed78669c8501b21f35e0ae0836e9553ef"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 562787
+  }
+}

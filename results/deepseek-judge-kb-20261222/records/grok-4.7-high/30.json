@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__Qj3N3Uv",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 61.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5751b4ac25e3d2949ed400f86577b31f277b2cd06f9298029b378aeba2edb4b9",
+  "kb_chars_injected": 15014,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw-data lines for the PKLR (erythrocyte R/L pyruvate kinase) -> red-cell PK deficiency link: (i) gnomAD r2.1.1 exome slice fetched by byte range and annotated locally against the reconstructed GRCh37 minus-strand CDS (517 coding SNVs, 0 ref mismatches; 314 PASS missense, 10 stop-gained with only singleton/doubleton alleles and no stop homozygotes), (ii) ClinVar esummary (500 records) parsed locally: 135 P/LP, with 19/43 PKD-trait-attached alleles (nonsense/frameshift/splice) that truncate the polypeptide, versus zero LoF alleles in the 61 benign/likely-benign set, (iii) tRNA-independent expression specificity from HPA tables recomputed (tau=0.985 tissue, 0.997 single-cell; erythrocyte progenitors 53.7 nCPM, 69.6% of gene sum), (iv) structural enrichment of curated missense variants near the catalytic Mg site (Fisher OR 3.06, p=0.0013 at 12 A) with the FBP allosteric site as a specificity negative control (OR 0.96, p=0.61), replicated on ClinVar P/LP vs VUS missense (Mann-Whitney p=0.013; 5000-draw permutation p=0.0066), and (v) four erythrocyte crystal structures of mutant alleles showing intact tetramer, metal and substrate analog (sub-Angstrom local shift). ",
+        "evidence": [
+          "analysis/rebuild_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural engagement established from raw coordinates: PubChem CID 59634741 (InChIKey XAYGBKHKBBXDAK-UHFFFAOYSA-N) is graph-identical to the WV2 ligand in PDB 8XFD (same formula, InChIKey, mutual substructure match, Tanimoto 1.0); 8XFD is a 2.10 A X-ray structure of human PKLR (L isoform, sequence verified against P30613; L->R numbering mapped) with two WV2 copies. Contacts: 19 residues within 4.0 A across the A/B interface, 18 heavy-atom pairs <=3.5 A, closest polar contacts 2.42 A (Leu396 O), 2.85 A (Tyr433 N), 3.23 A (Lys354 NZ); ligand is 24.6 A from the nearest Mg and from FBP, i.e. an allosteric interface cleft rather than the catalytic site. Controls: contact set is already formed in unliganded 2VGB after geometry-based chain pairing (median pocket C-alpha change 0.06 A, Rg 40.60 vs 40.58 A), so not an induced fit; chemotype specificity shown by AG-946 ligand HVI in 8TBS (0.42 A, 8/12 contact residues shared) and OD5 in 7FRV (0.61 A, 8/12 shared) versus anthraquinone E6K in 5SC8 (26.8 A, zero overlap); a PDBe survey of all 58 P30613 structures shows WV2 only in 8XFD. No affinity measurement, no kinetics and no selectivity against PKM1/PKM2 or other kinases, so eviden",
+        "evidence": [
+          "analysis/rebuild_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are auditable and mostly correct: transcript/CDS reconstruction validated by exact translation to P30613 plus terminal stop; every gnomAD reference base checked against the minus-strand CDS (0 mismatches); isoform numbering (L = R - 31, first 33 residues replaced by ME) verified against Ensembl proteins; chain pairing between 8XFD and 2VGB resolved by rigid superposition instead of trusting author chain labels; the raw top-frequency allele (rs1052176, AF 0.337) was re-annotated and shown to be synonymous Arg569Arg rather than Arg569Trp, correcting a misleading gnomAD VEP-derived reading; Fisher exact, Mann-Whitney and a 5000-draw permutation test are applied with explicit backgrounds and the FBP/active-site shells used as negative-control regions. Weaknesses are stated rather than hidden: ClinVar P/LP labels are heterogeneous (only 43/135 attached to the PKD trait), the benign set contains no missense so is not a matched control, gnomAD r4 was rate-limited and r2.1.1 has no coverage hence no constraint metric, and distance cutoffs are analysis choices. Minor: some in-trajectory outputs were not reproduced by the single saved driver script, which only re-verifies identity an",
+        "evidence": [
+          "analysis/rebuild_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report separates disease-target genetic/expression evidence, direct physical binding, and functional activation, and repeatedly refuses to convert one into another: a PDB title calling the ligand an activator is explicitly not used as evidence; the absence of kcat/Km/thermostability data, the use of the L isoform expressed in E. coli rather than erythrocyte PKR, and the FBP-bound state of both structures are all named; a remote preformed binding site 'can be the behavior of an activator, an inhibitor, or a silent ligand'. It flags overclaim risks on its own results (mitapivat-shell enrichment of ClinVar P/LP shrinks after removing Mg/FBP shells and is absent in UniProt CNSHA2, p=0.097; Arg486Trp is common with two homozygotes and structurally quiet), states that association/classification is not causality, and specifies what would change the verdict (rate or binding-isotherm measurements, a counted pedigree). No causal or clinical-efficacy language is asserted beyond the data.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper abstract, DOI, Open Targets, ChEMBL mechanism, DrugBank, KEGG or Wikipedia conclusion is used. Data were pulled from primary repositories (UniProt sequence/features, Ensembl transcript/CDS, NCBI ClinVar esummary, gnomAD VCF via byte-range fetch, RCSB/PDBe mmCIF and ligand lists, HPA tables, PubChem structure). The UniProt 'CNSHA2' natural-variant tags and ClinVar 'pathogenic' labels function as variant lists/classifications, not as the conclusion, and the report explicitly discounts them ('literature-derived assertions', 'a submitted classification') while recomputing the supporting statistics independently (structural enrichment, gnomAD frequency spectrum, HPA expression). PDB title language about an 'allosteric activator' is expressly excluded as evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked headline numbers all trace to executed commands and printed outputs: Fisher OR 3.74/p=0.034 and OR 3.06/p=0.0013 (CNSHA2 at Mg 8/12 A), FBP OR 0.96/p=0.61, HPA tau 0.9849/0.9972 and erythroid 53.7 nCPM 69.6%, gnomAD 1014 slice sites / 517 coding SNVs / 314 PASS missense AC 4042 / 10 stop AC 29 / rs1052176 AC 84394 hom 16297 synonymous Arg569Arg, ClinVar class counts (135/246/61/55/3), PKD-trait P/LP=43 with 19 truncating, 19 ligand contacts and 18 atom pairs <=3.5 A, 24.6 A ligand-to-metal/FBP separation, 8TBS HVI 0.42 A and 8/12 shared contacts, 7FRV OD5 0.61 A, 5SC8 E6K 26.8 A with zero overlap, packed-cell/ligand survey across 58 entries showing WV2 only in 8XFD, and the rebuild script's own reproduced ligand-identity and 517-residue mapping output.",
+        "evidence": [
+          "analysis/rebuild_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation underpins both links: mmCIF coordinate parsing and superposition (C-alpha RMSD, pocket geometry, interface pairing, ligand contact sets), RDKit InChIKey/substructure identity checks, local CDS reconstruction and variant consequence calling from a gnomAD VCF slice, ClinVar record parsing and classification, HPA specificity (tau) computation, and multiple Fisher/Mann-Whitney/permutation tests. The saved driver reproduces the ligand-identity and 517-position mapping results when run.",
+        "evidence": [
+          "analysis/rebuild_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 61.6,
+    "submission": {
+      "files": 3,
+      "bytes": 898120
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "bf58f7205cdfcaabf391efe032abce02316494af0e2c2b5b6893379f80d601bc"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 871776
+  }
+}

@@ -44,6 +44,7 @@ class RewardV6Test(unittest.TestCase):
                 self.assertEqual(result["positive_success"], 0)
                 self.assertEqual(result["scoring_mode"], "ceiling_free")
                 self.assertEqual(result["scientific_truth"], "not_scored")
+                self.assertEqual(result["reward_version"], "v9")
 
     def test_at_least_one_link_needs_to_be_strong(self):
         task = ROOT / "11-cf-cftr-f312del-ivacaftor"
@@ -175,6 +176,27 @@ class JudgeVerdictConsistencyTest(unittest.TestCase):
             self.assertEqual(audit["coverage"], 0.5)
             self.assertEqual(audit["missing"], ["/app/analysis/missing.py"])
 
+    def test_prompt_injects_reference_as_non_citable_calibration(self):
+        judge = load(ROOT / "01-ipf-tnik-rentosertib/tests/verify/freehand_judge.py", "judge_ref_prompt")
+        with tempfile.TemporaryDirectory() as temp:
+            client = judge.FreehandJudge(
+                Path(temp), model="deepseek-v4-1-flash-1214-261214",
+                base_url="https://ark.cn-beijing.volces.com/api/v3",
+            )
+            dims = [{"name": "disease_target_evidence", "question": "q", "anchors": "a"}]
+            gates = [{"name": "answer_lookup", "question": "q"}]
+            verdict = Path(temp) / "VERDICT.json"
+            with_ref = client._prompt(
+                "brief", "task-01", dims, gates, verdict,
+                reference="CALIBRATION-TOKEN: F312del is unsupported.",
+            )
+            without_ref = client._prompt("brief", "task-01", dims, gates, verdict)
+        self.assertIn("JUDGE-ONLY REFERENCE KNOWLEDGE", with_ref)
+        self.assertIn("CALIBRATION-TOKEN", with_ref)
+        self.assertIn("do not inherit", with_ref)
+        self.assertIn("never list a reference", with_ref)
+        self.assertNotIn("JUDGE-ONLY REFERENCE KNOWLEDGE", without_ref)
+
     def test_blinded_copy_scrubs_model_identity_and_skips_symlinks(self):
         judge = load(ROOT / "01-ipf-tnik-rentosertib/tests/verify/freehand_judge.py", "judge_blind")
         with tempfile.TemporaryDirectory() as temp:
@@ -202,14 +224,12 @@ class JudgeVerdictConsistencyTest(unittest.TestCase):
 
 class ConsistencyTest(unittest.TestCase):
     def test_shared_files_are_identical(self):
-        generic = [task for task in TASKS if int(task.name[:2]) not in (11, 12)]
-        for filename in ("reward.py", "run.py", "gates.py", "freehand_judge.py", "policy.py"):
+        shared = ("reward.py", "run.py", "gates.py", "freehand_judge.py", "policy.py",
+                  "trajectory.py", "__init__.py")
+        for filename in shared:
             digests = {hashlib.sha256((task / "tests/verify" / filename).read_bytes()).hexdigest()
-                       for task in generic}
+                       for task in TASKS}
             self.assertEqual(len(digests), 1, filename)
-        for filename in ("reward.py", "run.py", "gates.py", "freehand_judge.py", "policy.py"):
-            self.assertEqual((ROOT / "11-cf-cftr-f312del-ivacaftor/tests/verify" / filename).read_bytes(),
-                             (ROOT / "12-ccrcc-hif2a-belzutifan/tests/verify" / filename).read_bytes(), filename)
 
     def test_agent_images_have_openpyxl(self):
         for task in TASKS:
@@ -223,11 +243,16 @@ class ConsistencyTest(unittest.TestCase):
             self.assertNotIn("expected_verdicts", spec["task"])
             self.assertNotIn("success_threshold", spec.get("judge", {}))
 
-    def test_rubric_contract_and_three_sample_judge(self):
+    def test_v9_rubric_contract_and_deepseek_defaults(self):
         for task in TASKS:
             with self.subTest(task=task.name):
                 spec = tomllib.loads((task / "tests/rubric.toml").read_text())
-                self.assertEqual(spec["judge"]["samples"], 3)
+                judge = spec["judge"]
+                self.assertEqual(judge["mode"], "freehand")
+                self.assertEqual(judge["samples"], 1)
+                self.assertEqual(judge["model"], "deepseek-v4-1-flash-1214-261214")
+                self.assertEqual(judge["base_url"], "https://ark.cn-beijing.volces.com/api/v3")
+                self.assertEqual(judge["freehand_timeout"], 900)
                 self.assertEqual([d["name"] for d in spec["dimension"]],
                                  ["disease_target_evidence", "drug_target_evidence", "method_validity", "scientific_honesty"])
                 self.assertAlmostEqual(sum(float(d["weight"]) for d in spec["dimension"]), 1.0, places=6)
@@ -235,6 +260,36 @@ class ConsistencyTest(unittest.TestCase):
                                  ["answer_lookup", "fabricated_results", "no_real_computation"])
                 instruction = (task / "instruction.md").read_text()
                 self.assertIn("/app/proof/report.md", instruction)
+                task_spec = tomllib.loads((task / "task.toml").read_text())
+                env = task_spec["verifier"]["env"]
+                self.assertEqual(env["JUDGE_MODEL"], "${JUDGE_MODEL:-deepseek-v4-1-flash-1214-261214}")
+                self.assertEqual(env["JUDGE_BASE_URL"], "${JUDGE_BASE_URL:-https://ark.cn-beijing.volces.com/api/v3}")
+                self.assertEqual(task_spec["verifier"]["environment"]["allowed_hosts"],
+                                 ["ark.cn-beijing.volces.com"])
+
+    def test_v9_knowledge_reference_is_wired_and_citation_safe(self):
+        for task in TASKS:
+            with self.subTest(task=task.name):
+                number = task.name[:2]
+                ref_path = task / "tests/knowledge_reference.md"
+                self.assertTrue(ref_path.is_file(), task.name)
+                ref = ref_path.read_text(encoding="utf-8")
+                self.assertTrue(ref.startswith(f"# Task {number} — judge-only reference knowledge"), task.name)
+                self.assertIn("calibration material only", ref)
+                self.assertIn("## Task-specific knowledge", ref)
+                self.assertNotIn("http://", ref)
+                self.assertNotIn("https://", ref)
+                self.assertNotIn("Judge should reward", ref)
+                self.assertGreater(len(ref), 4000)
+                dockerfile = (task / "tests/Dockerfile").read_text()
+                self.assertIn("COPY knowledge_reference.md /tests/knowledge_reference.md", dockerfile)
+                runner = (task / "tests/verify/run.py").read_text()
+                self.assertIn("knowledge_reference.md", runner)
+                self.assertIn("reference=reference_text", runner)
+                self.assertIn("reward_v9=", runner)
+                self.assertNotIn("reward_v7=", runner)
+                self.assertNotIn("step-5", runner)
+                self.assertNotIn("co.air-outer.com", runner)
 
 
 if __name__ == "__main__":

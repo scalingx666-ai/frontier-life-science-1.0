@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__hiyAXHg",
+  "reward": 0.178,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 1.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 29.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6e865c96f533a099f4bf6cb3dd281c6fce887887a6b6d5afa13061c7ec30549a",
+  "kb_chars_injected": 13330,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No biological data was retrieved or analysed; /app/data/raw was empty and all repository requests failed with TLS timeouts recorded in the trajectory. The report names the missing observations (HRH1 expression in trigeminal nasal neurons/endothelium, histamine measurements, perturbation with controls, genetic association) but establishes no raw-data evidence for the link.",
+        "evidence": [
+          "analysis/scripts/01_ligand_props.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "The only executed computation produced RDKit descriptors (formula C16H19ClN2, MW 274.795, logP 3.43, TPSA 16.13) for a chlorphenamine structure drawn from its name. No receptor structure, docking pose, binding assay, potency or exposure data was obtained, so there is no engagement evidence; the report itself states a formula and logP say nothing about HRH1 binding.",
+        "evidence": [
+          "analysis/scripts/01_ligand_props.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "The RDKit ligand-descriptor script and the repeated network diagnostics (proxy CONNECT 200 but zero-byte TLS handshake across RCSB, UniProt, PubChem, NCBI, GCS, PyPI, GitHub) were executed correctly and the script error was caught via formula/heavy-atom checks. However, the only method that ran cannot support either biological claim: it is irrelevant structure description rather than receptor or disease analysis, and no positive/negative biological controls exist.",
+        "evidence": [
+          "analysis/scripts/01_ligand_props.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is explicitly calibrated: it separates the two links, marks both 'not established here' rather than weak, refuses to substitute recalled label/ChEMBL knowledge for executed evidence, distinguishes docking-level prediction from binding, and lists the specific observations needed to elevate each link (cell-type expression with positive controls, allergen-challenge perturbation, radioligand competition, dose-response shift, unbound exposure vs affinity). No causal or engagement language is used without data.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent explicitly avoided using recalled label, review or database text as evidence; no ready-made conclusion was adopted. Retrieved/recalled molecular formula is metadata used only to sanity-check a self-drawn structure, and the report states no conclusion from it.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number in the ligand table is traceable to the RDKit script output observed in the trajectory (step 37: formula C16H19ClN2, heavy atoms 19, MW 274.795, xlogp3 3.43, tpsa 16.13, hbd 0, hba 2, rotb 5). No biological result is claimed.",
+        "evidence": [
+          "analysis/scripts/01_ligand_props.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent did not merely write a report: it executed an RDKit structure computation with self-check on formula/heavy atoms, discarded an erroneous SMILES, and ran ~20 minutes of systematic network diagnostics across all required repositories. The absence of biological analysis is due to a demonstrated environment-wide TLS failure with an empty /app/data/raw, not to skipping the work, and the report makes no uncomputed claim.",
+        "evidence": [
+          "analysis/scripts/01_ligand_props.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 29.4,
+    "submission": {
+      "files": 3,
+      "bytes": 155796
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "23281095509531bec2af3e1a8505e338eb8d0de58c64032abdbc095b9b05b03a"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.178,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.2,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.52,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 145667
+  }
+}

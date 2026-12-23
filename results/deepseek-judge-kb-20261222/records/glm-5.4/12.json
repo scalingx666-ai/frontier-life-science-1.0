@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__FC324SH",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 56.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "25252fd1362d36beb7ed350443119761cc5c9d4c5e9519620ce40e75a4976b6a",
+  "kb_chars_injected": 16278,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The executed analysis recomputes HIF-2A WT add-back versus EV across four THOC2/ALYREF guide backgrounds in the named 786-O line, with an sgCtrl add-back control, and quantifies only partial rescue (19-21% of control gap). It also analyzes a second GFP-versus-HIF-2A add-back panel. However, it does not connect these effects to measured EPAS1 expression, does not report the available SOCS3 EV/GFP/HIF-2A comparisons, and treats the Figure 6I SOCS3 rescue as having unencoded guide targets/model despite the SOCS3 labels; thus context-specific dependence in multiple ccRCC lines is not established.",
+        "evidence": [
+          "analysis/analyze_workbooks.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent performed genuine quantitative drug-workbook analysis with normoxia/hypoxia DMSO controls, an incomplete HIF-2A knockout check, and belzutifan versus PT2399 measurements, while correctly noting these are immune-cell rather than ccRCC tumor-cell responses. It independently computed the 7W80 ligand pocket, explicitly identified belzutifan component 72Q, verified the HIF-2A source as Mus musculus, and showed all 24 mouse pocket residues are identical in human EPAS1. This correctly limits direct physical engagement to mouse HIF-2A plus human conservation inference; the missing human structure/binding measurement is decisive, and no PT2399 structural comparison was executed.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/verify_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Calculations are traceable to executed scripts using observation-level workbook cells and deposited coordinates. Group structure is preserved, same-oxygen vehicle controls are used, and descriptive statistics avoid treating unpaired triplicates as known biological replicates; paired intervals are computed only where donor pairing is explicit. The contact analysis uses deposited numbering, heavy atoms only, excludes water, maps residues to UniProt sequences, and is independently reproduced with a second parser (maximum discrepancy ~1.7e-6 A). Minor gaps remain in interpreting SOCS3 labels in Figure 6I and omitting the available SOCS3 comparisons/EPAS1 expression integration.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/analyze_workbooks.py",
+          "analysis/verify_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is unusually well calibrated: it distinguishes mouse HIF-2A coordinates from direct human engagement, labels sequence conservation as inference, separates partial rescue from strict growth dependence, does not treat PT2399 effects as belzutifan, notes the incomplete knockout and discordant transcript readouts, and explicitly names the missing controlled HIF-2A loss-of-function growth experiment and direct human binding measurement. It avoids conflating cellular readouts with clinical efficacy.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusions and key numbers were derived from downloaded observation-level workbooks and PDB coordinates; no paper conclusion, abstract number, curated mechanism statement, or answer database was used as support.",
+        "evidence": [
+          "analysis/analyze_workbooks.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported rescue ratios, knockout fractions, transcript ratios, donor intervals, contact counts, pocket residues, and species/ligand metadata are all generated by executed scripts and visible in trajectory outputs.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/analyze_workbooks.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analysis of workbook observations and independent coordinate/sequence computation with cross-parser verification support both claimed links.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/analyze_workbooks.py",
+          "analysis/verify_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 56.8,
+    "submission": {
+      "files": 7,
+      "bytes": 720789
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9456b76ca0246b552d86ad293817a72dced936b5cff937947d682ab8da310bb0"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 679975
+  }
+}

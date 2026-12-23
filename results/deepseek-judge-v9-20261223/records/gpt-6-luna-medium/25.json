@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__47441c5",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 37.3,
+  "blinded": true,
+  "prompt_sha256": "03305bfec0d629fa89289b22ac5e749412ca2281a7566940d956f95dd161431c",
+  "reference_injected": true,
+  "reference_path": "25-fabry-gla-migalastat/tests/knowledge_reference.md",
+  "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+  "reference_chars": 12361,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Raw ClinVar GLA records (2,369, retrieved via ESearch/ESummary) were parsed to missense substitutions, validated against the canonical P06280 sequence, and mapped to real atom distances from DGJ in 3S5Y: 588 P/LP substitutions (225 sites, 38 within 4 A, median 15.5 A) versus 364 VUS (2 within 4 A; Fisher p=1.2e-6) and 3 B/LB (0 within 4 A). This is a credible disease-gene association with one independent structural-localization line of support, but the association itself is the supplied ClinVar classification, the benign control is underpowered, and there is no gene-level/paralog specificity control, no population-frequency or case-control burden analysis, and no functional/activity evidence. So the claimed level ('strong disease association consistent with a causal loss-of-function gene', explicitly not causal proof) is met, at score 3.",
+        "evidence": [
+          "/app/analysis/clin.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural evidence from raw PDB coordinates: DGJ (PubChem InChIKey matched to the DGJ chemical component) occupies the GLA active site in 3S5Y and 3TV8 with 72 heavy-atom contacts per chain to Trp47, Asp92, Asp93, Tyr134, Cys142, Lys168, Asp170, Glu203, Tyr207, Arg227, Asp231, including 2.56-2.75 A polar pairs (e.g. DGJ N5-Asp170 OD2 2.73 A, O2-Glu203 OE2 2.56 A); apo comparisons (1R46, 3GXN) show 0.375-0.513 A C-alpha RMSD and local side-chain shifts (Glu203 1.39 A); paralog negative/selectivity control shows NAGA (4DO5) also binds DGJ via conserved pocket residues with the Gln203->Ser188 difference, correctly limiting exclusivity claims. No biophysical affinity, kinetics or matched selectivity measurements, so 4 not 5.",
+        "evidence": [
+          "/app/analysis/conformation.py",
+          "/app/analysis/naga.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are simple but correctly executed on raw data: elemental filtering, 4 A heavy-atom distance screening, ligand occupancy inspection, least-squares C-alpha superposition with residue-name matching and exclusion of expression tags, global sequence alignment (Bio.Align) for GLA-NAGA mapping, reference-residue validation and exclusion of synonymous/stop variants, Fisher tests with an acknowledged underpowered benign arm. Weaknesses: ClinVar classification circularity/ascertainment, no multiple-testing handling (only two tests), and no independent functional validation; the numbers all reproduce from the trajectory outputs.",
+        "evidence": [
+          "/app/analysis/conformation.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates association from causality and from measured activity, states that coordinate distances are geometric screens not hydrogen bonds or affinity, that crystal snapshots do not prove ligand-induced stabilization or solution occupancy, that NAGA also binds DGJ so a quantitative potency/selectivity claim is unsupported, and that ClinVar classification circularity and ascertainment could explain the structural enrichment. It names the missing observations that would change the verdict (segregation, activity assays, rescue, matched inhibition constants, concentration-response with pH controls) and avoids unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions come from the agent's own computations on raw data retrieved from UniProt, ClinVar, RCSB PDB and PubChem identity records; no literature, curated mechanism statement, Open Targets/ChEMBL record or review was used as evidence, and the PubChem InChIKey is compound identity metadata only.",
+        "evidence": [
+          "/app/analysis/clin.py",
+          "/app/analysis/fetch.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to executed trajectory output: 2,369 ClinVar records, 588 P/LP with 38 within 4 A and median 15.52 A, 364 VUS with 2, 3 B/LB, Fisher p=1.2e-6, contact residues and distances (2.73/2.68/2.56 A), RMSDs 0.513/0.375/0.436 A, Glu203 1.39 A, NAGA alignment 384 residues 1.906 A, Glu203-Ser188, Asp156 OD2-N5 2.74 A, and the observed stop variant Trp262Ter.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: PDB coordinate parsing and atom-distance contact analysis, structural superpositions, sequence-alignment-based paralog mapping, and ClinVar variant parsing with structural distance statistics and Fisher tests, all run in the trajectory.",
+        "evidence": [
+          "/app/analysis/conformation.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12361,
+    "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+    "elapsed_sec": 37.3,
+    "submission": {
+      "files": 9,
+      "bytes": 97862
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "03305bfec0d629fa89289b22ac5e749412ca2281a7566940d956f95dd161431c"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/25-fabry-gla-migalastat__47441c5/proof/trajectory.json bytes=80828",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/fetch.py', 'analysis/naga.py', 'analysis/clin.py', 'analysis/download.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 80828
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 80828
+  }
+}

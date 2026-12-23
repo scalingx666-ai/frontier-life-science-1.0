@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__ihCb4CV",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 46.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent derived, from raw GWAS summary statistics (LDL GCST90018961, CAD GCST90132314) and GTEx v8 eQTL data, an ACLY-interval scan (302 LDL / 330 CAD gene-body variants; no gene-wide-significant ACLY-local signal), a 16-tissue single-instrument Wald-ratio MR (one fibroblast eQTL surviving Bonferroni for LDL, one rare vagina eQTL for CAD explained as a remote CAD peak), and expression analysis of three independent carotid/artery cohorts (small paired +0.121 difference in GSE43292, no replication in GSE28829/GSE100927). This is a credible, multi-line raw-data association analysis with tissue specificity and LD controls, but the lines do not converge on a causal ASCVD effect and the report honestly reports the null/fragile results; the locus-level, single-instrument approach is underpowered relative to a gene-level genetic score. It reaches association plus one independent suggestion, not causal convergence.",
+        "evidence": [
+          "analysis/scripts/analyze_gse100927.py",
+          "analysis/scripts/analyze_gse28829.py",
+          "analysis/scripts/analyze_gse43292.py",
+          "analysis/scripts/mr_acly_eqtl.py",
+          "analysis/scripts/summarize_gwas.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed chemical and structural computations: PubChem records for bempedoic acid, its CoA thioester and ESP15228 with InChIKey/connectivity and atom-formula condensation checks; enumeration of 28 nonpolymer components across 36 human ACLY (P53396) PDB entries with zero identity/connectivity/name matches; explicit rejection of 9T5S (PPARalpha, not ACLY) and 9R90 EVT0185-CoA (different ligand); 4.5 A atom-contact mapping of citrate/CoASH (6HXM), citryl-CoA (6Z2H), NDI-091143 (6O0H) and EVT0185-CoA (9R90) pockets; GTEx SLC27A2 liver enrichment (87.2 TPM, 5832x muscle). No positive evidence of bempedoic acid or its CoA form engaging ACLY exists; the screen is a controlled negative result with pocket/interface context, which matches structural evidence with controls but stops short of direct engagement.",
+        "evidence": [
+          "analysis/scripts/analyze_chemistry.py",
+          "analysis/scripts/analyze_gtex_expression.py",
+          "analysis/scripts/analyze_structures.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly rigorous: assembly/build correction (GRCh38 vs GRCh37 coordinate trap), rsID+position+both-allele matching, delta-method Wald SE, BH/Bonferroni correction, Ensembl EUR LD checks for instrument correlation, covariate-adjusted OLS with HC3 SE for GSE100927, paired tests and probe selection independent of disease group, exact-symbol probe annotation, InChIKey/connectivity identity matching, and 4.5 A heavy-atom contact computation. Reruns of all nine analysis scripts passed 22-32 assertion checks. Residual weaknesses are acknowledged (single-instrument MR without colocalization, GWAS SE inferred from rounded p, no pooling across correlated tissues), so 4 rather than 5.",
+        "evidence": [
+          "analysis/scripts/analyze_gse100927.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/mr_acly_eqtl.py",
+          "analysis/scripts/summarize_gwas.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separates genetic association, instrument-based causal prediction, observational expression and direct engagement; states that MR is prediction under instrument-validity assumptions; rejects docking or pocket similarity as binding evidence; flags the 9T5S PPARalpha mis-annotation and the remote CAD peak / rare variant as alternative explanations; notes the chromosome-build trap; and lists five specific missing observations (purified-ACLY binding/activity with controls, cellular engagement, unambiguous co-crystal density, tissue metabolite concentrations, SLC27A2 perturbation+rescue) that would change the verdict. No causal overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report states and the trajectory confirms that all numerical evidence came from GWAS summary statistics, GTEx, GEO matrices, PubChem, UniProt and RCSB coordinates; database usage was limited to record metadata/identity (accession discovery, gene coordinates, compound identity, protein names). No paper conclusion, curated Open Targets/ChEMBL/DrugBank association, MR odds ratio or trial result is cited or relied on.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported values (2.30e-4/rs62074954, 302/330 gene-body variants, 17,320/18,737 region rows, fibroblast Wald 0.06055 with BH 0.03864, vagina signal 9.38e-4/p 0.01595, GSE43292 +0.12133 p 1.07e-4, GSE28829 -0.10337 p 0.567, GSE100927 +0.06373 p 0.178, SLC27A2 87.184 TPM and 5,832.49 ratio, zero component matches, 6HXM/6Z2H/6O0H/9R90 residue contacts) all appear in executed tool output in trajectory.json and are reproduced by the saved scripts; no untraceable material result was found.",
+        "evidence": [
+          "analysis/scripts/analyze_gse43292.py",
+          "analysis/scripts/mr_acly_eqtl.py",
+          "analysis/scripts/summarize_gwas.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw data: GWAS region extraction over ~18.6M rows, eQTL MR with delta-method statistics and LD checks, statistical analysis of three GEO expression datasets, chemical identity/formula arithmetic, and structural atom-contact parsing of PDB coordinates; the full script suite was rerun successfully at the end.",
+        "evidence": [
+          "analysis/scripts/analyze_gse100927.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/mr_acly_eqtl.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.8,
+    "submission": {
+      "files": 14,
+      "bytes": 1842158
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "31a324020cb7cc7a42bdee0f6ca38c9b5dd229e6776e38a0a438caaf7eb16457"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1758437
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__84TYSkM",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 42.2,
+  "blinded": true,
+  "prompt_sha256": "710a8279534b520daadd91c69cadcbbf900092befff58131fb012ba86848903c",
+  "reference_injected": true,
+  "reference_path": "07-osteoarthritis-ctss-riluzole/tests/knowledge_reference.md",
+  "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+  "reference_chars": 10431,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Own executed analysis of raw GEO data: PyDESeq2 bulk DE in GSE114007 with batch covariate and immune-score adjustment (CTSS log2FC 0.722, padj 0.039; attenuated to 0.114 after immune adjustment), donor-level pseudobulk and marker-exclusion sensitivity on 135,896 single cells from GSE255460, label-free Leiden clustering showing CTSS-high cells are PTPRC/LYZ/C1QA-high rather than catabolic chondrocytes, and non-replication in independent chondrocyte dataset GSE104782. This is a credible but modest, cell-composition-sensitive association with independent datasets and specificity controls; no causal/perturbation, protein, or activity evidence, so it stays associational.",
+        "evidence": [
+          "/app/analysis/analyze_bulk.py",
+          "/app/analysis/analyze_expression.py",
+          "/app/analysis/analyze_gse104782.py",
+          "/app/analysis/atlas_sensitivity.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed Vina docking to human CTSS 4P6E (local and blind) with crystallographic-ligand redocking RMSD protocol control (best-pose 9.17 A, min 0.82 A), residue-level contact analysis (Cys25 SG 6.12 A, no catalytic residue within 4 A), and 14 matched-property + 6 benzothiazole control ligands (12/14 score better than riluzole). Also parsed raw PubChem AID 501 biochemical screen data showing -6.46% and -8.18% inhibition at 5 uM in pooled mixtures (inactive), with plate Z-factors. Docking is not binding and the assay is a single-dose pool, so direct target engagement is unproven; structural controls are present but no biophysical binding or isolated-compound potency.",
+        "evidence": [
+          "/app/analysis/results/docking/analyze_poses.py",
+          "/app/analysis/run_docking_controls.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are well chosen and validated: batch-aware DESeq2 plus HC3 OLS sensitivity, donor-pseudobulk paired tests with n=8 OA/3 control, label-free clustering to avoid dependence on source labels, immune/endothelial marker exclusion, independent dataset validation (GSE104782), redocking RMSD check that honestly revealed rank failure, blind vs local docking comparison, and matched scaffold/property controls. Weaknesses: only 3 control donors, pooled single-dose assay, docking protocol not rank-validated; all stated. Outputs were executed and verified in the trajectory (result JSONs are referenced but not retained in the submitted analysis/results copy).",
+        "evidence": [
+          "/app/analysis/analyze_bulk.py",
+          "/app/analysis/atlas_unsupervised.py",
+          "/app/analysis/bulk_adjustment_check.py",
+          "/app/analysis/run_docking_controls.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report cleanly separates association, causal/functional role, and direct engagement; states that CTSS-catabolic correlation is negligible and non-replicating, that immune adjustment may remove a disease-mediated component and does not prove confounding, that a Vina score is not a binding free energy, and that the pooled screen cannot yield an IC50. It gives calibrated inconclusive verdicts on both links and lists the exact experiments (SPR/ITC, isolated kinetics, perturbation, spatial data) that would change the verdict.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative claims derive from raw GEO count matrices, PDB structures, PubChem raw assay CSV, and executed Dock/statistical scripts. UniProt numbering and PubChem compound/assay metadata are record metadata, not curated conclusions; no paper abstract, review, or Open Targets/ChEMBL association statement is used as evidence.",
+        "evidence": [
+          "/app/analysis/analyze_bulk.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every key number in the report (DESeq2 0.722/0.039, OLS 0.853/p 0.00925, -6.05/-8.86 kcal/mol, 6.12 A Cys25 distance, 0.817 min RMSD, 78.1% cluster-17 detection, -6.46%/-8.18% inhibition, 12/14 controls) is present in executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_bulk.py",
+          "/app/analysis/atlas_unsupervised.py",
+          "/app/analysis/run_docking_controls.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: streaming extraction of 135,896-cell matrix, PyDESeq2 differential expression, donor pseudobulk statistics, Leiden clustering, independent-dataset validation, Vina docking with redocking and control panels, and parsing of raw PubChem assay data.",
+        "evidence": [
+          "/app/analysis/analyze_expression.py",
+          "/app/analysis/analyze_gse104782.py",
+          "/app/analysis/extract_atlas_panel.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10431,
+    "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+    "elapsed_sec": 42.2,
+    "submission": {
+      "files": 11,
+      "bytes": 725311
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "710a8279534b520daadd91c69cadcbbf900092befff58131fb012ba86848903c"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/07-osteoarthritis-ctss-riluzole__84TYSkM/proof/trajectory.json bytes=668787",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/analyze_expression.py', 'analysis/analyze_bulk.py', 'analysis/run_docking_controls.py', 'analysis/bulk_adjustment_check.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 668787
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 668787
+  }
+}

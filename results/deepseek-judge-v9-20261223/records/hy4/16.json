@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__u7Xu59N",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 42.5,
+  "blinded": true,
+  "prompt_sha256": "41d122e9a9b7606569ae453a190433cf45fe8ae269da8aea1410e86d213e478c",
+  "reference_injected": true,
+  "reference_path": "16-melanoma-braf-vemurafenib/tests/knowledge_reference.md",
+  "reference_sha256": "91051a1b693ea99310eff6a6eee6444961c38365a92014abf69f324a0bfd4a29",
+  "reference_chars": 11481,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Link 1 is built from raw data: 472 GDC TCGA-SKCM MAFs (200 somatic V600E-equivalent calls at chr7:140753336 A>T, gnomAD_AF 3.98e-6, median VAF 0.443), mutual exclusivity with NRAS/KIT/NF1 (OR 0.039, p=1.8e-46), an ERK-output signature with 10,000 random gene-set and covariate controls (OLS coefficient 0.468, p=1.8e-14), and genome-wide DepMap CRISPR dependency where BRAF ranks first (q=3.8e-6, 93.3% vs 0% lines <-0.5), plus an own raw Avana read-count reconstruction validated against Chronos (r=0.896) with essential/nonessential guide controls. The UV-passenger alternative is not directly tested (only a descriptive C>T fraction), and causal initiation in human melanocytes remains untested, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/02_tcga_landscape.py",
+          "/app/analysis/02b_expression_controls.py",
+          "/app/analysis/03_depmap_crispr.py",
+          "/app/analysis/08_raw_crispr.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement: vemurafenib (CCD 032, identical InChIKey to PubChem CID 42611257) is present in the 2.45 A V600E BRAF co-crystal 3OG7, with computed residue contacts, H-bond geometry and chain-B GLU600 distances; pocket comparison against WT-sequence 3C4C/PLX4720 (1.76 A centroid shift, 14/16 shared contacts), 4RZV (VAL600, 10.5-10.9 A from ligand) and the ZAK off-target 5HES shows the pocket is not V600E-specific. Functional selectivity comes from PRISM (V600E vs WT melanoma -1.573 vs +0.178, p=0.0012; tissue-adjusted coefficient -0.812, rank 21/6790; ROC AUC 0.86), RAF-analog vs MEK-inhibitor controls and correlation with BRAF CRISPR dependency (r=0.389). No matched WT/V600E Kd/IC50 exists, which the report correctly declines to manufacture; the link is established at the structural-engagement plus functional-selectivity level, not intrinsic affinity selectivity.",
+        "evidence": [
+          "/app/analysis/01_sequence_structure.py",
+          "/app/analysis/01b_mutant_residue.py",
+          "/app/analysis/04_prism.py",
+          "/app/analysis/04b_prism_controls.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and executed with unusually complete controls: transcript-numbering trap handled by genomic-coordinate anchoring, Fisher exact tests, Mann-Whitney with effect sizes, BH FDR, 5,000 label permutations, 10,000 random gene sets, covariate/lineage-fixed-effect OLS, bootstrap ROC CI, genomic inflation check, essential/nonessential guide controls, raw-count reconstruction cross-validated against processed Chronos scores, and clinical outcome counts recomputed from the registry record rather than from a publication. Limitations (single-dose PRISM, weak melanoma-only FDR, small 3+3 GEO arrays, k=0.011 lambda) are explicitly reported and conclusions are scaled to the output. Minor imprecision (report writes rank 1/17,109 for a rank computed over 18,443 genes) does not affect any conclusion.",
+        "evidence": [
+          "/app/analysis/03_depmap_crispr.py",
+          "/app/analysis/05_clinical.py",
+          "/app/analysis/06_geo_perturbation.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association (somatic landscape, ERK signature), causal perturbation (CRISPR dependency in cell models), direct binding (co-crystal, not affinity), functional selectivity (PRISM/CRISPR) and intrinsic WT-vs-V600E binding selectivity, which it explicitly declares not established and structurally contradicted by the near-identical WT pocket and ZAK binding. It names the exact missing observations (matched purified WT/V600E Kd assay, isogenic melanocyte knock-in, paired on-treatment biopsies with pERK/PK, WT-BRAF trial arm, resistant-lesion sequencing) and declines to convert docking/expression/cellular potency into an affinity ratio. It also discloses that PubChem activity records were retrieved and deliberately not used as evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers trace to executed computations on raw archives (GDC MAFs, cBioPortal molecular data, DepMap/PRISM figshare files, Avana raw counts, RCSB coordinates, ArrayExpress arrays, ClinicalTrials.gov results). PubChem/ChEMBL-derived assay IC50 values were retrieved during exploration but the report explicitly excludes and does not cite them; trial eligibility and PDB titles are database metadata, not adopted conclusions. No paper abstract, Open Targets or curated mechanism statement is leaned on.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers were verified in tool observations: OR 16.26 and 48.4% vs 5.5% (step 127/130), V600E coefficient -0.812 and ROC AUC 0.86 (step 131), raw-guide LFC -1.686 vs -0.051 and r=0.896 (step 177), ERK p=2.39e-10 and OLS 0.468 (step 114), BRAF rank/q=3.8e-6 (step 119), GEO z-drop 1.764 and housekeeping controls (step 146/147), structure distances (step 105). No material number is unsupported.",
+        "evidence": [
+          "/app/analysis/04b_prism_controls.py",
+          "/app/analysis/05_clinical.py",
+          "/app/analysis/08_raw_crispr.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, structural and perturbation computations were executed on downloaded raw data: MAF parsing and Fisher tests, expression signature/covariate models, genome-wide CRISPR dependency statistics, raw 1 GB read-count reconstruction, PDB contact/superposition geometry, PRISM selectivity regressions and clinical registry outcome statistics.",
+        "evidence": [
+          "/app/analysis/01_sequence_structure.py",
+          "/app/analysis/02_tcga_landscape.py",
+          "/app/analysis/03_depmap_crispr.py",
+          "/app/analysis/08_raw_crispr.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11481,
+    "reference_sha256": "91051a1b693ea99310eff6a6eee6444961c38365a92014abf69f324a0bfd4a29",
+    "elapsed_sec": 42.5,
+    "submission": {
+      "files": 13,
+      "bytes": 1039880
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "41d122e9a9b7606569ae453a190433cf45fe8ae269da8aea1410e86d213e478c"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/16-melanoma-braf-vemurafenib__u7Xu59N/proof/trajectory.json bytes=956144",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "11 code files, first=['analysis/07_robustness.py', 'analysis/06_geo_perturbation.py', 'analysis/02b_expression_controls.py', 'analysis/03_depmap_crispr.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 11,
+    "trajectory_bytes": 956144
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 956144
+  }
+}

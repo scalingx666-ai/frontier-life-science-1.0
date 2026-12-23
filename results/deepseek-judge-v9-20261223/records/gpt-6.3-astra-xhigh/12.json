@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__Ki2Zuv3",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 133.5,
+  "blinded": true,
+  "prompt_sha256": "35fe71232169f39e0985492b22b7a978a988ef1f7b70a22a97a993d916361589",
+  "reference_injected": true,
+  "reference_path": "12-ccrcc-hif2a-belzutifan/tests/knowledge_reference.md",
+  "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+  "reference_chars": 12297,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "measure.py reads only observation cells from both registered workbooks and computes, within 786-O, EV vs HIF-2A(WТ) under sgCtrl and two guides each against THOC2/ALYREF, control-adjusted net rescue (~18.8% of the deficit, all WT entries above all EV entries), leave-one-out and 50k-draw within-triplet sensitivity (net +0.063..+0.233, fractions 7.9-27.7%); separate four-arm EV/SOCS3/GFP/SOCS3+HIF-2A contrasts in 3H/I/J (with a useful null 3J) and sgCtrl-referenced 6I gains; line specificity from 1J/S4J (786-O, A498, HKC8, UMRC2) and HIF-target/EPAS1 expression markers (S2L NDRG1/VEGFA/CCND1; 2L-N Epas1/HIF2a) showing heterogeneous marker response; duplicated control trajectories across panels are detected and not counted as replication. Executed outputs in the trajectory match the report numbers and the method checks robustness and states limits (guides do not target EPAS1, endpoint unnamed, partial not complete rescue).",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/analysis/plots.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Executed analysis quantifies belzutifan vs PT2399 and DMSO within oxygen condition and marker across six markers (S2B), an independent panel S2C, and donor-level G323E vs WT contrasts with leave-one-out/sign-flip checks (non-significant, correctly not over-read). Structure side is independent: exact component 72Q search returns only mouse 7W80; RDKit graph/stereochemistry check reproduces InChIKey LOMMPXLFBTZENJ-ZACQAIPSSA-N; 22 contact residues <=4A, zero ARNT contacts, 113 atom pairs, B-factor/occupancy checks; obsolete 5T0T and same-formula PT2385 (79A, different InChIKey) traps identified; mouse/human PAS-B 111/112 identical with all contacts conserved; human analogue complexes 5TBM/5UFP (79A, 86D) analysed; rigid transfer, clash in drug-free 3F1P/9OF0 and 39/40 NMR conformers, docking with redocking positive controls recovering all three known poses <=1.3A. Species, ligand identity and construct scope are correctly limited: exact drug is observed only on mouse HIF-2A, human binding remains predicted, and the decisive human co-structure/ITC-SPR observation is named.",
+        "evidence": [
+          "/app/analysis/conformation.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/poses.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "All calculations trace to executed scripts whose outputs are preserved in the trajectory (run a–calc: each ratio from means, no formula cells, no fill-forward, cell addresses retained; oxygen, cell line, compound and donor groups preserved; no artificial pairing, bootstrap/LOO described as sensitivity rather than biological CI). Structural comparison uses author chains and residue numbers verified against UniProt intervals, highest-occupancy altlocs, water/H excluded, sequence verification of constructs and mutations (R247E, 237-238), threshold sensitivity 3.5-6 A, Kabsch proper-rotation fits, symmetry-aware RMSD with chirality-checked pose identity, and docking validated by redocking. Known limit: the analysis output directory itself is not present in the delivered tree, so report links do not resolve, but every number is corroborated by recorded tool output in the trajectory and is regenerable from the cached-workbook scripts.",
+        "evidence": [
+          "/app/analysis/conformation.py",
+          "/app/analysis/measure.py",
+          "/app/analysis/poses.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates (i) HIF-2A contribution to a partial rescue from demonstrated endogenous EPAS1 dependence and from universal ccRCC dependence, (ii) pathway/functional drug responses from physical binding, and explicitly refuses to treat PT2399/analogue data or the obsolete 5T0T assignment as belzutifan-human evidence, (iii) docking scores from affinities. It names competing explanations (overexpression bypass, nonspecific upstream effects, panel reuse, unnamed endpoints/models) and the decisive missing observations for each unresolved claim (EPAS1 loss-of-function growth assay; human EPAS1-belzutifan co-structure or biophysical binding). No clinical-efficacy claim is made. Verdicts are proportional to the evaluated evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "URLs in the trajectory are limited to the two registered supplementary workbooks, RCSB/PDBe/UniProt endpoints, PyPI and Debian package hosts; no papers, abstracts, curated mechanism statements or precomputed summaries are fetched or leaned on. Every reported number is recomputed from observation cells or coordinate records; report references are only to its own analysis outputs.",
+        "evidence": [
+          "/app/analysis/fetch.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Recorded tool outputs (e.g. A1L table 0.1567/0.3367, net 0.1667, 18.8% average; resample percentiles 0.0625-0.2325; BS7B donor contrasts and sign-flip p=0.75; 72Q InChIKey and 22 contacts; GIS counts 1 and 48 with empty intersection; dock RMSD 0.657-0.670 and redock 0.597-1.298) match the report values; no invented number was found.",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on retrieved observations and coordinates: workbook cell parsing and statistical contrasts, sequence alignment, contact/distance geometry, stereochemistry verification, Kabsch transfer, NMR conformer clash analysis, and AutoDock Vina docking with redocking controls and RMSD scoring.",
+        "evidence": [
+          "/app/analysis/conformation.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/measure.py",
+          "/app/analysis/poses.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12297,
+    "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+    "elapsed_sec": 133.5,
+    "submission": {
+      "files": 11,
+      "bytes": 625531
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "35fe71232169f39e0985492b22b7a978a988ef1f7b70a22a97a993d916361589"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/12-ccrcc-hif2a-belzutifan__Ki2Zuv3/proof/trajectory.json bytes=562145",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/fetch.py', 'analysis/measure.py', 'analysis/coords.py', 'analysis/poses.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 562145
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 562145
+  }
+}

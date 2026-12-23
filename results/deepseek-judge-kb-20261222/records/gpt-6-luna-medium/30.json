@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__1568f25",
+  "reward": 0.56,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 33.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5751b4ac25e3d2949ed400f86577b31f277b2cd06f9298029b378aeba2edb4b9",
+  "kb_chars_injected": 15014,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Only one data source (ClinVar PKLR record summaries, 513 records, 151 deficiency-labeled) is analyzed. The disruptive-vs-synonymous Fisher comparison is null (OR 1.21, p 0.83), and the only positive signal is the pathogenic-classification rate (19/21 vs 2/12), which is circular with the submitted classification and explicitly acknowledged as such. No functional assay, segregation, population control, or independent validation is produced; the report is appropriately careful but the evidence is a single gene-variant annotation association.",
+        "evidence": [
+          "analysis/fetch.py",
+          "analysis/variants.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Strong identity-first structural analysis: RDKit InChIKey matches PubChem mitapivat to RCSB component WV2 in 14CK, 8XFD, 9WDO, 9WDQ, 9WDR, 9WDT; ligand heavy-atom contacts within 4 A are mapped onto the 574-aa R-type sequence (Phe69, Leu73, Leu396, Asp397, Val432, Tyr433, Gln436, Leu437, Glu440; min distances 3.26/2.73 A in 8XFD D), and a core-vs-domain superposition quantifies conformational differences. No selectivity comparison against related pyruvate kinase paralogs or negative-control ligand, and no activity measurement is analyzed (PubChem assay EC50s were fetched in the trajectory but never used), so activation is not established.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/conformation.py",
+          "analysis/structures.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods are appropriate and correctly executed: InChIKey chemical identity matching, pairwise-alignment residue mapping to the UniProt reference, cdist contact analysis, Superimposer RMSD over defined core (230-350) and second region (116-218), SPDI length mod-3 check, and Fisher exact test. Outputs in the trajectory reproduce every reported number. Limitations are the uncontrolled cross-entry conformational comparison, single-source descriptive variant analysis, and absence of any validation against an independent data set or negative control.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/conformation.py",
+          "analysis/structures.py",
+          "analysis/variants.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates structural binding from enzyme activation, states that no direction of catalytic-rate change follows, notes conformational pairs are not a controlled intervention, flags ClinVar records as non-independent submitted annotations and pathogenic-classification circularity, notes inheritance mode/penetrance cannot be established, and specifies what would resolve the open question (comparative kinetics with vehicle and variant controls). No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence comes from ClinVar variant records, PubChem compound identity, UniProt sequence metadata and RCSB coordinates, all permitted raw/repository data. The fetched PubChem assay descriptions naming 'Allosteric activation of wild type pyruvate kinase-R' appear only in the trajectory and are not used or cited in the report or analysis files, so the gate does not fire.",
+        "evidence": [
+          "analysis/fetch.py",
+          "analysis/identity.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (513/151 records, 21/63 and 12/41 counts, OR 1.21 p 0.83, 19/21 and 2/12, -10/+1/-1 bases, residue contacts and min distances, RMSD pairs) is produced by an executed command shown in the trajectory.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/variants.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure, sequence-alignment and statistical computations were executed on downloaded ClinVar, UniProt and PDB data for both links.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/conformation.py",
+          "analysis/structures.py",
+          "analysis/variants.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 33.5,
+    "submission": {
+      "files": 8,
+      "bytes": 76368
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4faea006fb40d0b7cae3db7fe348a748c137caa809a8f07a137dbc5aef0a9352"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.56,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.4,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 60728
+  }
+}

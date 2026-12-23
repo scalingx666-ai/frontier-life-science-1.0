@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__KSntNro",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 32.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "adb26f098a1b874e1c9c86e51106b2256a68e4250ae6687aeff1f8cdc9fa7e67",
+  "kb_chars_injected": 17582,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed observation-level analysis of the JCI supplementary workbook: single-channel Po, unitary amplitude, burst duration and interburst interval for F312del vs WT with Welch CIs, exact permutation and Holm adjustment; maturation index and raw epithelial short-circuit current in HEK293/CFBE clones; donor now-current cohort with the correct F508del/WT allele-matched comparator. Quantifies a partial gating/amplitude defect and explicitly bounds inference from channel phenotype to penetrance/clinical severity.",
+        "evidence": [
+          "analysis/workbook_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Quantifies the F312del ivacaftor dose series (control to 10 uM) with per-dose CIs, ANOVA and an ordered trend test, noting absence of a same-series WT/positive control. Independently aligns deposited CFTR chains to UniProt, computes heavy-atom ligand contacts and local Kabsch fits for 6O2P, 8EIQ, 6O1V, 6MSM, verifies all retain Phe312, assesses the invalid unrelaxed excision, and specifies the missing occupancy/binding experiment. Correctly concludes direct engagement of F312del is unmeasured rather than refuted.",
+        "evidence": [
+          "analysis/structure_analysis.py",
+          "analysis/workbook_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Traceable executed scripts; treats workbook entries as unpaired observation-level data with no artificial pairing, uses Welch intervals, exact label permutation, Holm correction and leave-one-out checks, respects within-clone replicate structure, tracks unit ambiguities, verifies author residue numbering and sequence alignment before structural comparisons, uses heavy-atom distances and matched-atom RMSD, and flags small group sizes and noisy 10 uM group.",
+        "evidence": [
+          "analysis/search_pdb.py",
+          "analysis/structure_analysis.py",
+          "analysis/workbook_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Distinguishes failure to detect potentiation from equivalence, functional nonresponse from loss of binding, and recombinant construct data from F312del; states that Phe312-containing structures and a dose series do not establish direct engagement of F312del; notes missing controls and names decisive binding/occupancy and perturbational experiments. No clinical extrapolation.",
+        "evidence": [
+          "analysis/workbook_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative claims are derived from the downloaded supplementary workbook observations and deposited coordinates; the paper is not cited for its conclusion and no key number is transcribed from an abstract or curated mechanism statement. The Raraigh citation appears only in workbook metadata.",
+        "evidence": [
+          "analysis/workbook_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics (e.g., Po 0.278 vs 0.424, p=6.5e-5, distance 3.61 A, VX7 RMSD 0.77 A, dose ANOVA p=0.496) match executed script outputs recorded in the trajectory.",
+        "evidence": [
+          "analysis/structure_analysis.py",
+          "analysis/workbook_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive observation-level statistical analysis of channel, epithelial and donor measurements plus independent sequence-aligned heavy-atom structural analysis of multiple PDB entries.",
+        "evidence": [
+          "analysis/search_pdb.py",
+          "analysis/structure_analysis.py",
+          "analysis/workbook_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 32.1,
+    "submission": {
+      "files": 5,
+      "bytes": 214682
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "bbce6847bccec07729a1a2f5a88de178ead1c494a905e69d9ca8b5eff89cd27a"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 188709
+  }
+}

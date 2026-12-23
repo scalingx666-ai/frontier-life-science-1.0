@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__EsvowA6",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 26,
+  "elapsed_sec": 53.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "35c9d192527745ae5002d0742d180a7e8c6fecd3a2b4ba74839c52de31398a17",
+  "kb_chars_injected": 15475,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Raw cBioPortal sample-level calls show V600E recurrent at the 600 codon with matched-normal support, 0/158 NRAS co-mutation vs 119/280 (Fisher P=5.6e-29), codon-opportunity selection bound, replication across four cohorts, and TCGA cross-cancer specificity. DepMap raw Avana guide counts show BRAF depletion in V600E vs no-call (diff -2.10, CI -2.52 to -1.70), reciprocal NRAS dependence, downstream MEK/ERK effects, copy-number/essential-gene adjustment, strict-SKCM sensitivity, plus RNA gain/loss perturbation datasets. Convergent, specificity-controlled evidence with stated falsifiers.",
+        "evidence": [
+          "analysis/ko.py",
+          "analysis/rna.py",
+          "analysis/tumours.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct crystal-complex analysis of 3OG7 (V600E) and 4RZV (Val600) with ligand identity verified by InChIKey, residue-level contacts, sequence-offset checks, new Fo-Fc omit maps from experimental amplitudes (mean 4.68/3.51 SD vs translations <0.8), and independent RSCC cross-check. Biochemical competition at 10 uM shows direct displacement from both forms (0.00% vs 0.20% residual capture) and a kinome-wide selectivity comparison (MLTK 0.18 uM, RAF1 0.95%). However no quantitative WT vs mutant affinity ratio or replicated equilibrium binding exists, and the report correctly leaves selectivity unresolved; hence 4 not 5.",
+        "evidence": [
+          "analysis/hms.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are rigorous: single-sample-per-patient filtering, matched-normal allele counts, hypergeometric stratification, batch-matched plasmid normalization of raw guide counts, nonessential-guide and CN/essential covariates, bootstrap CIs and permutation/Mann-Whitney tests, raw-well PRISM processing with Z-prime-like separation filter, FO-Fc crystallography with negative translations, and explicit cross-dataset identity matching. Sensitivities, processing checks and a replay script are provided; claims follow from outputs.",
+        "evidence": [
+          "analysis/ko.py",
+          "analysis/prism.py",
+          "analysis/reproduce.py",
+          "analysis/structure.py",
+          "analysis/tumours.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report separates association, controlled perturbation, direct engagement and clinical response; explicitly refuses to claim preferential affinity or a mediated fraction, notes 4RZV is not native WT, notes Glu600 missing in 3OG7 chain A, flags cross-study sample overlap, and names exactly which observations (replicated Kd curves on matched domains, occupancy-linked biopsies, rescue by resistant allele) are missing. No overclaiming.",
+        "evidence": [
+          "analysis/hms.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory shows no PubMed/Europe PMC/Open Targets/ChEMBL mechanism/guideline lookup; NCBI calls were esearch on GDS (GEO accession discovery) and ClinicalTrials.gov result tables. All claims are computed from raw cBioPortal, DepMap, PRISM, HMS-LINCS, GEO, PDB/MTZ and trial result data.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers (e.g. -2.3793 BRAF depletion and CI, 4.68 SD omit signal, 106/219 response counts, 158/438 V600E) are traceable to executed script outputs in trajectory observations, including a later parents.py recomputation that changes -2.25 to -2.38.",
+        "evidence": [
+          "analysis/ko.py",
+          "analysis/prism.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed structural (Gemmi structure-factor/omit map), statistical (variant and CRISPR analyses) and raw-well drug-response computations back both links.",
+        "evidence": [
+          "analysis/ko.py",
+          "analysis/prism.py",
+          "analysis/rna.py",
+          "analysis/structure.py",
+          "analysis/tumours.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.1,
+    "submission": {
+      "files": 28,
+      "bytes": 1076164
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3d5aecf9c8428c4ad18951c14ba90ebb12f1a26d624bebf04bd33722f632e1f8"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 984189
+  }
+}

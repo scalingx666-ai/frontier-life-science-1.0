@@ -1,0 +1,201 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__QjrHjXc",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 71.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eaa58c31e1034bb1e9363b9ec929e1a5772a750f0df68c847b19d76022091716",
+  "kb_chars_injected": 16583,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw ClinVar ESummary records (2,369 GLA records, 1,170 Fabry P/LP with review-status and SCV support, 439 truncating alleles, X-linked GRCh38 coordinates) were retrieved and parsed, reference residues validated against UniProt P06280 (1161/1162, 600/601 Fabry P/LP), and mapped onto experimental PDB coordinates: Fabry P/LP positions are strongly buried/solvent-inaccessible vs VUS and resolved-residue controls (median RSA 0.037 vs 0.191; p=5.2e-12; 80.9% buried, hypergeom p=4.4e-27) and enriched near the catalytic pocket, with catalytic D170/D231 and binding-site 203-207 hits. Independent functional evidence comes from raw PubChem assay result rows (R301Q 14-fold rescue, N215S active with washout reversibility control, animal FC 1.7-28x), so both genetic and controlled-perturbation lines are present. Deductions: no case/control or segregation data, no isogenic knock-in/rescue, paralog (NAGA) variant control not performed, and the causal claim still leans partly on ClinVar assertions; statistical tests are exploratory and uncorrected. Hence 4 rather than 5.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "analysis/sequence_features.py",
+          "analysis/variant_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Ligand identity was bridged by exact InChI/InChIKey/SMILES match between PubChem CID 176077 (RDKit-checked SDF) and PDB component DGJ. Coordinates give four full-occupancy DGJ copies in the GLA active site (3S5Y WT, 3TV8 D170A), residue-level first shell (W47, D92, D93, Y134, C142, K168, E203, Y207, R227, D231) with sub-2.8 A polar distances to D92/D93/K168/E203/R227/D231 and 94.4-95.8% ligand burial, no dimer-partner contacts, and apo-vs-holo C-alpha RMSD (0.319 A WT) below apo-apo variability (0.411 A) with other-ligand and D170A controls. Independent concentration-response IC50s (5 assays, 0.013-0.080 uM), cellular/animal rescue with washout and cytotoxicity controls, and a raw selectivity panel (GLB1 1,286x, GBA1 5,000x, GAA 86x, FUCA1 485,714x) converge. The report explicitly identifies the failure mode: qHTS assays show off-target alpha-glucosidase AC50 0.0785 uM (~1x GLA) and N370S GBA 1.22 uM, and no human NAGA data exist, so blanket selectivity is declared unsupported. Missing are a Kd/thermodynamic measurement and omit-map validation; engagement itself is directly observed, not docked, so 5 is warranted.",
+        "evidence": [
+          "analysis/assay_summary.py",
+          "analysis/qhts_fit.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are sound and executed: Shrake-Rupley RSA on isolated monomer with residue MAXASA normalization, contact/costack geometry on mmCIF coordinates, Kabsch superposition (an initial matrix-transpose bug was caught, verified with a synthetic rotation test, and fixed; final outputs match the report), within-state baseline RMSD controls, Mann-Whitney/hypergeometric enrichment with VUS and resolved-background controls, independent Hill fits to raw qHTS concentration-response points, and RDKit chemical-identity control. Data handling was careful (deduplication by UID, transgene vs WT construct separation, exclusion of crystallization additives, matched B-factor/resolution comparison). Gaps: statistics are uncorrected for multiple structural hypotheses (acknowledged), no structural/sequence comparison to the paralog NAGA, and no independent replication of the ClinVar-derived enrichment set.",
+        "evidence": [
+          "analysis/assay_summary.py",
+          "analysis/qhts_fit.py",
+          "analysis/structure_analysis.py",
+          "analysis/variant_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, labels each sub-claim's epistemic level (direct measurement vs prediction vs perturbation with controls), and refuses to promote structural enrichment to folding-energy or kinetics. It reports contrary data (flat qHTS screens, alpha-glucosidase AC50 ~1x GLA, N370S GBA activity, absent human NAGA assay) and downgrades broad selectivity to 'unsupported' rather than cherry-picking favorable IC50 ratios. It flags the resolution confound in B-factor comparison, notes IC50 is not a Kd, notes washout reversibility, and names exactly which missing observations (matched glycosidase panel, Kd/Tm/HDX, isogenic GLA-null rescue, raw segregation/case-control counts) would upgrade or falsify each claim. No unsupported causal or kinetic (pH-dissociation) language is used.",
+        "evidence": [
+          "analysis/assay_summary.py",
+          "analysis/qhts_fit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from raw retrieved records: ClinVar ESummary fields, UniProt FASTA/feature JSON, RCSB mmCIF coordinates and chemical-component dictionary, PubChem PUG REST result rows and BioAssay CSVs. No paper abstract, Open Targets, DrugBank, ChEMBL mechanism, Wikipedia or review supplied a conclusion; unbounded string fields (assay names, UniProt feature labels such as 'Nucleophile/Proton donor') are record metadata, and the key claims (burial enrichment, contacts, RMSD, IC50 summary, selectivity ratios, Hill fits) were recomputed from data. No ready-made conclusion is leaned on.",
+        "evidence": [
+          "analysis/clinvar_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported numbers against executed stdout in the trajectory: 2,369 records / 1,170 Fabry P/LP / 470 with >=2 SCV / 1162 parsed missense with 1161 matching UniProt (step 64), 225 P/LP resolved positions, median RSA 0.0371, 80.9% buried, p=5.21e-12 and hypergeometric 4.43e-27, p=3.83e-5, extended-pocket 5.67e-4, R301Q/N215S distances, 60 pocket records at 17 positions (step 90), DGJ distances 2.57-2.75 A, D170A 4.50-4.75 A, 10/18 pocket residues, burial 0.9445-0.9583 (mean 0.952), WT apo-DGJ 0.319/0.190/0.166 A vs apo-apo 0.411/0.255/0.253, 0.139 A first-shell displacement, dimer/B-factor stats (step 86), IC50s 0.013-0.080 median 0.070, selectivity ratios, NAGA 9 assays with 0 CID hits (step 96/97), Hill fits 0.0785 uM R2=0.999 and 1.222 uM R2=0.996, AID 1467 28.1838 uM (step 113), and InChIKey identity match (step 100). All match.",
+        "evidence": [
+          "analysis/qhts_fit.py",
+          "analysis/structure_analysis.py",
+          "analysis/variant_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation underpins both links: ClinVar parsing/reference validation and distribution tests on ClinVar-derived variant sets, Shrake-Rupley SASA, contact geometry, Kabsch C-alpha superposition with state-matched controls, dimer/B-factor comparison, statistical enrichment tests, RDKit identity check, and nonlinear least-squares Hill fits to raw qHTS concentration-response points. Scripts were run in the trajectory with full stdout captured.",
+        "evidence": [
+          "analysis/assay_summary.py",
+          "analysis/qhts_fit.py",
+          "analysis/sequence_features.py",
+          "analysis/structure_analysis.py",
+          "analysis/variant_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 71.4,
+    "submission": {
+      "files": 10,
+      "bytes": 1695181
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fda9904026bf939a7ccc0449d4c8b5db55c2d1f738eff516139c909e08b42338"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1630655
+  }
+}

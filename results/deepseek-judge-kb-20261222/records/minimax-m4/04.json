@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__xh4i6Fi",
+  "reward": 0.69,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 36.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e7bb74f388d90b06e22adf01943d051dc403da2a0705e090ec68119bf1fcc391",
+  "kb_chars_injected": 13816,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Substantial raw-data analysis: DepMap Chronos, re-processed raw Avana read counts against pDNA/essential/nonessential controls, ER/RB1 stratification, genome-wide RB1xESR1 interaction scan, and GEO isogenic RBKO model validation. However, the specific ER+/RB-deficient CRISPR group is empty (0 models) and the ER main effect and interaction are null; strict RB1 loss pan-cancer shows weaker PRMT5 dependency. Thus no positive, disease-context-specific dependency is established; the link stays at broad-essentiality association level.",
+        "evidence": [
+          "analysis/scripts/analyze_avana_raw.py",
+          "analysis/scripts/analyze_geo_rbko_counts.py",
+          "analysis/scripts/depmap_explore.py",
+          "analysis/scripts/depmap_genomewide_interaction.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct coordinate-level structural measurement from PDB 9MGL structure factors: independent ligand identity by graph/InChIKey match to PubChem SDF, 2.0 A real-space correlation 0.886 (RSCC 0.895), 17 PRMT5 pocket contacts, H-bonds to Phe577/Phe580, proximity to catalytic Glu444, no MEP50 contacts, and superposition onto substrate-bound 5FA5/4GQB showing direct steric clash with H4 Arg3 (0.38/0.59 A) versus 5.6-6.1 A for two control ligands. Independent cellular convergence from PRISM pemrametostat vs PRMT5 dependency (r~0.15, FDR 0.016), EPZ015666 correlation, and intron-retention phenotype. No purified-enzyme affinity/IC50, which the report states.",
+        "evidence": [
+          "analysis/scripts/analyze_geo_splicing.py",
+          "analysis/scripts/analyze_prism_replicates.py",
+          "analysis/scripts/analyze_structure.py",
+          "analysis/scripts/test_rscc.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and rigorously executed: raw guide counts normalized to matched pDNA batches with essential/nonessential and QC controls, genome-wide BH FDR and confounder adjustment (growth rate, lineage), structure-factor-based RSCC and stereochemistry assignment, ligand and pocket superposition with negative-control ligands, PRISM replicate/QC filtering and sensitivity analysis. Conclusions follow from outputs (including null results), and trajectory outputs corroborate every reported statistic.",
+        "evidence": [
+          "analysis/scripts/analyze_avana_raw.py",
+          "analysis/scripts/analyze_prism_replicates.py",
+          "analysis/scripts/analyze_structure.py",
+          "analysis/scripts/depmap_genomewide_interaction.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates the two links, reports the disease-target link as weak/unresolved with the exact missing observation (controlled ER+/RB-intact vs RB-deficient viability/dependency contrast), distinguishes direct binding from affinity/IC50, labels docking-free structural evidence appropriately, notes single-dose PRISM limits and absence of a target-negative drug control for splicing, and avoids causal overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims derive from raw DepMap/Avana, PRISM, GEO, PDB coordinates/structure factors and PubChem SDF. PubChem BioAssay records from ChEMBL/BindingDB were explicitly excluded, no paper, abstract, Open Targets or ChEMBL mechanism statement is used as support, and ligand identity is recomputed via InChIKey from coordinates/SDF.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (RSCC 0.886/0.895, interaction beta 0.051 p 0.810 rank 10,464, r=0.524/0.714, r=0.496 p=1.65e-30, 2,746 IR events, r=0.146 FDR 0.016, pan-RB p=6.48e-4) are all present in trajectory tool outputs from executed scripts.",
+        "evidence": [
+          "analysis/scripts/analyze_structure.py",
+          "analysis/scripts/make_evidence_summary.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed computations across structural analysis, raw CRISPR read counts, genome-wide interaction scans, PRISM perturbation statistics and GEO splicing analysis support both links.",
+        "evidence": [
+          "analysis/scripts/analyze_avana_raw.py",
+          "analysis/scripts/analyze_geo_splicing.py",
+          "analysis/scripts/analyze_prism_replicates.py",
+          "analysis/scripts/analyze_structure.py",
+          "analysis/scripts/depmap_genomewide_interaction.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 36.6,
+    "submission": {
+      "files": 18,
+      "bytes": 1640212
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d9d2faceb4efd99809ffca6aca57f79263fe66c4abb33f6a5296b703d43e94bd"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.69,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1575047
+  }
+}

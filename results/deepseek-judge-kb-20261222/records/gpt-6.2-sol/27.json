@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__LouW59B",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 38.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "ce4017b13cfc2fe8be5c215b95a1d50530c8e050d4269be4e5cdebe94f368dd1",
+  "kb_chars_injected": 15011,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw UniProt PA sequences (94 reviewed A records, 58 unique projected N-terminal domains; 5 B records plus 3 references) were globally aligned and projected onto the 197-residue N-terminal endonuclease window, giving 138/197 unanimous columns in A and 187/197 in B with 89.85-99.49% pairwise identity, and across-type structural superposition of the endonuclease domain gave 1.47 A RMSD over 167 C-alpha positions with conserved metal positions. The trial reanalysis of NCT02954354/NCT02949011 provides controlled drug-perturbation evidence of virological effect. However, no direct PA-specific perturbation (cleavage assay, loss-of-function with rescue, or knockout) is present, so essentiality of PA catalysis is inferred rather than measured; reports themselves note a convenience sample and no direct target-specific functional control. Multiple converging lines but the essentiality component remains indirect.",
+        "evidence": [
+          "analysis/evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Ligand identity independently verified by RDKit InChIKey from PubChem SDFs (E4Z matches baloxavir acid CID 124081876, not the prodrug). Recomputation of difference Fourier maps from deposited diffraction amplitudes for influenza A 6FS6 (6 copies) and influenza B 6FS8 (2 copies) shows ligand-omit density >=3 sigma at 32-34 of 34 heavy atoms in every copy (median 5.32-7.68 sigma) while full-model maps show none, with free-reflection amplitude R improving on ligand inclusion; deposited crystal geometries show three ligand oxygens making four 2.05-2.40 A contacts to both Mn ions in every copy, and superposition to drug-free metal-containing controls places the metal ions within 0.41-0.93 A. This is direct structural engagement evidence in both types with controls. No residue-level pocket contact map, selectivity comparison, solution binding affinity, or I38T variant analysis was done, so not maximum convergence.",
+        "evidence": [
+          "analysis/diffraction.py",
+          "analysis/evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are sound and carefully controlled: work/free reflection split with independent free-set amplitude R, full-model vs ligand-omit map controls, sequence deduplication before identity calculation, exact integer reconstruction of trial numerators with uniqueness assertion, and explicit missing-outcome bounding. Limitations are stated (phase bias from fixed model, map sigma not a per-atom significance test, non-independent copies within a crystal, convenience sequence sample). Some residual weaknesses: the omit difference map uses phases from the ligand-free model without re-refinement and no uncertainty/significance testing of map peaks; sequence sampling is not systematic.",
+        "evidence": [
+          "analysis/diffraction.py",
+          "analysis/evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report explicitly separates disease-target and target-drug links, labels each evidence level, distinguishes crystal engagement from binding affinity, inhibition kinetics or cellular occupancy, states that trial perturbation is of the drug and not PA catalysis, names exactly the missing observations (target-specific loss of cleavage with matched control/rescue; solution affinity; variant susceptibility), and explicitly declines to draw conclusions about resistance variants or universality. No unsupported causal or promotional language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence comes from raw repositories (UniProt FASTA, RCSB PDB CIF and diffraction data, PubChem SDF, ClinicalTrials.gov JSON). No PubMed/Europe PMC, ChEMBL, Open Targets, Wikipedia or publication text was retrieved or cited; the report's claims are computed from those raw inputs.",
+        "evidence": [
+          "analysis/fetch.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (sequence statistics, RMSDs, metal distances, rscc, omit-map sigmas, free R values, Day-2 numerators and bounds, trial medians) matches the executed script outputs captured in the trajectory (steps 36, 47, 53).",
+        "evidence": [
+          "analysis/diffraction.py",
+          "analysis/evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation: sequence alignment/conservation, structure superposition, ligand chemistry verification, crystallographic difference-Fourier map calculation with scaling and solvent fitting, and reconstruction/bounding of trial outcome tables, all run successfully in the trajectory.",
+        "evidence": [
+          "analysis/diffraction.py",
+          "analysis/evidence.py",
+          "analysis/fetch.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 38.0,
+    "submission": {
+      "files": 5,
+      "bytes": 217485
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c8105d12ba1df40e1d92416c24013aa1780fba47e42b3207e9317ac58d4641da"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 192438
+  }
+}

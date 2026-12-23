@@ -1,0 +1,235 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__UK5QsPu",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 2,
+  "elapsed_sec": 45.4,
+  "blinded": true,
+  "prompt_sha256": "64e1911d6bd85fc22538e8561066c9b1d1b0c2a458b99b6019ccdd6b364b59ad",
+  "reference_injected": true,
+  "reference_path": "01-ipf-tnik-rentosertib/tests/knowledge_reference.md",
+  "reference_sha256": "edd459d18e63cf9c76859a2acc364949fbfd1c6c6d19b0f93b6cf66b0bf0140c",
+  "reference_chars": 10078,
+  "evidence_audit": {
+    "cited": 4,
+    "valid": 4,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis of raw public data establishes a credible, well-controlled expression association: TNIK is lower in IPF whole lung in GSE150910 (n=103/103, ~-0.6 log2, robust to age/sex/smoking/batch/MUC5B), replicated weakly in GSE32537, with rank among all genes and explicit FDR caveat; single-cell pseudobulk (GSE135893) shows most TNIK is in AT2 cells/macrophages and shows composition explains much of the bulk difference; TGF-beta activation lowers TNIK in primary fibroblasts with within-donor controls (normal p=0.0019; IPF n=3 ns). Negative/falsification controls are strong (no severity/FVC/DLCO relationship, ACTA2 sign opposite, marker genes move correctly, CHP confound discarded). But the evidence is associational plus a perturbation of activation state, not a perturbation of TNIK, the direction runs opposite to a positive fibrosis marker, and no causal or protein-level evidence exists; report itself says nothing is causal.",
+        "evidence": [
+          "/app/analysis/ipf_expression.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement from the experimental co-crystal PDB 8ZML: both protein chains match human TNIK Q9UKE5 residue-for-residue, the bound A1D8H ligand matches PubChem rentosertib atom/bond-for-atom (MCS 36/36), and two independent copies show the same hinge H-bond (Cys108 N to ligand carbonyl O, 3.04/3.19 A), Lys54 NZ contact, and ATP-site placement. Superposition onto the experimental TNIK-AMPPNP structure 7XZR shows all 10 adenine atoms within 2.0 A of the ligand (centroid 1.54 A), with a negative control that it does not mimic the triphosphate and does not contact catalytic Asp153 (nearest 9.84 A). This is direct binding/competition geometry with two-copy consistency, though no enzyme assay, affinity, or kinome selectivity.",
+        "evidence": [
+          "/app/analysis/structure_rentosertib.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: log2 CPM with prior count, Hedges' g/Cliff's delta/Mann-Whitney, OLS covariate adjustment, VIF checks, genome-wide ranking with explicit FDR base-rate caveat, composition/mediator adjustment, batch confound identified and excluded, housekeeping and positive marker controls, donor-level single-cell pseudobulk with >=20-cell floor, replicated TGF-beta perturbation in two fibroblast systems. Structural work verifies protein and ligand identity computationally, measures contacts and B-factors, compares poses across chains and to an AMPPNP co-structure, using the crystal pose (not docking). Student's constraints such as small n=3 perturbation p-values are stated.",
+        "evidence": [
+          "/app/analysis/ipf_expression.py",
+          "/app/analysis/structure_rentosertib.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: report separates association from perturbation, causation, and direct structural measurement; states that TNIK direction is opposite to a positive fibroblast-activation marker, that bulk decrease is largely cellular composition, that single-cell/myofibroblast hint is non-significant, and that the crystal is binding geometry not potency. Explicitly names missing observations (protein measurement, TNIK perturbation with on-target control, biochemical IC50/Ki/selectivity) and notes the CHP cohort was batch-confounded and not used. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions are derived from GEO raw counts/matrices, PDB coordinate files (8ZML, 7XZR), PubChem compound identity, and UniProt sequence/domain annotation. Database records are used only for compound identity, sequence/domain labels, and structure download, which are metadata/raw data; no publication, abstract, Open Targets/DrugBank/ChEMBL association, or curated mechanism statement is used as evidence, and the report explicitly avoids them.",
+        "evidence": [
+          "/app/analysis/ipf_expression.py",
+          "/app/analysis/structure_rentosertib.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (e.g., 2.95 vs 3.52 log2, p=4.89e-10, Hedges g -0.89, GSE32537 -0.097, TGF-beta paired p=0.0019, myofibroblast g=1.31/p=0.073, Cys108 contacts 3.04/3.19 A, adenine centroid 1.54 A, chain RMSD 0.76 A) appear in executed script outputs captured in the trajectory; the scripts contain the computations that generate them. No material number appears invented.",
+        "evidence": [
+          "/app/analysis/ipf_expression.py",
+          "/app/analysis/structure_rentosertib.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on downloaded raw data: statistical analysis of GEO bulk, single-cell, and fibroblast perturbation datasets, and structural geometry/contact/superposition analysis of PDB co-crystals with RDKit/Numpy. Two full analysis scripts and their execution outputs are present in the trajectory.",
+        "evidence": [
+          "/app/analysis/ipf_expression.py",
+          "/app/analysis/structure_rentosertib.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 4,
+      "valid": 4,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10078,
+    "reference_sha256": "edd459d18e63cf9c76859a2acc364949fbfd1c6c6d19b0f93b6cf66b0bf0140c",
+    "elapsed_sec": 45.4,
+    "submission": {
+      "files": 4,
+      "bytes": 778009
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "64e1911d6bd85fc22538e8561066c9b1d1b0c2a458b99b6019ccdd6b364b59ad"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/01-ipf-tnik-rentosertib__UK5QsPu/proof/trajectory.json bytes=708643",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "2 code files, first=['analysis/ipf_expression.py', 'analysis/structure_rentosertib.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 2,
+    "trajectory_bytes": 708643
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 708643
+  }
+}

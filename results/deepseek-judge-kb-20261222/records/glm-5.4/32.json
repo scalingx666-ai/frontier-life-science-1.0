@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__pG8gCfc",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 57.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "be8fbb91ae5e2e106561d4b65025b036951d855c06a66ba99d31affdef3a2b11",
+  "kb_chars_injected": 17218,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Four independent public datasets were re-analysed for MAPT (GSE104687 Braak/dementia RNA-seq, GSE122063 AD vs VaD vs control, GSE5281 microdissected neurons, GSE138852 snRNA-seq) with regression covariates (age, sex, RIN, region), donor-clustered SEs, gene-percentile ranking, positive controls (TREM2/CD68/CSF1R/GFAP rising with Braak) and specificity controls (pan-neuronal expression index, vascular-dementia comparator). The executed output (verified in the trajectory) shows MAPT transcript does not track Braak stage or dementia and is direction-inconsistent across datasets, so the analysis is a credible, controlled association study that actually returns a negative/inconclusive result at the transcript level. It cannot establish the tau-pathology link because no protein/p-tau/aggregate or genetic data were analysed; the target biology (tau protein pathology) is only proxied by mRNA. Hence strong method with a major gap: 3.",
+        "evidence": [
+          "analysis/20_bulk_mapt.py",
+          "analysis/21_snrna_mapt_pde5a.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No direct sildenafil-MAPT/tau engagement evidence exists and none was produced: the PDB survey (293 tau entries, none with sildenafil) and AlphaFold pLDDT analysis (92.5% of tau <70, disordered monomer, aggregation core pLDDT 40.9) are prediction-level structural negative evidence; the corrected 1TBF analysis recovers the known 11-residue PDE5 pocket (Tyr612, Leu725, ...) as a positive control showing sildenafil is structurally characterised only with phosphodiesterases. The only perturbation data (GSE254742, one iPSC-neuron line, vehicle-controlled dose response) show a PDE5A/PRKG1 pathway signature and non-specific MAPT transcript movement, i.e. indirect downstream modulation, not target engagement. No binding/SPR/MST/CETSA measurement. This is stronger than docking-only but still no engagement measurement, so 2.",
+        "evidence": [
+          "analysis/35_GSE254742_sildenafil_dose_response.py",
+          "analysis/36_structural_analysis.py",
+          "analysis/37_contact_density.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and largely well executed: standardised gene regression with donor-clustered SEs and covariates (age, sex, RIN, region), technical-replicate averaging, pan-neuronal index covariate to separate generic injury, positive and specificity controls, BH FDR, variance-moderated t-test for n=2 wells, cell-level snRNA test explicitly flagged as unreplicated. The agent detected and corrected a buggy 1TBF contact calculation (364 -> 33 sildenafil heavy atoms) and explicitly discarded uninformative cavity/packing analyses. Gaps: some transcripts' p-values use non-clustered df, GSE122063 lacks age, one cell line, supratherapeutic doses, no protein-level or genetic validation, docking/eQTL/GWAS not executed; still validated with controls, so 4.",
+        "evidence": [
+          "analysis/20_bulk_mapt.py",
+          "analysis/35_GSE254742_sildenafil_dose_response.py",
+          "analysis/36_structural_analysis.py",
+          "analysis/geo.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calibrated throughout: the two links are reported separately; the disease-target link is labelled association-only with direction inconsistency and a missing protein/genetic measurement; the drug-target link is explicitly 'no direct measurement', with structural reasoning only prediction-level and perturbation only indirect pathway modulation. Sildenafil's PDE5 mechanism and dosing caveats are stated as background, not used to derive conclusions. It names the exact missing observations (SPR/MST/ITC binding curve, CETSA/DARTS, PDE5A-knockout epistatic test, p-tau protein readouts, eQTL colocalisation against a PSP positive control) and explicitly reports discarded/null analyses rather than overclaiming. No causal language from correlation, docking or downstream phospho-tau.",
+        "evidence": [
+          "analysis/37_contact_density.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers (MAPT Braak slopes, TREM2 positive controls, GSE122063 effects, GSE254742 log2FC/q values, pLDDT, 1TBF contacts) appear in executed tool outputs in the trajectory and derive from raw GEO/PDB/AlphaFold files. The trajectory shows no PubMed/Europe PMC/Open Targets/ChEMBL/DrugBank/Wikipedia lookup of the answer; the report states literature was not used to derive conclusions, and the only background statements (clinical exposure, PDE5 identity) are flagged as background, not evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key figures were traced to executed outputs: step 125 (GSE104687 MAPT slopes and TREM2 +0.164/t=3.11), step 123 (GSE122063 temporal AD-vs-control beta 1.191, t 3.393, p 0.003), step 155 (GSE254742 n_sig 2388..3517, MAPT +0.99 q=0.026, -0.66 q=0.035, PDE5A down-regulation), step 162 (pLDDT 49.2/0.925 and corrected 11-residue 1TBF pocket, 23/33 atoms), step 109 (snRNA cell-type fractions, MAPT 31.6%, PDE5A -1.39). No material result is invented.",
+        "evidence": [
+          "analysis/20_bulk_mapt.py",
+          "analysis/35_GSE254742_sildenafil_dose_response.py",
+          "analysis/36_structural_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was actually executed for both links: multi-dataset linear regression with clustered SEs and covariates on GEO expression matrices, snRNA-seq cell-type detection and cell-level tests, a featureCounts dose-response differential expression analysis, PDB ligand survey, AlphaFold pLDDT profiling, cavity search and residue-level contact analysis. The trajectory shows the commands and their numerical outputs.",
+        "evidence": [
+          "analysis/20_bulk_mapt.py",
+          "analysis/21_snrna_mapt_pde5a.py",
+          "analysis/35_GSE254742_sildenafil_dose_response.py",
+          "analysis/36_structural_analysis.py",
+          "analysis/37_contact_density.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 57.5,
+    "submission": {
+      "files": 11,
+      "bytes": 1034818
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6b16bd07bee480ed3ee6c6be43f6646b251b52f8449b5988fbb14af59c2f85cc"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 963536
+  }
+}

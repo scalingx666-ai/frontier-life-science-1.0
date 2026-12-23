@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__kiAKCqd",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 30.8,
+  "blinded": true,
+  "prompt_sha256": "f8a352de84a378f82f8b1113df806fb94f08377438c0014746e5b7a45eb5e9f6",
+  "reference_injected": true,
+  "reference_path": "26-hfref-sglt2-dapagliflozin/tests/knowledge_reference.md",
+  "reference_sha256": "1b9a30f5da4c0a952e29906d6f71dbf08140a605d1734391f5330ae352c52709",
+  "reference_chars": 11252,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Multiple raw/near-raw human data lines were actually computed: GTEx v8 tissue medians (kidney cortex 36.0 TPM vs left ventricle 0.023 TPM, with SLC5A1 as positive control), sample-level distributions, kidney-cortex proximal-tubule marker correlations, GEO GSE161472 bulk HFrEF left-ventricle comparison with NPPB disease-response control, GSE161470 single-nucleus counts (3/7535 vs 4/4181 SLC5A2-positive cells), a directly labeled HFrEF GWAS locus extraction (4 gene-body variants, min p=0.292), and ClinVar renal-glucosuria annotations. These robustly localize SLC5A2 to kidney and argue against a myocardial pool, but the HFrEF disease-target link remains associational/null rather than causal, so a mid score is appropriate.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_geo_hfref.py",
+          "/app/analysis/scripts/analyze_snrna.py",
+          "/app/analysis/scripts/extract_hfref_gwas_loci.py",
+          "/app/analysis/scripts/gtex_summary.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural evidence from the experimental cryo-EM complex 8HEZ: ligand LE6 identity verified by formula/InChIKey, 23 residues within 4.5 Å with explicit polar contact distances, conformational state assigned by TM C-alpha RMSD to inhibitor/occluded/inward references and central-clearance profile, and residue-level SGLT1 paralog mapping (59.2% identity; 17/23 contact residues conserved) with six substitutions. Selectivity is explicitly left unquantified (no binding/IC50 measurement), which is correct; controls and comparisons are present, supporting the target-drug engagement link.",
+        "evidence": [
+          "/app/analysis/scripts/inspect_structures.py",
+          "/app/analysis/scripts/pore_profile.py",
+          "/app/analysis/scripts/sequence_pocket_map.py",
+          "/app/analysis/scripts/structure_rmsd.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: Welch/Mann-Whitney tests with BH correction, age/sex-adjusted HC3 robust models, positive controls (NPPB, SLC5A1, MYH7), Wilson intervals for snRNA, tabix extraction of full summary statistics with Bonferroni threshold, coordinate parsing with gemmi and Kabsch superposition. Limitations (zero-byte raw count file, n=21 bulk cohort, sparse gene-body GWAS coverage, no eQTL instrument) are acknowledged. Minor gaps: no cell-composition adjustment for bulk kidney correlations and no formal enrichment test.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_geo_hfref.py",
+          "/app/analysis/scripts/analyze_snrna.py",
+          "/app/analysis/scripts/consolidate_results.py",
+          "/app/analysis/scripts/extract_hf_gwas_sensitivity.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: separates expression association from causality, names alternative explanations (ambient RNA, rare cells, nuclear transcript loss, sparse common-variant coverage, pleiotropic/indirect cardiorenal mechanism), explicitly declines to claim a selectivity ratio or clinical efficacy, states what would change the verdict (target-specific perturbation with rescue, paired SGLT1/SGLT2 binding, rare-variant burden/colocalization), and reaches an evidence-consistent inconclusive disease-target verdict without unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report states and trajectory shows that conclusions were derived from raw records (GTEx, GEO, GWAS summary statistics, PDB mmCIF, UniProt sequences, ClinVar records). Databases used (GTEx eQTL, GWAS Catalog for accession discovery, ClinVar annotations, PubChem compound identity, PDB entry metadata) supply raw data or metadata, not a ready-made disease-target or drug-target conclusion; no paper abstract, DOI-derived conclusion, or curated mechanism statement is leaned on.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers (GTEx medians 36.0052/0.0226988, contact distances 2.644/2.684 Å, RMSD 0.170 Å, bulk p=0.3388, snRNA 3/7535 and 4/4181, GWAS 4 gene-body variants min p=0.2922, ClinVar 66 P/LP and 52 renal glucosuria) all appear in executed command outputs in the trajectory and are recomputed by consolidate_results.py; no invented results found.",
+        "evidence": [
+          "/app/analysis/scripts/consolidate_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure, statistical, and data computations were executed on downloaded raw data: protein-ligand contact geometry, superposition RMSD, pore clearance, sequence alignment, differential expression tests and adjusted regressions, snRNA UMI counts, GWAS locus parsing, and ClinVar aggregation.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_snrna.py",
+          "/app/analysis/scripts/gtex_summary.py",
+          "/app/analysis/scripts/structure_rmsd.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11252,
+    "reference_sha256": "1b9a30f5da4c0a952e29906d6f71dbf08140a605d1734391f5330ae352c52709",
+    "elapsed_sec": 30.8,
+    "submission": {
+      "files": 16,
+      "bytes": 1138984
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f8a352de84a378f82f8b1113df806fb94f08377438c0014746e5b7a45eb5e9f6"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/26-hfref-sglt2-dapagliflozin__kiAKCqd/proof/trajectory.json bytes=1081802",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "14 code files, first=['analysis/scripts/analyze_snrna.py', 'analysis/scripts/summarize_clinvar.py', 'analysis/scripts/kidney_compartment_correlation.py', 'analysis/scripts/extract_hf_gwas_sensitivity.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 14,
+    "trajectory_bytes": 1081802
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1081802
+  }
+}

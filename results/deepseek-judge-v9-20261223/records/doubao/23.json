@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__WwQttyZ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 68.1,
+  "blinded": true,
+  "prompt_sha256": "5e720363cb8a6553b101adf99ff56124d686e2101441729dcdfaa7fe7cba2a2d",
+  "reference_injected": true,
+  "reference_path": "23-hypertension-cacna1c-nifedipine/tests/knowledge_reference.md",
+  "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+  "reference_chars": 11023,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis of the full Evangelou SBP GWAS (7.09M variants parsed; lead in CACNA1C 12:2434419, beta 0.208 mmHg, p=9.58e-11) plus GTEx expression and a from-scratch eQTL Catalogue colocalization (aortic PP.H4 0.67-0.73 across windows, prior-sensitive 0.14-0.75 across W=0.05-0.30, with neighboring-gene and tibial/LV/whole-blood specificity controls and synthetic coloc controls). This is a credible genetic association with independent expression-based support and specificity checks, but it remains associational/predictive: no fine-mapping/LD, no SMC perturbation or functional calcium-tone measurement, and the report itself does not claim causation. Not sufficient to establish Cav1.2 as causal for vascular tone, so score 3 and inconclusive.",
+        "evidence": [
+          "/app/analysis/scripts/colocalize_sbp_cacna1c.py",
+          "/app/analysis/scripts/scan_sbp_gwas.py",
+          "/app/analysis/scripts/test_coloc_implementation.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Verified computed structural chain: RDKit InChIKey of PubChem CID 4485 matches PDB component C5U (nifedipine); 6JP5 (rabbit Cav1.1-nifedipine, 2.9 A) yields 16 contact residues within 5 A, all 16 identical in human Cav1.2 Q13936 (14/16 in Cav1.3 and Cav1.4); EMDB-9866 map sampling shows ligand density median 0.0455 at 99.89th global percentile and 12.3x local random background vs 0.061 pocket protein, a real map-density control; two human Cav1.2 DHP complexes (8WE8/6UB 15/16, 8HMB/A1AC8 14/16 overlap) converge on the same pocket; a deposited Cav1.2-labelled concentration-response series (0.005 to 0.904 fraction blocked) provides functional direction. Missing direct human Cav1.2-nifedipine affinity/co-structure and state-dependence data, which the report explicitly names. Strong structural evidence with controls and selectivity caution -> 4, supported at the level claimed.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_cav_pocket.py",
+          "/app/analysis/scripts/check_ligand_density.py",
+          "/app/analysis/scripts/compare_human_dhp_sites.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed: full GWAS scan, hg19->hg38 liftover with a caught strand-label issue and all 5,994 rows verified, allele harmonization with MAF concordance (Pearson 0.9855), correct Wakefield ABF five-hypothesis coloc validated on synthetic H4/H3/H1 controls, prior-width sensitivity, multi-tissue and multi-gene negative controls, 5-A contact extraction with sequence alignment checks, and local-background density sampling. Deductions: single-causal-variant coloc assumption without LD fine-mapping, summary-level dose-response with ambiguous axis annotations (IC50 deliberately not fitted), and reliance on a rabbit Cav1.1 co-structure for nifedipine. Very sound and validated overall.",
+        "evidence": [
+          "/app/analysis/scripts/check_ligand_density.py",
+          "/app/analysis/scripts/colocalize_sbp_cacna1c.py",
+          "/app/analysis/scripts/summarize_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: separates GWAS association, statistical colocalization, and causal/functional role; states the polygenic nature (lead variant explains ~0.0056% of SBP variance, 729 significant 1-Mb bins); reports prior-sensitive H4 (0.143-0.754) and opposite tissue results; explicitly refuses to claim state-dependence, tissue selectivity, IC50, or human Cav1.2 affinity; names the specific missing observations (LD-aware fine-mapping, allele-specific expression/CRISPR in SMCs, controlled state-dependence patch-clamp, matched SMC vs cardiomyocyte comparison) and what would falsify each link. No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/scripts/summarize_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions derive from raw/near-raw data (GWAS summary stats, eQTL Catalogue Parquet, GTEx expression, PDB coordinates, EMDB map, Zenodo Prism table) analysed with submitted scripts. Only compound/structure identity metadata came from PubChem/RCSB; no Open Targets, ChEMBL mechanism, DrugBank, reviews, abstracts or labels were used to supply a conclusion (trajectory shows keyword audit deleting such terms from the report).",
+        "evidence": [
+          "/app/analysis/scripts/summarize_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported numbers against executed outputs in the trajectory: lead p=9.577e-11 and 74,355 p<5e-8 variants, aortic PP.H4 0.729282/0.713823/0.673645 and top SNP posterior 0.320487, eQTL beta 0.165248 at rs3819532, MAF Pearson 0.9855, ligand density median 0.045492 and percentile 99.891, 16 contacts all identical in Cav1.2 (14/16 in Cav1.3/1.4), 8WE8 19 contacts/15 overlap and 8HMB 20/14, and the seven Prism values all appear verbatim in command observations.",
+        "evidence": [
+          "/app/analysis/scripts/colocalize_sbp_cacna1c.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: parsing 7.09M GWAS rows, eQTL extraction via DuckDB, custom Wakefield/coloc model with synthetic tests, PDB ligand contact extraction and BLOSUM alignment, EM map voxel sampling, and dose-response extraction.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_cav_pocket.py",
+          "/app/analysis/scripts/check_ligand_density.py",
+          "/app/analysis/scripts/colocalize_sbp_cacna1c.py",
+          "/app/analysis/scripts/scan_sbp_gwas.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11023,
+    "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+    "elapsed_sec": 68.1,
+    "submission": {
+      "files": 13,
+      "bytes": 1346531
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5e720363cb8a6553b101adf99ff56124d686e2101441729dcdfaa7fe7cba2a2d"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/23-hypertension-cacna1c-nifedipi__WwQttyZ/proof/trajectory.json bytes=1274042",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "11 code files, first=['analysis/scripts/analyze_cav_pocket.py', 'analysis/scripts/extract_eqtl_locus.py', 'analysis/scripts/check_ligand_density.py', 'analysis/scripts/compare_human_dhp_sites.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 11,
+    "trajectory_bytes": 1274042
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1274042
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__E4PgiFa",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 30.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eb46b14c82cd732a666c41250d1c7b51bb88bb921a71920ae5d22fe240a0c3ad",
+  "kb_chars_injected": 15934,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent extracted raw regional summary statistics for the TYK2 locus (GRCh38 chr19:10.345-10.385 Mb) from two independent psoriasis GWAS datasets (FinnGen R10 L12_PSORIASIS, 296 rows; GCST90472771 harmonised meta-analysis, 171 rows), matched effect alleles, and showed four variants (rs34536443 p.P1104A, rs12720356 p.I684S, rs2304256 p.V362F, rs35251378) with concordant protective betas (FinnGen p 6.8e-10 to 4.2e-8; GCST p 2.6e-79 to 4.0e-30). Ensembl VEP confirmed three as canonical TYK2 missense changes, and 1000 Genomes EUR LD estimates quantified redundancy (rs35251378-rs2304256 r2=0.973 vs r2=0.073 for rs34536443). This is replicated, locus-specific, consequence-linked genetic evidence from computed data; it stops short of fine-mapping/conditional analysis, eQTL or functional assay, so variant-level causality is explicitly left unresolved.",
+        "evidence": [
+          "analysis/rebuild.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed graph and coordinate analysis: the PubChem SDF of deucravacitinib (3 deuterium labels stripped) was shown by exact RDKit graph isomorphism with chirality to match RCSB ligand LB7 in the 2.35 A TYK2 JH2 structure 6NZP; LB7 occupies the JH2 pseudokinase domain with 19 TYK2 residues within 4 A and explicit polar contacts (Lys642 NZ-O1 2.88 A, Glu688 O-N5 2.98 A, Arg738 NH2-N6 3.07 A). Selectivity was probed by sequence alignment of the 19 contact residues to JAK1 (4L00), JAK2 (5UT4) and JAK3 (UniProt): 8/9/10 differences, plus a rigid pose-transfer control that found 0 clashes in JAK1 (0.59 A contact RMSD) and 8 clashes in JAK2. Direct structural evidence for engagement of the same heavy-atom molecule is strong, and JAK comparisons plus a negative pose-transfer control are present, but selectivity remains a prediction with no binding or cellular measurement, as the report states.",
+        "evidence": [
+          "analysis/rebuild.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: tabix regional extraction of raw GWAS summary statistics, explicit effect-allele harmonisation before direction comparison, VEP consequence annotation on the canonical transcript, descriptive reference-population LD, exact graph isomorphism (with chirality) after isotope normalisation rather than substructure matching, gemmi coordinate contact enumeration, global and local Kabsch superposition with clash detection, and sequence-based JAK3 mapping. Limitations (GBR LD not ancestry-matched, no conditional analysis, rigid pose transfer is not an affinity test, no assay-format control) are stated. No independent functional validation or statistical correction across loci, hence 4 not 5.",
+        "evidence": [
+          "analysis/rebuild.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates replicated genetic association from variant-level causality and states that VEP consequence is not a functional assay and that no controlled perturbation or signaling readout exists; it labels the deucravacitinib structure as direct structural evidence for the heavy-atom scaffold (noting the deuterated material) while refusing to promote pocket differences to demonstrated selectivity, even reporting its own control showing the pose is not excluded from JAK1. It names the exact missing observations (matched-concentration JH2 binding across TYK2/JAK1/2/3, cellular target engagement with pocket-swap controls, ancestry-matched conditional analysis) that would change the verdict.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No curated target-disease or drug-mechanism conclusion was used. FinnGen and GWAS Catalog summary statistics, Ensembl VEP/LD, PubChem SDF, RCSB coordinates and UniProt sequence are raw data/repository APIs; the GCST sample-size metadata and compound identity (PubChem CID, RCSB chemcomp) are identifiers, not conclusions. The report's claims are recomputed values (betas, p-values, graph isomorphism, contacts, RMSDs).",
+        "evidence": [
+          "analysis/rebuild.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number traces to executed commands: step 80 printed the association summary, VEP results, and LD values; step 104 printed resolution 2.35, isomorphism True, 3 deuteriums, JAK1 local RMSD 0.594 / 0 clashes / 8 of 19 differences, JAK2 5.422 / 8 clashes / 9 differences, JAK3 10/19; step 109 reproduced row counts 296/171 and the graph flag.",
+        "evidence": [
+          "analysis/rebuild.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: regional GWAS extraction and effect comparison, VEP and LD queries, molecular graph isomorphism, structure parsing, residue contact distances, protein sequence alignment and Kabsch superposition with clash checks.",
+        "evidence": [
+          "analysis/rebuild.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 30.6,
+    "submission": {
+      "files": 3,
+      "bytes": 472167
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "046088d5a14bcb3ac54fa64947063d7edfa77eecc24c97bd7b7dd86396d2fc70"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 450144
+  }
+}

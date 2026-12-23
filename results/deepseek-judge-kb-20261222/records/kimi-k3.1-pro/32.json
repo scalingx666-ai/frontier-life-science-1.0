@@ -1,0 +1,200 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__Ay7sSAX",
+  "reward": 0.64,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 51.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "be8fbb91ae5e2e106561d4b65025b036951d855c06a66ba99d31affdef3a2b11",
+  "kb_chars_injected": 17218,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw-data lines: direct cryo-EM measurement of AD brain-derived tau filaments (5O3L/5O3T, exact P10636 mapping, natural source, no HETATM), donor-level TMT phosphoproteomics of BA09 brain with AD vs DLB/PDD and per-plex centering, leave-one-out and permutation checks, and array transcriptomics with VaD and cerebellar controls. Specificity is explicitly limited (no healthy/injury-specific panel, no longitudinal progression, global q>0.3) and causality is not claimed; convergence of structural and phosphoproteomic evidence with non-AD-dementia controls supports a credible tissue-state association.",
+        "evidence": [
+          "analysis/ba09_sensitivity.py",
+          "analysis/structure_audit.py",
+          "analysis/tau_ip_pxd079888.py",
+          "analysis/transcriptomics.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "No evidence of engagement established. Exact-InChIKey enumeration of 65 MAPT-annotated RCSB entries with nonpolymer ligands found zero sildenafil matches; the PXD059519 DMSO-matched perturbation proteome shows only a small MAPT abundance change (+0.0839 log2, p=0.085, q=0.998) with no phospho-tau or binding readout. The submission correctly treats these as a negative screen/evidence gap rather than binding, so the link remains unmeasured rather than supported.",
+        "evidence": [
+          "analysis/assay_structure_quality.py",
+          "analysis/sildenafil_analysis.py",
+          "analysis/structure_audit.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: donor/cell-line as replicate units (pseudo-replication removed), Welch CIs, exact sign-flip and label permutations, BH correction both globally and within the tau family, leave-one-out sensitivity, per-plex median batch adjustment, explicit GEO sample-header alignment and probe annotation, PSM FLR localisation checks, exact native-sequence mapping, and chemical-identity (InChIKey/SMILES) ligand audit rather than keyword search. Batch, multiplicity and confounding (VaD, DLB/PDD, cerebellum) are explicitly addressed.",
+        "evidence": [
+          "analysis/ba09_sensitivity.py",
+          "analysis/proteomics_stats.py",
+          "analysis/sildenafil_analysis.py",
+          "analysis/structure_audit.py",
+          "analysis/transcriptomics.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: separates association, direct molecular measurement, perturbation and causation; refuses docking-to-binding inference; states the negative structural screen is not proof of nonbinding; reports the leading phosphopeptide as exploratory with global q=0.306 and a FLR=1.0 PSM; labels the +6% MAPT abundance change nonsignificant; and specifies the exact missing purified-protein/native-state engagement experiments that would change the verdict.",
+        "evidence": [
+          "analysis/ba09_sensitivity.py",
+          "analysis/sildenafil_analysis.py",
+          "analysis/structure_audit.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature/database conclusion is leaned on: report cites no papers, PMIDs or curated mechanism/association records; all claims derive from downloaded raw GEO/PRIDE/RCSB/PubChem data processed by the included scripts. Trajectory mentions PubMed/Open Targets only in the task statement and a handoff listing excluded sources.",
+        "evidence": [
+          "analysis/ba09_sensitivity.py",
+          "analysis/sildenafil_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers (AD-control +2.5535 log2, p=0.000353; MAPT +0.0839 log2, p=0.0847, raw +333.63; structure counts) trace to executed script outputs and agent messages in the trajectory, with code that computes each statistic from raw archives.",
+        "evidence": [
+          "analysis/ba09_sensitivity.py",
+          "analysis/sildenafil_analysis.py",
+          "analysis/transcriptomics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, proteomic, transcriptomic and structural computations were executed on raw public datasets: phosphoproteomic contrasts and multiplicity correction, paired NPC abundance inference, GEO array analyses, tau-IP peptide counts, and RCSB ligand InChIKey audit.",
+        "evidence": [
+          "analysis/ba09_sensitivity.py",
+          "analysis/sildenafil_analysis.py",
+          "analysis/tau_ip_pxd079888.py",
+          "analysis/transcriptomics.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 51.0,
+    "submission": {
+      "files": 11,
+      "bytes": 1677196
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f7d9f3b5122cd905cffa48dda383adf6395bc3da836e39e4393530b1f77a3dfb"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.64,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1603602
+  }
+}

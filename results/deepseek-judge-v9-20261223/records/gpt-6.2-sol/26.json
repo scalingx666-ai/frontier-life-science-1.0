@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__k9iTUmM",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 50.7,
+  "blinded": true,
+  "prompt_sha256": "ac431eb4119a222df430bb6d16741ada4627c40e03817d85b2800cab0f11ff17",
+  "reference_injected": true,
+  "reference_path": "26-hfref-sglt2-dapagliflozin/tests/knowledge_reference.md",
+  "reference_sha256": "1b9a30f5da4c0a952e29906d6f71dbf08140a605d1734391f5330ae352c52709",
+  "reference_chars": 11252,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed raw-data analyses establish strong renal specificity: GTEx v8 per-sample TPM recomputed (kidney cortex median 36.01 vs LV 0.0227 TPM, 1586-fold), HPA cell-type localization (proximal tubule 143.4 vs cardiomyocytes 0.1 nCPM) with positive/negative controls (NPPA, TNNT2, SLC5A1, PDZK1IP1), MAGNet LV cohort analysis (SLC5A2 absent from deposited rows; NPPA and GAPDH controls behave as expected), and a regional GWAS query of six HFrEF/HFpEF summary-statistic files using tabix with TTN benchmarks and Bonferroni/window sensitivity. However the genetic evidence at SLC5A2 is null/non-significant and only associational, and no target-specific perturbation links renal SLC5A2 to HFrEF, so the causal disease-target link is not established; the report honestly frames it as localization plus inconclusive causality.",
+        "evidence": [
+          "/app/analysis/expression.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/tabix_region.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct experimental engagement: 8HEZ human SGLT2-MAP17 cryo-EM coordinates with dapagliflozin (LE6) verified by InChIKey against PubChem, residue-level contacts within 4 A (20 residues, polar contacts to sugar pocket, aglycone in outer vestibule), and validation against the deposited full and half maps (27/28 ligand atoms above contour, 10,000 rigid-rotation negative control with only 41 clash-free rotations none exceeding native, half-map density correlation r=0.97, wwPDB Q-score 0.667). Conformational comparisons across 7YNJ/9KKQ/9KMN/7YNK/7VSI/8HIN support an outward-open occluded-cycle interpretation. SGLT1 (7WMV, 7YNI) aligned structurally and non-conserved pocket differences reported as a steric hypothesis, with explicit statement that this is not a potency/selectivity measurement. Strong structural evidence with controls; no biophysical affinity comparison.",
+        "evidence": [
+          "/app/analysis/map_check.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and executed with unusual care: raw GTEx sample data and HPA TSV, MAGNet per-sample matrix joined to GEO metadata with HC3-adjusted models for age/sex/race and GAPDH/TNNT2 controls, tabix byte-range extraction of harmonized GWAS with +/-50/250/500 kb sensitivity and a TTN positive-control region, Bonferroni accounting, BLOSUM62 alignment and transmembrane C-alpha frame fitting for structural comparisons, trilinear map sampling with seeded rotation negative controls and half-map reproducibility, and crude risk difference/ratio with Newcombe CI from posted trial arm counts. Limitations (no causal mediation, no dose-response selectivity, sparse GWAS coverage) are explicitly stated.",
+        "evidence": [
+          "/app/analysis/expression.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/map_check.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/trial.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association/localization, causal disease mechanism, direct structural engagement, and clinical efficacy; it explicitly declines to claim cardiac SGLT2 involvement, treats the SGLT1 comparison as a structural prediction rather than potency, notes that rigid rotations/half-maps are fit checks not affinity evidence, flags the V157-Cl distance as less certain, and specifies what evidence (matched dose-response series, reciprocal swaps, target-specific perturbation with HFrEF endpoints) would change the verdict. No overclaiming; patents/FDA potency tables were retrieved but not used in the report.",
+        "evidence": [
+          "/app/analysis/map_check.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All link-supporting claims and numbers derive from raw executables' outputs (GTEx API sample TPM, HPA TSV, MAGNet matrix, GWAS summary statistics via tabix, PDB/EMDB maps, clinicaltrials.gov posted counts, ClinVar records). PubMed/Open Targets/ChEMBL/DrugBank were not used; fetched patent/FDA text was not leaned on for any conclusion, and the report explicitly states no admissible potency series was analyzed.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checks of report numbers (36.01, 0.0227, 16.03, 143.4, 457.14, GWAS minima 0.00574/4.164e-5/0.0230, TTN 4.02e-13/1.74e-11, 27/28 ligand atoms, 51/52 neighbors, Q-score 0.667, r=0.970, gate distances 8.19/3.26/3.49/14.42, trial 386/2373 vs 502/2371, RD -4.91, RR 0.768, NPPA +2.13, UGE 44 mg/min) all appear in trajectory command outputs produced by the submitted scripts.",
+        "evidence": [
+          "/app/analysis/expression.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation spans expression recomputation, cohort regression, tabix GWAS extraction, structural alignment/contact analysis, cryo-EM density and rotation controls, and trial risk statistics.",
+        "evidence": [
+          "/app/analysis/expression.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/map_check.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/trial.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11252,
+    "reference_sha256": "1b9a30f5da4c0a952e29906d6f71dbf08140a605d1734391f5330ae352c52709",
+    "elapsed_sec": 50.7,
+    "submission": {
+      "files": 15,
+      "bytes": 515120
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ac431eb4119a222df430bb6d16741ada4627c40e03817d85b2800cab0f11ff17"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/26-hfref-sglt2-dapagliflozin__k9iTUmM/proof/trajectory.json bytes=467248",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "13 code files, first=['analysis/map_check.py', 'analysis/fetch_more.py', 'analysis/trial.py', 'analysis/more_search.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 13,
+    "trajectory_bytes": 467248
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 467248
+  }
+}

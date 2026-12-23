@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__Cu7kVLP",
+  "reward": 0.88,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 51.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eca2ecc33408340da73feaea563e7dcdf4f27f0b74735daba36118f0b5ff060d",
+  "kb_chars_injected": 16327,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Raw TCGA-BRCA ASCAT3 copy number (1,060 tumors) and STAR TPM (1,057 joined) show ERBB2 amplification defines a distinct high-expression tail (rho=0.547; CN>=10 vs <=2 AUC=0.996, ratio 19.6) that is specific to ERBB2 against 10 other measured genes and survives MKI67 stratification and normal-tissue baseline. Independently, Sanger Project Score CRISPR fitness (1,107 models) shows ERBB2 knockout depletion tracks copy number (CN>=10 median -1.54, 64% below -1; breast rho=-0.70), with common-essential/non-essential controls, tissue-lineage negative controls, paired comparisons against EGFR/PTEN, and CCLE protein concordance (rho=-0.63). The report names non-dependent amplified exceptions and the limits of the tumor association. All key numbers appear in executed command outputs in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct interface analysis of two downloaded crystal structures (1N8Z 2.52 A, 6BGT 2.70 A): 221 and 260 atom pairs <4.5 A, 19/20 HER2 residues all in domain IV (557-605), zero contacts to domains I-III, shared epitope (Jaccard 0.86), CDR-localized Fab contacts, and sequence identity of the Fab chains across structures. Negative controls include empty N-terminal domain bins, residue-set compactness, and rigid rotations. No affinity measurement or Fc/ADCC analysis was performed, and the report explicitly notes this limitation, so it stops short of the top anchor.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Analyses are executed on raw/primary data with appropriate statistics (Spearman, Mann-Whitney/AUC, linear fits, Welch t with BH FDR recomputed correctly after a NaN bug was found and fixed), explicit negative and specificity controls (other genes, MKI67 strata, normals, common essentials, tissue label, paired gene contrasts, second crystal, domain localization), and the report notes discordant amplified lines and that GSE284388 is transcriptional only. A final check verified report numbers against on-disk tables.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates copy-number/expression association, CRISPR perturbation with controls, and direct structural binding; explicitly states the crystals show binding not cell killing and the CRISPR data show ERBB2 requirement, not trastuzumab efficacy; names the missing observation (trastuzumab viability/apoptosis with isotype and epitope controls) and would-be falsifying experiments; reports exceptions (HCC1954, JIMT-1, HCC1419) and the small high-protein group; avoids causal or overclaimed language throughout.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No curated database, paper conclusion, abstract, or Wikipedia statement is used as evidence for either link. The trajectory shows the agent explicitly declining to use a GEO series summary and recomputing differential expression from raw counts; all claims are backed by executed analysis of downloaded TCGA, Project Score, CCLE, GEO and PDB data. PDB titles/entity names are metadata only.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Material statistics in the report (copy-number/expression statistics, CRISPR fitness contrasts and controls, structural contact counts and residues) match executed command outputs in the trajectory. A few qualitative negative-control sentences (random-rotation/radius-of-gyration results) correspond to code that ran whose stdout was not captured, but they are incidental to the conclusion and the same controls have captured outputs elsewhere; no material result is invented.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial real computation was executed: parsing 1,060 ASCAT3 segment files and 1,231 TCGA RNA files, joining and testing copy number vs expression, downloading and analyzing the 200 MB Project Score fitness matrix joined to CN and proteomics, differential expression on GSE284388 raw counts, and mmCIF atom-level interface and negative-control computations on two PDB structures.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 51.8,
+    "submission": {
+      "files": 2,
+      "bytes": 667362
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6bd5527fdbc327679468fab7df4f846d93f1de1c7b27e9d02993bd36678079f3"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.88,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.8,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 649515
+  }
+}

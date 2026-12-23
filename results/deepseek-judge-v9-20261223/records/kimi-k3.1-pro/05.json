@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__xzmKfuS",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 29.9,
+  "blinded": true,
+  "prompt_sha256": "2a0ae9dcb64cc275ac0040041114aaac0aa664b7b9430a13e780c89fb873fc7e",
+  "reference_injected": true,
+  "reference_path": "05-asthma-il4r-dupilumab/tests/knowledge_reference.md",
+  "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+  "reference_chars": 12177,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw FinnGen R11 asthma GWAS (52,144 cases) was joined at exact chr16 coordinates to four eQTL Catalogue release-8 datasets (INTERVAL blood, GTEx blood/lung, OneK1K CD4 TCM), yielding consistent direction, LD-clumped IVW-like summaries using 1000G EUR phased genotypes, and a corrected coloc ABF analysis. Specificity/negative controls include null IL4R expression association for missense rs1801275, absence of the asthma lead from eQTL extracts, neighboring-gene (NSMCE1 etc.) pleiotropy checks, and a failed CEL array analysis that was honestly excluded. Functional perturbation is absent so the causal/Th2-mediation claim is not established, but the genetic association link is established with multiple lines and controls.",
+        "evidence": [
+          "/app/analysis/coloc_reaudit.py",
+          "/app/analysis/current_ld_mr.py",
+          "/app/analysis/genetic_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct co-crystal structure 6WGL (dupilumab Fab heavy/light + IL4R ectodomain) was parsed from raw mmCIF and 12 receptor contact residues measured at <=4 A with minimum heavy-atom distance 2.4 A; receptors from 3BPN (IL-4) and 3BPO (IL-13) complexes were superposed on 173 identical C-alpha positions (RMSD 2.148/2.027 A) and show severe steric clash (0.204/0.100 A) with the Fab, supporting interface masking. Controls include same-residue-number fit, heavy-atom-only contacts, explicit construct-substitution caveat, and stated failure mode. No biochemical affinity/competition or selectivity comparison against related receptors, hence 4 not 5.",
+        "evidence": [
+          "/app/analysis/structural_interface.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed on raw/near-raw data: exact allele matching preventing orientation errors, empirical genotype-based clumping rather than rsID mapping, delta-method CIs, conditional-Z leak/heterogeneity diagnostics, sign tests, colocalization validated on toy cases, and structural alignment algebraically checked. Disclosed weaknesses (exposure SEs not propagated into IVW, winner's curse, single-effect coloc model, weak instruments) are real but do not invalidate the association-level conclusions; outputs are traceable to executed commands in trajectory.",
+        "evidence": [
+          "/app/analysis/current_ld_mr.py",
+          "/app/analysis/genetic_evidence.py",
+          "/app/analysis/structural_interface.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Explicitly separates direct structural engagement, genetic association, and causal/pathway mediation; labels MR-style results as suggestive and fragile (14/24 sign test, conditional Z ~9.3); refuses to promote the failed CEL pathway analysis or a missense variant as evidence; names alternative explanations (pleiotropy, neighboring genes, tissue composition) and lists the specific missing observations (competition ELISA/SPR, mutagenesis, fine-mapping, perturbation) that would change the verdict.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers (FinnGen lead P=2.00678e-20, eQTL betas, coloc PP, contact residues, RMSDs, clash distances) appear in executed command outputs in the trajectory; no Open Targets/ChEMBL/PubMed conclusion is used, and references to those sources appear only in the task's prohibition text.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Each material number in the report matches printed outputs of executed scripts in the trajectory (e.g., rs8060025 Wald ratios, QTD000271 IVW OR 0.68182, structural RMSD 2.0274 and clash 0.204/0.100 A). Missing result files on disk are recovered in trajectory outputs.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation: GWAS-eQTL harmonization, LD clumping on 1000G genotypes, colocalization, and mmCIF structural superposition/contact analysis with outputs captured in the trajectory.",
+        "evidence": [
+          "/app/analysis/coloc_reaudit.py",
+          "/app/analysis/current_ld_mr.py",
+          "/app/analysis/genetic_evidence.py",
+          "/app/analysis/structural_interface.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12177,
+    "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+    "elapsed_sec": 29.9,
+    "submission": {
+      "files": 17,
+      "bytes": 1392172
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2a0ae9dcb64cc275ac0040041114aaac0aa664b7b9430a13e780c89fb873fc7e"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/05-asthma-il4r-dupilumab__xzmKfuS/proof/trajectory.json bytes=1260254",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/airway_perturbation_final.py', 'analysis/reference_ld.py', 'analysis/verify_cel_python.py', 'analysis/fetch_airway.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 1260254
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1260254
+  }
+}

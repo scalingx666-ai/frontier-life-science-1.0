@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__VmJ7JkN",
+  "reward": 0.642,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 49.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Report derives the pump's parietal-cell identity and terminal-step topology from raw GTEx v8 median TPM, HPA tissue/single-cell/IHC tables, and mmCIF coordinates: ATP4A/ATP4B are stomach- and parietal-cell-restricted (tau ~0.999) with paralog specificity controls (ATP1A1, ATP12A, ATP2A2), HRH2/CCKBR/CHRM3 are parietal-present but not parietal-specific, and the K+ site in 6JXH lies ~47 A from the phosphorylation Asp, on the luminal side. Sequence conservation of the cation site vs ATP4A-specific luminal cysteines and 98% human-pig identity with AlphaFold agreement are further independent lines. The gap is honest and real: no human genetic, expression-in-disease-tissue, or acid-secretion perturbation evidence, so this is strong structural/expression mechanism rather than direct disease causality.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No direct omeprazole-ATP4A engagement is measured or computed. RDKit chemistry confirms the parent is not thiol-reactive and a sulfenic-acid/disulfide transform is a graph-level plausibility argument only; PDB analysis shows noncovalent inhibitors approach ATP4A-specific Cys815/Cys122 in the luminal vestibule, but omeprazole itself was never docked, no adduct or cysteine-competition evidence exists, and the report explicitly labels the link a prediction. This is association/structural-plausibility level, not engagement.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Computation was actually executed on downloaded raw data: GTEx gct, HPA tsv zips, UniProt FASTAs, RCSB mmCIFs, PubChem/RCSB-CCD ligands, AlphaFold model. Residue numbering was cross-checked against the DKTGT motif and corrected after an offset error; specificity is controlled with paralogs and three secretagogue receptors; negative controls are included (parent omeprazole vs HKT/SCH28080 in the SMARTS transform, empty _struct_conn covalent tables). Limitations are acknowledged (normalized nCPM not raw UMI, qualitative IHC, pig E2 crystal, no docking). Slight deduction because no functional/experimental validation and no independent raw count reanalysis, but the methods are sound and appropriate.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates the two links, gives calibrated strength labels (convergent structural/expression for disease-target; prediction only for target-drug), names the exact missing observations (no omeprazole-bound structure, no MS adduct, no ATPase assay, no pH-dependent IC50, no cysteine mutant control), notes contradicting data in its own tables (ATP4A IHC in spermatids, GAST absent from GTEx stomach), refuses to use UniProt similarity annotations as evidence, and states what would falsify or upgrade each claim. No overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, review, Open Targets, ChEMBL, DrugBank, Wikipedia or label conclusion is used. Data sources are raw repositories (UniProt FASTA/records, RCSB mmCIF/CCD, GTEx bulk median, HPA tables, PubChem CID, AlphaFold). UniProt function text appears only in record inspection and the report explicitly declines to use it as evidence; all support comes from recomputed expression, alignment, geometry and RDKit results visible in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against executed stdout in trajectory observations (identity 98.07%, RMSD 1.39 A, tau values, TPM ranks, 3.42/4.25/7.01 A contacts, 47.31 A Asp-K distance, 3.20 A conformer distance, exact mass 345.1147, disulfide adduct 299.0398) and all trace to executed commands.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations cover structure geometry, sequence alignment, transcriptomic specificity statistics, AlphaFold RMSD, and RDKit chemistry/reaction SMARTS; the claims rest on those outputs.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 49.3,
+    "submission": {
+      "files": 2,
+      "bytes": 731007
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fe3057aba2ae529557bf77a666c9f9525cf069773d15a80c5e2b80b337da8736"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.642,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 716975
+  }
+}

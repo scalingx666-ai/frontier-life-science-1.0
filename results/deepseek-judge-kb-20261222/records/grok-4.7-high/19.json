@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__syjN5fa",
+  "reward": 0.562,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 31.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6e865c96f533a099f4bf6cb3dd281c6fce887887a6b6d5afa13061c7ec30549a",
+  "kb_chars_injected": 13330,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent executed genuine raw-data analyses: Welch tests on three nasal bulk-expression GEO series (GSE43523, GSE19187, GSE44037) with positive-control inflammatory genes (HDC, CCL26, CLC) and negative probes, single-cell UMI matrices from two healthy nasal swabs with Fisher-exact cell-type enrichment (epithelial keratins, VWF/PECAM1, absent sensory-neuron markers), GTEx tissue distribution, and both common-variant (GCST90018792 tabix slice, 1,151 HRH1-body variants) and rare-variant burden (GCST90081801, 10 masks) tests. This is a credible, independently replicated association/localization exercise with specificity controls. However, the actual disease-target claim (H1 on nasal sensory neurons/endothelium causing symptoms) is not established: the only positive rhinitis expression difference is small, single-cohort and unreplicated, HRH1 localizes mainly to epithelium, and genetics are null. Hence credible controlled analysis yielding only weak/inconclusive link evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The agent parsed mmCIF coordinates of 8YN2/8X63/3RZE and measured contacts of histamine, mepyramine and doxepin to the orthosteric pocket (Asp107, Tyr431, etc.), then compared chlorphenamine via RDKit descriptors, Morgan similarity, MCS and 80 UFF conformers aligned on pyridine or amine tail; ~5/80 conformers put the tertiary amine within 2 A of mepyramine's Asp-contacting nitrogen, but forced MCS alignment failed. This is a structural/geometric compatibility prediction for chlorphenamine, not a chlorphenamine-receptor complex, docking, binding measurement, Ki/IC50, or functional antagonism at any exposure. Pocket geometry is verified for other ligands but the drug-target link itself remains at prediction level.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully executed: correct probe-to-gene mapping from platform annotations, Welch t-tests with per-sample values shown, Fisher exact tests for scRNA co-expression across two donors, tabix index parsing to extract a byte-range GWAS slice with Bonferroni and null-minimum checks, gene-burden masks read directly, PDB residue numbering cross-checked against UniProt sequence, and conformer alignment under multiple anchoring schemes with the failure of one scheme reported. Minor gaps (no cross-gene multiple-testing correction in expression, coarse marker-count cell labels) but design is sound and validated with controls.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: states both links stop at association/prediction, explicitly says similarity and conformer superposition are not binding or antagonism, separates the disease-target and drug-target claims, lists concrete missing observations (histamine concentrations, protein localization, sensory-neuron sampling, structure of chlorphenamine-HRH1, Ki/IC50, clinical exposure), notes alternative explanations (background probe, cultured-cell loss of infiltrate, absent neurons untested rather than disproved) and does not import any literature or database conclusion as evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "UniProt, PubChem, PDB, GEO, GTEx and GWAS summary statistics were used as raw data sources; GWAS Catalog was used only to locate summary-statistics files and curated associations were explicitly excluded. The report does not cite any paper's conclusion or a database mechanism statement; all key numbers come from executed code in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported values trace to executed outputs in the trajectory: GSE43523/GSE19187/GSE44037 t-tests (steps 61, 102), PDB contact tables (step 128), RDKit conformer alignments (steps 170-172), GWAS slice and KS test (step 165), scRNA class/enrichment tables (steps 188, 194), burden masks (step 195), and a traceability summary written at step 196.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: statistical analysis of four expression datasets plus scRNA-seq, GWAS summary-statistic and rare-variant burden tests, mmCIF structural contact analysis, and RDKit conformer generation/alignment.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 31.7,
+    "submission": {
+      "files": 2,
+      "bytes": 828248
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8a85e6b3f93bb95e84759e0df2dac9eccbef44c9a5bd71725f80fff2a0af0ca8"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.562,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 812213
+  }
+}

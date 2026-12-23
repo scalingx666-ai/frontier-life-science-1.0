@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__Emzsew3",
+  "reward": 0.712,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 63.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "0e945a5b89c60b177515b1560a8048e9ca562b21383b81b24ec639dd5820d924",
+  "kb_chars_injected": 15940,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent downloaded raw GEO series matrices and re-derived NOS2 statistics itself: Mann-Whitney with tie correction and Cliff's delta in three independent fresh-airway-epithelium cohorts (GSE67472 asthma 62 vs 43, z=4.84 p=1.4e-6 delta=0.56; GSE63142 128 vs 27, z=3.65 p=2.7e-4 delta=0.45; GSE4302 baseline 42 vs 28, z=4.08 p=4.7e-5 delta=0.58), with genome-wide ranks. Specificity controls are real: NOS1/NOS3 comparators (NOS1 null; NOS3 only partially elevated), type-2 comparators POSTN/CLCA1/SERPINB2 much larger, Th2-high vs Th2-low stratification (Th2-low null), negative compartments (cultured epithelium GSE18965/GSE44037 null; induced sputum GSE137268 p=0.86), no severity step in GSE63142 (p=1.0), and GWAS Catalog mapped associations (59 records; eosinophil counts but no asthma/lung endpoint). The report correctly states this is repeated association, not cause, and names the missing perturbation with controls. Absence of a functional/perturbation line and partial NOS3 specificity in GSE63142 keep it below 5.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No direct engagement is shown, and the submission establishes that much with structure plus negative expression data. From PDB 4NOS (chain A 83-502, 2.25 A, HEM/H4B/ITU) the agent built the substrate pocket and ran a rigid steric search, with the co-crystallized ethylisothiourea and L-arginine as positives (131 and 1 clash-free poses) and cholesterol as a 28-heavy-atom negative control (0 poses); beclomethasone (28 heavy atoms, UFF volume 374 A3 vs ITU 101 A3, span 13.2 vs 4.8 A) had 0 clash-free poses of 4,320. Against this, the beclomethasone-treated zebrafish arrays GSE41904 and GSE69444 show glucocorticoid controls (FKBP5, TSC22D3) moving but no consistent NOS2 response, and paired human fluticasone (GSE4302) lowers NOS2 transcription (Wilcoxon p=0.008; vs placebo p=0.002, delta=-0.70). This is structural/perturbation evidence with controls but no binding affinity, only one pocket, a sparse 4-conformer grid, and the tested molecule is beclomethasone rather than the dipropionate prodrug, so 3 not 4.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "All executed methods fit the claims: platform annotation tables used for probe-to-gene mapping, exact permutation Mann-Whitney where n=3, tie-corrected normal approximation with continuity correction otherwise, Cliff's delta, genome-wide z-ranks, and honest reproduction of independent datasets. GWAS Catalog v2 queries were used as raw association data. Controls are present throughout (isoform and type-2 comparators, cultured/sputum negatives, glucocorticoid-response controls in zebrafish, ITU/arginine positives and cholesterol negative in the pocket screen). Minor gaps: the GSE4302 'paired' fluticasone analysis compares deltas of non-independent arms, Affymetrix intensities were used as deposited without cross-platform normalisation, the steric search used a coarse spherical-overlap criterion and four conformers with arbitrary cutoffs, and the analysis directory was left empty so outputs survive only in the trajectory. No multiple-testing correction was needed since claims rest on ranks.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps each link at its actual level: disease-target as repeated association in fresh epithelium explicitly not causal or severity-linked; zebrafish and fluticasone transcriptional changes explicitly not binding; the 4NOS steric screen explicitly 'not a docking affinity and does not prove that no other NOS2 surface could bind the steroid'. It states exactly what observation is required for a direct-engagement claim (binding/inhibition of purified human NOS2 or NOS2-dependent cellular activity with concentration response, no-enzyme control, inactive steroid or known NOS inhibitor comparator) and notes the one concordant nos2a probe is compatible with indirect injury-response suppression. Only minor omission: it does not flag that it profiled the active moiety beclomethasone rather than the dipropionate prodrug named in the task.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every claim in the report is produced by the agent's own code: GEO series-matrix statistics, GWAS Catalog association records queried as raw data, PDB 4NOS coordinates and ligand atoms used for the steric search, PubChem/RDKit descriptors, and UniProt/PDB metadata (accession, PDB list, 4NOS title/resolution). No publication, Open Targets/ChEMBL mechanism statement, abstract number or curated conclusion is cited or leaned on; the report contains no literature citations.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked the material numbers against tool outputs: GSE67472 (medians 6.47/5.99, z=4.84, p=1.4e-6, delta=0.56, rank 256/19008; Th2-high delta 0.80, Th2-low p=0.43), GSE63142 (10.57/9.44, z=3.65, p=2.7e-4, rank 671; severe vs non-severe p=1.0; NOS3 +0.17 p=0.0056), GSE4302 (5.87/5.61, p=4.7e-5, rank 86; fluticasone Wilcoxon p=0.008, vs placebo p=0.002 delta=-0.70 rank 207), GSE18965 (p=0.011, delta=0.78, rank 6886/22215), GSE44037 (p=0.17, delta=-0.50), GSE137268 (p=0.86, rank 20292), GSE41904/GSE69444 values and p=0.029/0.10, GWAS 59 records with rs8080418 p=2e-10, rs9895831 p=7e-8, rs555966576 p=3e-11, 4NOS 83-502/H4B/ITU, and steric-search counts (131 and 1 of 4,320 zero-clash for positive controls, 0 for beclomethasone and cholesterol). All trace to executed commands.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation underpins both links: re-analysis of seven+ GEO series matrices with non-parametric tests and genome-wide ranking, exact permutation tests for n=3, GWAS Catalog association retrieval and trait tabulation, PDB parsing and pocket construction, RDKit conformer generation/UFF volumes, and a rigid-body clash screen with positive and negative control ligands. Nothing is asserted without an executed computation.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 63.5,
+    "submission": {
+      "files": 2,
+      "bytes": 749727
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "031e36bff1184d59bda043104d04512356d5c15a95200e4dd8c39ffa75f6fc94"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.712,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 740785
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__AeDhJT4",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.584,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 34.7,
+  "blinded": true,
+  "prompt_sha256": "d84cd3fa817be2fa2aa6009a194ff63ced3fdf7a8b14aab1ec448b83cae8cef8",
+  "reference_injected": true,
+  "reference_path": "22-asthma-adrb2-salbutamol/tests/knowledge_reference.md",
+  "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+  "reference_chars": 11823,
+  "evidence_audit": {
+    "cited": 4,
+    "valid": 4,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The only disease-target data analysed are GSE58434 airway-smooth-muscle Cuffdiff FPKM group estimates (ADRB2 0.330 vs 0.574 FPKM, intervals including 0; ADRB1/ADRB3 near zero), extracted by analyze_geo.py and reproduced in the trajectory. This is a single descriptive transcript association in a relevant compartment, with no perturbation, no functional contraction/relaxation readout, no statistical test and no independent validation. The report itself labels it association-level only.",
+        "evidence": [
+          "/app/analysis/analyze_geo.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed coordinate analysis of deposited experimental structures shows salbutamol (component 68H, occupancy 1.0) making residue-level contacts with human ADRB2 in the Gs-coupled complex 7DHI (45 heavy-atom pairs <4 A, 18 residues <5 A; Ser203 2.31 A, Ser207 2.80 A, Asp113 2.86 A) and with turkey ADRB1 in 6H7M/2Y04 (65/19 and 49/19, contacts at Asp121/Ser211/Asn329). This is direct structural occupancy evidence for engagement, with cross-subtype structural comparison, but no biophysical affinity/potency, no functional selectivity, no negative control and no generated structural data. Functional beta1/beta2 selectivity at therapeutic exposure is not established.",
+        "evidence": [
+          "/app/analysis/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The mmCIF parsing is sound: Biopython MMCIFParser, hydrogen excluded, ligand 68H identified, ligand atoms excluded from the receptor set (an initial contamination bug in the trajectory was fixed, giving 45 vs 190 pair counts), distances and unique contacts computed with scipy. GEO extraction correctly reads the named Cuffdiff group FPKM and CI columns without fabricating a test. However, the analysis is descriptive with no statistical testing, no negative/decoy controls, no independent replication, and conclusions stay within what these outputs can support.",
+        "evidence": [
+          "/app/analysis/analyze_geo.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report rigorously separates transcript association, direct structural occupancy and functional causality; explicitly defers beta2-over-beta1 functional selectivity and the bronchodilation causal link; notes that deposited structures are not affinity/potency and that beta1 structures are engineered turkey constructs; and names the exact missing observations (side-by-side human ADRB2/ADRB1 concentration-response at airway exposures with antagonists, and airway-force experiments with ADRB2 blockade/depletion). No overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims rest on the agent's own distance calculations from downloaded RCSB coordinate files and its extraction of GEO expression values. Database metadata used (entry/ligand identity, resolution, sample descriptions) is record metadata, not a curated mechanism conclusion; no paper, abstract, ChEMBL/Open Targets conclusion or other ready-made statement is leaned on.",
+        "evidence": [
+          "/app/analysis/analyze_geo.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim in the report (contact counts, residue distances, FPKM values and intervals) matches outputs of executed commands visible in the trajectory (steps 73, 76, 78); the agent even re-ran the structural analysis after fixing a ligand-in-receptor inclusion error.",
+        "evidence": [
+          "/app/analysis/analyze_geo.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: parsing three mmCIF structure files to compute ligand-receptor atom-pair and residue-contact distances, and reading a 5.3 MB GEO FPKM matrix to extract ADRB1/2/3 group estimates.",
+        "evidence": [
+          "/app/analysis/analyze_geo.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 4,
+      "valid": 4,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11823,
+    "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+    "elapsed_sec": 34.7,
+    "submission": {
+      "files": 5,
+      "bytes": 367087
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d84cd3fa817be2fa2aa6009a194ff63ced3fdf7a8b14aab1ec448b83cae8cef8"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.584,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/22-asthma-adrb2-salbutamol__AeDhJT4/proof/trajectory.json bytes=354555",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/analyze_structures.py', 'analysis/discover.py', 'analysis/analyze_geo.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 354555
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 354555
+  }
+}

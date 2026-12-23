@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__n5fios8",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 55.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a0c6404a1549976fe34b4a40c60563917a1cf2f8482fa894a61be4af4873bdef",
+  "kb_chars_injected": 14930,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The trajectory executes raw-summary-statistic analyses on 7.1M-variant SBP/DBP/PP GWAS: quantifies polygenicity (625-753 significant 1-Mb bins, CACNA1C bin mid-ranked, <0.1% of lead variance), localizes the CACNA1C lead, then independently triangulates with GTEx bulk/snRNA expression (arterial/SMC/pericyte enrichment vs low skeletal/blood and paralogs), arterial eQTL x BP ABF colocalization with negative tissue controls (aorta H4=0.72 for PP, tibial H4~0, heart H4~0.03-0.05), two-instrument IVW MR with LD/F-statistic/heterogeneity checks, gnomAD constraint, and a controlled rat GSE7483 perturbation (nifedipine, washout, WKY, angiotensin, dye-flip orientation controls) showing partial directional transcriptome reversal. Distinguishes association from causation, names falsifiers and the exact missing target-specific physiology experiment. This is convergent evidence that separates CACNA1C from generic disease biology, so 5.",
+        "evidence": [
+          "analysis/coloc_abf.py",
+          "analysis/geo_analysis.py",
+          "analysis/gwas_scan.py",
+          "analysis/mr_eqtl.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct coordinate measurement of nifedipine (C5U, verified by formula/InChIKey vs PubChem) in the rabbit Cav1.1 structure 6JP5 with 11 residue contacts within 4 A; BLOSUM62 alignment maps all 11 contacts to identical human Cav1.2 residues in 8WE8 (pocket CA RMSD 0.35 A) and the transformed nifedipine coordinates overlap the amlodipine site (24/25 atoms <2 A), plus benidipine/apo structure controls and paralog pocket-conservation selectivity analysis (Cav1.1 11/11, Cav1.3 9/11, Cav2/Cav3 2-3/11). This is strong structural + selectivity + negative-control evidence for the Cav1.2 DHP pocket, but no direct nifedipine-on-Cav1.2 binding assay, no functional current inhibition, and no inactivated-state/voltage-dependence data (explicitly declared missing), so 4 not 5.",
+        "evidence": [
+          "analysis/pdb_contacts.py",
+          "analysis/pocket_conservation.py",
+          "analysis/structural_state.py",
+          "analysis/structure_alignment.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed on downloaded raw data: GWAS streaming with correct effect-allele/mmHg handling, additive-variance/sdY estimators with stated assumptions, GRCh38->GRCh37 coordinate validation via Ensembl, eQTL harmonization with allele/MAF agreement, deduplication and drop reporting, ABF with varying W priors and explicit priors, MR with F-statistics, GTEx LD check, Cochran Q, dye-flip orientation validation and replicate averaging in the two-color GEO analysis, Kabsch pocket superposition, and cross-checks of eQTL records via a second API. Weak-instrument, sparse-instrument, heterogeneity and LD-assumption limitations are disclosed. All reported numbers trace to executed observations in the trajectory.",
+        "evidence": [
+          "analysis/coloc_abf.py",
+          "analysis/geo_analysis.py",
+          "analysis/mr_eqtl.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: every inference is tagged (association, prediction, perturbation with controls, independent convergence, direct measurement); binding is not promoted to inhibition, superposition is not called docking/binding, polygenicity is stated and explicitly argued not to logically refute a downstream effector; negative evidence (tibial two-variant H3, heart low H4, PP null IVW, T-type CACNA1H abundance, Cav1.1 pocket identity implying cross-reactivity) is foregrounded; the missing observations (voltage-clamp state dependence, Cav1.2 knockout/rescue, myography/peripheral resistance) are named precisely; no overclaiming and no use of curated conclusion text.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions and numbers are derived from summary statistics (GWAS, eQTL Catalogue, GTEx), coordinates (PDB mmCIF), GEO raw arrays and PubChem/UniProt/RCSB metadata obtained via APIs. The report never cites a paper, abstract, review or curated mechanism statement as support; GWAS Catalog was used only to locate summary-stat files and clinical/mechanism databases were excluded. Publication metadata searches (DataCite/Crossref/Nature) yielded no conclusion or potency number used in the report.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks of key report numbers (23.413878, 8.230589, 0.684607, 13/11 identical pocket residues, 0.34999 A, 0.7211 H4, 0.602 reversal, P=9.383e-63, IVW betas 0.391568/0.281580, 26.3302 TPM, 0.5286 Kcnmb1, gnomAD obs_lof 5/exp 102.73, 0.872753 A ligand divergence) all appear in tool observation outputs generated by the scripts.",
+        "evidence": [
+          "analysis/gwas_scan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation is executed throughout: 7M-variant GWAS scan, ABF colocalization, Wald-ratio/Egger-style IVW MR with LD lookups, GTEx expression/SNP analyses, raw two-color microarray processing with dye-flip orientation checks, mmCIF contact extraction, sequence alignment, Kabsch superposition and paralog conservation analysis.",
+        "evidence": [
+          "analysis/coloc_abf.py",
+          "analysis/geo_analysis.py",
+          "analysis/gwas_scan.py",
+          "analysis/structure_alignment.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 55.9,
+    "submission": {
+      "files": 14,
+      "bytes": 1459775
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "efa391b6b8306a78005020809680e2c8fa61c69c1bad2c7cf5b80f0ede7f2ef7"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1389342
+  }
+}

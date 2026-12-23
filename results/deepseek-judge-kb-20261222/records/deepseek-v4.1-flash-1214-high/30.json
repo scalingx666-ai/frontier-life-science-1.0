@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__HF5D5CP",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 37.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5751b4ac25e3d2949ed400f86577b31f277b2cd06f9298029b378aeba2edb4b9",
+  "kb_chars_injected": 15014,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Recomputed from raw ClinVar PKLR records (513 records, 151 explicit PK-deficiency, allele-level examples R510Q/R490W/R479H/K354R), gnomAD v4 population constraint and variant frequencies, GTEx tissue context, and isoform sequence alignment. Multiple independent lines with specificity controls (hyperactivity alleles, non-deficiency records, 4/5/6 A contact-shell Fisher tests) are provided; the limit is that ClinVar classification labels are curated assertions without functional/case-control validation, so 4 rather than 5.",
+        "evidence": [
+          "analysis/analyze_disease_link.py",
+          "analysis/analyze_variation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct engagement established by re-parsed raw PDB coordinates across five experimental structures (8XFD, 9WDO, 9WDQ, 9WDR, 9WDT) with residue-level 5 A contacts, per-copy ligand analysis, RDKit ligand RMSD, and exact PubChem/PDB WV2 identity matching; complemented by two PubChem PKLR functional activation rows (AC50 29 nM, EC50 32 nM) with correct CID disambiguation. Lacks selectivity comparison against PKM and mutational/negative binding controls, so 4 not 5.",
+        "evidence": [
+          "analysis/analyze_activity_contacts.py",
+          "analysis/analyze_structures.py",
+          "analysis/analyze_target_drug.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Sound, executable analyses: raw mmCIF parsing, isoform-aware numbering, sensitivity cutoffs, Fisher test, ligand-identity checks, and cross-verification of report numbers against report_summary.json. Minor gaps: no multiple-testing handling and no independent biophysical or selectivity validation; conclusions nonetheless follow from outputs.",
+        "evidence": [
+          "analysis/analyze_activity_contacts.py",
+          "analysis/analyze_disease_link.py",
+          "analysis/analyze_structures.py",
+          "analysis/build_report_tables.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates disease-target and target-drug links, distinguishes in vitro activation from clinical efficacy and variant-specific rescue, enumerates limitations (assay origin, resolution, model-dependent contacts, unknown max fold-change), notes opposing hyperactivity phenotype and non-erythroid expression, and states what evidence would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Open Targets and ChEMBL were briefly queried but the saved Open Targets file was deleted and no curated mechanism or publication conclusion is cited or leaned upon in the report or analysis; all claims derive from raw ClinVar/gnomAD/GTEx/PubChem/PDB records. PubMed searches were bibliographic/bulk only and not used as evidence.",
+        "evidence": [
+          "analysis/build_report_tables.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers were recomputed in executed Python and programmatically checked against report_summary.json in the trajectory (e.g., 513, 151, 52, 145, 2876, 396, 1130, 2817, 19, 7, 362, 97, 127, 68, Fisher OR 1.59 p 0.427, AC50 0.029 uM, EC50 0.0321 uM). No untraceable material results found.",
+        "evidence": [
+          "analysis/build_report_tables.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: structural coordinate parsing and contact/RMSD calculations, sequence isoform alignment, variant/population statistics, and Fisher tests, all run in the trajectory with outputs.",
+        "evidence": [
+          "analysis/analyze_disease_link.py",
+          "analysis/analyze_structures.py",
+          "analysis/analyze_variation.py",
+          "analysis/build_report_tables.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 37.3,
+    "submission": {
+      "files": 9,
+      "bytes": 1559628
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "27b20635e3a79ac1614f88e1dee69d64731911c23ea62e7d8ed6503a8e3f6a80"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1496611
+  }
+}

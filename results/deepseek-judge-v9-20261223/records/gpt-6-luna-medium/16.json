@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__936716e",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.67,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 7,
+  "elapsed_sec": 52.1,
+  "blinded": true,
+  "prompt_sha256": "ce7b132fb035c084474baf61614408bf4b7fae88698d3e11a92935c3f2a697aa",
+  "reference_injected": true,
+  "reference_path": "16-melanoma-braf-vemurafenib/tests/knowledge_reference.md",
+  "reference_sha256": "91051a1b693ea99310eff6a6eee6444961c38365a92014abf69f324a0bfd4a29",
+  "reference_chars": 11481,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed raw-data analyses provide a credible association (TCGA V600E vs BRAF-wild-type tumours with sample-type adjustment, HC3 SEs and BH correction), functional pathway induction in primary melanocytes (GSE46801/GSE13827), and pharmacologic pathway suppression in two melanoma cell lines with controls. However, the report explicitly lacks a genetic loss-of-function/dependency test for V600E and never addresses the ultraviolet-enrichment explanation; the clinical trial has no genotype control. Thus this is controlled perturbation/mechanism with a major gap, not a completed driver/dependence demonstration.",
+        "evidence": [
+          "/app/analysis/adjusted.py",
+          "/app/analysis/geo.py",
+          "/app/analysis/induction.py",
+          "/app/analysis/tcga.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The structure calculations directly document ligand 032 in the BRAF V600E construct 3OG7 and a Val600 construct 4RZV, with residue-level contacts, Cys532 distances, overlay RMSD and B-factor/occupancy reporting; 5HES supplies a concrete off-target caution. The clinical analysis independently verifies randomized response data. But 4RZV is an engineered R509H monomer and neither construct yields a matched WT-vs-V600E binding or inhibition measurement, so selectivity over wild-type BRAF remains unestablished rather than demonstrated.",
+        "evidence": [
+          "/app/analysis/clinical.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and generally well executed: patient deduplication, sample-type adjustment, HC3 standard errors, BH correction, exact label-permutation controls, probe-to-gene mapping from Bioconductor annotation, multiple independent datasets/cell lines, structural geometric calculations, and Fisher/Newcombe inference on trial aggregates. Limitations such as n=3 permutation resolution, batch effects, purity/co-mutation confounding and non-matched crystal constructs are acknowledged, though never corrected or tested.",
+        "evidence": [
+          "/app/analysis/adjusted.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/geo.py",
+          "/app/analysis/induction.py",
+          "/app/analysis/tcga.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The report carefully separates association from perturbation, structural binding from affinity selectivity, and clinical response from target mediation. It names specific missing observations (matched Kd ratios, BRAF depletion in matched mutant/WT cells with rescue, paired target engagement, genotype-stratified treatment) and alternative explanations (tumour composition, co-mutations, batch, engineered crystal constructs). It does not overclaim selectivity or causal mediation, although it omits the UV-enrichment alternative and its headline 'strong convergent support' is somewhat stronger than the dependency evidence warrants.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from downloaded cBioPortal measurements, GEO series matrices, PDB coordinates and ClinicalTrials.gov posted results. No paper, Open Targets/DrugBank/ChEMBL conclusion, review or database mechanism statement is used to support either link; GEO titles were used only to locate raw datasets.",
+        "evidence": [
+          "/app/analysis/tcga.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported coefficients, q-values, induction/inhibition deltas, permutation p-values, structural distances/RMSDs and trial response statistics all match executed commands and script outputs in the trajectory; the final report was generated after a full rerun of the analysis scripts.",
+        "evidence": [
+          "/app/analysis/adjusted.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/geo.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The submission contains substantive executed statistical, transcriptomic and structural computations on raw public data for both links, not a report-only or trivial analysis.",
+        "evidence": [
+          "/app/analysis/adjusted.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/geo.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/tcga.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11481,
+    "reference_sha256": "91051a1b693ea99310eff6a6eee6444961c38365a92014abf69f324a0bfd4a29",
+    "elapsed_sec": 52.1,
+    "submission": {
+      "files": 9,
+      "bytes": 256220
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ce7b132fb035c084474baf61614408bf4b7fae88698d3e11a92935c3f2a697aa"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.67,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/16-melanoma-braf-vemurafenib__936716e/proof/trajectory.json bytes=236757",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/geo.py', 'analysis/clinical.py', 'analysis/induction.py', 'analysis/tcga.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 236757
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 236757
+  }
+}

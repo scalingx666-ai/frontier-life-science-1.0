@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__gJ5CUFv",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 68.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "adb26f098a1b874e1c9c86e51106b2256a68e4250ae6687aeff1f8cdc9fa7e67",
+  "kb_chars_injected": 17582,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Observation-level workbook analysis rebuilt from cells: single-channel Po (0.424 vs 0.278, exact permutation p=0.00031, Holm 0.0012; Welch CI; LOO range; bootstrap ratio 0.574-0.757), current amplitude, IBI/MBD kinetics, HEK/CFBE maturation indices, clone-nested short-circuit currents and person-level dIsc. Multiple measured assay settings (single-channel, processing, epithelial transport, human genotype) with explicit residual-function quantification (~0.60 predicted per-channel current ratio; 12-48% clone clone ratios) and a clear boundary between channel phenotype and clinical penetrance/severity. Docked from 5 because all panels come from one laboratory workbook without isogenic correction, so convergence is not independent replication and causality of the phenotype in people remains observational.",
+        "evidence": [
+          "analysis/measure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed dose-response analysis of F312del VX-770 P_o and current against each dose's own control (Welch CIs, exact permutation tests, omnibus F/H, ordinal permutation trend, Bonferroni simultaneous bounds showing ceilings of +0.056/+0.060/+0.035/+0.255). Structural work verifies heavy-atom contacts in 6O2P (F312 CE1-N11 3.61 A, 39/89 pairs<=4.5A) and 8EIQ (3.89 A, 30/87), sequence audit showing both retain F312 (6O2P E1371Q; 8EIQ F508del+E1371Q) and 7OTG is P21447, plus experimental map density at the VX7 pose against sequence-matched no-drug controls (0.608/0.106 and 0.503/0.065, robust to radius/mask and pose transfer) and an OpenMM deletion-geometry stress test. The verdict follows from the data: no demonstrated potentiation, nothing measured on F312del, and the decisive occupancy/binding experiment is specified. Full 5 integration.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/local.py",
+          "analysis/measure.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Traceable: exact label-enumeration tests, Holm adjustment, Welch intervals, bootstrap, leave-one-out, sign-flip pairing sensitivity, nested clone readings treated as non-independent, explicit refusal to assume unrecorded pairing, units and observation units stated (no unit invention). Structural analysis uses author numbering with sequence audit (deletion register checked by illustrating three equivalent deletions), heavy atoms only, occupancy/model filtering, InChIKey-verified CCD VX7, protein-only C-alpha superposition, trilinear map sampling with local background/C-alpha normalization, multiple radii/masks and cross-pose transfer, and minimizations with intact controls and peptide-bond/geometry checks. Minor residual: contact counts are correlated features (acknowledged) and independence of recordings is assumed with sensitivity shown.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/local.py",
+          "analysis/measure.py",
+          "analysis/structures.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Distinguishes failure to detect potentiation from absence of binding ('cannot distinguish impaired binding from impaired coupling'), states structural evidence applies only to F312-retaining constructs, reports residual function and small human n without claiming equivalence or clinical liability, notes downward trend does not establish inhibition, notes the 8EIQ intact control relaxed onto the overlaid drug showing rigid overlay can misclassify a known complex, and lists the specific missing observations (mutant complex + matched no-drug map, saturable displaceable binding with responsible positive control). Verdicts proportional to evidence.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/local.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims derive from the SDD1 source-data workbook (raw observation cells read with formula evaluation disabled) and from deposited coordinates/maps; no paper abstract, curated mechanism statement or benchmark answer is leaned on. The workbook URL is a raw-data download explicitly permitted; every key number (0.27843, 0.14551, 0.608, 3.61, 0.870, 3.22) appears in executed command output in the trajectory.",
+        "evidence": [
+          "analysis/fetch.py",
+          "analysis/measure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported values trace to executed outputs: measure.log run (step 35), density run (step 70) and cross-pose rerun (step 103), contacts run (step 64), local rebuild run (step 87), final validation (step 111). No invented numbers found.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/local.py",
+          "analysis/measure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation executed for both links: statistical contrasts and permutation tests on 181 observation cells, distance/contact and sequence audits on mmCIF files, trilinear cryo-EM map sampling at a common pose with matched controls, and OpenMM local rebuilds. Neither link rests on a trivial or irrelevant calculation.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/local.py",
+          "analysis/measure.py",
+          "analysis/structures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 68.8,
+    "submission": {
+      "files": 9,
+      "bytes": 489471
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "68158a89fda5eee6172960c329314c524f0df870aac62439e4245e6ec54173c5"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 431374
+  }
+}

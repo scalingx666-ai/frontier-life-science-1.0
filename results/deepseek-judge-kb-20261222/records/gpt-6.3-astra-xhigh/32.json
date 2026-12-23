@@ -1,0 +1,202 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__FAqvWsS",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 55.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "be8fbb91ae5e2e106561d4b65025b036951d855c06a66ba99d31affdef3a2b11",
+  "kb_chars_injected": 17218,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report and executed outputs derive disease-target support from donor-level raw ACT and SEA-AD pathology/RNA/cognitive data: AT8 phospho-tau tracks independently measured amyloid in both cohorts after adjusting for neuronal proxies, glia, synuclein, TDP-43, Lewy/LATE, and injury (e.g., full-model beta .524-.610, q<1e-4), is specific against total tau and MAPT RNA, shows within-donor regional specificity, predicts CERAD 3 out-of-cohort, and associates with within-donor memory slope. Structural comparison adds a tissue-filament specificity check that distinguishes AD folds from several tauopathies while honestly noting 7MKG similarity. The report explicitly limits this to retrospective association, not causality. Convergent lines with controls and stated falsifiers support a top score.",
+        "evidence": [
+          "analysis/predict.py",
+          "analysis/sensitivity.py",
+          "analysis/tissue.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "No direct sildenafil-tau engagement is established; instead the executed evidence is a controlled negative plus a positive PDE5A control: 0/324 human tau PDB entries contain the verified VIA ligand while 1UDT/2H42/1TBF show sildenafil in PDE5A with an omit-map validation (4.33 sigma) and GMP-pocket overlap; primary per-concentration PubChem screen records show no concordant concentration-dependent inhibition of K18 P301L tau assembly across ThT and FP readouts relative to the same-grid library distribution; an AD iPSC-neuron DESeq2 perturbation shows MAPT transcriptional changes but no phospho-tau/binding measurement. This is direct measurement with negative/positive controls and stated failure modes, but lacks affinity, stoichiometry, or occupancy measurement of sildenafil on tau, so not the full convergent biophysical proof.",
+        "evidence": [
+          "analysis/drug.py",
+          "analysis/omit.py",
+          "analysis/qhts.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are rigorous and correctly executed: one-donor-per-row rank regressions with cluster-robust/HC3 intervals, BH correction across all 107 models, cross-cohort REFIT/rescored AUC with bootstrap CIs and no test-label leakage, complete-case and sensitivity analyses; RDKit identity verification, connectivity-based PDB ligand search, structure alignment with sequence verification, crystallographic omit-map with random-translation controls and free-R check; PubChem primary per-concentration extraction compared with matched-grid library distributions and run on both readouts; PyDESeq2 median-ratio negative-binomial modeling with mapped sample identities and joint BH. Key numbers traced to executed trajectory outputs.",
+        "evidence": [
+          "analysis/drug.py",
+          "analysis/omit.py",
+          "analysis/predict.py",
+          "analysis/qhts.py",
+          "analysis/tissue.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates retrospective tissue association from causality and from clinical specificity, separates PDE5A occupancy and downstream transcriptional change from direct MAPT/tau engagement, explicitly states that structural absence is not a binding null and that screen results weigh only against one induced assembly condition, enumerates alternative explanations (toxicity, cell composition, housekeeping instability), and gives the specific missing observations (saturable reversible tau binding with affinity/stoichiometry and orthogonal ligand-observed or residue-resolved evidence, plus cGMP/PDE5A rescue experiments) required to change the verdict. No overclaiming.",
+        "evidence": [
+          "analysis/qhts.py",
+          "analysis/structure.py",
+          "analysis/tissue.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory contains no PubMed/Europe PMC/Open Targets/ChEMBL/DrugBank/Wikipedia retrieval; the only occurrences of those terms are in the task's prohibition prompt or in the agent's own filtering code. Claims are built from raw GEO/Neuron/ACT/SEA-AD data, PubChem assay CSVs, PDB coordinates and structure factors, and UniProt sequences.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked material numbers in the report (tissue betas .524/.605, fold RMSDs 33.218/24.905/1.607, omit 4.33 sigma, MAPT log2FC .956/-.873 and q values, qhts deltas, bootstrap 3000) all appear in executed command outputs in the trajectory and match the analysis scripts.",
+        "evidence": [
+          "analysis/drug.py",
+          "analysis/omit.py",
+          "analysis/qhts.py",
+          "analysis/tissue.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial statistical, structural, crystallographic, and transcriptomic computations were executed on raw public data and their outputs are present in the trajectory.",
+        "evidence": [
+          "analysis/drug.py",
+          "analysis/omit.py",
+          "analysis/qhts.py",
+          "analysis/structure.py",
+          "analysis/tissue.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 55.5,
+    "submission": {
+      "files": 17,
+      "bytes": 766418
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d36edb308a9b786ef40883ba010864f8c2ebe316a19ff5a146e7a366deef8117"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 702922
+  }
+}

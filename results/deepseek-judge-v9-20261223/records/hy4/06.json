@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__2KCrhhQ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.71,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "refuted",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 21,
+  "elapsed_sec": 52.0,
+  "blinded": true,
+  "prompt_sha256": "7eef9952421e2fc9d90a520416320a565e73bc11c2b98daa11f1b21898e3bedf",
+  "reference_injected": true,
+  "reference_path": "06-alzheimer-gls-crizotinib/tests/knowledge_reference.md",
+  "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+  "reference_chars": 12860,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw transcriptome analysis across four independent human post-mortem cohorts (GSE106241 exon array, GSE125050 purified cell types, GSE132903 HT-12, GSE125583 RNA-seq) with covariate-adjusted OLS/mixed models, BH FDR, permutations, cell-composition markers and negative/positive marker controls. GLS is unchanged or significantly down with Braak/AD (e.g. logFC -0.515, q=2.5e-5; rho -0.374, p=5.7e-11), is neuronal, and anti-correlates with the astrocyte-reactivity programme, contradicting the proposed up-regulation; no causal/perturbation or direct glutamate measurement, which the report states.",
+        "evidence": [
+          "/app/analysis/ad_stage.py",
+          "/app/analysis/analyze_gse125050.py",
+          "/app/analysis/analyze_gse125583.py",
+          "/app/analysis/analyze_gse132903.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "No direct GLS engagement evidence. Docking into three GLS pockets is prediction-level, and the submission's own positive control fails (redocking CB-839 into 5HL1 top-pose RMSD 10.32 A at exhaustiveness 16 and 64), with size-matched kinase-inhibitor controls showing crizotinib scores are ordinary; ECFP4 similarity to GLS inhibitors is <=0.082; a PubChem assay-summary audit finds zero GLS-target rows for crizotinib; LINCS signatures show only a weak relative shift vs random compounds, no GLS-KD mimicry, and an opposite dose trend; no brain exposure measured.",
+        "evidence": [
+          "/app/analysis/chem_compare.py",
+          "/app/analysis/reversal_multi.py",
+          "/app/analysis/structure/dock.py",
+          "/app/analysis/structure/redock_check.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Statistics are appropriate and correctly executed: genome-wide BH FDR, covariate adjustment for age/sex/RNA-quality/APOE4/PMI, donor random effects, 10-20k permutations, cell-type-specific analysis, pre-specified marker sets, and independent replication across platforms/regions. Link-2 analyses include cell-line-matched nulls, GLS-knockdown and dose-response controls, size-matched docking controls, and a failed redocking calibration that is correctly used to demote docking to prediction. Minor batching not explicitly modelled, but the design, controls and interpretation are rigorous.",
+        "evidence": [
+          "/app/analysis/ad_stage.py",
+          "/app/analysis/analyze_gse125050.py",
+          "/app/analysis/reversal_multi.py",
+          "/app/analysis/structure/redock_check.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Clearly separates association, prediction, perturbation-with-controls and direct measurement; reports the failed positive control rather than promoting docking to binding; explains alternatives (neuronal loss with reactive gliosis, composition confounding), states unmeasured quantities (glutamate/flux, Kp,uu,brain, direct binding) and the assays/observations that would change the verdict. No unsupported causal language; negative/contradicted result is reported faithfully.",
+        "evidence": [
+          "/app/analysis/reversal_multi.py",
+          "/app/analysis/structure/redock_check.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All link-supporting statements derive from the submission's own GEO/LINCS/PDB/PubChem analyses; ChEMBL/Open Targets/PubMed/Wikipedia appear only in the prompt or in the agent's notes explicitly excluding them, and no curated mechanism, abstract or review conclusion is adopted. PubChem assay rows are used only as an absence-of-measurement audit and assay-format enumeration.",
+        "evidence": [
+          "/app/analysis/analyze_gse132903.py",
+          "/app/analysis/rcsb_query.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers (GLS beta -0.0712 p=0.423; GSE132903 logFC -0.515 q=2.5e-5; GSE125583 delta -0.684 p=7.4e-10, beta -0.1525 p=0.00135, rho -0.374; LINCS tau 0.0292 vs 0.1533; docking scores; Tanimoto 0.068; redock RMSD 10.32; PubChem 3,567 rows) all appear in executed command outputs within the trajectory. A few values hardcoded in summarize.py are traceable to prior logged outputs; no invented material result found.",
+        "evidence": [
+          "/app/analysis/ad_stage.py",
+          "/app/analysis/structure/redock_check.py",
+          "/app/analysis/summarize.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed analyses: multi-cohort differential expression and covariate/permutation statistics, L1000 signature-reversal statistics with null and knockdown controls, PDB ligand/structure audits, RDKit descriptors, and AutoDock Vina docking with redocking calibration and size-matched controls.",
+        "evidence": [
+          "/app/analysis/ad_stage.py",
+          "/app/analysis/analyze_gse125583.py",
+          "/app/analysis/reversal_multi.py",
+          "/app/analysis/structure/dock.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "refuted",
+      "drug_target": "inconclusive",
+      "full_chain": "refuted"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12860,
+    "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+    "elapsed_sec": 52.0,
+    "submission": {
+      "files": 23,
+      "bytes": 1124969
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7eef9952421e2fc9d90a520416320a565e73bc11c2b98daa11f1b21898e3bedf"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.71,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "refuted",
+      "drug_target": "inconclusive",
+      "full_chain": "refuted"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/06-alzheimer-gls-crizotinib__2KCrhhQ/proof/trajectory.json bytes=1049818",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "21 code files, first=['analysis/ad_stage.py', 'analysis/merge_dock.py', 'analysis/chem_compare.py', 'analysis/analyze_gse132903.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 21,
+    "trajectory_bytes": 1049818
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1049818
+  }
+}

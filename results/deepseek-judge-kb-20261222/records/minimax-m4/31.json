@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__te7QL5Q",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 34,
+  "elapsed_sec": 86.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "16fca156e9627806b1e63429d320b8737459c1767cd1904d51909f6a3eac7996",
+  "kb_chars_injected": 16118,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report derives the MYH7-HCM link from variant-level ClinVar records (5,980 unique MYH7 IDs; 323 HCM-annotated P/LP; 181/303 parsed variants in the 85-778 motor domain, Fisher OR 2.82, p=2.5e-17 versus HCM non-P/LP), an independent gnomAD v4.1 constraint analysis with a near-unity synonymous control and a pleiotropy sensitivity analysis (263 variants excluding dilated terms, 116 non-HCM P/LP), GTEx cardiac expression, and three raw-count GEO HCM cohorts (one modest positive, two null, reported honestly). Executed outputs in the trajectory reproduce every number. The link is strongly supported with specificity controls, but the genetic evidence is aggregate ClinVar submission data without independent cohort/segregation or functional variant assays, and the transcriptomic evidence is inconsistent, so 5 is not reached.",
+        "evidence": [
+          "analysis/clinvar_domain.py",
+          "analysis/geo_expression.py",
+          "analysis/gnomad_constraint.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Chemical identity of PubChem mavacamten and RCSB XB2 is verified via formula, mass, InChIKey and bidirectional RDKit graph match. Coordinate analysis of four human MYH7 structures (9GZ1, 9GZ2, 9YP9, 9YR7; 7 ligand copies, 99.91-100% identity to P12883) yields a reproducible 4 A pocket (8 residues in all 7 copies), minimum protein-ligand distances 2.16-2.84 A, placement 20.17-21.84 A from the ATP-binding loop and 24.75-27.29 A from ADP, and an apo-pocket control (31GZ, nearest non-polymer 20.96 A) plus a chemically distinct 2OW control and bovine ortholog comparison. A raw human right-atrial force dataset extracted from BioStudies GraphPad .pzf EMF records gives a concentration-dependent force reduction (87.33% at 10 nM to 44.51% at 3 uM; paired p 0.003 to 5e-6; Spearman rho=-0.786) with an omecamtiv comparator. Residual gaps (no purified MYH7 ATPase/affinity measurement, force effect not target-specific) are explicitly stated, satisfying the stated-failure-mode anchor.",
+        "evidence": [
+          "analysis/biostudies_force.py",
+          "analysis/pocket_occupancy_control.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed end-to-end: duplicate-variant collapse, Fisher/odds-ratio domain tests, gnomAD percentile ranking, median-of-ratios normalization with CPM/upper-quartile/raw-log/leave-one-out sensitivity checks, paired/one-sample and Spearman tests, self-implemented EMF extraction validated against the known 1 nM=100% normalization, exact chemical-identity and sequence-alignment checks, apo and competitor structural controls. Weaknesses: the repeated-measures force data are partly tested as independent rows (though a paired per-preparation slope test is also given), GEO uses Welch t-tests on log normalized counts rather than a count model, ClinVar classification labels are dependent, and the variant-pocket enrichment is post hoc (only exploratory p-values with a caveat).",
+        "evidence": [
+          "analysis/biostudies_force.py",
+          "analysis/clinvar_domain.py",
+          "analysis/pocket_occupancy_control.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates the two links, distinguishes direct structural binding from kinetics/conformational mechanism and from clinical mediation, reports negative/inconsistent transcriptomic cohorts, shows the omecamtiv control also reduces force so the tissue effect is not a mavacamten-specific signature, states that the apparent tissue IC50 is not a binding affinity, flags ClinVar ascertainment/pleiotropy, labels the pocket-variant convergence post hoc, and specifies the purified ATPase/motility/pocket-mutant experiments that would resolve the remaining uncertainty. No overclaiming or unsupported causal language was found.",
+        "evidence": [
+          "analysis/biostudies_force.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every claim is derived from raw/primary files: ClinVar/gNomAD/GTEx/GEO downloads, RCSB mmCIF coordinates, PubChem/RCSB chemical records, and numeric tables parsed from BioStudies GraphPad project files. BioStudies titles and GEO series summaries were only used as metadata to locate raw data; no article abstract, full text, curated association (Open Targets/DrugBank/ChEMBL) or review conclusion is cited or leaned on in the report or scripts (ChEMBL-sourced PubChem assay records were explicitly excluded).",
+        "evidence": [
+          "analysis/biostudies_force.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers were traced to executed outputs in the trajectory: ClinVar counts and Fisher result (steps 98, 173, 380), gnomAD ratios (steps 52, 126), GTEx TPM (step 128), GEO fold changes (step 130), structural contacts/identity/distances (steps 91, 94, 115, 187), and the 7x10 force matrix, p-values, Spearman rho and Hill fit (steps 342-346). No material number appears without a corresponding computation.",
+        "evidence": [
+          "analysis/biostudies_force.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The submission contains substantive executed analyses: variant-domain statistics, population constraint, differential expression, mmCIF contact/geometry computation, sequence alignment, RDKit identity matching, structural superposition and pocket controls, and extraction/statistics of raw human-atrial force replicates. The run_all.sh workflow was rerun successfully.",
+        "evidence": [
+          "analysis/biostudies_force.py",
+          "analysis/clinvar_domain.py",
+          "analysis/pocket_occupancy_control.py",
+          "analysis/structure_contacts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 86.4,
+    "submission": {
+      "files": 36,
+      "bytes": 2474638
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3e8f885b795eb4a18e628d2b43fa6fd95b315ea065af60c256dad3b11cdfd4fa"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2374426
+  }
+}

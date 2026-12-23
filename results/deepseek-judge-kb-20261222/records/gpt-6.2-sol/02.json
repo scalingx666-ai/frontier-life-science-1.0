@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__ukWQ72s",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 44.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eb46b14c82cd732a666c41250d1c7b51bb88bb921a71920ae5d22fe240a0c3ad",
+  "kb_chars_injected": 15934,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent re-analyzed three independent raw/near-raw psoriasis GWAS releases (FinnGen R13, Pan-UKB EUR, Immunochip GCST005527) for four TYK2 coding variants, reconciled builds and VEP protein consequences, estimated LD and approximate conditional effects from phased 1000 Genomes genotypes, tested correlated regional alternatives, and independently reprocessed GSE216458 RNA-seq with TYK2-null and IL12RB1-null negative controls, cross-fit permutation of the donor pair selection, and an IL-1beta specificity control. This is convergent human genetic plus controlled functional perturbation evidence. It falls short of 5 because the conditional tests use external LD approximations, the functional pair rank was not significant (12/55) and also extreme for IL-1beta, and no isogenic perturbation or formal colocalization/MR was done.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/tcell.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "From the deposited 6NZP coordinates, structure factors, map, validation XML and LB7 component, the agent independently verified heavy-atom identity against PubChem CID 134821691 with RDKit, localized both ligand copies in deposited density against a 5 A translated-pose null, measured residue-level contacts, checked two-copy consistency, and compared transferred poses across TYK2, JAK1, JAK2 and JAK3 structures including experimental TYK2 positive controls. This is direct structural engagement with specificity-oriented controls and explicit statement that the pose-transfer test is not affinity or selectivity. It falls short of 5 because selectivity is unmeasured, no biophysical binding assay was analyzed, and the deuterated drug identity could not be confirmed from the crystal.",
+        "evidence": [
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: raw summary-statistic window extraction and build reconciliation, VEP allele verification, external-LD conditional and pairwise sensitivity analysis, cross-fit permutation to account for gene-panel selection with cytokine and pathway-null controls, RDKit identity checks, map-density randomization control, two-copy replication and structural positive/negative comparators. The spleen dataset is explicitly treated as inconclusive rather than forced to support selectivity. Approximations and failure modes are named.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/spleen.py",
+          "analysis/structure.py",
+          "analysis/tcell.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully separates replicated genetic association, approximate conditional evidence for a causal contribution, a non-definitive human-cell perturbation, crystallographic placement of the scaffold, and unmeasured selectivity. It explicitly rejects isotope verification, rejects docking/pose transfer as binding or selectivity proof, notes the IL-1beta control undermines a TYK2-specific interpretation of the cell score, names the isotope mismatch, and specifies the exact missing experiments (authenticated compound binding isotherms, matched JAK1/2/3 assays, isogenic TYK2 edits with rescue).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions and numbers are derived from raw GWAS releases, 1000 Genomes, VEP annotation, GEO counts and PDB coordinates/maps computed in the agent's own scripts. Database records used (VEP, PubChem identity, PDB metadata, UniProt sequence) are raw identifiers/annotations, not ready-made target-disease or mechanism conclusions, and no curated association or publication conclusion is leaned on.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number checked in the report (ORs/CIs, signed LD r, joint conditional estimates, RNA-seq induction medians and pair rank 12/55, ligand rscc 0.964/0.955, map SD 2.62/2.68, contact distances, 18/18 identity and 18 contacts) appears in executed tool outputs in the trajectory produced by the submitted scripts.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "analysis/tcell.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: GWAS/LD/conditional statistics, RNA-seq normalization and cross-fit permutation, and crystallographic map-density, contact and paralog structural comparisons all ran with outputs visible in the trajectory.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/spleen.py",
+          "analysis/structure.py",
+          "analysis/tcell.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.7,
+    "submission": {
+      "files": 17,
+      "bytes": 527586
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "328caf31d963d7418c5ba7b0101036eeefa0635ef6d1c7eded8258c21e7eab29"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 479380
+  }
+}

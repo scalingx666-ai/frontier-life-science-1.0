@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__abd76ac",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 35.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6e865c96f533a099f4bf6cb3dd281c6fce887887a6b6d5afa13061c7ec30549a",
+  "kb_chars_injected": 13330,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analysis of the raw GSE261239 nasal allergen-challenge count matrix: HRH1 rises +0.45 log2CPM in 11 allergic subjects vs -0.33 in 12 non-allergic (exact sign-flip p 0.0273/0.3374), with a group interaction of 0.778 (permutation p 0.0439, bootstrap CI 0.111-1.457). HRH2 is a specificity negative control (interaction p 0.88) and the non-allergic group is a control group; an independent epithelial microarray (GSE43523, 7 vs 5, HRH1 p 0.94) and sparse single-cell nasal localization (GSE143868) are reported as null/limited rather than spun. This is controlled human perturbation plus an association, with the cellular/mechanistic compartment (sensory neurons, endothelium) explicitly not resolved; report names the missing receptor-specific causal test.",
+        "evidence": [
+          "analysis/challenge.py",
+          "analysis/expression.py",
+          "analysis/interaction.py",
+          "analysis/singlecell.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No chlorphenamine binding, concentration-response or receptor-engagement measurement exists in the trajectory; the only target-drug evidence is a heuristic RDKit conformer fit into the 3RZE D7V/doxepin pocket (conserved Asp107, 251 pocket atoms), yielding 2.37-2.55 A initial clashes and 3.05-3.23 A after local relaxation under a self-chosen Gaussian repulsion and a chosen Asp107 salt-attraction term (salt weight 3 vs 0 gives 3.05 vs 3.07 A). That is docking/pose feasibility only, with reference-ligand contacts for unrelated compounds (D7V, HSM, Y5E, Y5R) and no scoring function, decoy/affinity calibration, selectivity comparison or exposure modelling; the report itself labels it a prediction and states functional antagonism is not established.",
+        "evidence": [
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Sound, correctly executed analyses: library-normalised log2(CPM+0.5), subject-level paired saline/birch deltas, exact sign-flip enumeration for n=11-12, 20k permutation and bootstrap for the interaction, exact permutation on the microarray, QC filtering plus marker-separated cell groups for single-cell, Kabsch-style iterative-rejection alignment of 3RZE vs 7DFL (90 C-alpha, 1.405 A RMSD), and explicit stereoisomer/ring-assignment alternatives in the pose fit. Limitations are handled honestly (unadjusted tests, visit-order confound, pooled post-challenge times, sparse markers, heuristic potential with a chosen salt term, one non-converged optimisation). Minor deductions: no multiple-testing correction, no positive-control ligand rescoring, and the derived tables/logs are not present in the submitted tree (only scripts), though every reported number is traceable to trajectory output.",
+        "evidence": [
+          "analysis/challenge.py",
+          "analysis/expression.py",
+          "analysis/interaction.py",
+          "analysis/singlecell.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps association, causal mechanism and direct engagement strictly separate, gives each link its own strength label ('association and controlled allergen perturbation' vs 'structural prediction; direct measurement for reference ligands only'), and names the exact missing observations (cell-resolved histamine responses in identified sensory neurons/endothelium with HRH1 loss-and-rescue, a chlorphenamine histamine concentration-response with vehicle and receptor-null controls, calibrated binding, measured unbound/local exposure). It lists alternative explanations (cell composition, RNA regulation, visit-order confound, ambient RNA, construct differences, omitted solvent/entropy), refuses to convert the pose score into affinity or occupancy, and reports negative/weak results (microarray null, 0-3 HRH1+ cells) without spin.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's evidence chain rests on data the agent downloaded and computed itself (GEO count matrices, series matrices, PDB mmCIF coordinates, PubChem connectivity). The agent did retrieve PubChem assay listings for chlorphenamine at HRH1 (AIDs 351895, 591511, ...), but those values appear nowhere in the report or analysis; the report explicitly states no binding/functional measurement was established. No paper conclusion or curated mechanism statement is used to support either link.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number matches executed command output in the trajectory: challenge deltas and p values, interaction 0.778/p 0.0439/CI 0.111-1.457, microarray 4.045/p 0.9394, single-cell detection counts, RMSD 1.405 with 90 positions and 8.81 A at 397-415, relaxed distances 3.05/3.07/3.23 A and the non-converged salt-off run.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation executes on raw data for both links: paired differential expression with exact permutation tests on raw count supplements, exact permutation on microarray, single-cell sparse-matrix parsing with QC and marker gating, mmCIF coordinate parsing with C-alpha alignment and RDKit conformer generation/alignment and constrained optimisation.",
+        "evidence": [
+          "analysis/challenge.py",
+          "analysis/interaction.py",
+          "analysis/singlecell.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.3,
+    "submission": {
+      "files": 11,
+      "bytes": 186958
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "94b0e1944169576699421e5c33f24911539e47c523106530fd79113ba4644573"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 163746
+  }
+}

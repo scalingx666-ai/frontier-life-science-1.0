@@ -1,0 +1,203 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__gn47bQP",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 44.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Strong convergent raw-data analysis: GTEx stomach restriction, single-cell co-expression of ATP4A/ATP4B with HRH2/CCKBR/CHRM3 and acid-secretory machinery, multiple GWAS null checks for the pump against positive pathway controls, and an animal reflux model with comparator controls. This is multiple independent lines with specificity controls, but no direct perturbation of ATP4A itself and the human genetic evidence for the pump is null; the submission appropriately leaves the three-agonist terminal-step experiment as missing.",
+        "evidence": [
+          "analysis/fg_windows.py",
+          "analysis/gse63401.py",
+          "analysis/gtex_spec.py",
+          "analysis/scrna3.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Residue-level structural evidence from four independent blocker-bound pump structures places Cys815 at the drug pocket, with sequence-level selectivity against Na+/K+-ATPase and geometric negative controls at surface and alternative cysteines. Chemical fragmentation/protonation and rigid-body placement support feasibility, and the failure mode is stated. However, no omeprazole-ATP4A complex, adduct mass spectrometry, or wild-type versus Cys815Ala kinetic measurement is present, so direct drug engagement remains convergent structural prediction rather than direct measurement.",
+        "evidence": [
+          "analysis/adduct_fit.py",
+          "analysis/omeprazole_chem2.py",
+          "analysis/struct_cys.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are substantive and largely sound: raw matrices and summary statistics were retrieved, BH correction and permutation tests were applied, structural residue mapping was explicitly validated, and negative/comparator controls were used. Limitations such as ambient RNA, arbitrary single-cell thresholds, small animal groups, rigid-body-only modeling, and the absence of direct target engagement are acknowledged. This supports a 4 rather than a fully rigorous 5, as some computational and batch/confounding issues are not formally resolved.",
+        "evidence": [
+          "analysis/gse3240.py",
+          "analysis/gse63401.py",
+          "analysis/struct_cys.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Excellent calibration: the two links are separated, association is not promoted to causality, docking/placement is explicitly labeled prediction, the null ATP4A/ATP4B genetics are reported rather than hidden, and the missing direct adduct/kinetic experiment and three-agonist test are named. The conclusion states exactly what evidence would change the verdict.",
+        "evidence": [
+          "analysis/adduct_fit.py",
+          "analysis/scrna3.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain rests on data retrieved from GTEx, GEO, FinnGen, GWAS summary statistics, gnomAD, PDB, PubChem and ClinicalTrials.gov and on the agent's own computations. No paper abstract, curated target-disease association, ChEMBL mechanism statement, or review conclusion is used as support for a link.",
+        "evidence": [
+          "analysis/gtex_spec.py",
+          "analysis/scrna3.py",
+          "analysis/struct_cys.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The material results are traceable to executed scripts and command outputs in the trajectory, including the scRNA-seq, GWAS, GSE63401 reversal, PDB cysteine-distance, adduct-placement and trial-table extractions. No material number appears invented or copied as an unsupported result.",
+        "evidence": [
+          "analysis/adduct_fit.py",
+          "analysis/gse63401.py",
+          "analysis/struct_cys.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, transcriptomic, genetic, structural and chemical computations were executed on raw or near-raw data for both links.",
+        "evidence": [
+          "analysis/adduct_fit.py",
+          "analysis/gse63401.py",
+          "analysis/gtex_spec.py",
+          "analysis/scrna3.py",
+          "analysis/struct_cys.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.1,
+    "submission": {
+      "files": 25,
+      "bytes": 1462923
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f40e130e7604c73bd4ee77db35100e1b46f68fe9c6f492189088de53f025149a"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1367619
+  }
+}

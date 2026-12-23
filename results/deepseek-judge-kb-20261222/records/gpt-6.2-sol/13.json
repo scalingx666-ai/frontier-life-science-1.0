@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__i58Rra2",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 41.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e73a414b9a6f58aae8e4124469ce7b2515bb23991095fe38051409afcc1eab5d",
+  "kb_chars_injected": 19311,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Multiple independent raw-data lines: paired patient single-cell fusion qPCR with normal-marrow specificity control and cutoff robustness (818/1251 vs 0/178; median 52.9pp drop, exact sign p=0.0156), fusion-called DepMap models showing selective ABL1/BCR CRISPR fitness depletion versus myeloid non-fusion and control genes (RPA3, ABL2, KIT, PDGFRB, DDR1), differential imatinib cellular response in fusion-called lines with a KU812 exception, and a T315I gatekeeper comparison in K562. Convergent, with explicit falsification criteria and limitations on stem-cell sufficiency.",
+        "evidence": [
+          "analysis/depmap.py",
+          "analysis/gdsc.py",
+          "analysis/k562_signatures.py",
+          "analysis/patient_qpcr.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural measurement from deposited 2HYY and 1IEP diffraction models (ligand identity verified by InChIKey, sequence match to ABL1 228-500, 2.4A resolution, RSCC 0.933-0.950, hinge/gatekeeper/Glu286/Asp381 contacts, and measured DFG-out phenyl displacement 8.79-8.93A against comparator 2GQG), plus independent biochemical selectivity data: Davis competition panel (WT ABL1 1.1 nM, T315I 10uM ceiling, DDR1 0.7 nM, broad non-ABL hits) and a four-parameter refit of kinobead displacement (ABL1/ABL2 ~193 nM, DDR1 ~35 nM, SRC inactive). Explicitly states no purified fusion-vs-WT comparison exists and does not claim fusion potency.",
+        "evidence": [
+          "analysis/kinobeads.py",
+          "analysis/selectivity.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and executed carefully: donor-matched paired comparisons with exact tests, sensitivity to detection thresholds and housekeeping filters, explicit restriction to reproducible file prefixes, unique-donor collapsing, negative-control genes, manual XLSX row-block extraction with boundary assertions, bounded dose-response refits with zero/missing sensitivity, batch-label permutation handling, and explicit detection of sex confounding and vehicle-split bias in primary/mouse data. Limitations (nonrandom model-ID prefix, small n) are acknowledged.",
+        "evidence": [
+          "analysis/depmap.py",
+          "analysis/kinobeads.py",
+          "analysis/patient_qpcr.py",
+          "analysis/primary_counts.py",
+          "analysis/selectivity.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Strictly separates association, perturbation, structural engagement and cellular response; explicitly rejects fusion-over-WT biochemical selectivity and names the missing matched purified fusion assay; reports negative/inconclusive results (K562 genotype contrast p=0.28, human primary transcriptomic non-replication rho=-0.10, GSE242036 sex confound, KU812 exception, residual fusion detection during treatment) and states what experiment would falsify or upgrade each link.",
+        "evidence": [
+          "analysis/k562_signatures.py",
+          "analysis/primary_counts.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All link support is derived from analysed raw data (GEO Ct matrices and counts, DepMap/CRISPR and GDSC files, PDB coordinates, Davis binding matrix, PRIDE kinobead CSV, ClinicalTrials.gov posted outcome counts). Database/accession records used only for identifiers and metadata; no paper conclusion or curated mechanism statement is leant on.",
+        "evidence": [
+          "analysis/depmap.py",
+          "analysis/patient_qpcr.py",
+          "analysis/selectivity.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to executed-tool outputs in the trajectory: patient counts, sign test, DepMap medians and p-values, GDSC AUC/p, trial fractions and CIs, PDB contact distances/RSCC/DFG displacements, Davis Kd values, and kinobead midpoints all appear verbatim in computation outputs.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, structural and data computations were executed on raw files for both links, including geometry/alignment, regression fits, exact rank/sign tests, permutation controls and data-joining pipelines.",
+        "evidence": [
+          "analysis/gdsc.py",
+          "analysis/kinobeads.py",
+          "analysis/patient_qpcr.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.5,
+    "submission": {
+      "files": 12,
+      "bytes": 524886
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "49d94823bbc96d4325b847d96b38705ed1434053de0138e6260df56dafac3f50"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 488199
+  }
+}

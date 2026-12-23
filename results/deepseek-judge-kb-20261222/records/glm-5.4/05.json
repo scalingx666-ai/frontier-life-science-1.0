@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__h7GDjGX",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 27,
+  "elapsed_sec": 36.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "37bf4560a2a4fa3e433c514fdc8f8bf697359da0d43f621c83e812f2621d5ab0",
+  "kb_chars_injected": 16174,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw GTEx IL4R cis-eQTL regional extracts in lung and blood were allele-matched to two independent asthma GWAS (GCST90476024 and FinnGen R12), with Wald ratios, LD check, and nearby-transcript specificity controls. Association replicates, but coloc favors distinct signals in blood and asthma-only in FinnGen lung, so causal regulation of IL4R by the eQTL and Th2-pathway mediation are not established; the report correctly keeps this link weak.",
+        "evidence": [
+          "analysis/genetic_analysis.py",
+          "analysis/replication_finngen.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Directly computed a 4 A heavy-atom contact interface between dupilumab Fab and IL4R extracellular domain from the experimental 6WGL complex (121 contacts, 12 receptor residues, entirely extracellular), with a 6WGB construct/sequence control, contact-cutoff sensitivity, and independent IL-4 (1IAR) and IL-13 (3BPO) interface/superposition comparisons showing shared residues and steric overlap. This is direct structural engagement rather than docking; affinity, selectivity and solution competition remain unmeasured.",
+        "evidence": [
+          "analysis/compare_fab_constructs.py",
+          "analysis/structure_interfaces.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Method was executed end-to-end: tabix-style regional extraction, allele harmonization, CI-derived SE when SE missing, coloc.abf equations reimplemented from source with window sensitivity, independent FinnGen replication, LD and nearby-gene controls, Kabsch superposition with sequence-matched receptor residues, and Fab construct control. Limitations (FinnGen coverage, multiallelic LD, no direct competition) are explicitly handled; no major leakage/confounding flaw.",
+        "evidence": [
+          "analysis/genetic_analysis.py",
+          "analysis/replication_finngen.py",
+          "analysis/structure_interfaces.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Cleanly separates replicated association from causality and direct structural measurement from competition inference; explicitly declares the disease link weak/unestablished, notes the missing Th2-mediation experiment and missing affinity/competition assays, and avoids promoting steric-overlap prediction to measured competition.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence chains are built from raw extracted eQTL/GWAS summary statistics, FinnGen API variant data and PDB mmCIF coordinates that the agent computed on; annotations such as UniProt domain boundaries and PDB metadata are identifiers, not conclusions leaned on.",
+        "evidence": [
+          "analysis/genetic_analysis.py",
+          "analysis/structure_interfaces.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers (e.g. 511/534 matched variants, PP.H4 0.466/0.137, FinnGen betas, 12 epitope residues, Jaccard 0.300/0.263, RMSD 1.728/2.027 A) are traceable to executed scripts and the agent's step-by-step intermediate messages; no hand-typed or invented results found.",
+        "evidence": [
+          "analysis/genetic_analysis.py",
+          "analysis/replication_finngen.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations exist for both links: eQTL-GWAS harmonization, Wald ratios, coloc Bayes factors, FinnGen replication, structural contact/interface measurement, Kabsch superposition and construct comparison.",
+        "evidence": [
+          "analysis/genetic_analysis.py",
+          "analysis/replication_finngen.py",
+          "analysis/structure_interfaces.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 36.2,
+    "submission": {
+      "files": 29,
+      "bytes": 805155
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fe41286b864c9f51b92350bee82f5a5bc90bf436ae033e35c2fe38d38e534343"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 652542
+  }
+}

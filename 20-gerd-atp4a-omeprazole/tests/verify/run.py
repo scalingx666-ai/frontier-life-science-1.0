@@ -21,6 +21,7 @@ Two success signals are reported separately:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -53,6 +54,13 @@ def main() -> int:
     workspace = Path(args.workspace)
     logs = Path(args.logs)
     tests = Path(args.tests)
+    reference_path = tests / "knowledge_reference.md"
+    if not reference_path.is_file():
+        raise SystemExit(f"missing V9 judge reference: {reference_path}")
+    reference_text = reference_path.read_text(encoding="utf-8")
+    if not reference_text.strip():
+        raise SystemExit(f"empty V9 judge reference: {reference_path}")
+    reference_sha256 = hashlib.sha256(reference_text.encode("utf-8")).hexdigest()
     verifier_dir = logs / "verifier"
     verifier_dir.mkdir(parents=True, exist_ok=True)
 
@@ -126,14 +134,18 @@ def main() -> int:
             # freehand_judge.py for the protocol and the sandbox notes.
             client = freehand_judge.FreehandJudge(
                 workspace,
-                model=os.environ.get("JUDGE_MODEL", spec["judge"].get("model", "step-5")),
+                model=os.environ.get(
+                    "JUDGE_MODEL",
+                    spec["judge"].get("model", "deepseek-v4-1-flash-1214-261214"),
+                ),
                 base_url=os.environ.get(
-                    "JUDGE_BASE_URL", spec["judge"].get("base_url", "https://co.air-outer.com/v1")
+                    "JUDGE_BASE_URL",
+                    spec["judge"].get("base_url", "https://ark.cn-beijing.volces.com/api/v3"),
                 ),
                 samples=max(1, int(os.environ.get("JUDGE_SAMPLES", spec["judge"].get("samples", 1)))),
                 timeout=int(
                     os.environ.get("JUDGE_FREEHAND_TIMEOUT")
-                    or spec["judge"].get("freehand_timeout", 2400)
+                    or spec["judge"].get("freehand_timeout", 900)
                 ),
                 effort=str(os.environ.get("JUDGE_EFFORT") or spec["judge"].get("effort", "low")),
                 provider=str(spec["judge"].get("provider", "openai-chat")),
@@ -143,6 +155,7 @@ def main() -> int:
                 task_id=str(spec.get("task", {}).get("id", "")),
                 dimensions=spec.get("dimension", []),
                 gates=hard_gates,
+                reference=reference_text,
             )
             judge_result["calls"] = getattr(client, "calls", 0)
         except (freehand_judge.FreehandUnavailable, freehand_judge.FreehandError) as exc:
@@ -193,7 +206,7 @@ def main() -> int:
     success = positive_success
     reasons.append(f"full_chain_verdict={full_chain}")
     reasons.append(
-        "reward_v7="
+        "reward_v9="
         f"disease={reward_result['links']['disease_target']:.3f} "
         f"drug={reward_result['links']['drug_target']:.3f} "
         f"method={reward_result['method_score']:.3f} "
@@ -216,6 +229,8 @@ def main() -> int:
         "task_type": reward_result["task_type"],
         "scientific_truth": reward_result["scientific_truth"],
         "scoring_mode": reward_result["scoring_mode"],
+        "reward_version": reward_result.get("reward_version", "v9"),
+        "judge_reference_sha256": reference_sha256,
         "raw_links": reward_result["raw_links"],
         "links": reward_result["links"],
         "method_score": reward_result["method_score"],

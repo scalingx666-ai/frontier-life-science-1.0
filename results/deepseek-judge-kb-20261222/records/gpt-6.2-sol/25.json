@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__nXvNpzM",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 39.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eaa58c31e1034bb1e9363b9ec929e1a5772a750f0df68c847b19d76022091716",
+  "kb_chars_injected": 16583,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Derived from raw ClinVar VCV XML (2,369 records; Fabry-specific classifications, family segregation fields, counterexamples such as p.Asp313Tyr), a controlled GEO GSE241251 GLA-vs-WT-vs-double-edit perturbation with permutation testing (centroid gap 1.235 vs 0.591, p=0.011), and posted clinical trial arm biochemistry. Variant positions were mapped onto translated RefSeq and deposited 3S5Y coordinates with burial/exposure analysis, explicitly distinguishing predicted consequences from confirmed null alleles and stating the falsifying observations (isogenic add-back, pedigree biochemistry). Convergent, disease-specific, with controls.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/geo.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct deposited crystal structures of human GLA with DGJ (3S5Y, 3TV8) validated by sampled electron-density and wwPDB RSCC/occupancy, complete 4 Å contact network with distances, apo controls (3GXN, 1R46) and same-crystal protomer comparison for conformational change, positive galactose site control (3S5Z/3GXP), D170A construct check, and explicit paralog counterevidence in NAGA 4DO5 (10/11 contacts shared, Glu203 vs Ser188 difference). Native PubChem assay data were refit and found non-discriminatory rather than overclaimed. Selectivity and failure modes (no affinity/kinetics, mixed assays) are stated.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/structure.py",
+          "analysis/validation_extras.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed: median-ratio normalization with permutation test conditional on exchangeability, Fisher enrichment with review-stratified sensitivity analysis and honest downgrade, Shrake-Rupley exposure normalization, least-squares Cα superposition with oxygen-label swapping, map-density interpolation and wwPDB cross-check, InChIKey stereochemical verification of DGJ vs PubChem SDF, and 4PL refits of assay points. Key controls and confounding (ascertainment, crystal form, pH) are explicitly addressed; all reported numbers trace to executed commands in the trajectory.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/geo.py",
+          "analysis/structure.py",
+          "analysis/validation_extras.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clear separation of causal genetics, controlled perturbation, structural engagement, and clinical endpoint; explicitly refuses to equate crystal occupancy or density with affinity, docking geometry with kinetics, or posted p-values with efficacy. Names missing observations (isogenic add-back, variant-specific trafficking/activity assays, matched side-by-side glycosidase binding assays) and gives calibrated, non-promotional verdicts including negative/conflicting results.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/clinical.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory commands show only raw-data retrieval (ClinVar/Entrez XML, GEO, PubChem SDF/BioAssay, RCSB mmCIF/maps, UniProt sequence, ClinicalTrials.gov results); no PubMed/Europe PMC/Open Targets/ChEMBL/Wikipedia/review queries and no paper conclusions used. UniProt annotations are record metadata; every claim is recomputed from coordinates or tables.",
+        "evidence": [
+          "analysis/clinical_fetch.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (centroid gaps 1.235/0.591, permutation 0.011, RSCC 0.966/0.936, Fisher OR 7.43 p=0.030 and 2.25 p=0.206, 0.079 µM fit, contact distances, RMSDs) all appear in executed tool outputs within the trajectory; no hand-typed or unverifiable material results found.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/geo.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on raw data supports both links: ClinVar parsing and codon reconstruction, sequence-structure mapping and burial analysis, GEO expression analysis with permutation, coordinate superposition and contact/density calculations, and dose-response refits.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/clinical.py",
+          "analysis/geo.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 39.8,
+    "submission": {
+      "files": 13,
+      "bytes": 513439
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ffb6abad2a4b3e81b855fc202dfedaa2c224f455d5e38dd49e7614730213b748"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 468021
+  }
+}

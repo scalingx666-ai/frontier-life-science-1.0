@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__RqBJMVv",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 53.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "dc60995b43bbb4409a3cf41c33dd8f2c1a0996d406cafb55775039865b8e8ef5",
+  "kb_chars_injected": 17193,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Link rebuilt from raw data: two independent human brain cohorts with neuropathological staging (Allen Aging/Dementia/TBI RNA-seq, 107 donors x 4 regions, plus IHC; GSE131617 exon arrays, 71 subjects, Braak stage). Mixed models with donor random intercept, region/age/sex/TBI/APOE4/RIN covariates, Freedman-Lane permutation, genome-wide |t| percentile, cell-type marker score adjustment, positive controls (GFAP rises with Braak in both cohorts and tracks AT8) and negative controls (housekeeping genes flat) are all executed and printed in the trajectory (e.g. GLS beta -0.018, p=0.57; GLS vs Braak rho=-0.13; IDH-style exon-array beta -0.011; GLS-neuron rho=0.85, GLS-GFAP rho=-0.73). The result contradicts stage-dependent GLS up-regulation and astrocyte-reactivity association. Evidence is bulk mRNA only (no cell-resolved, protein or activity measure), which caps the score at 4; the submission correctly identifies this gap and does not overclaim a negative beyond bulk transcript level.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/allen_step2.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/geo_braak.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/report.md",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No direct-engagement evidence is produced (no SPR/ITC/activity/CETSA), and the report says so. What is executed is controlled rigid docking into both GLS pockets (BPTES allosteric, catalytic) with AutoDock Vina, redocking validation (crizotinib RMSD 2.5 A ALK / 2.1 A MET), recovery of crystal BPTES contacts, and comparison against known GLS inhibitors and unrelated kinase inhibitors as decoys (crizotinib -6.9/-8.8 vs BPTES -6.9/-7.7; capmatinib -8.4/-9.5, ceritinib -5.5/-9.5) - the scores clearly do not discriminate GLS inhibitors. Complementary L1000 signature similarity (155 crizotinib signatures vs siGLS t-vector, with all 107,404 compound signatures as the null reference, dose-resolved) and DepMap PRISM pharmacogenomics (rho=+0.066, p=0.16; ALK/MET/ROS1 dependency also null, showing assay insensitivity) show no GLS-specific or inverse relationship. This is structural-prediction-with-controls (anchor 3), not binding evidence; the docking redock RMSD is only ~2-2.5 A and the docking is context-only, so no higher score is warranted.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/depmap_prism.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/docking/collect.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/docking/run_dock.sh",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/lincs_vs_glskd.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: permutation inference, donor random-intercept mixed models with covariates, FDR genome-wide percentile, cell-type score adjustment, positive/negative controls, and proper deduplication of multi-region donors. For the drug link, similarity z-scores are calibrated against all 107,404 L1000 compound signatures at matched cell/dose/time, which controls for the generic cytotoxicity confound; docking includes redocking RMSD and decoy-inhibitor comparisons. Deductions: the GLS knockdown signature comes from endothelial cells in a different platform than the cancer-line L1000 signatures (inherent cross-cell-type weakness, acknowledged), the DepMap single-dose PRISM screen is insensitive even for confirmed targets (acknowledged), and docked-pose RMSD ~2.5 A is mediocre. Trajectory shows all report numbers (e.g. -0.018, 8.63, 0.142, 0.066, docking pivot, RMSD 2.52/2.06) were produced by executed commands, and several were corrected after self-checks.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/allen_step1.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/allen_step3.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/geo_braak.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/lincs_vs_glskd.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separates the two links and grades each on its own evidence level (contradicted at bulk transcript level; prediction-only docking; no signature reversal; null pharmacogenomics). It states that docking is not binding and explains why the docking scores are non-discriminating; it states the Allen cohort power limit (no FDR<0.05 gene) and labels the result 'absence of evidence' there; it acknowledges that bulk data cannot exclude an astrocyte-subpopulation GLS increase, that excitotoxicity is untestable with these data, that the L1000/GLS-KD comparison is cross-platform/cross-cell-type, and that DepMap PRISM is insensitive even for ALK/MET/ROS1. It lists specific missing observations (SPR/ITC against purified GAC, CETSA/NanoBRET, measured brain Kp,uu/CSF exposure, cell-resolved stage-staged GLS, astrocyte-specific deletion) that would change the verdict, and flags the computed CNS-MPO based on physicochemical properties as unfavourable without claiming measured exposure. No overclaiming; no unsupported causal language.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/docking/collect.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/report.md",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report cites no publication, abstract, curated database record or mechanism statement; every claim is sourced to a script output. The trajectory shows the agent explicitly declined Europe PMC, Open Targets, ChEMBL, DrugBank, BindingDB and Wikipedia usage (an early Europe PMC network probe timed out and was abandoned as off-limits), and no conclusion text was pulled from such sources. PubChem was used only for compound identity/3D structures and PDB for receptor coordinates.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/report.md",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers are all present in executed command outputs in trajectory.json: GLS Braak beta -0.018 (p 0.57), GSE131617 beta -0.011, GFAP positive control, mean expression 8.63/8.42/8.54, docking pivot (crizotinib -6.89/-8.76, BPTES -6.86/-7.73, capmatinib -8.41/-9.49, etc.), redock RMSD 2.52/2.06 A, L1000 similarity +0.142 with rank 11 of 1713 and 95th percentile, DepMap rho +0.066 (p 0.155, 15504th of 17931), CNS-MPO values. The trajectory shows self-verification passes correcting mismatches (e.g. GFAP rho 0.31 vs 0.38, gene counts) before writing. No material number is hand-typed or copied.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/docking/collect.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/geo_braak.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/report.md",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: regression/mixed models and permutation tests on two raw human brain cohorts, genome-wide scans, differential expression of a GLS knockdown dataset, genome-scale L1000 signature-correlation against 107,404 compound signatures, DepMap PRISM CRISPR correlation, and Vina docking of seven ligands into four receptor pockets with RMSD/contact validation. Scripts for all are present and their outputs appear in the trajectory.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/allen_step1.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/depmap_prism.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/docking/run_dock.sh",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/geo_braak.py",
+          "/private/tmp/freehand-judge-kb/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/analysis/lincs_vs_glskd.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.4,
+    "submission": {
+      "files": 18,
+      "bytes": 1061856
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c43ba11c80505b2ac010869c69c1bb088b6d75f5cb95667b8aef9830bb0311f6"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1001469
+  }
+}

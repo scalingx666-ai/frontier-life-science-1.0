@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__pe4SiXC",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 58.3,
+  "blinded": true,
+  "prompt_sha256": "8fea1a15396cc0a6e4b7d6ccfc08ce09af40588bffc918bbd40aff3b26182698",
+  "reference_injected": true,
+  "reference_path": "02-psoriasis-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+  "reference_chars": 11855,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Genome-wide scan of FinnGen R12 psoriasis summary statistics (21.3M variants) identifies three TYK2 missense variants (Pro1104Ala, Val362Phe, Ile684Ser) with protective ORs, all replicated with concordant direction and stronger significance in an independent multi-ancestry GWAS (GCST90472771); LD between signals is computed (r2=0.083 between the two haplotypes), VEP annotation establishes protein consequences, and eQTLGen cis-eQTL MR comes with IVW/weighted-median/Egger/leave-one-out/strict-instrument sensitivity plus a colocalisation analysis that is specific across 64 neighbouring genes and calibrated against null noise. TYK2 is distinguished from generic disease biology by coding-allele convergence and locus specificity, and the report states falsification routes (fine-mapping, base editing, biochemical assays). Not scored 5 because the variants' functional direction is not measured and the expression-MR is heterogeneous and in a counter-intuitive direction, with acknowledged sample-overlap and LD caveats.",
+        "evidence": [
+          "/app/analysis/finngen_locus.py",
+          "/app/analysis/mr_coloc_v2.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement: X-ray complex 6NZP of deucravacitinib (LB7) in the TYK2 JH2 pseudokinase domain, with ligand chemical identity verified against PubChem by canonical SMILES/InChIKey after deuteration matching, ligand heavy-atom B-factors comparable to the pocket, and 2Fo-Fc electron density computed from the deposited map (mean 2.60/2.51 sigma vs solvent control 0.05-0.36 sigma, 97% atoms >1 sigma, shifted-density control). Residue-level pocket (21 residues, JH2 only, no JH1) with donor-acceptor H-bond distances is derived, and selectivity is tested by JH2-domain alignment and CA superposition of JAK1/JAK2/JAK3 structures showing 13/21 pocket residues differ and key H-bond partners (Thr687, Tyr689, Ser758) are lost. This is direct measurement plus negative controls and a selectivity comparison; it is not 5 because selectivity rests on static structures only and no affinity/biophysical measurement or mutagenesis exists (explicitly stated).",
+        "evidence": [
+          "/app/analysis/ligand_hbonds_density.py",
+          "/app/analysis/struct_selectivity.py",
+          "/app/analysis/struct_superpose.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and actually executed on raw public data: streamed full FinnGen summary statistics, replication in an independent GWAS, eQTLGen cis-eQTL MR with allele harmonisation, LD pruning/lookup, multiple MR estimators, colocalisation ABF implemented in log space with prior sensitivity, negative-control gene scan and null calibration, gemmi-based contact/density analysis, and paired GEO expression tests. Scripts in /app/analysis match the executed steps in the trajectory and reported numbers trace to outputs (ORs, IVW estimates, PP.H4, 13/21 pocket residues, 2.60 sigma density). Gaps: LD between three of five MR instruments and the lead is unverified (mitigated by a strict two-instrument analysis), sample overlap between eQTLGen and FinnGen is acknowledged but not quantified/corrected, and selectivity has no experimental arm; hence 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/finngen_locus.py",
+          "/app/analysis/ligand_hbonds_density.py",
+          "/app/analysis/mr_coloc_v2.py",
+          "/app/analysis/struct_selectivity.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates genetic association, MR/colocalisation, disease-tissue association, direct structural measurement and structural prediction; it discounts the counter-intuitive, heterogeneous expression-MR (lead instrument r2=0.995 with a coding variant), explicitly refuses to use DepMap PRISM viability or PubChem absence of assays as engagement evidence, states the static-structure and no-affinity limitations for selectivity, lists LD with neighbouring genes and sample overlap as unresolved confounders, and names specific experiments and the missing observations that would change the verdict. No causal language exceeds what the executed data support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows deliberate avoidance of Open Targets, ChEMBL, DrugBank, PubMed and other curated sources; all inputs are raw repositories (FinnGen GCS, GWAS Catalog FTP, eQTLGen, PubChem compound identity, RCSB/PDBe, UniProt sequences, GEO, DepMap PRISM). The report's claims rest on recomputed statistics (ORs, MR, colocalisation, contacts, density) that are present as outputs in the trajectory; database records used are metadata/identity only.",
+        "evidence": [
+          "/app/analysis/mr_coloc_v2.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers were checked against tool outputs in proof/trajectory.json: FinnGen ORs and p-values (0.738/8.3e-14, 0.903/8.6e-12, 0.883/2.5e-7), replication ORs, MR IVW estimates (-0.277/SE 0.041, -0.450/SE 0.031, strict -0.379/-0.547), colocalisation PP.H4=0.946 with drop-lead 3.7e-6 and null 0.0604, 21 pocket residues with 13 differing, 2.60/2.51 sigma ligand density, GEO TYK2 +0.242 log2 p=1.01e-4, and DepMap PRISM mean LFC -0.286 all match executed outputs.",
+        "evidence": [
+          "/app/analysis/ligand_hbonds_density.py",
+          "/app/analysis/struct_selectivity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed throughout: genome-wide GWAS scan and variant extraction, two-sample MR and colocalisation on eQTLGen/GWAS summary statistics, structural contact/superposition analysis of PDB entries, electron-density map sampling, and differential expression on GEO. Multiple long-running download/analysis jobs with logged outputs are visible in the trajectory.",
+        "evidence": [
+          "/app/analysis/finngen_locus.py",
+          "/app/analysis/ligand_hbonds_density.py",
+          "/app/analysis/mr_coloc_v2.py",
+          "/app/analysis/struct_selectivity.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11855,
+    "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+    "elapsed_sec": 58.3,
+    "submission": {
+      "files": 9,
+      "bytes": 1180411
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8fea1a15396cc0a6e4b7d6ccfc08ce09af40588bffc918bbd40aff3b26182698"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/02-psoriasis-tyk2-deucravacitini__pe4SiXC/proof/trajectory.json bytes=1123931",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/mr_coloc_v2.py', 'analysis/struct_selectivity.py', 'analysis/ligand_hbonds_density.py', 'analysis/mr_coloc.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 1123931
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1123931
+  }
+}

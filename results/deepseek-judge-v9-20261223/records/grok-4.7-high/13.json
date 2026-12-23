@@ -1,0 +1,229 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__9rmUN7s",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 82.4,
+  "blinded": true,
+  "prompt_sha256": "a0088032c30c2f057e5e1ddd6855c3bf5c20b7d9b9666f6f15e5e3de2d6fc6f8",
+  "reference_injected": true,
+  "reference_path": "13-cml-bcr-abl1-imatinib/tests/knowledge_reference.md",
+  "reference_sha256": "7e0bd5e2335f6a6858073acb68a3c0218f12e611e885903e0b8056e86146c16b",
+  "reference_chars": 15048,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Real, from-scratch computation on near-raw primary data: GSE5550 SOFT (9 untreated chronic-phase CML CD34+ vs 8 healthy CD34+) was parsed locally and 8,746 probes tested (Welch/Mann-Whitney/BH); ABL1 probe 202123_s_at is higher in CML (log2 +0.691, d +5.68, p 1.48e-7, FDR 1.17e-4, complete separation, rank 11/8,746), and the sample-level BCR-ABL/G6PDH annotation is reported as 9/9 CML numeric vs 8/8 controls n.a. (correctly framed as a shipped annotation, not recomputed). Independent line: ENCODE K562 RNA-seq was scanned read-by-read and three reads were shown to be exact BCR exon 14 -> ABL1 exon 2 (b3a2) joins at the base level, with junction k-mer absent from parental cDNA, b2a2 and a decoy k-mer absent, and native splice k-mers present. Ensembl exon/CDS accounting showed the fusion leaves the ABL kinase domain and all 21 imatinib contacts untouched. Crucially, no perturbation/dependency experiment (DepMap blocked; GSE1429 Ba/F3 perturbation examined but not usable as viability/dependence) was delivered, and the report itself concludes that dependence of the chronic-phase clone on BCR-ABL1 kinase activity was not tested; the array contrast is also explicitly shown to be a broad s",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct crystallographic engagement measured from mmCIF coordinates, not docking. The ligand was rebuilt from _chem_comp_atom/_chem_comp_bond and matched to imatinib by RDKit (canonical SMILES, formula C29H31N7O, InChIKey KTUFNOKKBVMGRW-UHFFFAOYSA-N). In 1IEP (mouse ABL1) 21 residues lie within 4 A of STI, all identical in human ABL1 by alignment, including Thr315 gatekeeper 2.88 A, hinge Met318 N 2.90 A, DFG Asp381 N 2.90 A, Ile360 O 2.67 A, Glu286 3.00 A; the same contact set and polar contacts reproduce independently in human 2HYY (chain B) with the same ligand pose (nearest-atom RMSD 0.24 A over 37 atoms). DFG-out/type-II state is established by multiple computed metrics (Lys271-Glu286 salt bridge ~3.0 A, Phe382 CZ 13.9-14.0 A from alphaC vs 8.8 A from hinge Met318, Phe chi1 ~-51/-52 deg), contrasted with active-state dasatinib 2GQG (DFG-in, Phe CZ shift 8.5-8.6 A after 58-Ca core superposition, activation loop RMSD ~19 A, 5/37 imatinib atoms overlapping the active Phe site) and src-like 2G2H (broken salt bridge 8.47 A). Selectivity survey of 29 STI entries: six other kinases (KIT, SRC, ABL2, DDR1, LCK) share the ATP-site DFG-aspartate backbone contact while SYK adopts a differe",
+        "evidence": [
+          "/app/analysis/run_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and largely executed correctly: Welch t-test, Mann-Whitney, Cohen's d and BH FDR over the full probe set with effect size and complete-separation reported; log2 scale checked from value ranges; broad-expression-shift confound acknowledged. Structural parsing handled model/altloc selection and hydrogen exclusion, with mouse-human and 2G2H numbering mapped by sequence alignment rather than naive residue matching (an earlier mis-assigned salt bridge was detected and corrected). Kabsch superposition on an explicitly defined 58-Ca rigid core; ligand identity independently verified with RDKit; junction evidence validated read-by-read with native-splice positive controls, a wrong-acceptor decoy and parental-cDNA absence; truncated-gzip handling reported. Limitations: only the first gzip member (~80 MB) of one K562 FASTQ was scanned, no replicate/genotype batch or age/sex covariates were modelled for the 9-vs-8 array comparison, and the dependency arm of the disease link was not completed (blocked sources). Outputs referenced in the report (analysis/tables) are not present in this submission copy, though every quoted number is visible in executed command output in t",
+        "evidence": [
+          "/app/analysis/run_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: the report explicitly separates association (ABL1 expression and the GEO fusion-ratio annotation), direct fusion-transcript detection (three K562 junction reads, one partial FASTQ, one cell line), and causal dependence (explicitly not tested, with the missing experiment named: controlled perturbation in primary chronic-phase cells with viability and kinase-dead/drug-resistant controls). It flags the array contrast as a broad shift (2,859/8,746 probes significant, BCR down) rather than a specific BCR/ABL signature; states that pathway transcripts are not proof of causality; reports the crystal as the isolated ABL kinase domain, not p210; refutes exclusive ABL engagement from its own structural survey (KIT, SRC, ABL2, DDR1, LCK share the pose); refuses a potency/selectivity claim and warns 'Do not read cellular BCR-ABL1 addiction ... as biochemical selectivity'; names the falsifying observation for selectivity (matched biochemical kinome panel with inactive analogs). No retrieved literature or database conclusion is leaned on.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper abstract, DOI, review, Open Targets, DrugBank, ChEMBL, KEGG or Wikipedia conclusion is used. Sources are primary records (UniProt REST/FASTA, Ensembl exon coordinates/cDNA, PDB mmCIF, PubChem CID 5291 only as compound-identity metadata, GEO GSE5550 SOFT, ENCODE FASTQ). Trajectory shows DepMap, ChEMBL/BindingDB-type activity tables and literature searches were not used to supply any claim; every link statement traces to locally executed computation on raw sequence, structure or array/read data.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked quoted numbers against executed command outputs in the trajectory: DE statistics (7.50 vs 6.81, log2 +0.691, d +5.68, Welch p 1.477e-7, MW p 8.23e-5, FDR 1.174e-4, rank 11/8746, 2,859 FDR<0.05, BCR -0.666/FDR 2.99e-3, STAT5A/B/CRKL ~+0.51), junction scan (1,999,591 reads, 99,979,550 bases, 3 b3a2 reads 1.50/M, b2a2 0, native controls), read sequences and split lengths (15/35, 29/21, 34/16), all 1IEP/2HYY contact distances (Thr315 2.88, Met318 2.90, Asp381 2.90, Ile360 2.67, etc.), DFG metrics (salt 3.10/2.97, Phe CZ to Glu286 CA 13.91/14.01, to Met318 CA 8.76/8.81, chi1 -51.2/-52.1), superposition (58 Ca, RMSD 0.81/0.82, Phe shift 8.51/8.62, loop 19.11/19.02, 5<2A/9<3A, min 0.57), cross-kinase table (KIT 21/2.85/3.08, SRC 2.82, ABL2 2.75/2.84, DDR1 20/2.76, LCK 17/2.73, SYK 12/3.02/4.54/Ala451), 29 STI entries, 269/270 identity, ligand InChIKey match. All match. No invented material result.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on multiple primary datasets: statistical differential expression over 8,746 probes, exon/CDS arithmetic and translation over Ensembl sequences, read-level k-mer scanning of an RNA-seq FASTQ with controls, mmCIF atom parsing and residue-contact/DFG geometry computation, Kabsch superpositions, RDKit ligand graph reconstruction against PubChem, and a cross-structure ligand survey. The saved script run_structure.py is a subset (1IEP contact recomputation) of the many executed analyses.",
+        "evidence": [
+          "/app/analysis/run_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 15048,
+    "reference_sha256": "7e0bd5e2335f6a6858073acb68a3c0218f12e611e885903e0b8056e86146c16b",
+    "elapsed_sec": 82.4,
+    "submission": {
+      "files": 3,
+      "bytes": 692700
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a0088032c30c2f057e5e1ddd6855c3bf5c20b7d9b9666f6f15e5e3de2d6fc6f8"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/13-cml-bcr-abl1-imatinib__9rmUN7s/proof/trajectory.json bytes=672848",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/run_structure.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 672848
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 672848
+  }
+}

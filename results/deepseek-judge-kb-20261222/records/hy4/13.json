@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__fubSRQs",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 36.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e73a414b9a6f58aae8e4124469ce7b2515bb23991095fe38051409afcc1eab5d",
+  "kb_chars_injected": 19311,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Disease-target link is built from raw data: BCR->ABL1 fusion calls in CCLE with junction/spanning-fragment thresholds, orthogonal SvABA DNA translocation call, 32/32 e13a2/e14a2 junction 20-mers in Sanger transcript reads, Project Score2 CRISPR depletion of ABL1/BCR in 7 fusion-positive lines vs 1100 controls (MWU p~2.5e-6; essential/EGFR controls), and GDSC raw-plate imatinib dose-response selectively killing fusion lines (AUC 0.560 vs 0.980, p=3.4e-7; erlotinib/doxorubicin controls). Raw SRA scan of GSE140385 returned 0/10M spots and the report openly names the missing primary chronic-phase fusion-read/causal observation. Independent convergence with perturbation controls, though not direct patient-clone causality.",
+        "evidence": [
+          "analysis/ccle_fusion_summary.py",
+          "analysis/crispr_fitness_analysis.py",
+          "analysis/gdsc_dose_response.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct engagement established from 1IEP/2HYY coordinates (115 contacts <=4 A, Thr315 gatekeeper 2.88 A, Asp381/Met318/Glu286 contacts), raw-diffraction omit map with Fobs/Fc phases and shifted-cloud/random-point controls (ligand +1.62 sigma omit, -1.10 sigma full, 0/1000 shifts reaching observed), DFG-out/alphaC-in geometry reproduced across 1IEP/2HYY and contrasted with active-like 1M52 and Src-like 2G1T. Selectivity from raw Ambit AID 1433 competition-binding panel (WT ABL1 Kd 12 nM, DDR1 0.7, ABL2 10, KIT/PDGFRB 14 nM; S(3uM)=19/290=0.0655) cross-validated against reconstructed supplementary matrix (0 nM max difference), with ABL1(T315I) censored >10 uM as a residue-level negative control. Convergence of structure, raw density, and biochemical Kd with stated limits.",
+        "evidence": [
+          "analysis/omit_map.py",
+          "analysis/selectivity_metrics.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: per-plate blank/negative-control normalization and 4PL fits on raw GDSC intensities, read-count thresholding of fusion calls, MWU tests with gene-level controls, real-space omit-map computation with coordinate-shift and random-point negative controls, Kabsch core alignment and torsion geometry, and explicit denominator sensitivity in the selectivity panel. Minor gaps: small fusion-positive n (7-10), no formal multiple-testing correction across the 17,645-gene CRISPR scan, and no independent replication cohort.",
+        "evidence": [
+          "analysis/crispr_fitness_analysis.py",
+          "analysis/gdsc_dose_response.py",
+          "analysis/omit_map.py",
+          "analysis/selectivity_metrics.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report cleanly separates disease-target, target-drug and the fusion-selectivity subclaim; explicitly rejects the unsupported claim that cellular dependence implies greater biochemical potency against the fusion; distinguishes direct measurement from inference, reports the negative 0/10M SRA scan, KU812/ALL-SIL anomalies, static crystal and censored-panel limits, and names the missing matched WT-vs-fusion purified-protein experiment and primary-clone causal experiment.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is leaned on. The Karaman supplementary PDF was used only as a raw Kd matrix and the re-derived selectivity score was recomputed from it (matched 142 Kd values, max diff 0 nM); database identifiers (PDB/PubChem/Ensembl/GEO metadata) were used for labeling, and all claims are recomputed from raw reads, coordinates, density, intensities and binding values.",
+        "evidence": [
+          "analysis/parse_karaman.py",
+          "analysis/selectivity_metrics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (CRISPR p-values, GDSC AUC/IC50, omit-map sigmas, contact distances, DFG torsions, Kd values and selectivity fractions) trace to executed command outputs in the trajectory (e.g. steps 32, 50-51, 58, 116, 134, 180, 185).",
+        "evidence": [
+          "analysis/gdsc_dose_response.py",
+          "analysis/omit_map.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation executed for both links: sequence k-mer scans, CRISPR differential depletion statistics, raw-plate dose-response fitting, crystallographic contact/torsion analysis, structure-factor omit maps, and kinome Kd selectivity analysis.",
+        "evidence": [
+          "analysis/crispr_fitness_analysis.py",
+          "analysis/gdsc_dose_response.py",
+          "analysis/omit_map.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 36.8,
+    "submission": {
+      "files": 14,
+      "bytes": 1197030
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e1c79c263944c46109e08981bbdc299cbc10acc5128d6298dd32d310bb1538fe"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1143928
+  }
+}

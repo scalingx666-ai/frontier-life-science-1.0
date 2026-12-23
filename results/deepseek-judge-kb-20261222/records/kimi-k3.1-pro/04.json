@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__R7Zs66N",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 56,
+  "elapsed_sec": 36.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e7bb74f388d90b06e22adf01943d051dc403da2a0705e090ec68119bf1fcc391",
+  "kb_chars_injected": 13816,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Substantive raw DepMap 24Q2 analysis (Chronos gene-effect matrix, OMICS expression, RB1 relative copy, lineage joins) with sensitivity cutoffs, screen QC, and raw Avana guide read counts. It shows PRMT5 is a common negative-selection dependency across 51 breast models (median -1.0962, rank 759/18443) but finds that the exact ER+/RB-deficient co-stratum is essentially absent from public screens (0/12 ER-annotated models with RB1 copy<0.25; the 3 RB1-low models show less, not more, depletion, MW P=0.0831), so the selective synthetic-lethality claim is not established from the available data. This is credible pooled-perturbation evidence with controls but a major context-specific gap, not a validated disease-target link.",
+        "evidence": [
+          "analysis/depmap_essential.py",
+          "analysis/depmap_last.py",
+          "analysis/rb1_mapping_final.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct experimental X-ray complex (PDB 9MGL, 2.25 A) of human PRMT5:MEP50 with MTA and a ligand independently verified by stereochemical graph match (RDKit) to PubChem CID 90241742 pemrametostat, plus residue-level pocket contacts computed with Bio.PDB (E444, F580, F577, Q309, E435, F327) and residue-number mapping to UniProt O14744. Density validation (ligand RSCC 0.895, RSR 0.111, neighboring residues RSCC 0.96/0.95, overall R/Rfree 0.192/0.268, completeness only 42.62%) provides controls on model fit. This is direct structural engagement evidence, not docking, but no selectivity comparison against related methyltransferases, no mutant/negative-control binding experiment, and no measured affinity or catalytic inhibition (IC50/Ki) are provided; the report correctly bounds it at bound-complex observation.",
+        "evidence": [
+          "analysis/final_pdb_numbering.py",
+          "analysis/struct_validation_final.py",
+          "analysis/structure_final.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw data: checksum-verified DepMap download, careful joins on ModelID, explicit operational RB1-copy and ER definitions with sensitivity thresholds, missing values not imputed as intact, Mann-Whitney testing, screen QC (NNMD, ROC AUC, PassesQC), raw-guide read-count inspection, RDKit graph identity, Bio.PDB contact geometry, and RCSB/EDS validation parsing. The GEO GSE236499 analysis was abandoned transparently after discovering no parental control and an ambiguous strand/featureCounts format rather than being forced into a false result. Minor limitation: structural evidence is from an existing deposited structure and the disease-link analysis remains underpowered due to panel coverage, so not full independent validation.",
+        "evidence": [
+          "analysis/compare_molecules2.py",
+          "analysis/depmap_download.py",
+          "analysis/depmap_last.py",
+          "analysis/structural_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: separates disease-target (inconclusive due to 0/12 ER+ RB-deficient screened models) from target-drug (direct bound complex but no measured affinity/inhibition), explicitly refuses to equate X-ray occupancy with IC50, states alternate explanations (MTA-cooperative mechanism vs crystallographic MTA occupancy), flags low 42.62% completeness, ligand B-factors, RBKO-only GEO design, and copy-loss-vs-functional-RB labeling; specifies concrete falsifying experiments (2x2 PRMT5-loss x RB1-loss with rescue, purified-enzyme IC50/Ki across cofactor states, mutant/nonbinding controls). No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's evidence chain rests on locally executed analyses (DepMap matrices, PDB coordinates/validation records, PubChem SDF identity). PDB/PubChem metadata were used only for retrieval, human-source identification and chemical graph matching, which the gate explicitly treats as metadata rather than conclusion. The report explicitly avoids using publication abstracts, curated mechanism statements or databases as support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (median -1.0962, rank 759/18443, 0/12 ER+ RB1-low, MW P=0.0831, RB1-low means -0.7973 vs -1.1314, RSCC 0.895/RSR 0.111, completeness 42.62, guide read counts, STEREO_GRAPH_MATCH True) are reproduced in executed command outputs and assertion checks visible in the trajectory. No material result appears invented.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation was executed: DepMap CSV/pickle joins, descriptive and rank statistics, Mann-Whitney testing, threshold sensitivity, raw count parsing, structure CIF parsing, contact distance calculation, sequence alignment/numbering, RDKit stereochemical identity and validation-record parsing.",
+        "evidence": [
+          "analysis/depmap_last.py",
+          "analysis/structure_final.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 36.6,
+    "submission": {
+      "files": 58,
+      "bytes": 855945
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "516361635f7e291cf3b0ce19991457bf10af0e1438d63660e746ff3bb6360408"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 734762
+  }
+}

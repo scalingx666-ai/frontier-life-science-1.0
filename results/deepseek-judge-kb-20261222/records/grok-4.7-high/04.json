@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__Qtkxc2N",
+  "reward": 0.632,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 33.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e7bb74f388d90b06e22adf01943d051dc403da2a0705e090ec68119bf1fcc391",
+  "kb_chars_injected": 13816,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent downloaded and analysed raw Project Score 2 CRISPR fitness scores, Cell Model Passports mutation/CNV calls, CCLE GSE36133 expression, and TCGA-BRCA HiSeqV2/GISTIC/MC3 data itself. It establishes PRMT5 is a broad pan-breast dependency (40/43 lines, median BFactor 4.82) and correctly shows the ER-high/RB-deficient intersection is absent or not enriched (Mann-Whitney p=0.21, Cliff delta -0.38; TCGA PRMT5 mRNA null p=0.075), with CDK4/CCND1 as a specificity contrast. This is a credible association with independent data and controls, but no functional perturbation in the specific subtype, so the selective-dependency claim is not established.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Structural analysis of PDB 6CKC (PRMT5:MEP50 with LLY-283 F5J) defines the SAM/catalytic pocket with residue-level contacts to UniProt annotated SAM/active-site residues, validates a clash scorer against the crystallographic ligand, and runs docking with bond-integrity checks and negative-control ligands (ibuprofen, donepezil). However the pemrametostat placement is strained (clash 22.8, 20 hard clashes, 1.27 A bond distortion) and no binding, co-crystal, or enzyme inhibition measurement is made, so this supports only a structural hypothesis, not direct engagement.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: nonparametric tests with effect sizes, explicit ER bimodality with PGR/GATA3 corroboration, RB-loss defined from LOF mutations/CN deletions rather than portal labels, an independent TCGA tumour check showing RB1 deletion is biologically visible, and docking controls that correctly reject bond-broken clash-free poses and include positive and negative control ligands. Minor gaps: no multiple-testing correction (declared) and expression thresholds are empirical.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separates association, prediction, and direct measurement, names the exact missing observations (isogenic ER+/RB-deficient perturbation; co-crystal/SPR/ITC/enzyme assay), rejects its own invalid strained docking poses, notes the null/opposite-direction subgroup result, and refuses to promote docking or pan-essentiality into a selective therapy claim.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent deliberately avoided the backing paper's GEO series and derived all conclusions from raw Project Score, CCLE, TCGA, PDB, and PubChem/UniProt records. UniProt active-site annotations and PubChem compound identity are database metadata, not a curated conclusion used as support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (BFactor 4.82, p=0.21, delta -0.38, Tanimoto 0.16, clash 22.8 vs 1.44 for F5J, bond distortion 4.59 A, TCGA medians) all appear in executed command outputs in the trajectory and are reproduced by saved tables.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analysis of CRISPR fitness and TCGA data plus structural pocket/docking computation with controls were actually executed (109 tool calls, including final narrative-reproduction script).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 33.9,
+    "submission": {
+      "files": 2,
+      "bytes": 699159
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d927b4e538aa1bfbfa43f26bb7c9bc87e5c6b84c58a2b45f23f8f3ad27f7d0eb"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.632,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 686979
+  }
+}

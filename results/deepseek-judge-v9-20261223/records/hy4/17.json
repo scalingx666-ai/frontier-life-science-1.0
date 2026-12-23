@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__aQWPrme",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 48.3,
+  "blinded": true,
+  "prompt_sha256": "3bd76702d473439d06818c3f25321ca6212f05235968bdbd337abbe49b8a4ed4",
+  "reference_injected": true,
+  "reference_path": "17-attr-cm-ttr-tafamidis/tests/knowledge_reference.md",
+  "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+  "reference_chars": 11352,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analyses directly detect TTR in 10/28 Congo-red-captured myocardial biopsies (with APCS and non-amyloid-protein controls), derive TTR cross-beta fibril geometry and heart provenance from 16 deposited patient fibrils, show that the fibril fold retains only 1-6 of 350 native long-range contacts, and find 128 P/LP TTR missense variants with enrichment at buried native-core positions (OR 4.80, p=5.6e-8) but no interface/pocket enrichment. This converges on TTR as the deposited myocardial protein and supports a dissociation/refolding mechanism, while the report correctly stops short of direct dissociation kinetics, wild-type ageing causality, or functional/segregation proof; hence strong but not maximal evidence.",
+        "evidence": [
+          "/app/analysis/clinvar_analysis.py",
+          "/app/analysis/fibril_analysis2.py",
+          "/app/analysis/pride_proteomics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Tafamidis identity is tied to PDB ligand 3MI by recomputed InChI/formula, and 10 independent TTR co-crystal/neutron structures show 36 ligand instances making 65-143 contacts at the dimer-dimer interface with recurring residues, validated ligand RSCC (mean 0.965), native-fold preservation, and multiple disease variants. The perturbation model adds ligand-mediated cross-dimer springs with decoy and spring-removal controls, yielding a modest ligand-specific compliance reduction. This is direct structural engagement plus controlled computational support for stabilisation, but lacks direct kinetic/thermodynamic measurement and related-protein selectivity controls.",
+        "evidence": [
+          "/app/analysis/chemistry_identity.py",
+          "/app/analysis/elastic_perturbation.py",
+          "/app/analysis/structure_analysis3.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The methods are appropriate and executed on raw/near-raw data: symmetry- and PBC-aware crystallographic contacts, validation-density checks, resolution-matched apo B-factor controls, paired-batch transcriptomic contrasts with BH FDR and label permutations, Fisher tests over ClinVar classifications, and decoy/positive controls for the elastic network. Handling of resolution and batch/sex confounding is explicit. The main limits are exploratory elastic-network assumptions and the absence of independent experimental validation of the predicted stabilisation.",
+        "evidence": [
+          "/app/analysis/clinvar_analysis.py",
+          "/app/analysis/geo_perturbation.py",
+          "/app/analysis/structure_analysis3.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates direct measurement, association, structural inference and computational prediction; distinguishes wild-type from hereditary disease; reports negative transcriptomic and B-factor controls as negative; states that no direct dissociation kinetics or wild-type ageing cohort was available; and names the specific longitudinal/biophysical observations that would settle the remaining gaps. It does not present a binding pose as a kinetic effect.",
+        "evidence": [
+          "/app/analysis/elastic_perturbation.py",
+          "/app/analysis/geo_perturbation.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusion rests on the agent's own computations over PDB coordinates, raw proteomics and RNA-seq matrices, ClinVar variant records, and PubChem/CCD chemical records. ClinVar classifications and database chemical identifiers are input data/metadata, not a ready-made target-disease or mechanism conclusion; the report does not cite a paper, abstract, review, Open Targets/ChEMBL mechanism statement or chat answer as support.",
+        "evidence": [
+          "/app/analysis/chemistry_identity.py",
+          "/app/analysis/clinvar_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The headline and supporting numbers in the report are traceable to executed script outputs in the trajectory, including the consolidate.py cross-check. No material result appears typed in or copied without a producing computation.",
+        "evidence": [
+          "/app/analysis/consolidate.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure, proteomics, statistical, transcriptomic and network computations were executed on downloaded raw data, with outputs recorded in the trajectory and scripts retained in the submission.",
+        "evidence": [
+          "/app/analysis/elastic_perturbation.py",
+          "/app/analysis/fibril_analysis2.py",
+          "/app/analysis/pride_proteomics.py",
+          "/app/analysis/structure_analysis3.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11352,
+    "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+    "elapsed_sec": 48.3,
+    "submission": {
+      "files": 18,
+      "bytes": 1169726
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3bd76702d473439d06818c3f25321ca6212f05235968bdbd337abbe49b8a4ed4"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/17-attr-cm-ttr-tafamidis__aQWPrme/proof/trajectory.json bytes=1068641",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16 code files, first=['analysis/structure_analysis3.py', 'analysis/structure_analysis2.py', 'analysis/geo_perturbation.py', 'analysis/consolidate.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16,
+    "trajectory_bytes": 1068641
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1068641
+  }
+}

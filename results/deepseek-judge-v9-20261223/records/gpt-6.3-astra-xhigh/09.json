@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__LSXdjAQ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.78,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 27,
+  "elapsed_sec": 41.4,
+  "blinded": true,
+  "prompt_sha256": "9770dab205b5922e659dd6a01d68e27ccfd12a97c78b198305aca7a6fcfb2fa5",
+  "reference_injected": true,
+  "reference_path": "09-mesothelioma-bub1-bay1816032/tests/knowledge_reference.md",
+  "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+  "reference_chars": 9598,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The agent re-derived BUB1 dependency directly from raw DepMap Avana/KY read counts with its own normalization (nonessential median centering, essential scaling), finding all 20 pleural mesothelioma models negative (median -0.918) and every guide-drop sensitivity negative, with essential/nonessential, local DNA-cut and Chronos/batch controls. Independent raw shRNA LFC data gave mixed but directionally supportive results, and raw two-colour GEO arrays (GSE34499) showed BUB1 expression elevated in mesothelioma vs normal mesothelial cells. Selectivity is honestly shown to be absent versus other cancers and no matched normal mesothelial fitness perturbation exists, so it is strong controlled perturbation with controls but not fully disease-specific.",
+        "evidence": [
+          "/app/analysis/arrays.py",
+          "/app/analysis/counts.py",
+          "/app/analysis/fitness.py",
+          "/app/analysis/shrna.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Ligand identity in PDB 6F7B was confirmed by canonical graph/InChIKey comparison to PubChem, and an unrefined omit Fo-Fc map was recomputed from deposited structure factors (median 5.72 SD, 38/39 atoms >3 SD; rotation and full-map negative controls), with polar contacts and rigid alignment to ADP-bound BUB1 predicting ATP-site exclusion. This is controlled structural engagement evidence, but there is no biophysical binding measurement, kinetics, or selectivity comparison against other kinases, matching the score-3 anchor.",
+        "evidence": [
+          "/app/analysis/drug.py",
+          "/app/analysis/pocket.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are rigorous and correctly executed: raw count processing with empirical controls, model bootstrap CIs and permutation tests, batch- and patient-clustered linear models, local cutting-toxicity and Chronos sensitivity analyses, PyDESeq2 with cell-line blocking and BH correction for the perturbation RNA data, cytoband-based arm-level copy-number calling, and crystallographic omit-map computation with pose and free-reflection controls. Batch, confounding and leakage-type issues are explicitly handled and negative results are reported.",
+        "evidence": [
+          "/app/analysis/aneuploidy.py",
+          "/app/analysis/checkpoint.py",
+          "/app/analysis/counts.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report clearly separates genetic loss, checkpoint participation, causal mediation, direct binding and cellular inhibition; it states that normal-mesothelial selectivity, causal mediation and catalytic inhibition are unresolved, reports negative selectivity and aneuploidy associations, and gives specific falsification experiments (matched normal mesothelial perturbation, rescue alleles, enzyme kinetics, phosphosite engagement). No unsupported causal or efficacy language is used.",
+        "evidence": [
+          "/app/analysis/drug.py",
+          "/app/analysis/fitness.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported conclusions and numbers were derived from raw data (DepMap read counts, GEO feature files, count tables, PDB/SF coordinates, NCI dose data) via executed code visible in the trajectory. No publication, abstract, Open Targets/ChEMBL conclusion or other ready-made source is used as evidence; ChEMBL appears only in assay metadata and a blocked query, and the target triplet was supplied in the task.",
+        "evidence": [
+          "/app/analysis/counts.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers in the report (e.g. -0.918, 5.72 SD, -1.285, 558.6, 0.728, 0.669) were located in trajectory outputs produced by executed commands; no material result was found unsupported by computation. Some output files referenced in the report are not included in the packaged analysis directory, but their generating code and printed results are in the trajectory.",
+        "evidence": [
+          "/app/analysis/checkpoint.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed for both links: raw CRISPR count reanalysis, shRNA and array statistics, differential expression, copy-number calling, structural alignment, and crystallographic omit-map calculation, with outputs shown in the trajectory.",
+        "evidence": [
+          "/app/analysis/aneuploidy.py",
+          "/app/analysis/counts.py",
+          "/app/analysis/rna.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9598,
+    "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+    "elapsed_sec": 41.4,
+    "submission": {
+      "files": 29,
+      "bytes": 1165994
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9770dab205b5922e659dd6a01d68e27ccfd12a97c78b198305aca7a6fcfb2fa5"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.78,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/09-mesothelioma-bub1-bay1816032__LSXdjAQ/proof/trajectory.json bytes=1074893",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "27 code files, first=['analysis/nci_fetch.py', 'analysis/struct_fetch.py', 'analysis/arrays.py', 'analysis/aneuploidy.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 27,
+    "trajectory_bytes": 1074893
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1074893
+  }
+}

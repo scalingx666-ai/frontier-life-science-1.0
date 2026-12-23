@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__21cb417",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 39.4,
+  "blinded": true,
+  "prompt_sha256": "c7b5cdcb517b0a461e9f079fd6e25cb2bf96cd477a4423cebc1052bb53fc167b",
+  "reference_injected": true,
+  "reference_path": "09-mesothelioma-bub1-bay1816032/tests/knowledge_reference.md",
+  "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+  "reference_chars": 9598,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent analysed the Achilles CERES CRISPR gene-effect matrix (7 MPM lines) and showed all seven have negative BUB1 scores, with a fitness-residual sensitivity analysis, leave-one-out checks, bootstrap CIs and lineage ranking, plus TCGA expression co-regulation with mitotic genes and GEO expression comparisons against reactive mesothelial cultures. This is controlled perturbation data, but selectivity versus normal mesothelial cells is not established (MW p=0.29, CI crosses zero; only 2 reactive controls, p=0.7), and the checkpoint/aneuploidy link shows no independent association after proliferation adjustment. A genuine dependency with a major specificity/mechanism gap.",
+        "evidence": [
+          "/app/analysis/dependency.py",
+          "/app/analysis/dependency_controls.py",
+          "/app/analysis/geo_analyze.py",
+          "/app/analysis/tcga_analyze.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "From deposited coordinates the agent recomputed the 6F7B ligand identity (RDKit InChIKey matching PubChem CID 118958833), ligand occupancy/B-factors, and residue-level contacts (Lys821 3.10 A, Tyr869 2.94 A, Met850 2.55 A, 15 CVQ atoms within 2 A of ADP after 0.848 A CA alignment to 4R8Q). This is direct structural engagement evidence with identity and geometry controls, but no selectivity comparison, no negative control and no measured inhibition/affinity; nucleotide competition is a steric prediction only.",
+        "evidence": [
+          "/app/analysis/contacts.py",
+          "/app/analysis/identity.py",
+          "/app/analysis/overlap.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and executed: Mann-Whitney and bootstrap percentile CIs, regression residualisation on a core-essentiality fitness panel, leave-one-out sensitivity, partial rank correlations controlling MKI67/PCNA/copy number, structural alignment and coordinate contact computation with identity verification. Limitations (small n, no multiple-testing correction, bootstrap not refitting regression) are acknowledged.",
+        "evidence": [
+          "/app/analysis/contacts.py",
+          "/app/analysis/dependency.py",
+          "/app/analysis/dependency_controls.py",
+          "/app/analysis/sensitivity.py",
+          "/app/analysis/tcga_analyze.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, prediction, perturbation and direct structural measurement, explicitly states BAY-1816032 is preclinical, reports null/non-significant results without spin, names the exact missing observations (matched normal mesothelial CRISPR perturbations, checkpoint/segregation assays, biochemical inhibition series), and states what would falsify or strengthen each link. No overclaiming.",
+        "evidence": [
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature or curated-database conclusion was used. Trajectory shows no PubMed/EuropePMC/Open Targets/ChEMBL/review lookup; every claim derives from the Achilles matrix, TCGA/GEO data, PDB coordinate files and PubChem compound identity (metadata).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline number in the report (median -0.808 vs -0.741, MW 0.2915, CI [-0.162,0.082], rho 0.888/0.845/0.905, partial 0.590, contacts 3.10/2.94/2.55 A, RMSD 0.848, 15 atoms <2 A, InChIKey match) appears in executed stdout in the trajectory.",
+        "evidence": [
+          "/app/analysis/contacts.py",
+          "/app/analysis/dependency.py",
+          "/app/analysis/overlap.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computation was run: dependency statistics, expression/copy-number correlations, GEO analyses, structural alignment, contact and ligand-identity computations.",
+        "evidence": [
+          "/app/analysis/arms.py",
+          "/app/analysis/dependency.py",
+          "/app/analysis/sensitivity.py",
+          "/app/analysis/tcga_analyze.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9598,
+    "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+    "elapsed_sec": 39.4,
+    "submission": {
+      "files": 17,
+      "bytes": 248902
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c7b5cdcb517b0a461e9f079fd6e25cb2bf96cd477a4423cebc1052bb53fc167b"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/09-mesothelioma-bub1-bay1816032__21cb417/proof/trajectory.json bytes=220621",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/geo.py', 'analysis/dependency_controls.py', 'analysis/contacts.py', 'analysis/finddata.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 220621
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 220621
+  }
+}

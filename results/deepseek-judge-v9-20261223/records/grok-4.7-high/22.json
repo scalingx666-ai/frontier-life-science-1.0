@@ -1,0 +1,235 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__FvdCLZh",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.7,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 42.0,
+  "blinded": true,
+  "prompt_sha256": "561419b13ee119aa40dc4c909b095c34a2e86eb16b9c350f8a4864bc258a0196",
+  "reference_injected": true,
+  "reference_path": "22-asthma-adrb2-salbutamol/tests/knowledge_reference.md",
+  "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+  "reference_chars": 11823,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Four independent raw-data lines (GTEx bulk lung, Krasnow Smart-seq2 lung atlas, GSE52778/GSE58434 cultured airway smooth muscle perturbation, and Neale UK Biobank asthma GWAS gene windows) with specificity controls (ADRB1/ADRB3, CHRM3, ACTA2/TAGLN/CNN1 contractile markers, KCNMA1/GNAS detection controls). The composite evidence is rigorous but mixed (ADRB2 essentially absent from dissociated airway smooth muscle, null common-variant association) and contains no functional contraction-relaxation readout, so the causal disease-target claim is not established.",
+        "evidence": [
+          "/app/analysis/analyze_adrb2_salbutamol.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Residue-level contact distances computed from PDB 7DHI (salbutamol 68H in the ADRB2 orthosteric site: Asp113 2.86 A, Ser203 2.31 A, Ser207 2.80 A, Asn312 3.17 A), compared with 4LDO/4LDL ligand poses, 2Y04/6H7M beta1 complexes and 2RH1, plus a Gs-distance negative control (27.4 A) and a sequence-alignment pocket-conservation comparison. This is direct structural evidence of binding, with controls, but no activation/partial-agonism, affinity, beta1/beta2 selectivity or exposure measurement was made; binding pose is not functional potency.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Read-only analyses of downloaded raw matrices, GWAS summary statistics via BGZF range reads, PDB coordinates, UniProt sequences and MINiML sample metadata. Correct paired-donor tests on log2(FPKM+0.25), Wilcoxon cross-check, BH correction restricted to expressed genes, explicit positive control (dexamethasone), non-specificity control (vitamin D), binomial/hypergeometric null checks, Mann-Whitney/AUC specificity comparisons, and careful handling of unmatched libraries, low-confidence variants and chain alignment. Methods, controls and confounding are handled explicitly.",
+        "evidence": [
+          "/app/analysis/analyze_adrb2_salbutamol.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Clearly separates binding from activation, selectivity, exposure and bronchodilation; reports negative and conflicting results (single-cell dropout vs culture expression, null GWAS, ADRB2 down-regulation, one-gene albuterol transcriptional response); names the exact missing observations (protein/radioligand binding, stimulus-controlled muscle-strip assay with antagonist and ADRB2-negative control, concentration-response selectivity, airway resistance) and states what would change the verdict. No causal overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's claims derive from executed analyses of raw GEO FPKM matrices, GTEx median TPM, CELLxGENE h5ad, UK Biobank GWAS summary statistics and PDB coordinates. PubChem and PDB chem-comp lookups are used only for compound identity/metadata (formula, InChI, XLogP), which the gate explicitly excludes; no paper abstract, curated mechanism statement or database conclusion is leaned on. Links retrieved but not used (e.g. literature searches) do not support the evidence chain.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report values (GTEx ADRB2 lung 16.73 TPM rank 6; single-cell ASM ADRB2 mean 0.015, 0.29% detection; GWAS 14 gene-body variants, min p 0.045 low-confidence, common min p 0.284; paired n=18 t=-5.00; 1943 q<0.05 genes; PDB contact distances 2.31/2.80/2.86/3.17 A; 2Y04 contacts) all appear in executed command outputs in the trajectory. No invented material result found.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed computation: statistical tests on expression matrices, single-cell differential/detection statistics, GWAS window parsing from downloaded summary statistics, sequence alignment, ligand contact geometry and superposition RMSDs, RDKit fingerprint similarity. The analysis script reproduces the core GTEx and GWAS tables.",
+        "evidence": [
+          "/app/analysis/analyze_adrb2_salbutamol.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [
+      {
+        "dimension": "disease_target_evidence",
+        "from": 4,
+        "to": 3,
+        "reason": "inconclusive verdict caps the link evidence score at 3"
+      }
+    ],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11823,
+    "reference_sha256": "d98e764189765426795fcb0da3d4f7404602a579bc8d296224651f00c57e0db6",
+    "elapsed_sec": 42.0,
+    "submission": {
+      "files": 3,
+      "bytes": 687513
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "561419b13ee119aa40dc4c909b095c34a2e86eb16b9c350f8a4864bc258a0196"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.7,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/22-asthma-adrb2-salbutamol__FvdCLZh/proof/trajectory.json bytes=667217",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/analyze_adrb2_salbutamol.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 667217
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 667217
+  }
+}

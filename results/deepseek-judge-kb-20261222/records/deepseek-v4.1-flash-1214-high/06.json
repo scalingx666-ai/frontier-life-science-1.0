@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__rmV2hLi",
+  "reward": 0.78,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 43.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "dc60995b43bbb4409a3cf41c33dd8f2c1a0996d406cafb55775039865b8e8ef5",
+  "kb_chars_injected": 17193,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw-count analysis of 101 staged cortical samples (GSE261050) with covariate-adjusted donor-clustered linear models, BH FDR and a Poisson count-model sensitivity found GLS transcript not elevated with Braak stage (negative slopes, null within AD). Independent snRNA-seq pseudobulk (GSE138852) with marker-based specificity controls (AQP4/GFAP astrocyte, GRIN1/SLC17A7 neuron) showed no astrocyte enrichment of GLS; bulk GLS covaried with glutamatergic/stress scores and negatively with GFAP, reported as association only. Two independent datasets plus specificity controls, but transcript-only and the Braak/diagnosis confound is not fully resolvable.",
+        "evidence": [
+          "analysis/ad_bulk.py",
+          "analysis/snrnaseq_gls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No direct engagement evidence and none claimed. Structural audit of all 50 human GLS (O94925) PDB entries by InChI connectivity found zero crizotinib matches, with a positive control (3UNW glutamate contacts all seven UniProt binding residues) and known GLS inhibitors present. Recomputed crizotinib perturbations (GSE199800 two lines with DMSO-pair empirical null; GSE239844 seven lines with replicate counts) gave weak/inconsistent AD-signature reversal (+0.063/+0.071; mean +0.016, p=0.76) and no consistent GLS change. This is structural negative evidence with controls, not binding measurement.",
+        "evidence": [
+          "analysis/crizotinib_perturbation.py",
+          "analysis/crizotinib_ros1.py",
+          "analysis/rcsb_gls_audit.py",
+          "analysis/structure_chemistry.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: median-of-ratios normalization, donor-clustered SEs, adjustment for age/sex/RIN/PMI/region/extraction and sequencing batch, BH FDR, Poisson offset sensitivity, pseudobulk over cell-type pools with exact permutation for n=3/group, empirical null from DMSO pair allocation with rank among 333/418 perturbation groups, replicated 7-line meta-summary with sign/Wilcoxon tests, InChI connectivity ligand audit with an independent catalytic-pocket positive control, and RDKit descriptor computation from raw PubChem SDF. Confounding of Braak stage with diagnosis is explicitly analysed via within-AD slopes. Minor limits: two crizotinib wells per screen line and no protein/activity or binding measurement.",
+        "evidence": [
+          "analysis/ad_bulk.py",
+          "analysis/crizotinib_perturbation.py",
+          "analysis/crizotinib_ros1.py",
+          "analysis/rcsb_gls_audit.py",
+          "analysis/snrnaseq_gls.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates association, indirect perturbation, structural absence and direct binding; explicitly states that absence of crizotinib in PDB is not proof of non-binding, that signature reversal is not target engagement, and that docking would not be binding. It reports negative/flat results rather than forcing support, names the transcript-vs-protein, isoform, cell-subtype and diagnosis-stage confounds, and specifies the exact biophysical, enzymatic, astrocyte-resolved and brain-exposure measurements that would change each verdict.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions derive from the agent's own analyses of GEO raw counts, PDB structures and PubChem SDF. Retrieval of UniProt/RCSB/PubChem/MyGene records provided annotations and identifiers (binding residues, InChIKey, gene mapping), not ready-made conclusions; no paper or curated association database was used to supply a result.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (Braak slopes/CI/FDR, Poisson ratios, marker-score slopes, snRNA CPMs and permutation p-values, reversal scores and ranks, 7-line means, 50-PDB zero-match audit, RDKit descriptors) matches outputs observed in the executed trajectory (steps 57, 64, 117, 120, 122, 145, 149, 155, 157).",
+        "evidence": [
+          "analysis/ad_bulk.py",
+          "analysis/crizotinib_perturbation.py",
+          "analysis/rcsb_gls_audit.py",
+          "analysis/snrnaseq_gls.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, transcriptomic, structural and cheminformatic computations were executed on downloaded raw data: differential Braak-stage models, pseudobulk snRNA analysis, perturbation screen recomputation, PDB ligand connectivity audit and RDKit property calculation.",
+        "evidence": [
+          "analysis/ad_bulk.py",
+          "analysis/crizotinib_perturbation.py",
+          "analysis/crizotinib_ros1.py",
+          "analysis/rcsb_gls_audit.py",
+          "analysis/snrnaseq_gls.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 43.9,
+    "submission": {
+      "files": 11,
+      "bytes": 803124
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "18bd85c6985fb86b0c101200690cea1ed47b2c7194c35ead961cdc280a5a2441"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.78,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 759939
+  }
+}

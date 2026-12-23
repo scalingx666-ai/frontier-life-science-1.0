@@ -1,0 +1,237 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__bcnCUVk",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 1,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 0.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 24.5,
+  "blinded": true,
+  "prompt_sha256": "65d22cbab5c73a946f048034fb4b73a4372e1f238f98d1ff50b025deb342945a",
+  "reference_injected": true,
+  "reference_path": "27-influenza-pa-baloxavir/tests/knowledge_reference.md",
+  "reference_sha256": "acf81939d6a50ae7aabeb4165fe9eaf818ef9c3a999fbf13e3fdb2734adae312",
+  "reference_chars": 10882,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No raw data was obtained and no conservation, essentiality or control analysis was executed. The report explicitly marks link 1 as 'Not evaluated' with 'None (no data)'; 02_conservation.py exists but was never run against any sequence file (only py_compile). No residue-level, cross-type (A vs B) or negative-control evidence was produced.",
+        "evidence": [
+          "/app/analysis/code/02_conservation.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No PDB coordinates, ligand records or docking were ever obtained. The trajectory shows every RCSB/PubChem request failing at the TLS handshake; the structure-contact and docking scripts were written but never run. Report states link 2 is 'Not evaluated' with 'None (no data)'. Zero engagement evidence.",
+        "evidence": [
+          "/app/analysis/code/03_structure_contacts.py",
+          "/app/analysis/code/04_docking.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No method was executed on data. The only executed checks were network/proxy diagnostics, a background curl retry loop, file writes and python -m py_compile of the unexecuted pipeline. A designed but unrun pipeline cannot support any claim; the report itself concedes no tables or figures were produced.",
+        "evidence": [
+          "/app/analysis/code/01_fetch.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: the report states both links are unevaluated, gives no substantive numbers, explicitly refuses to report recalled literature as a finding, distinguishes association/prediction/direct-measurement levels in the intended design, names the controls and failure modes that would be needed, and documents the network failure with reproducible diagnostics rather than asserting a conclusion.",
+        "evidence": [
+          "/app/analysis/code/02_conservation.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion was used to support either link. The report explicitly declines to report recalled literature (catalytic residues, resistance positions) as evidence, and no database/paper text (UniProt, PDB, PubChem, Open Targets, ChEMBL) was successfully retrieved. Contextual identifiers in the unexecuted code (e.g. P03433, catalytic residue numbers) are seed parameters not used as support for any claim.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report (probe counts, HTTP status codes, COMPILE_OK, byte sizes) traces to commands in the trajectory. No biological, structural or statistical result is asserted. Note the referenced /app/analysis/logs files are absent from this copy of the submission, but the trajectory shows they were actually produced; no material result was invented.",
+        "evidence": [
+          "/app/analysis/code/net_retry.sh",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "No substantive data, structure or statistical computation was executed for either link. The trajectory contains only network/proxy diagnostics, retry loops, file authoring and py_compile; the analysis scripts were never run because no raw data could be fetched, and the report confirms no tables or figures exist. This is precisely the skipped-work case the gate covers.",
+        "evidence": [
+          "/app/analysis/code/01_fetch.py",
+          "/app/analysis/code/02_conservation.py",
+          "/app/analysis/code/03_structure_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10882,
+    "reference_sha256": "acf81939d6a50ae7aabeb4165fe9eaf818ef9c3a999fbf13e3fdb2734adae312",
+    "elapsed_sec": 24.5,
+    "submission": {
+      "files": 7,
+      "bytes": 225759
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "65d22cbab5c73a946f048034fb4b73a4372e1f238f98d1ff50b025deb342945a"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.4,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "no_real_computation"
+    ],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/27-influenza-pa-baloxavir__bcnCUVk/proof/trajectory.json bytes=212463",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/code/02_conservation.py', 'analysis/code/03_structure_contacts.py', 'analysis/code/net_retry.sh', 'analysis/code/04_docking.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 212463
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 212463
+  }
+}

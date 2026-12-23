@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__NZFrMqG",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 44.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from raw GLGC LDL-C GWAS, Aragam CAD GWAS, eQTLGen cis-eQTLs, GTEx, 1000G EUR LD and paired carotid plaque microarrays. Provides allele-direction concordance (all 4 LDL GWS variants are ACLY eQTLs with concordant sign), LD-aware IVW MR (ACLY expression -> LDL-C beta 0.04-0.09, p<=3e-16), coloc with explicit assumption testing (ABF H4~0.997 but SuSiE credible sets disjoint, so coloc not claimed), paired plaque DE (t=4.44, q=9e-4) and a genome-wide LDL->CAD positive control (IVW 0.62, z=23) calibrating an honest underpowered local CAD null. Convergent and specific (rules out simple nearest-gene assignment), but no direct ACLY-specific ASCVD-outcome perturbation, so 4.",
+        "evidence": [
+          "analysis/genetics/coloc_abf.py",
+          "analysis/genetics/local_mr.py",
+          "analysis/plaque_expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Systematically inventories all 36 human ACLY PDB entries (zero containing parent bempedoic acid A1JTY), shows the only parent co-structure is PPARalpha 9T5S, and analyzes the 9R90 ACLY EVT0185-CoA analog complex: W1K 33 contacts to 13 CoA-site residues (13/13 overlap with 6POE COA, 0/13 with ATP or LBG allosteric sites), Kabsch RMSD 1.14 A, and cryo-EM density enrichment over background (AUC 0.903, p=6e-15). Correctly notes 42/73 ligand atoms (acyl tail) are unmodeled so the exact bempedoyl-CoA interface is unmeasured; SLC27A2 liver-enriched expression supports activation localization. Strong structural evidence with selectivity/negative controls, but not direct binding of the exact active metabolite, so 4.",
+        "evidence": [
+          "analysis/chemical_compare2.py",
+          "analysis/emdb_density.py",
+          "analysis/structural_overlap.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: LD-aware IVW with 1000G covariance, SuSiE and conditional analysis as an explicit check that overturns the naive ABF coloc result, MR-Egger/weighted-median/leave-one-out and power calculation for the CAD null, allele harmonization/liftover, paired design with BH FDR for plaque DE, gemmi contact analysis with 4 A cutoffs and Kabsch superposition, and EM map density sampling with local background control.",
+        "evidence": [
+          "analysis/genetics/coloc_abf.py",
+          "analysis/genetics/global_ldl_cad_mr_local.py",
+          "analysis/genetics/local_mr.py",
+          "analysis/genetics/susie_finemap.py",
+          "analysis/plaque_expression.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Separates the two links, labels each strength precisely (association, convergence, MR inference, direct structural measurement), refuses to claim colocalization after the SuSiE control fails, reports the CAD locus as an underpowered null rather than a refutation, explicitly states parent bempedoic acid does not engage ACLY structurally while the exact CoA conjugate interface/affinity/activation turnover is unmeasured, and names the specific missing observations for each component. No overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report derives its claims from raw GWAS/eQTL/GTEx/PDB/PubChem/microarray files; step 105 explicitly declines to use ChEMBL-mirrored PubChem bioassay activity data. Literature/curated databases are not leaned on for any conclusion; database records used are identifiers/coordinates/metadata.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (MR slopes, concordance 284/284, coloc PP.H4, W1K contacts, density p=6.2e-15, SLC27A2 TPM 87.18, plaque 0.12133) appear as outputs of executed scripts in the trajectory and are produced by the retained analysis code, not typed in.",
+        "evidence": [
+          "analysis/genetics/local_mr.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: GWAS/eQTL harmonization, LD-aware MR, coloc/fine-mapping, paired differential expression, structural contact inventories, superpositions, chemical identity comparison and cryo-EM density sampling.",
+        "evidence": [
+          "analysis/emdb_density.py",
+          "analysis/genetics/coloc_abf.py",
+          "analysis/genetics/local_mr.py",
+          "analysis/plaque_expression.py",
+          "analysis/structure_contacts.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.0,
+    "submission": {
+      "files": 25,
+      "bytes": 1294026
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f390322734048627d84bc9871e246f366b2fb690beb31896eb36f844fb401e7a"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1217007
+  }
+}

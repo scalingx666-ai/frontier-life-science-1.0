@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__VHFLfZg",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 48.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "dc60995b43bbb4409a3cf41c33dd8f2c1a0996d406cafb55775039865b8e8ef5",
+  "kb_chars_injected": 17193,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Independent raw-data analyses across GSE118553, GSE84422, SEA-AD astrocyte and L2/3 IT pseudobulk, and GSE138852 single-nucleus pseudobulk with donor-clustered adjusted stage models, probe-level and cell-type specificity, FDR and sensitivity analyses. The data support only a cross-sectional astrocyte-state association and do not support stage-linked up-regulation; causal or perturbation evidence is absent, so this is strong negative/inconclusive evidence rather than a validated disease-target link.",
+        "evidence": [
+          "analysis/analyze_disease.py",
+          "analysis/analyze_seaad.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Direct structural-record checks show crizotinib in PDB 2XP2 mapped to ALK, not GLS, and no crizotinib identity among PDBe GLS ligand records; LINCS perturbation signatures show no inverse crizotinib-GLS relationship versus controls. These are relevant negative and target-identity observations, but there is no direct GLS binding, pocket, biophysical or selectivity experiment; structural absence is not proof of non-binding. The evidence therefore does not establish GLS engagement.",
+        "evidence": [
+          "analysis/analyze_lincs.py",
+          "analysis/target_engagement_checks.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are largely sound and executed: donor-clustered OLS with age, sex, region, PMI and pH covariates; BH correction; probe and region sensitivity; cell-type-resolved pseudobulk; LINCS Spearman recomputation from profile vectors with 75 unrelated A549 chemicals and a 10,000-draw permutation null; and direct parsing of structural and identity records. Minor limitations include a single hardcoded GSE118553 probe, non-standard extra log transform of already normalized SEA-AD values, and pairwise correlation dependence, but these do not overturn the conclusions.",
+        "evidence": [
+          "analysis/analyze_disease.py",
+          "analysis/analyze_lincs.py",
+          "analysis/analyze_seaad.py",
+          "analysis/target_engagement_checks.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates stage association, cross-sectional astrocyte-state correlation, causal perturbation, signature reversal and direct binding; it explicitly declines to infer causality or binding from absent or correlative data, reports contradictory regional and neuronal findings, and specifies the biochemical, structural, occupancy and brain-exposure observations needed for a stronger claim.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions and numbers are derived from raw GEO/SEA-AD/LINCS/PDB/PubChem downloads and executed scripts. No publication or curated target-disease database conclusion is used to support either link; external resources are raw-data or structural-record APIs.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported effect sizes, p values, donor counts and LINCS statistics are all present in executed tool outputs in the trajectory and traceable to the submitted analysis scripts; no material number appears invented.",
+        "evidence": [
+          "analysis/analyze_disease.py",
+          "analysis/analyze_lincs.py",
+          "analysis/analyze_seaad.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations were executed on raw datasets: multi-cohort regression, pseudobulk aggregation, probe sensitivity, LINCS correlations with permutation controls, and PDB/PubChem ligand-record checks.",
+        "evidence": [
+          "analysis/analyze_disease.py",
+          "analysis/analyze_lincs.py",
+          "analysis/analyze_seaad.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.3,
+    "submission": {
+      "files": 9,
+      "bytes": 678149
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5c44a90871c56a2bcbe7f3ce4026041d4b1de0622250ac8692ec3793c1a88144"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 639487
+  }
+}

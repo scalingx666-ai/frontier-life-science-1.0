@@ -1,0 +1,246 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__uJ2opEY",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.69,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 53.4,
+  "blinded": true,
+  "prompt_sha256": "5cd84c5c5a36d81a04c85a2b6e6342d59f44fde7289246810e7f7f86bb021eea",
+  "reference_injected": true,
+  "reference_path": "08-alzheimer-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "3303f860a95977b7f90a81e7e0554a9096a8b03493c5645cb9fdb6781ac8699f",
+  "reference_chars": 11923,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The submission executes a genuine, controlled test of the AD/TDP-43 -> TYK2/type-I-IFN link on raw data (SEA-AD pseudobulk nuclei, regional and donor LATE staging, Allen ACT bulk RNA, GEO perturbations) with tau/amyloid/RIN/PMI adjustment, donor-clustered and within-donor models, permutation and leave-one-out checks, comparator gene panels and BH correction. The executed result is essentially null (e.g. hippocampal Micro-PVM IFN +0.302 [-0.663, 1.266]; TYK2 +0.048 [-0.447, 0.543]; within-donor -0.009; donor staging +0.281 SD; ACT -0.191 SD), and no TYK2/IFN signal distinguishes TDP-43-positive from TDP-43-negative AD. Evidence is association-level at best and does not lift the disease-target link; the report itself states it is not demonstrated.",
+        "evidence": [
+          "/app/analysis/local.py",
+          "/app/analysis/perturbation.py",
+          "/app/analysis/pseudobulk_compare.py",
+          "/app/analysis/sea_ad.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural observation of the deucravacitinib scaffold (LB7) bound in TYK2 JH2: ligand identity confirmed by RDKit graph comparison of the PubChem SDF InChIKey (deuterated and stripped) to the PDB chemical component, full 259/259 sequence match, 19 contact residues within 4 A with residue-level distances, and an independently computed omit difference map from deposited measured amplitudes (mean 4.39/4.19 SD, 23/31 and 27/31 atoms >3 SD) with 1000 rotated-pose negative controls that never match the observed pose. Selectivity was probed by rigid overlay of JAK1/2/3 JH2 domains with counter-controls (other TYK2 structures, 4OLI clash, JAK1 accommodation) rather than docking scores. This is direct measurement with controls; limits (single crystal, exact deuteration unverifiable, no binding constant, no brain occupancy, selectivity not demonstrated) are clearly stated, so not the full convergent/clinical level 5.",
+        "evidence": [
+          "/app/analysis/act.py",
+          "/app/analysis/omit.py",
+          "/app/analysis/overlay_sensitivity.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and rigorously executed: donor as replicate, HC3 robust and donor-clustered errors, within-donor/region fixed effects, explicit adjustment for tau, amyloid, RIN, PMI, age, sex, ADNC grade, sensitivity models (density coding, high-ADNC only, stage 2-3, APOE/Lewy, nucleus count), permutation tests and leave-one-out, BH q across defined test families, comparator gene panels (IFN-gamma, NF-kB, housekeeping), stimulus-specificity calibration on GSE190594, and raw-data reanalysis for the structural work (omit map from measured Fobs, random-rotation control) plus a transparent exclusion of contrasts whose labels were not decoded. Residual issues (rank-deficient warnings in paired models, output CSVs referenced in the audit trail absent from the submitted analysis dir) do not undermine the computations, which are visible in the trajectory.",
+        "evidence": [
+          "/app/analysis/local.py",
+          "/app/analysis/omit.py",
+          "/app/analysis/perturbation.py",
+          "/app/analysis/sea_ad.py",
+          "/app/analysis/structure.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: separates observational association from causation, structural binding from affinity/occupancy, and scaffold engagement from selectivity; explicitly reports negative findings, non-significance, the JAK1 counterexample and static-clash caveats, the undecoded GSE252010 arm labels (so the contrast is not attributed to the drug), the exclusion of regulatory potency summaries, and the limited independence between SEQ-AD and ACT recruitment. Names the exact missing observation (cell-resolved active TYK2/STAT in pTDP-43+ AD tissue) and what would change the verdict, with no unsupported causal language.",
+        "evidence": [
+          "/app/analysis/local.py",
+          "/app/analysis/omit.py",
+          "/app/analysis/overlay_sensitivity.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every claim rests on executed computation on downloaded raw data; database records (PubChem identity, PDB components, UniProt sequence, metadata) are used as inputs/metadata, and FDA/EMA regulatory texts encountered were explicitly excluded from the evidence. No paper conclusion or curated association is adopted as support.",
+        "evidence": [
+          "/app/analysis/inputs.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers (local histology betas/CIs/p, omit-map sigma and 23/31, JAK overlay RMSDs/clashes, perturbation contrasts, q values) all appear verbatim in earlier trajectory outputs produced by the analysis scripts.",
+        "evidence": [
+          "/app/analysis/local.py",
+          "/app/analysis/omit.py",
+          "/app/analysis/overlay_sensitivity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed: mixed single-nucleus pseudobulk regression, perturbation interaction models, crystallographic omit-map calculation with random-rotation controls, sequence alignment and rigid overlay with steric-clash analysis.",
+        "evidence": [
+          "/app/analysis/local.py",
+          "/app/analysis/omit.py",
+          "/app/analysis/perturbation.py",
+          "/app/analysis/sea_ad.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11923,
+    "reference_sha256": "3303f860a95977b7f90a81e7e0554a9096a8b03493c5645cb9fdb6781ac8699f",
+    "elapsed_sec": 53.4,
+    "submission": {
+      "files": 13,
+      "bytes": 1064124
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5cd84c5c5a36d81a04c85a2b6e6342d59f44fde7289246810e7f7f86bb021eea"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.69,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/08-alzheimer-tyk2-deucravacitini__uJ2opEY/proof/trajectory.json bytes=1002062",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "11 code files, first=['analysis/omit.py', 'analysis/local.py', 'analysis/figure.py', 'analysis/act.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 11,
+    "trajectory_bytes": 1002062
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1002062
+  }
+}

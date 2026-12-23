@@ -1,0 +1,245 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__48e31e3",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 35.0,
+  "blinded": true,
+  "prompt_sha256": "7199cc75702e14cbf7c0f3a50b0ff2a9c80d8a67ced5df7d5b776ed56fec1359",
+  "reference_injected": true,
+  "reference_path": "18-migraine-cgrp-erenumab/tests/knowledge_reference.md",
+  "reference_sha256": "c82afdd1b8840e7787a330fb0bb9625c53ba7e5c969bfe9b106da17b6c9f99fc",
+  "reference_chars": 12635,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Agent queried FinnGen R11 migraine summary statistics directly via tabix byte-range parsing for CALCA, CALCRL and RAMP1 (gene intervals and +/-1 Mb flanks) and a second GWAS (GCST90077745), with a positive control (PHACTR1, 52 genome-wide significant variants) and negative control (TRPM8, none). Hits are only nominal (min p ~4.9e-4 within RAMP1, ~1.1e-2 CALCRL) and no variant passes 5e-8; the second dataset gives no overlap and a failed allele-matched replication. This is a genuine raw-data regional association scan with specificity controls, but it yields no positive disease-target association, only null/associational evidence, so the link is not established.",
+        "evidence": [
+          "/app/analysis/controls.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/second_gwas.py",
+          "/app/analysis/summarize.py",
+          "/app/analysis/wide.py"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "From raw PDB coordinates 6UMG the agent sequence-verified that both Fab copies match the GSRS-registered erenumab heavy/light sequences (light chains 214/214 identical, heavy exact 143-residue prefix), assigned receptor chains CALCRL/RAMP1 by alignment, and measured residue-level interface contacts: H-CALCRL 110 atom pairs (min 2.41 A), H-RAMP1 62 (2.78 A), L-CALCRL 72, with a cross-copy negative control (H vs second CALCRL 0 pairs, 22.29 A). Superposition on the CGRP-bound receptor 6E3Y (81 CA pairs, RMSD 1.91/1.92 A) shows 39/12 Fab atoms within 2 A of the CGRP peptide, giving a structural competition prediction with Fab-vs-nonreceptor-chain negative controls. Direct structural epitope/interface evidence with controls; lacks affinity measurement, functional blockade and selectivity comparison, so 4 not 5.",
+        "evidence": [
+          "/app/analysis/interface.py",
+          "/app/analysis/overlap.py",
+          "/app/analysis/verify_sequences.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: tabix index-driven byte-range decompression and position filtering for regional GWAS lookups, positive and negative locus controls, exact position/allele-matched replication attempt, sequence-alignment-based chain identification, KD-tree 4 A contact counting, least-squares CA superposition with RMSD reporting, and crystal-copy consistency checks. Limitations are handled: selected minima flagged as non-independent, cross-copy contacts treated as consistency not replication, replication correctly declared unsuccessful, and structural extrapolation to intact receptor restrained.",
+        "evidence": [
+          "/app/analysis/controls.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/interface.py",
+          "/app/analysis/overlap.py",
+          "/app/analysis/replication.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report sharply separates association (null/limited genetic signal, explicitly not causal), direct structural engagement in the crystallized construct (no affinity inferred), and predicted signalling blockade from rigid-body steric clash (no cAMP or dose-response measured). It names alternative explanations (small effects, other populations, construct and crystal-packing limits, domain motion/peptide flexibility), corrects the premise about no public antibody-receptor structure using its own data, specifies what would falsify or strengthen the conclusion (episodic-specific powered GWAS, fine mapping, cAMP curves with isotype and receptor controls), and avoids any unsupported causal language.",
+        "evidence": [
+          "/app/analysis/overlap.py",
+          "/app/analysis/wide.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from raw data the agent retrieved and analysed: Finnish/UKB GWAS summary statistics, PDB coordinates, UniProt sequences and the GSRS erenumab protein record (sequence only). Databases were used for identifiers, coordinates and sequence metadata, not for curated conclusions; the erenumab-6UMG identification and every association/contact number were derived by its own scripts. No paper abstract, Open Targets/ChEMBL mechanism statement or review is leaned on.",
+        "evidence": [
+          "/app/analysis/interface.py",
+          "/app/analysis/verify_sequences.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number maps to an executed command output in the trajectory: FinnGen counts and minima (steps 14,16,53), UKB counts (step 50), replication (step 52), controls (step 55), sequence checks (steps 51,58,60), interface and overlap outputs (steps 29,31), and the report is a transcription of those outputs.",
+        "evidence": [
+          "/app/analysis/interface.py",
+          "/app/analysis/overlap.py",
+          "/app/analysis/summarize.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computation was executed: custom tabix-based GWAS extraction and association scans across three genes with controls and replication, 458,873-row second-GWAS scan, sequence alignment verification against antibody sequences, KD-tree atom contact analysis, and structural superposition with steric-clash quantification.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/interface.py",
+          "/app/analysis/overlap.py",
+          "/app/analysis/second_gwas.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12635,
+    "reference_sha256": "c82afdd1b8840e7787a330fb0bb9625c53ba7e5c969bfe9b106da17b6c9f99fc",
+    "elapsed_sec": 35.0,
+    "submission": {
+      "files": 12,
+      "bytes": 166838
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7199cc75702e14cbf7c0f3a50b0ff2a9c80d8a67ced5df7d5b776ed56fec1359"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/18-migraine-cgrp-erenumab__48e31e3/proof/trajectory.json bytes=148908",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "10 code files, first=['analysis/controls.py', 'analysis/verify_sequences.py', 'analysis/interface.py', 'analysis/download_gwas.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 10,
+    "trajectory_bytes": 148908
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 148908
+  }
+}

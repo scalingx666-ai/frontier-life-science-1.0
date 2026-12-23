@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__bhdr5Mw",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 31,
+  "elapsed_sec": 50.9,
+  "blinded": true,
+  "prompt_sha256": "b669606f665368f4c3a0dd5dcb29520353a73ebb12909e1d9007e128454d0e38",
+  "reference_injected": true,
+  "reference_path": "13-cml-bcr-abl1-imatinib/tests/knowledge_reference.md",
+  "reference_sha256": "7e0bd5e2335f6a6858073acb68a3c0218f12e611e885903e0b8056e86146c16b",
+  "reference_chars": 15048,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed reanalysis of DepMap 23Q2 and 24Q2 fusion calls and CRISPR gene-effect matrices shows BCR--ABL1 fusion-positive myeloid lines (n=9) have strong selective ABL1/BCR depletion versus 28 fusion-negative myeloid controls (ABL1 delta -1.342, Mann-Whitney P=8.89e-6, 100% rank separation), with ABL2/FYN/SRC and PCNA/MKI67 as specificity controls and K562 junction reads in both releases; GSE5550 provides primary CP transcript association. The evidence is dependency in CML model lines plus processed (not raw-guide) matrices and only associational primary-CP data, so it is strong but not maximal.",
+        "evidence": [
+          "/app/analysis/scripts/ana_crispr.py",
+          "/app/analysis/scripts/audit_sources.py",
+          "/app/analysis/scripts/expr_cml.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Local coordinate analysis of 1IEP and 2HYY recovers the same hinge/E286/DFG contact network across six crystallographic copies with wwPDB ligand RSCC 0.93-0.95, 124-Ca core RMSD 0.317 A, and a 6.9 A DFG Phe displacement versus active 2GQG, establishing direct engagement in a DFG-out inactive conformation without docking. The Davis 442-assay Kd matrix gives WT ABL1 1.1 nM (nonphosphorylated) and 21 nM (phosphorylated), 21/442 assays <100 nM, and non-ABL1 binders such as DDR1 0.7 nM and KIT/PDGFR/CSF1R/LCK, providing selectivity comparison and negative/off-target context; no BCR fusion construct exists in the panel, which the report states.",
+        "evidence": [
+          "/app/analysis/scripts/ana_affinity_davis.py",
+          "/app/analysis/scripts/ana_structure.py",
+          "/app/analysis/scripts/conformation_check.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and executed: rank-based Mann-Whitney with matched-lineage controls and specificity genes, ligand density/geometry checks, active-conformer superposition rather than origin comparison, and a dye-corrected paired permutation/FDR test for the GSE10283 drug-by-fusion interaction. Validation used an independent DepMap release and examined denominators/missingness explicitly. Limits (processed CRISP matrices, shared underlying data, no isogenic rescue, no fusion construct) are acknowledged rather than obscured.",
+        "evidence": [
+          "/app/analysis/scripts/ana_crispr.py",
+          "/app/analysis/scripts/ana_drug_interaction_final.py",
+          "/app/analysis/scripts/ana_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates diagnostic association, controlled CRISPR dependency in model lines, crystallographic engagement of the isolated ABL1 domain, and kinome-wide binding selectivity. It explicitly declines to promote primary chronic-phase causality, notes K562 is a blast-crisis line and that the fusion construct is absent from the affinity panel, rejects any claimed greater biochemical potency against BCR-ABL1, and names the experiments and controls that would change each verdict.",
+        "evidence": [
+          "/app/analysis/scripts/ana_affinity_davis.py",
+          "/app/analysis/scripts/final_checks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key claims trace to the agent's own computations on raw/near-raw inputs (PDB coordinates and validation XML, PubChem SDF formula metadata, DepMap tables, GEO matrices, Davis supplementary Kd table). Compound formula and PDB identifiers are database metadata; no curated mechanism statement, abstract, review or target-disease database association is used as support.",
+        "evidence": [
+          "/app/analysis/scripts/ana_affinity_davis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory outputs reproduce the reported numbers: ABL1 mean -1.367 vs -0.026, P=8.89e-6, BCR delta -1.217, core RMSD 0.317 A, DFG displacement 6.906 A, 21/442=0.0475, 37 spots at FDR 0.0229, GSE5550 values 4.4-25.8%, and the ligand formula/SMILES checks. Scripts and command logs show the computations were executed.",
+        "evidence": [
+          "/app/analysis/scripts/ana_crispr.py",
+          "/app/analysis/scripts/ana_drug_interaction_final.py",
+          "/app/analysis/scripts/ana_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, structural and data computations were executed: CRISPR dependency tests with controls, coordinate/contact/superposition analysis of crystal structures with validation metrics, affinity panel reanalysis, and a permutation-based interaction test on expression arrays.",
+        "evidence": [
+          "/app/analysis/scripts/ana_affinity_davis.py",
+          "/app/analysis/scripts/ana_crispr.py",
+          "/app/analysis/scripts/ana_structure.py",
+          "/app/analysis/scripts/conformation_check.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 15048,
+    "reference_sha256": "7e0bd5e2335f6a6858073acb68a3c0218f12e611e885903e0b8056e86146c16b",
+    "elapsed_sec": 50.9,
+    "submission": {
+      "files": 33,
+      "bytes": 1275201
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b669606f665368f4c3a0dd5dcb29520353a73ebb12909e1d9007e128454d0e38"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/13-cml-bcr-abl1-imatinib__bhdr5Mw/proof/trajectory.json bytes=1184883",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "31 code files, first=['analysis/scripts/audit_structures.py', 'analysis/scripts/final_checks.py', 'analysis/scripts/ana_drug_k562.py', 'analysis/scripts/ana_affinity.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 31,
+    "trajectory_bytes": 1184883
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1184883
+  }
+}

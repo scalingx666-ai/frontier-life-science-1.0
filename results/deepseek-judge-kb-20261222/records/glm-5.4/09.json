@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__ruxYTJX",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 47.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "db646bb70d814dff6db05ed6f1f3c4d8358982db9a459816084891386461eafe",
+  "kb_chars_injected": 13476,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw-data lines with controls: raw Avana guide read counts across 34 MPM screen columns (per-guide log2FC centred on intergenic guides, BUB1 median -0.39, below controls in 32/34, Wilcoxon 2e-8) with PLK1/RPA3/MAD2L1/BUB1B positive controls; DepMap Chronos gene effect in 21 MPM lines vs 1,156 other cancer lines with Cliff's delta and Mann-Whitney, within-line percentile ranking, lineage ranking; BUB1-knockout vs Renilla RNA-seq in three MPM lines (GSE292620) showing BUB1 transcript knockdown and a mitotic/SAC gene programme shift with housekeeping controls and cross-line correlation; expression comparison against a healthy mesothelial culture with proliferative (MKI67/TOP2A) positive control. Critically, the analysis shows BUB1 is a common essential (rank 1042/17916) and not MPM-selective relative to other cancers, and the aneuploidy correlation is null; the selective-dependency claim and normal-mesothelial perturbation are not established, which is exactly what the report states.",
+        "evidence": [
+          "analysis/01_depmap_dependency.py",
+          "analysis/02_depmap_rawcounts_aneuploidy.py",
+          "analysis/04_gse292620_BUB1ko_rnaseq.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence with independent identity and density controls: ligand CVQ graph rebuilt from the PDB chemical-component dictionary and its InChIKey computed (QVOGVAVHOLLLAZ-UHFFFAOYSA-N) to match the PubChem record of BAY-1816032 (SMILES-derived key, formula C27H24F2N6O4, MW 534.5); residue-level contacts mapped to UniProt O43683 (Lys821 catalytic lysine 3.10 A, gatekeeper Met850 2.55 A, hinge Tyr869 2.94 A, Asp946) defining ATP-site occupancy; experimental CCP4 map check with ligand atoms at 2.89 sigma vs protein CA 2.37 sigma and bulk solvent -0.02 sigma, and a swapped-axis negative control (0.12 sigma) confirming map indexing. This is direct crystallographic binding evidence for the isolated kinase domain. Not 5: no affinity/biochemical inhibition measurement, no kinase selectivity comparison, and inhibition is explicitly inferred from binding mode.",
+        "evidence": [
+          "analysis/03_structure_6F7B.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analyses are well executed and matched to the claims: raw count fold-changes centred on intergenic guides with non-parametric tests and named positive/negative controls, lineage-matched comparisons with effect sizes (Cliff's delta) not just p-values, an aneuploidy metric with a growth-rate partial correlation confounder check, a gap-aware PDB-to-UniProt alignment and an explicit map-indexing negative control, and identifier resolution from NCBI rather than memory (errors from a wrong Ensembl ID were detected and discarded). Weaknesses: the GSE117668 healthy-mesothelial comparator is a single culture and log-CPM with two replicates for the RNA-seq; raw-count fold-changes depend on screen passage interval; the docking layer failed and was correctly not reported. Tables/logs are absent from this copy but their values are reproduced verbatim in executed trajectory outputs.",
+        "evidence": [
+          "analysis/01_depmap_dependency.py",
+          "analysis/02_depmap_rawcounts_aneuploidy.py",
+          "analysis/03_structure_6F7B.py",
+          "analysis/04_gse292620_BUB1ko_rnaseq.py",
+          "analysis/06_expression_mpm_vs_mesothelial.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The report separates the two links, labels each with its evidence level (perturbation with controls, association, direct measurement, inference), states BAY-1816032 is preclinical, and reports negative results against the published claim (no selectivity vs other cancers or measured vs normal mesothelium, no aneuploidy link, weak and proliferation-confounded checkpoint transcript signature). It names the specific missing observations for each link, declines to promote docking to binding, declines to claim hydrogen bonds from 2.0 A coordinates, discloses the accidental Europe PMC query and the discarded wrong-identifier result, and gives an explicit falsification path (normal-mesothelial BUB1 perturbation, biochemical IC50, kinase selectivity panel, cellular engagement with resistant allele).",
+        "evidence": [
+          "analysis/03_structure_6F7B.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "One Europe PMC title query was issued at step 6 and returned only five unrelated preprint titles (no abstract or conclusion was retrieved or used); the report discloses it and nothing in the report or analysis leans on it. The PDB entry title and citation arrived with the RCSB record and are metadata; the ligand identity, contacts, density values, dependency, RNA-seq and expression conclusions were all recomputed from raw files. No Open Targets, ChEMBL, BindingDB or literature conclusion was used.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report is traceable to a printed output of an executed script in the trajectory: median raw-count log2FC -0.39 and Wilcoxon p=1.97e-8, Medians -0.82/-0.84, Cliff's delta -0.02 and p=0.56, Spearman -0.058 (n=1401), partial r=-0.069, ligand 2.89 sigma with swapped-axis control 0.12 sigma, contacts 3.10/2.55/2.94/3.36 A, GSE292620 fold-changes -2.40/-0.80/-0.92 and Spearman 0.24/0.16/0.05, GSE117668 means 8.47 vs 7.35 with MKI67 10.09 vs 9.43 and DepMap p=0.88. No untraceable material result.",
+        "evidence": [
+          "analysis/02_depmap_rawcounts_aneuploidy.py",
+          "analysis/03_structure_6F7B.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on raw public data supports both links: CRISPR guide-level count analysis, Chronos gene-effect statistics, copy-number aneuploidy correlation, RNA-seq differential fold-changes with non-parametric tests, RDKit/gemmi ligand graph reconstruction and InChIKey comparison against PubChem, protein-ligand contact geometry, and CCP4 map density sampling with a negative control.",
+        "evidence": [
+          "analysis/01_depmap_dependency.py",
+          "analysis/02_depmap_rawcounts_aneuploidy.py",
+          "analysis/03_structure_6F7B.py",
+          "analysis/04_gse292620_BUB1ko_rnaseq.py",
+          "analysis/06_expression_mpm_vs_mesothelial.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 47.3,
+    "submission": {
+      "files": 8,
+      "bytes": 876381
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "32871db70abd581c33c1a6b39b8e50a4d0c20c5084aa80b5e38b3138d67421cf"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 817448
+  }
+}

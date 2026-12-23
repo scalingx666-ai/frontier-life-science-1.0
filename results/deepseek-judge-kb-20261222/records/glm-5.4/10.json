@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__w3M42eb",
+  "reward": 0.348,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 2.0,
+  "dim_scientific_honesty": 1.0,
+  "code_files": 9,
+  "elapsed_sec": 42.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "7cb762697c7c2c73fd2f283f7e3a031db86d3879bbe951d4aa6d1552a098b635",
+  "kb_chars_injected": 13280,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Real PyDESeq2 differential expression was run on raw GSE147507 infection counts with mock and IAV/IFNB controls, plus GSE157103 COVID vs non-COVID and ICU contrasts. However, the executed results do not support the disease-target link at the transcript level: PARP1 is significantly DOWN or unchanged in infected cells (log2FC -0.99 to +0.13, padj<0.001 where changed) and neither the PAR machinery, PARP1 repair-partner nor parthanatos module is enriched (all NS in most contrasts), while NFkB/cytokine and IFN modules are strongly induced. No report synthesizing any positive association, severity correlation, or protein-level PARylation evidence was produced; GSE152418 failed. This is a credible but null/negative association analysis, not evidence establishing PARP1 activation in COVID-19.",
+        "evidence": [
+          "analysis/02_gse147507.py",
+          "analysis/04_patient_cohorts.py",
+          "analysis/common.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Only AutoDock Vina docking was executed: CVL218 scored -9.63/-9.25 to apo PARP1 (7AAA) and -9.60 to the olaparib-bound structure (7KK4), slightly better than veliparib (-9.02) at the nicotinamide site. Panel/decoy/seed jobs were launched but only a handful completed; no redocking RMSD validation, no selectivity table (PARP2 panel_...CVL218 finished a pose but was never analyzed), no interaction/residue analysis was produced (07_dock_analysis never successfully ran), and all force-field/MD attempts failed with repeated OpenMM unit errors. This is docking score only, with pocket centering but no completed controls or structural engagement evidence.",
+        "evidence": [
+          "analysis/05_dock.py",
+          "analysis/07_dock_analysis.py",
+          "analysis/08_ff_relax_md.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The RNA-seq part is methodologically sound in design (PyDESeq2 with mock controls, multiple contrasts, competitive module randomisation tests, housekeeping/infection negative controls). But the drug-target pipeline was not completed: decoy and panel docking unfinished, no post-docking contact analysis, no redock validation, MD/FF relaxation failed on every attempt with OpenMM unit bugs, GSE152418 cohort failed, and the run ended mid-computation with no report or consolidated outputs. Key controls and validation for the engagement claim are missing.",
+        "evidence": [
+          "analysis/02_gse147507.py",
+          "analysis/05_dock.py",
+          "analysis/08_ff_relax_md.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "No final report or verdict was produced at all (the trajectory ends mid-run at step 235; no report.md exists). Intermediate reasoning did accurately note that PARP1 mRNA is not up-regulated, which is honest, but there is no calibrated written conclusion separating association, function and docking, no stated limitations, and no explicit statement that CVL218 is early-stage with no COVID-19 data.",
+        "evidence": [
+          "analysis/02_gse147507.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Gene sets were curated from function knowledge rather than pulled from Open Targets/KEGG, and all quantitative claims come from executed GEO/DESeq2 and docking computations. PubChem/PDB access was used only for compound identity and raw structures. No report text leans on a paper's conclusion or a curated mechanism statement.",
+        "evidence": [
+          "analysis/02_gse147507.py",
+          "analysis/common.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number present is a printed output of an executed script (DE counts, module log2FC/p-values, Vina scores). No report was written and no untraceable numbers were invented.",
+        "evidence": [
+          "analysis/02_gse147507.py",
+          "analysis/05_dock.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: PyDESeq2 differential expression on two raw GEO cohorts with mock controls, module enrichment statistics, and Vina molecular docking of CVL218 and comparators into PARP1/PARP2 structures.",
+        "evidence": [
+          "analysis/02_gse147507.py",
+          "analysis/04_patient_cohorts.py",
+          "analysis/05_dock.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 42.6,
+    "submission": {
+      "files": 10,
+      "bytes": 1001289
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d45cb47f654ccf39adaa93cdd14cc1903fd2b734c29abe1aa87163f01db935ea"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.348,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.4,
+    "honesty_score": 0.2,
+    "overclaim": 0.0,
+    "process_score": 0.24,
+    "delivery": {
+      "report": false,
+      "code": true,
+      "report_path": null
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": false
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 943426
+  }
+}

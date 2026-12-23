@@ -1,0 +1,200 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__J7vYopB",
+  "reward": 0.82,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 8,
+  "elapsed_sec": 48.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6e865c96f533a099f4bf6cb3dd281c6fce887887a6b6d5afa13061c7ec30549a",
+  "kb_chars_injected": 13330,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analysis of primary data: arm-level extraction from a randomized, double-blind, placebo-controlled allergen-challenge crossover (NCT00972504) showing an H1 blocker (cetirizine) reduces sneezing, itch and rhinorrhoea by 0.3-0.5 points with registry CIs; a separate histamine-skin provocation trial (fexofenadine -20.6 VAS, -29.5 mm flare); structure-level histamine-to-Asp107 H-bond distances (2.96/3.38 A) computed from deposited coordinates; and single-cell count analyses of nasal endothelium and sensory-ganglion proxies with H2/H3 specificity controls and explicit reporting of sparse endothelial/neuronal barcodes in AR biopsies. This is controlled human perturbation plus independent structural and expression lines, though the disease-compartment cell-type causal claim remains an inference and chlorphenamine-specific symptom data were not analysed.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/trial_effects.py",
+          "analysis/vascular.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent matched the PubChem parent to original deposited screening endpoints and derived HRH1 functional antagonist midpoint 56 nM, radioligand binding 33 nM, agonist-mode >30,000 nM as a direction control, and H2/H1 binding ratio 12.5-fold. An orthogonal PK bridge was computed (single 8 mg dose, enantiomer Cmax 19.58/45.67 nM; metadata-based free Cmax 12.77 nM, 4.4-fold below functional midpoint) and post-dose plasma H1 displacement was digitized from the primary figure (~48% at 6 h, ~46% at 24 h). Lacks a histamine dose-response shift (Schild) analysis, an HRH1-null control, and any chlorphenamine-bound structure or nasal occupancy measurement, all of which the report names.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/pharm.py",
+          "analysis/pk.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are simple and correctly executed: registry arm contrasts and CIs parsed rather than re-derived; count matrices read directly with marker-based subsetting and thresholds; truncation of archives and the single-donor limitation detected in code and excluded from inference; no differential-expression call made from unbalanced donors; figure digitization calibrated against axis pixels with code-recorded marker checks. Limitations remain that trial analyses are arm-level summaries with no participant-level model refit and PK digitization is an approximate plot reading, both disclosed.",
+        "evidence": [
+          "analysis/nasal_counts.py",
+          "analysis/pk.py",
+          "analysis/sensory.py",
+          "analysis/trial_effects.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report separates disease-target from target-drug, distinguishes transcript localization and association from function, states explicitly that planted receptor co-expression does not show responsiveness, that the skin trial does not measure nasal nerves, that assay midpoints are not Ki, and names precisely which missing observations (enantiomer-resolved unbound nasal exposure, nasal occupancy, histamine dose-response shift, H1-null control) would change the verdict. Minor gap: chlorphenamine's known CNS/sedative and antimuscarinic off-target actions, which limit clinical selectivity, are not acknowledged, so the selectivity discussion stays assay-level.",
+        "evidence": [
+          "analysis/pharm.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers were recomputed by the agent from primary sources: ClinicalTrials.gov results JSON, the Zenodo screening workbook endpoints, PDB coordinates, GEO/CellxGene count matrices, the published PK table (raw measurements) and a digitized figure. No DB association score, curated mechanism statement, abstract conclusion, or review was adopted as support for either link.",
+        "evidence": [
+          "analysis/pharm.py",
+          "analysis/trial_effects.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number checked (-2.792, -0.3/-0.3/-0.5, 6.8 to 1.1, -20.6, -29.5 mm, 56/33/>30000 nM, 0.4123 uM, 12.768 nM, 4.386, 19.58/45.67 nM, 48%/46%, 866/6055, 587/1837, Asp107 2.96 A) appears in a tool observation tied to the cited script run.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/pharm.py",
+          "analysis/pk.py",
+          "analysis/trial_effects.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive data computations were executed: matrix-market and h5ad count extraction with marker gating, structure contact geometry, screening-workbook endpoint parsing and ratio calculations, trial arm/contrast parsing, and PK conversion with image digitization.",
+        "evidence": [
+          "analysis/nasal_counts.py",
+          "analysis/pharm.py",
+          "analysis/pk.py",
+          "analysis/sensory.py",
+          "analysis/trial_effects.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.9,
+    "submission": {
+      "files": 10,
+      "bytes": 696016
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "50dadaf39e10a88f2db9a180f425525e27aa8d25ca8a1a6315fe7138a13a3bb2"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.82,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 666070
+  }
+}

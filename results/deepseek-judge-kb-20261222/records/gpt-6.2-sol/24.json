@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__i8FRtsn",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 43.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "f823033f5f328e413bd2c1928ce83fdd031c77c1ef7c17ac80f067e470184498",
+  "kb_chars_injected": 14167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Convergent raw-data evidence built independently: digitized Xdh knockout mouse plasma urate and creatinine (1.32/0.69/0.19 mg/dL; creatinine control for renal confound), RENF nonsense-mutant table, own Pan-UKB regional extraction and approximate-Bayes coloc at XDH with SLC2A9/ABCG2 positive-control regions and a creatinine control, a randomized urate-removal-to-tophus-resolution contrast, and an MSU air-pouch experiment separating crystal inflammation from XOR output. The report explicitly states what is not established (XDH variant causality, initiating defect, new-deposit prevention) and what observation would falsify/extend it.",
+        "evidence": [
+          "analysis/bench.py",
+          "analysis/gwas_test.py",
+          "analysis/msu_test.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence: InChIKey identity match of oxypurinol (not allopurinol) to 3BDJ ligand 141, N8-Mo 2.28 A coordination, independently computed ligand-omit maps (11/11 atoms >3 sigma; work/free amplitude residuals reported), pocket contacts aligned to human 2E1Q, hypoxanthine/urate comparator structures and 8J79 as a counterexample to an invariant metal bond, plus febuxostat structural comparator. Functional evidence from two primary cell-free allopurinol IC50 tables and a digitized oxypurinol dose-response in human milk with a Hill fit. Gap: no purified human binding constant or separation of parent vs metabolite action, stated explicitly.",
+        "evidence": [
+          "analysis/bench.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: tabix-range retrieval of raw Pan-UKB sumstats, MAF/QC filters, ABF coloc across prior grid with positive and negative control regions; reciprocal-space ligand-omit map with shell-scaled amplitudes and work/free residuals; calibrated pixel digitization cross-checked by OCR; exact-count reconstruction from rounded trial percentages with Newcombe intervals and Fisher tests; Welch intervals; Hill fit with bounds. Limitations (approximate coloc priors, digitized group means, no individual records) are disclosed.",
+        "evidence": [
+          "analysis/bench.py",
+          "analysis/gwas_test.py",
+          "analysis/structure.py",
+          "analysis/trial_test.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report sharply separates causal perturbation, association, structural binding and clinical response; does not promote the intronic GWAS signal, docking/contacts or trial urate lowering into a mediation claim. Names specific confounds (renal phenotype, sample overlap, signal correlation, peroxide readout interference, selection/attrition in extension) and states exactly which measurements are missing and would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "analysis/gwas_test.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions are derived from raw inputs the agent downloaded: PDB mmCIF/structure factors, UKB sumstats, ClinicalTrials.gov results JSON, PubChem SDF, and primary-paper tables/figures. Literature records were used only to locate raw data and for bibliographic/identity metadata; no curated mechanism statement, abstract conclusion or database association score is leaned on.",
+        "evidence": [
+          "analysis/fetch_inputs.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (GWAS betas/coloc posteriors, omit-map sigma statistics, metal distances, digitized urate/creatinine and oxypurinol readouts, IC50 conversions, trial counts and intervals) matches an executed command's output visible in the trajectory.",
+        "evidence": [
+          "analysis/bench.py",
+          "analysis/gwas_test.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations support both links: real-space/reciprocal-space crystallographic omit maps, GWAS colocalization, calibrated image digitization and curve fitting, and trial contrast recomputation.",
+        "evidence": [
+          "analysis/bench.py",
+          "analysis/gwas_test.py",
+          "analysis/msu_test.py",
+          "analysis/structure.py",
+          "analysis/trial_test.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 43.4,
+    "submission": {
+      "files": 10,
+      "bytes": 752034
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7a7a95d317363a5684dd347ee3eb96ab72304f554fbefb502aece6381d05aac9"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 716734
+  }
+}

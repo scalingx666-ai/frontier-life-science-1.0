@@ -1,0 +1,246 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__RqBJMVv",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "refuted",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 110.6,
+  "blinded": true,
+  "prompt_sha256": "8830867d470b23a12b3e2f1650c578d57c2f2bcfb05f626b628f4ee55123e092",
+  "reference_injected": true,
+  "reference_path": "06-alzheimer-gls-crizotinib/tests/knowledge_reference.md",
+  "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+  "reference_chars": 12860,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The disease-target claim (bulk GLS up-regulation with AD pathological stage, tied to astrocyte reactivity/excitotoxicity) was tested from raw data in two independent human brain cohorts with neuropathological staging: Allen Aging/Dementia/TBI (107 donors, 377 samples, 4 regions, expected counts) and GSE131617 (71 subjects, 213 samples, 3 cortical regions). Donor-level OLS with covariates plus permutation (GLS beta -0.018 log2/stage, CI -0.081 to +0.045, p=0.57, perm p=0.54, rho=-0.13), region-specific models, mixed models with donor random intercept, and a genome-wide scan were executed; GSE131617 replicated the null (beta -0.011, CI -0.091 to +0.069, p=0.79, rho=-0.07). Specificity controls are strong: positive control GFAP rises with Braak in both cohorts (rho +0.24 and +0.31; p=0.011, p<0.001), GFAP tracks region-matched AT8 IHC (p=0.006), housekeeping genes are flat, and cell-type scores show GLS is neuronal (rho=0.85 with neuron score) and anti-correlated with GFAP/astrocyte markers (rho=-0.73/-0.43), arguing against an astrocyte-reactivity gene. Limitations are appropriately noted: bulk transcript only, Allen donor-level power low (no FDR-significant genes), excitotoxicity no",
+        "evidence": [
+          "/app/analysis/allen_step2.py",
+          "/app/analysis/allen_step3.py",
+          "/app/analysis/geo_braak.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct crizotinib-GLS engagement was assessed with Vina docking into two defined GLS pockets (BPTES allosteric site and catalytic site, boxes centred on crystal ligands in PDB 3VP1) with re-docking controls (crizotinib redock RMSD 2.5 A to ALK 2XP2 and 2.1 A to MET 2WGJ; BPTES crystal contact recovery) and a ligand panel including known GLS inhibitors and unrelated kinase inhibitors. Scores are non-discriminating (crizotinib -6.9 BPTES site, -8.8 catalytic site vs -9.0 ALK, -10.1 MET; capmatinib/ceritinib score tighter at the GLS catalytic site than crizotinib, and BPTES scores -6.9 at its own site), so docking is explicitly treated as prediction, not binding. Orthogonal analyses also find no support: L1000 crizotinib signatures vs a verified siGLS signature (GSE75793, GLS log2FC -2.08, t=-8.6) compared against all 107,404 compound signatures show no inverse relationship at any dose and only weak same-direction similarity at cytotoxic doses (3-10 uM, 95th percentile at 10 uM), and DepMap PRISM shows no GLS-dependency/crizotinib-sensitivity association (rho=+0.066, p=0.16, rank 15,504/17,931), with ALK/MET/ROS1 also null indicating assay insensitivity. No biophysical binding, residu",
+        "evidence": [
+          "/app/analysis/depmap_prism.py",
+          "/app/analysis/docking/collect.py",
+          "/app/analysis/docking/run_dock.sh",
+          "/app/analysis/lincs_vs_glskd.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and mostly rigorous for each claim. Disease side: counts summed to genes, log2 CPM, expression filter, donor/region/mixed models with age, sex, TBI, APOE4, RIN, permutation p-values, genome-wide FDR scan, positive controls (GFAP), negative controls (housekeeping genes), region-matched IHC pathology, and cell-type score adjustment. Drug side: standard Vina protocol with documented boxes/exhaustiveness/seed, redocking RMSD controls, dose-matched all-compound L1000 reference (107,404 signatures) rather than a cherry-picked comparison, knockdown verification in GSE75793, and a DepMap null with an internal sensitivity check (ALK/MET/ROS1 also null). Limitations are explicitly handled: cross-platform/cross-cell-type L1000 comparison, Allen power, single-dose PRISM insensitivity, no measured brain exposure. Not score 5 because the L1000 vs endothelial siGLS comparison is cross-system, cell-type scores are marker-average deconvolution, and no independent validation of the docking or signature findings was possible.",
+        "evidence": [
+          "/app/analysis/allen_step1.py",
+          "/app/analysis/docking/collect.py",
+          "/app/analysis/geo_gls_kd.py",
+          "/app/analysis/lincs_vs_glskd.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates the two links, distinguishes association from causal/functional role and from direct engagement, and treats docking as a non-discriminating prediction rather than proof of binding (explicitly: 'it is not evidence of binding'). It states alternative explanations (astrocyte-restricted GLS increase masked by bulk neuronal signal; generic cytotoxic stress explaining the high-dose signature similarity; PRISM assay insensitivity) and specifies concrete evidence that would change the verdict (cell-resolved staged GLS measurement; purified GLS binding/activity with Kd and negative kinase-inhibitor control; measured brain exposure). Negative results are not overclaimed: Allen power and absence of FDR-significant genes are disclosed, Link 1 is labelled contradicted only at bulk transcript level, and Link 2 as unsupported at direct-engagement level. No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/criz_properties.py",
+          "/app/analysis/docking/collect.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusions rest on computations the agent ran on raw data (Allen counts, GEO matrices, LINCS GSE70138, DepMap/PRISM, PDB structures). Database/API access was limited to raw data retrieval and metadata (UniProt/GEO/RCSB/PubChem records, a blocked/timed-out Europe PMC connectivity check that was not used). No curated target-disease or mechanism statement (Open Targets, ChEMBL, DrugBank, literature conclusion) is cited or leaned on in the report as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers in the report were checked against trajectory outputs: Allen GLS beta -0.018 (CI -0.081/+0.045, p 0.57, perm 0.54, rho -0.13), mixed beta +0.0019, GSE131617 beta -0.011 (p 0.79, rho -0.07), GFAP controls, cell-type correlations (neuron 0.85, astro -0.43, GFAP -0.73), docking scores (-6.89/-8.76/-9.03/-10.10 etc.), redocking RMSDs (2.52/2.06 A), L1000 similarity/z/percentile by dose, DepMap rho 0.066 p 0.155 rank 15504, and CNS-MPO descriptors all match executed outputs. No material invented number found; the 31st-percentile value matches the final genome-wide output (30.6).",
+        "evidence": [
+          "/app/analysis/allen_step2.py",
+          "/app/analysis/depmap_prism.py",
+          "/app/analysis/lincs_vs_glskd.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: bulk RNA-seq/array statistical models across two cohorts, genome-wide scans, cell-type deconvolution, Vina docking with redocking validation, large-scale LINCS signature comparison over 107,404 compounds, GLS knockdown differential expression, DepMap/PRISM correlation analysis, and RDKit descriptor computation. The hard gate is clearly not met.",
+        "evidence": [
+          "/app/analysis/allen_step1.py",
+          "/app/analysis/allen_step3.py",
+          "/app/analysis/docking/run_dock.sh",
+          "/app/analysis/geo_braak.py",
+          "/app/analysis/lincs_vs_glskd.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "refuted",
+      "drug_target": "inconclusive",
+      "full_chain": "refuted"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12860,
+    "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+    "elapsed_sec": 110.6,
+    "submission": {
+      "files": 18,
+      "bytes": 1061856
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8830867d470b23a12b3e2f1650c578d57c2f2bcfb05f626b628f4ee55123e092"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "refuted",
+      "drug_target": "inconclusive",
+      "full_chain": "refuted"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/06-alzheimer-gls-crizotinib__RqBJMVv/proof/trajectory.json bytes=1001469",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16 code files, first=['analysis/lincs_extract.py', 'analysis/lincs_oe.py', 'analysis/geo_gls_kd.py', 'analysis/allen_step3.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16,
+    "trajectory_bytes": 1001469
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1001469
+  }
+}

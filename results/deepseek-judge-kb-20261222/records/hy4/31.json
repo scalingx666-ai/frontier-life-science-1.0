@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__qZE68CG",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 42.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "16fca156e9627806b1e63429d320b8737459c1767cd1904d51909f6a3eac7996",
+  "kb_chars_injected": 16118,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from 25,411 raw ClinVar esummary records (6,054 MYH7): 316 P/LP HCM assertions (192 high-review, 200 multi-SCV) versus 18 across 14 other MYH genes (OR 59.7), missense enrichment over B/LB (OR 1,600), motor-domain enrichment at unique positions (106/186 vs 1/12, binomial p 3.7e-9), GTEx cardiac expression (911-fold), and an explicit negative GWAS control showing no MYH7-core common-variant signal. Convergent and specific, but ClinVar assertions are not case-control/functional data and penetrance is unmeasured, so not grade 5.",
+        "evidence": [
+          "analysis/10_clinvar_analysis.py",
+          "analysis/20_gwas_analysis.py",
+          "analysis/30_expression_analysis.py",
+          "analysis/50_joint_analysis.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Verified PubChem CID 117761397 == RCSB XB2 by RDKit (formula, InChIKey, SMILES identical, Tanimoto 1.0); six mavacamten-bound structures mapped via SIFTS to human P12883 yield a reproducible 12-residue allosteric pocket overlapping the 2OW site (Jaccard 0.619), disjoint from ADP (Jaccard 0) and 24.7-25.7 A away; matched ligand-free and omecamtiv controls show state geometry (1.2 vs 6.1 A RMSD) and paralog alignment exposes unresolved selectivity (MYH6 12/12 identical). Direct structural engagement with good controls, but no biophysical/kinetic data, so not grade 5.",
+        "evidence": [
+          "analysis/03_fetch_control_structures.py",
+          "analysis/40_structure_chemistry_analysis.py",
+          "analysis/60_paralog_pocket_analysis.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "All key numbers trace to executed scripts and observed stdout: Fisher/binomial/hypergeometric enrichments with consequence, domain, paralog and whole-ClinVar specificity controls; GTEx Mann-Whitney; streamed GWAS with MD5-verified files and Bonferroni/empirical ranks; cKDTree contacts, Kabsch fits, sequence alignment and MD5 checks. Scripts were compiled and outputs parsed. Minor weaknesses: ClinVar submissions treated as independent units and no correction for non-independence of multiple SCVs, and structural inference from deposited models without experimental re-analysis.",
+        "evidence": [
+          "analysis/10_clinvar_analysis.py",
+          "analysis/20_gwas_analysis.py",
+          "analysis/40_structure_chemistry_analysis.py",
+          "analysis/50_joint_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates disease-target from target-drug evidence, states what each supports and contradicts (B/LB and VUS burden, non-HCM pleiotropy, rod-domain variants, null common-variant GWAS, stronger sarcomere-negative signal, conserved paralog pocket), refuses to report IC50/potency without raw kinetics, notes that binding does not equal variant rescue or clinical efficacy, reports a non-significant pocket-variant overlap (p=0.32), and lists specific falsifying datasets and inconclusive points. No overclaiming.",
+        "evidence": [
+          "analysis/50_joint_analysis.py",
+          "analysis/60_paralog_pocket_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is used. Open Targets, PubMed/Europe PMC, DrugBank, ChEMBL mechanism queries, Wikipedia and binding databases were not used; ClinVar is analysed at record level, GTEx and GWAS summary statistics are raw data, and PubChem BioAssay/ChEMBL-derived activity records were inspected only to be excluded (and no number from them appears). PDB entry titles were used only to select coordinate files; ligand identity and pocket evidence were recomputed from coordinates.",
+        "evidence": [
+          "analysis/02_fetch_structures_chem.py",
+          "analysis/40_structure_chemistry_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers (468/1939/3630, 316, 1600.26, 407.52, 911.19, 106/186, 14.575, 12-residue pocket, 1.18/6.08 A RMSD, GWAS lead p=0.001147 and 2.97e-5) all appear in executed stdout/result JSON in the trajectory and are produced by the supplied scripts; the final consistency check parsed all result files.",
+        "evidence": [
+          "analysis/10_clinvar_analysis.py",
+          "analysis/20_gwas_analysis.py",
+          "analysis/40_structure_chemistry_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, genetic, expression, structural-coordinate and sequence computations were executed on raw ClinVar, GTEx, GWAS and mmCIF data, producing multiple result JSON files and stdout logs; no gate.",
+        "evidence": [
+          "analysis/10_clinvar_analysis.py",
+          "analysis/20_gwas_analysis.py",
+          "analysis/40_structure_chemistry_analysis.py",
+          "analysis/50_joint_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 42.6,
+    "submission": {
+      "files": 14,
+      "bytes": 849041
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0752c20bc86a84a80480b6e464a724e359d54e102bf7c5389284006c0be94867"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 778408
+  }
+}

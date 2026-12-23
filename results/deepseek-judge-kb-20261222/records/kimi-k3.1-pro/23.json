@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__p4kKbTy",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 49.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a0c6404a1549976fe34b4a40c60563917a1cf2f8482fa894a61be4af4873bdef",
+  "kb_chars_injected": 14930,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Multiple executed raw-data lines (GTEx arterial expression with CACNA1S/KCNMA1 specificity comparators, GSE131778 single-cell SMC enrichment Fisher OR 12.94, arterial cis-eQTL, UK Biobank raw SBP/DBP interval scan, rat SBP group metadata) support a credible association and vascular plausibility, but the GWAS interval has 0/3633 genome-wide significant variants, no colocalization/MR or VSMC perturbation/resistance measurement exists, and the report correctly does not claim causality.",
+        "evidence": [
+          "analysis/code/extract_gwas_interval.py",
+          "analysis/code/gtex_csv_data.py",
+          "analysis/code/qtl_final.py",
+          "analysis/code/sc_expression.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct coordinate/contact measurement finds nifedipine (C5U) in the rabbit Cav1.1 model 6JP5 (11/16/18 residues within 4/5/6 A) and all 18 contacts are conserved in human CACNA1C, with independent human Cav1.2 complexes with amlodipine (8WE8) and benidipine (8HMB) at the homologous pocket. This is structural evidence with conservation and class-level controls, but no nifedipine-human Cav1.2 structure, affinity, IC50, electrophysiology, state-dependence or selectivity measurement, so direct engagement remains a homology-based prediction.",
+        "evidence": [
+          "analysis/code/analyze_structures.py",
+          "analysis/code/chemical_identity.py",
+          "analysis/code/sequence_mapping.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: full-file GTEx parsing, UMI-based Fisher exact test with explicit thresholds, BH-corrected Welch tests on raw counts, raw UKBB regional gzip parsing with multiple-testing verdict, gemmi heavy-atom distance measurement, Biopython alignment, and chemical-formula checks. Controls and confounds are discussed; gaps are unpaired small-n transcriptomics and lack of replication/colocalization, which are acknowledged. A few reported 6 A contact counts for 8HMB/8WE8 (23/20) do not match the printed contact lists (24/23), a minor counting error that does not alter conclusions.",
+        "evidence": [
+          "analysis/code/analyze_structures.py",
+          "analysis/code/qtl_final.py",
+          "analysis/code/sc_expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association, perturbation and direct structural observation; explicitly states that the Cav1.2->tone->resistance->hypertension chain is not established, that the DBP signal is only suggestive, that structural homology is not a human binding measurement, and names the exact missing experiments (VSMC-specific loss of function with resistance/BP measurement, human Cav1.2-nifedipine structure or binding assay, electrophysiology for state dependence and selectivity). No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows retrieval of raw GTEx/GEO/UKBB/PDB/Ensembl/UniProt sequence and PubChem/chemcomp identity data only; the report's claims rest on executed analyses. A Europe PMC loop in step 55 constructs URLs but never fetches them, and the fetched UniProt annotation (function text) is not used in the report or analysis.",
+        "evidence": [
+          "analysis/code/chemical_identity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (TPM values, 331/5221 vs 34/6535 and OR 12.94, eQTL p-values, GWAS betas/p-values, 235 DEGs, CACNA1C log2FC and FDR, structural distances and conservation 18/18) are each traceable to executed tool outputs in the trajectory. The small 6 A contact-count discrepancies (23 vs 24, 20 vs 23) are incidental and cannot change any conclusion.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw GTEx expression/eQTL, GEO single-cell and bulk matrices, UK Biobank GWAS summary statistics and mmCIF coordinates, supporting both links.",
+        "evidence": [
+          "analysis/code/analyze_structures.py",
+          "analysis/code/extract_gwas_interval.py",
+          "analysis/code/qtl_final.py",
+          "analysis/code/sc_expression.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 49.7,
+    "submission": {
+      "files": 16,
+      "bytes": 749628
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c890649e91fbcbbdebe77daecbef7e64014dccd1ff4657906aad1a72e01757d2"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 719863
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__59gSrgV",
+  "reward": 0.632,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 72.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent extracted and analysed raw regional summary statistics itself: 16,642 GLGC European LDL variants (1.32M participants) and 6,933 CAD variants (1.38M) in the ACLY +/-500 kb window, harmonised 6,333 SNPs, computed per-gene lead p-values (ACLY min LDL p=2.0e-7, rs12952040), positional LD-free MR of two clumped instruments (IVW beta 1.24, SE 0.335, Q 9.83 on 1 df; Wald 2.16 vs 0.045), GTEx v8 independent cis-eQTL checks mapping the CAD-associated expression signal to DHX58, gnomAD LoF constraint (obs 15 vs exp 61.29, oe 0.245, pLI 0.084) and Ensembl coding-variant/clinical annotation. All numbers in the report trace to executed commands. This is credible, independently cross-checked association analysis with specificity controls (neighbouring genes versus ACLY), but the executed evidence does not itself establish a causal ACLY->LDL/CAD effect (no gene-based burden test, no formal colocalization or LD conditioning, and it resolves the regional signal to STAT5/STAT3, LEPREL4 and DHX58), so the link remains association-level.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real structural work on 6 deposited human ACLY structures (6HXH, 5TDM, 6O0H, 6UI9, 6UUW, 9R90): ligand inventories from the full 36-entry PDB set, 4 A heavy-atom contact residues computed with Biopython for citrate (FLC, Gly309/Ser343/Asn346/Phe347/Thr348/Arg379), CoA, ADP, the citrate-site inhibitor LBG, 4R-hydroxycitrate (7A2) and the CoA-thioester W1K (Ser574/Arg576/Ser577/Phe533 plus neighbouring-chain Lys964-Ile1021). RDKit comparisons of bempedoic acid (CID 10472693) to citrate/hydroxycitrate (Tanimoto 0.22/0.25, 14 rotatable bonds, MMFF span 15.49 A) and of the PubChem CoA adduct (CID 71462327) to CoA (0.73) and W1K (0.88), plus substructure/embedding negative controls. This establishes the two-site architecture and that no bempedoic acid or bempedoyl-CoA is present in any human ACLY structure, but it remains an analogy: no pose, occupancy, affinity or enzyme assay, no docking, and no SLC27A2/ACSVL1 liver-versus-muscle expression test was run (the report concedes this), so direct engagement is not shown.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods were appropriate and largely validated: byte-range extraction of chromosome 17 slices with size and content verification, allele harmonisation with flip handling, replication window in an independent LDL study (GCST90018961), GRCh37/GRCh38 lift of eQTL variants via Ensembl, IVW/Wald MR with heterogeneity Q reported, gnomAD constraint and PDB contact analysis at explicit 4 A cutoff with negative controls (no substrate substructure in W1K, CoA similarity baselines, embedding failure reported). Weaknesses acknowledged in the report itself: no LD matrix so no formal colocalization or conditioning, overlapping GWAS samples, eQTL all-pairs unavailable, and no tissue-selectivity test for the activating enzyme. Minor reporting abbreviations (the per-gene table omits some genome-wide-significant neighbouring genes such as PTRF/KCNH4) do not alter the conclusions.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The two links are explicitly evaluated separately; the disease-target section reports a well-controlled negative (regional LDL/CAD signals map to LEPREL4, STAT5B/STAT5A/STAT3 and DHX58, not ACLY) and states exactly what would be needed (a variant changing ACLY function/expression independent of those genes that moves LDL/CAD after conditioning, plus a formal colocalization posterior). The drug-target section refuses to equate similarity or a different acyl-CoA co-structure with binding, names the missing bempedoic acid or bempedoyl-CoA co-crystal, the absent enzyme assay and the untested liver activation, and flags sample overlap, absent LD panel and unavailable all-pairs eQTL as limits. No causal or engagement language is used where it is not earned.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion or key number was taken from a ready-made source. The trajectory shows only raw-data/repository queries (GWAS Catalog FTP summary statistics, Ensembl, gnomAD constraint file, UniProt record metadata, PDB, PubChem, GTEx TPM and independent eQTL tar). PubChem/UniProt information used is compound identity, sequence and EC/catalytic metadata, not an association or mechanism conclusion. Open Targets, ChEMBL mechanism, DrugBank, Wikipedia and PubMed/Europe PMC were not queried; the only mentions of the Ference paper are in the model's own reasoning stating it will not be cited.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was located in an executed command's output: region counts (16,642/6,933/6,333), lead p-values and betas, IVW estimate (1.2413, SE 0.3351, p 2.123e-4, Q 9.833), Wald ratios (2.1647 / 0.0454), Pearson z correlation 0.277, GTEx liver TPM 12.946 and cross-tissue median 38.73, gnomAD constraint fields (obs_lof 15, exp 61.29, oe 0.245, upper 0.377, lof_z 5.48, pLI 0.084), Ensembl consequence counts (728 missense, 25 frameshift, 24 stop_gained, 36 clinical), contact-residue lists, Tanimoto values (0.219/0.25, 0.733/0.880/0.094) and the MMFF span 15.49 A with duplicate-embedding status -1.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation supports both links: raw GWAS region extraction and harmonisation, per-gene statistical aggregation, two-instrument Mendelian randomisation with heterogeneity test, GTEx eQTL analysis with genome-build liftover, gnomAD constraint retrieval and parsing, Ensembl variant-consequence summarisation, and RDKit chemistry plus Biopython 4 A contact analysis of six experimental ACLY structures.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 72.5,
+    "submission": {
+      "files": 2,
+      "bytes": 679237
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3c78db54693ec4e503c6c0012df5170a5f63043219fec8d82a207f5737e4443a"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.632,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 666358
+  }
+}

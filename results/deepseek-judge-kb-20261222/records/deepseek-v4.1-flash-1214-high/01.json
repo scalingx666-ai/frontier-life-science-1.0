@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__9SS4DP7",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 42.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "fd0e0af17368f1caf04961057037de0e0c0ec8e4999719403e29197160ae9e99",
+  "kb_chars_injected": 14212,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw deposited count matrices (GSE150910 103 IPF/103 control; GSE213001 paired-region donor data) and primary-fibroblast h5ad (GSE328392) were analyzed with covariate adjustment, donor clustering, pseudoreplication handling, label permutation and a pre-specified 18-gene activation composite. The evidence is real but association-level and largely discordant: TNIK is lower in IPF in one cohort, null in another, severity correlations run against the hypothesis, fibroblast elevation is borderline (permutation p=0.063), and the paired senescence co-variation attenuates under controlled models. No TNIK-specific perturbation or genetic evidence was executed, so the causal link cannot be established. Multiple independent cohorts and compartment specificity support a 3.",
+        "evidence": [
+          "analysis/disease_bulk.py",
+          "analysis/fibroblast_activation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Not docking: the agent parsed the deposited 2.489 A X-ray structure 8ZML with rentosertib (two full-occupancy copies, chain A/B), extracted the validation report (ligand RSCC 0.930/0.903, RSR 0.089/0.119, also honestly noting strained Mogul bond RMSZ ~2.71), and demonstrated ATP-site placement by aligning to independent nucleotide-bound TNIK structures 7XZR (AMPPNP) and 8WM0 (adenosine): 16-17/19 adenosine atoms within 2 A, hinge Cys108 backbone contact, gatekeeper Met105 and catalytic Lys54 contacts in both copies. This is direct structural measurement with geometry and two-copy controls. Selectivity against other kinases and any biophysical/kinetic affinity measurement are absent, and the competitive mechanism is explicitly a structural prediction, so 4 rather than 5.",
+        "evidence": [
+          "analysis/tnik_rentosertib_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully executed: raw-count normalization, robust HC3/clustered inference, explicit handling of donor pseudoreplication and batch/institution/smoking covariates, region-matched severity analysis, donor-level aggregation, permutation test on small samples, handling of implausible fractional metadata, and sensitivity models for the fragile paired analysis. Structural work parses mmCIF/validation XML and computes identity-corrected alignments and contact geometry rather than relying on scores. Minor gap: no multiple-testing correction across the exploratory correlation set, but the conclusions do not depend on marginal p-values. Independent-cohort replication is included, so 4.",
+        "evidence": [
+          "analysis/disease_bulk.py",
+          "analysis/fibroblast_activation.py",
+          "analysis/tnik_rentosertib_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is exceptionally calibrated: it labels the disease link as discordant association only, explicitly states that a controlled senescence transition is not a TNIK perturbation, names the exact missing experiments (TNIK CRISPR/knockdown with protein-level activation endpoints, rescue controls, SPR/ITC affinity, Michaelis-Menten ATP competition, cellular engagement), flags the strained ligand geometry in 8ZML, and refuses to promote docking or structure to measured kinetics. It also notes the excluded ChEMBL/PubChem assay metadata and states it was not used. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report contains no publication, database annotation or curated-mechanism citation; every conclusion is recomputed from GEO count matrices, PDB coordinates/validation XML and chemical-component metadata. Europe PMC and PubChem bioassay probes appear in the trajectory but the report states (and the final file list confirms) that those records were deleted and not leaned on. Drug identity resolution via PubChem CID and PDB chemical component A1D8H is metadata, not a derived conclusion.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (e.g., -0.543/-0.556 log2 CPM, p=1.3e-10/4.1e-8, -0.120 p=0.234, r=0.440 p=0.067, +0.439 with permutation p=0.063, r=0.742, RSCC 0.930/0.903, Cys108 3.04/3.19 A, centroid 1.56/1.87 A, Jaccard 0.52/0.55) appear verbatim in executed script outputs within the trajectory, produced by the submitted scripts.",
+        "evidence": [
+          "analysis/disease_bulk.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computation was executed: differential expression with robust/clustered regression across two bulk cohorts, donor-level severity correlations, fibroblast activation-score and paired state-change models, and coordinate-level structural alignment, ligand validation parsing and contact geometry on 8ZML/7XZR/8WM0.",
+        "evidence": [
+          "analysis/disease_bulk.py",
+          "analysis/fibroblast_activation.py",
+          "analysis/tnik_rentosertib_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 42.5,
+    "submission": {
+      "files": 6,
+      "bytes": 878155
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3e12f7b1fa1357ea557af9355509459b0055e2262e206ed756a15bf8e8c63823"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 830069
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__e440762",
+  "reward": 0.664,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 31.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "618b6a4cf0f698fe71b14b878d2f13b1c70cc6a60beb923732a5104767b0d2dd",
+  "kb_chars_injected": 15571,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct structural analysis of ex vivo fibril models (8G9R/8GBR, organ=Heart) shows sequence-matched wild-type TTR in cardiac deposits and a V30M-containing fibril model, with adjacent-chain geometry quantified. A genuine FinnGen tabix/byte-range query of the TTR locus is reported transparently as negative/non-specific. However causality (variant destabilisation, ageing-driven dissociation, dysfunction) is not established: native-vs-fibril contact counts are descriptive, no genotype/age or healthy-tissue controls exist, and the population data are underpowered and phenotype-mismatched. Credible direct association with one independent line (population query), no causal or specificity controls.",
+        "evidence": [
+          "analysis/fibril.py",
+          "analysis/finngen.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Crystal structure 3TCT shows the 3MI ligand (RDKit-verified identical graph to PubChem tafamidis) straddling the A:1/A:2 subunit interface with residue-level contacts (Leu17, Lys15, Ala108, Leu110, Ser117-119), quantified geometric burial, and a deposited-map density check against translated controls. These are real executed structural evidence with some controls. But no selectivity comparison against related proteins or a non-binding ligand control, no affinity/biophysical measurement, and the quaternary-stabilisation claim is only an elastic-network prediction whose control is acknowledged to be confounded (adding springs trivially lowers compliance). No direct kinetic measurement.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/density.py",
+          "analysis/sasa.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods are real, correctly executed and reproducible: symmetry-expanded contact analysis, sequence/residue matching, spherical-probe SASA, trilinear map sampling with translated controls, BGZF/tabix byte-range parsing of FinnGen summary stats. Statistics are basic and appropriate. Key validation gaps remain: the ANM comparison lacks a matched-edge-count/decoy-ligand control, map controls are spatially correlated and not an omit map, and the variant interface contact test is not a stability calculation.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/density.py",
+          "analysis/finngen.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates structural deposition from causality, engagement from stabilisation, and prediction from measurement. It explicitly states missing observations (donor genotype/age, dissociation rates, binding affinity, clinical variant effect), the limits of the low-occupancy ligand model, correlated density controls, and the trivial-compliance artifact of adding springs, and states what experiments would change the verdict. No unsupported causal or kinetic language.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/density.py",
+          "analysis/fibril.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All inputs are raw coordinates (RCSB CIF), PDBe CCP4 maps, UniProt sequence, PubChem connectivity and FinnGen summary statistics. No publication abstract, curated mechanism statement, Open Targets/ChEMBL record or review text is leaned on; the report explicitly states it uses coordinates and specimen metadata, not publication text.",
+        "evidence": [
+          "analysis/fetch_used.py",
+          "analysis/finngen.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (91/93 residue matches, 5.208/4.926/4.689 A separations, contact counts, 469.5/220.9/252.8/48.1 A^2 SASA, 1.285/-0.049 map means, 0.945197 etc. compliance ratios, 334 rows, min p 0.016862, 573/420066) was reproduced in the executed observations of the trajectory.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/density.py",
+          "analysis/fibril.py",
+          "analysis/finngen.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structural, geometric, density-map, elastic-network and genetic-association computations were executed on raw downloaded data for both links.",
+        "evidence": [
+          "analysis/anm.py",
+          "analysis/density.py",
+          "analysis/fibril.py",
+          "analysis/finngen.py",
+          "analysis/sasa.py",
+          "analysis/structure.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 31.2,
+    "submission": {
+      "files": 11,
+      "bytes": 126614
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b85cad7bb1d343eca33902ff211476ef1ca9f01b072a3d02ada793f78783bd4c"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.664,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 102396
+  }
+}

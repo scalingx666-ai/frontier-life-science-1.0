@@ -1,0 +1,234 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__E64kCdL",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.842,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 56.3,
+  "blinded": true,
+  "prompt_sha256": "f65a6d2dfc2a0c414613a351f8322657f7597fc4f3b44ad918481e76d0695125",
+  "reference_injected": true,
+  "reference_path": "11-cf-cftr-f312del-ivacaftor/tests/knowledge_reference.md",
+  "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+  "reference_chars": 13442,
+  "evidence_audit": {
+    "cited": 4,
+    "valid": 4,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The script recomputes F312del channel phenotypes directly from the workbook's raw observation cells: patch-clamp amplitude, Po, burst duration and interburst interval versus WT (n=8 vs 8/5, Welch CIs), maturation Band C/(B+C) with transient WT, F508del and stable clones, Ussing DeltaIsc for two stable clones with bootstrap ratios, a system-level genotype ANOVA, and Fig7 forskolin curves with G551D and F508C comparators. Independent assay settings (biochemistry, single-channel electrophysiology, Ussing transport) converge on a gating defect with retained residual function, while the report explicitly separates this channel-level phenotype from clinical CF causality and penetrance. All numerical values match the executed trajectory outputs.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent recomputes the F312del ivacaftor dose series (10 nM-10 uM) from raw patch observations with group means, Welch contrasts and log-dose regressions, finding no detected amplitude or Po change, and independently computes heavy-atom distances from deposited PDB 6O2P coordinates (VX7 ligand; Phe312 3.61 A; seven pocket residues within 4 A), confirms numbering via UniProt P13569 and identifies the E1371Q engineered substitution. It correctly restricts structural inference to the WT construct and states direct F312del engagement is not established. The main gap (score 3 rather than 4/5) is the absence of any within-assay positive control or WT ivacaftor dose series, so the assay's ability to detect potentiation is unverified and the functional null cannot refute engagement; the report acknowledges this.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/inspect_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Calculations are traceable to executed commands and saved scripts, use raw input cells (data_only=False) rather than cached formulas, correct units (uA, uA/cm2, fractions) and observation units (technical-replicate means noted for Fig2; individual records elsewhere). Welch tests avoid assuming pairing because no pairing key exists, and the structural analysis uses model 1 chain A heavy atoms with consistent sequence numbering verified against UniProt and the CIF mutation record. Minor gaps: no multiple-comparison or power/sensitivity treatment for the n=3 10 uM group, and the claimed metrics.json output is not retained in the submitted analysis directory (only visible in the trajectory).",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Interpretation is carefully calibrated: the null dose response is framed as failure to detect, not equivalence or absent binding; functional potentiation is explicitly separated from physical binding; WT co-structure proximity is separated from an F312del-bound construct (noting the engineered E1371Q and the register-shift problem with naive deletion modelling); channel phenotype is separated from clinical disease causality; and the specific missing experiments (matched WT/F312del binding assay with controls, positive-potentiator dose series, F312del cryo-EM) are enumerated to resolve each gap.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions and numbers derive from the downloaded source-data workbook, PDB coordinates and UniProt sequence that the agent analysed itself. No paper conclusion, abstract number, curated mechanism statement or judge reference is adopted as support; the trajectory shows only data downloads (workbook, CIF, UniProt, RCSB metadata) and own computation.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim in the report matches executed script output recorded in the trajectory (e.g., Po 0.424 vs 0.278, interburst 162.1 vs 277.6, clone ratios 0.114 and 0.470, dose ANOVA p=0.565/0.496, Phe312-VX7 distance 3.608 A). No reported result is invented or copied.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on retrieved observations and coordinates: Welch tests, ANOVA, bootstrap ratios, log-dose regressions, maturation statistics, and heavy-atom ligand-contact distances from the PDB CIF, with outputs shown in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/inspect_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 4,
+      "valid": 4,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13442,
+    "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+    "elapsed_sec": 56.3,
+    "submission": {
+      "files": 5,
+      "bytes": 267989
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f65a6d2dfc2a0c414613a351f8322657f7597fc4f3b44ad918481e76d0695125"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.842,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/deepseek-v4.1-flash-1214-high/11-cf-cftr-f312del-ivacaftor__E64kCdL/proof/trajectory.json bytes=241970",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/inspect_structure.py', 'analysis/draft_stats.py', 'analysis/analyze.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 241970
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 241970
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__BUZgtNP",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 51.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "be8fbb91ae5e2e106561d4b65025b036951d855c06a66ba99d31affdef3a2b11",
+  "kb_chars_injected": 17218,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw 10x single-nucleus data (GSE147528, 109,619 nuclei, 10 donors Braak 0/2/6) and an independent raw bulk cohort (GSE318560, AD vs control vs PDD vs DSD) were analyzed. MAPT transcript was modestly higher in AD hippocampus (+0.058 log2 CPM, p=0.018) independent of a neuronal-identity and injury composite; donor-level pseudobulk mixed models showed MAPT declining with Braak stage in excitatory/inhibitory neurons, with percentile/permutation background checks and a cell-composition analysis. Specificity controls exist (PDD, DSD, neuron/stress composites, oligodendrocyte/astrocyte strata) and confirm the signal is small and not AD-unique. Lacking tau protein/pathology or perturbation, so capped at 4. All numbers trace to executed outputs in trajectory steps 47/62/67/69/98.",
+        "evidence": [
+          "analysis/01_geo_tau_singlecell.py",
+          "analysis/04_cross_disease_bulk.py",
+          "analysis/05_tau_label_models.py",
+          "analysis/06_tau_context.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "RDKit graph identity match between PubChem CID 135398744 and PDB VIA ligand, 14 residue contacts within 4A in PDE5 co-crystal 1UDT (verified positive control), exact RCSB component search returning only PDE5/4/6 structures, AlphaFold MAPT pLDDT profile (mean 49.2, 65.6% <50) and PHF 5O3L with no heterogens: a well-controlled negative structural argument, plus a dose-series RNA-seq perturbation of MAPT that is nonmonotonic, tau-nonselective and stress-associated. No tau engagement measurement; docking was explicitly declined. Structural evidence with controls but no engagement.",
+        "evidence": [
+          "analysis/03_sildenafil_rnaseq.py",
+          "analysis/07_structures.py",
+          "analysis/08_structure_archive_search.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Pseudobulking by donor/region/cell type avoids nuclear pseudoreplication; mixed models with random donor intercepts; BH FDR; donor-level permutation tests; background gene-slope distribution; age/sex/PMI/bank adjustment with sensitivity fitting without bank; explicit false-notice of confounds. One weakness: the 0.993 'cross-validation' of the cell-type classifier is circular because labels derive from the same clustering, and group sizes are small with residual bank confounding. Overall sound and validated.",
+        "evidence": [
+          "analysis/04_cross_disease_bulk.py",
+          "analysis/05_tau_label_models.py",
+          "analysis/06_tau_context.py",
+          "analysis/09_drug_ad_alignment.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates disease-target from drug-target explicitly, keeps both weak, refuses docking as engagement, reports the nonmonotonic dose pattern that contradicts the linear slope, identifies the general stress response and NEFM/NEFL declines, flags DSD non-specificity, residual bank confounding and permutation-exchangeability caveats, and gives a specific list of the biophysical experiments needed to move the claim. It states the per-neuron direction opposes the bulk association.",
+        "evidence": [
+          "analysis/06_tau_context.py",
+          "analysis/09_drug_ad_alignment.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Europe PMC/Open Targets/ChEMBL/DrugBank/Wikipedia query appears in the trajectory; all claims are derived from raw GEO matrices, PubChem SDF, PDB coordinates and the Entrez gene_info annotation. PubChem/RCSB metadata retrieval is compound identity and structure data, not a curated conclusion.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number (0.058/p=0.018, -0.0496, 0.124, 109,619 nuclei, 27.7 percentile, 14 contacts, pLDDT 49.2/65.6%/7.5%, slope -0.101/FDR 0.052, rho -0.090, 46.2%) was located in executed command outputs in the trajectory (steps 47, 62, 67, 69, 96, 98); the six-dose means recompute from the printed per-replicate log2 CPM values.",
+        "evidence": [
+          "analysis/03_sildenafil_rnaseq.py",
+          "analysis/05_tau_label_models.py",
+          "analysis/07_structures.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: 10x matrix QC/clustering/labeling, pseudobulk mixed models, cross-cohort OLS, dose-slope regression with FDR, RDKit MCS graph comparison and Biopython contact analysis on PDB coordinates.",
+        "evidence": [
+          "analysis/01_geo_tau_singlecell.py",
+          "analysis/03_sildenafil_rnaseq.py",
+          "analysis/07_structures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 51.3,
+    "submission": {
+      "files": 12,
+      "bytes": 533654
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "54b5a627e0173f79a9052fd5d401ba77764fbb06beb3baa2a8beda33629d7fc5"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 490680
+  }
+}

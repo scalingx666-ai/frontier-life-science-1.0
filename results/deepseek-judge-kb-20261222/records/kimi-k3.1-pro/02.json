@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__ifJpu4N",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 39.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eb46b14c82cd732a666c41250d1c7b51bb88bb921a71920ae5d22fe240a0c3ad",
+  "kb_chars_injected": 15934,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw FinnGen R12 summary statistics were extracted at rs34536443 (TYK2 P1104A) and recomputed to a protective coding-allele association (beta -0.303, P 8.3e-14) across three nested psoriasis endpoints, with an independent functional line from GEO GSE216458 donor-level IL-23 responses: both homozygous P1104A donors show lower SOCS3/PIM1 induction than 9 healthy donors, with a complete TYK2-deficient donor as a pathway-loss control and IL-12/IL-1b arms as specificity comparisons. Colocalization/fine-mapping and skin-relevant rescue remain missing, so causal proof is not reached, but multiple independent lines plus controls are present.",
+        "evidence": [
+          "analysis/scripts/carrier_controls.py",
+          "analysis/scripts/variant_queries.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Compound-specific PubChem BioAssay records for CID 134821691 show direct JH2-domain engagement (probe-displacement IC50 0.2 nM, Morrison Ki 20 pM, Kd 8 nM), matched JH1 (10 uM) and JAK1 JH2 (1 nM) counterassays giving computed selectivity ratios, and cellular TYK2-pathway vs JAK1/JAK2/JAK3 counterpathway IC50s. Coordinates from 6NZP (2.35 A) give residue-level JH2 pocket contacts (Val690, Lys642) computed from raw atoms, plus a genuine negative identity finding that the deposited ligand LB7 is the non-deuterated parent (C20H22N8O3, H not D), not exact deucravacitinib. Selectivity is qualified (JAK1 JH2 only 5-fold) and no full kinome panel or raw dose-response curves were analysed, keeping it below 5.",
+        "evidence": [
+          "analysis/scripts/final_numeric_summary.py",
+          "analysis/scripts/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Tabix extraction used validated non-zero-width ranges and was re-run live to reproduce exact beta/SE/P; VEP/Ensembl confirmed the coding variant and allele; GEO analysis used within-donor log differences rather than treating libraries as independent, kept the single KO donor as a control, and explicitly discarded failed DE fits rather than reporting them. Structure geometry was rerun with Biopython after a parser bug was caught. Residual limitations: two carrier donors preclude population inference, some summary values are hardcoded after prior extraction (though independently re-derived live), and no conditional/LD-aware fine-mapping or multiple-testing framework for the donor comparison.",
+        "evidence": [
+          "analysis/scripts/carrier_controls.py",
+          "analysis/scripts/structure_analysis.py",
+          "analysis/scripts/variant_queries.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, explicitly grades each and downgrades what the data cannot support: states that the genotype is not a knockout, that n=2 carriers cannot yield generalization, that nested FinnGen endpoints are not replications, that LD/fine-mapping is missing, that JAK1 JH2 selectivity is only ~5-fold, and that 6NZP is the undeuterated parent rather than an exact deucravacitinib cocrystal. It names the specific missing observations (allele-matched rescue, skin cells, isotope-sensitive structural validation, kinome panel) and rejects docking/correlation as proof. The trajectory also documents and discards earlier buggy outputs.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper abstracts, Open Targets, ChEMBL, DrugBank or curated mechanism statements are used as evidence. The report derives association from raw FinnGen summary statistics, perturbation from GEO counts, and engagement from compound-specific PubChem BioAssay activity records (raw/near-raw assay data) and PDB coordinates; it explicitly avoids curated target-disease calls and treats deposited assay values as source-study measurements rather than conclusions.",
+        "evidence": [
+          "analysis/scripts/final_numeric_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (FinnGen betas/P/ORs, GEO donor responses, PubChem AID values and ratios, 6NZP contact distances and atom inventory) appears in executed tool outputs and is regenerated by the included scripts and final reruns. No invented or untraceable result was found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: remote tabix extraction and OR/CI statistics on FinnGen, within-donor log-response analysis of GSE216458 with healthy/KO controls, assay-ratio computations, and coordinate-based ligand identity and contact geometry from 6NZP.",
+        "evidence": [
+          "analysis/scripts/carrier_controls.py",
+          "analysis/scripts/structure_analysis.py",
+          "analysis/scripts/variant_queries.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 39.4,
+    "submission": {
+      "files": 17,
+      "bytes": 1013417
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c1b32f41d2b616ab661c75d344b445434e27cb7c4144439b9f078be3d06038f2"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 963026
+  }
+}

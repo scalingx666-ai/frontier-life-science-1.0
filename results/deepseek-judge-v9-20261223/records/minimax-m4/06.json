@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__sn3LkSz",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 46.0,
+  "blinded": true,
+  "prompt_sha256": "fed87a8f286436737fc3ce71fc950151799a49fe71b9cc37364e5baccea66415",
+  "reference_injected": true,
+  "reference_path": "06-alzheimer-gls-crizotinib/tests/knowledge_reference.md",
+  "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+  "reference_chars": 12860,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "GLS disease link was tested from raw GEO cohorts (GSE131617 n=213, GSE48350, GSE106241, GSE29652 LCM astrocytes, GSE118553 n=401, GSE138852 snRNA) with Braak-stage trends, case-control contrasts, astrocyte-reactivity and excitotoxicity modules, probe/isoform separation, cell-composition partial correlation, positive controls (GFAP up, neuronal module down) and permutation/mediation analyses. The executed evidence shows no consistent up-regulation (mostly null or negative), and establishes only an association, explicitly explained by neuronal composition; no genetic, protein-level or functional perturbation evidence exists. Hence associational and not supportive of a causal disease-target role (score 3, verdict inconclusive).",
+        "evidence": [
+          "/app/analysis/src/bulk_GSE118553.py",
+          "/app/analysis/src/bulk_GSE131617.py",
+          "/app/analysis/src/snRNA_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "No direct drug-GLS engagement measurement exists. Executed Vina docking places crizotinib at -7.72 (catalytic) and -9.49 (allosteric) kcal/mol, inside the decoy-drug distribution and no better than its crystallised target ALK (-9.15), with redocking validation (1.14-3.75 A) and known-inhibitor/decoy panels; PDB record shows no GLS-crizotinib complex; perturbation transcriptomics in three neural/glial datasets shows GLS mRNA not decreased (+0.71/+0.26/-0.004). This is docking/prediction plus negative perturbation only, so it cannot establish engagement; score 2, verdict inconclusive (not demonstrated, not directly refuted).",
+        "evidence": [
+          "/app/analysis/src/drug_screen_analysis.py",
+          "/app/analysis/src/redock_validation.py",
+          "/app/analysis/src/run_docking_native.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and thoroughly controlled: multi-cohort expression analysis with probe/isoform handling, positive controls, partial correlation adjustment for neuronal content, permutation mediation; docking with crystallographic redocking RMSD validation, decoy panels and an ALK positive-control site; perturbation analysis with batch-matched DMSO, 191-signature null distribution and explicit detection of a 10uM library-collapse artefact; BBB random-forest model with 5-fold CV AUC 0.895. Outputs in the trajectory match the reported numbers. Deductions only for reliance on a single class of observational mRNA data and broad uncorrected testing in some bulk associations.",
+        "evidence": [
+          "/app/analysis/src/bbb_analysis.py",
+          "/app/analysis/src/bulk_utils.py",
+          "/app/analysis/src/drug_screen_reversal.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates expression association, astrocyte/excitotoxicity co-expression, perturbation, signature reversal and direct binding; repeatedly states docking is prediction only, notes the ALK method control defeats over-interpretation, flags the 10uM library-collapse artefact, states brain exposure is unknown with only a physicochemical prior, lists explicit missing observations (protein levels, biophysical binding, enzymatic IC50, Kp,uu) and falsification criteria, and gives calibrated not-supported/inconclusive verdicts. No overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The analysis derives its claims from downloaded raw GEO series matrices, PDB structures and PubChem/SDF records; the report states ChEMBL/BindingDB/DrugBank/Open Targets were deliberately not queried. PDB entry counts and compound identifiers are database metadata, not adopted conclusions. No ready-made conclusion or curated mechanism statement is used as evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers were checked against executed tool observations: GLS-Braak r=-0.075 p=0.279, reactivity r=-0.527, rank 18844/19350, docking -7.724/-9.493 and ALK -9.150, redock RMSD 1.14 A, BBB probability 0.64, AUC 0.895, drug log2FC +0.71, GSE118553 p=0.0011/0.0003, enrichment p=0.0014. All match computed outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/src/drug_screen_reversal.py",
+          "/app/analysis/src/run_docking_native.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial statistical, structural and perturbation computation was executed: multi-cohort differential/rank association analysis, snRNA-seq pseudobulk and single-cell analysis, AutoDock Vina docking with redocking and decoy controls, signature-reversal null modelling and an ML BBB classifier, all with outputs shown in the trajectory.",
+        "evidence": [
+          "/app/analysis/src/bulk_GSE131617.py",
+          "/app/analysis/src/run_docking_native.py",
+          "/app/analysis/src/snRNA_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12860,
+    "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+    "elapsed_sec": 46.0,
+    "submission": {
+      "files": 25,
+      "bytes": 1727582
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fed87a8f286436737fc3ce71fc950151799a49fe71b9cc37364e5baccea66415"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/06-alzheimer-gls-crizotinib__sn3LkSz/proof/trajectory.json bytes=1617500",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "23 code files, first=['analysis/src/analyze_docking.py', 'analysis/src/geo_parse.py', 'analysis/src/bulk_GSE106241.py', 'analysis/src/redock_validation.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 23,
+    "trajectory_bytes": 1617500
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1617500
+  }
+}

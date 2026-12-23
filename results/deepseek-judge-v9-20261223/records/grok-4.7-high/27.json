@@ -1,0 +1,231 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__6EMWmkR",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 65.9,
+  "blinded": true,
+  "prompt_sha256": "c5306466c3b3e8774f250a6a2a1e90b2197aca2a7fe55b677a52b8cfc4daac9b",
+  "reference_injected": true,
+  "reference_path": "27-influenza-pa-baloxavir/tests/knowledge_reference.md",
+  "reference_sha256": "acf81939d6a50ae7aabeb4165fe9eaf818ef9c3a999fbf13e3fdb2734adae312",
+  "reference_chars": 10882,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent rebuilt a two-metal catalytic motif directly from mmCIF coordinates (His41, Glu80, Asp108, Glu119, backbone carbonyl; identical geometry in influenza A 6FS6/7K0W and influenza B 6FS8) and showed universal motif presence in 393 unique influenza A sequences, 33 influenza B, and 3 influenza C via a motif-anchored alignment, with explicit correction of a global-alignment E80R artifact (AAG17435.1) and a cross-type statistical enrichment test (5/5 specified columns vs 0.333^5=0.0041; 9/14 pocket residues, p=0.017). Controls include the negative finding that NTD conservation (0.970) is only modestly above the C-terminal region (0.955), so the motif, not generic domain conservation, carries the signal. However, no perturbation, cap-cleavage or viral-growth experiment was performed, so essentiality for infection is not established; the report itself states this gap. This is strong target-level conservation evidence with a major functional gap, hence 3.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_pa_baloxavir.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural evidence from raw mmCIF coordinates: E4Z chemically identified as baloxavir acid (InChIKey match to PubChem CID 124081876, distinct from the marboxil prodrug), three ligand oxygens chelating both Mn ions in 9 wild-type chains across 6FS6, 6FS8 and 7K0W (27 Mn-O distances, mean 2.147 A, sd 0.079), reproducible polar contacts across chains and types, occupancy 1.00, and symmetry-aware ligand RMSD. Controls include the non-chelating second E4Z copy in 8T5W (packing against Asn10/Met12/Ile13/Asp50), exclusion of crystal-packing contact Glu198, the A36V variant showing residue 36 is >8.7 A from the ligand, and I38T/E119D variant structures showing the bound pose persists (E119D moves the carboxylate-metal distance 2.24 -> 3.16 A). No affinity, competition, enzymatic IC50, or selectivity against related nucleases was measured, so engagement is well established but potency/selectivity is not; hence 4.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_pa_baloxavir.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw records (UniProt/NCBI FASTA, RCSB mmCIF, E4Z ideal SDF, PubChem compound records) were analysed with appropriate code: global and motif-anchored alignments, deduplication of unique sequences, sequence/log structural contact computation with explicit cutoffs, symmetry-aware RMSD, occupancy checks, and statistical tests (binomial/hypergeometric background, randomized-sequence null). Confounding was explicitly handled: alignment artifacts (E80R exception re-anchored), crystal packing (Glu198), a non-chelating ligand copy, sampling bias (H5N1 enrichment disclosed), and a variant geometry comparison. Minor gaps: derived tables/figures were not retained in the submission and findings were not independently validated against a functional assay, so 4.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_pa_baloxavir.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates association, structural conservation, direct crystal binding, potency and efficacy. It explicitly states what was not shown (essentiality for infection, binding constants, enzymatic rates, prodrug conversion, resistance phenotype), reports unfavorable/negative observations (NTD conservation only modestly above the C-terminus, only 9/14 pocket residues identical, reviewed E119K and I120V exceptions, H5-biased sample), and names the specific missing measurements that would change the verdict for each link. No unsupported causal or clinical-efficacy language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims are derived from raw sequence, structure and chemical records fetched from UniProt/NCBI, RCSB and PubChem. PubChem was used only for compound identity metadata (formula, SMILES, InChIKey), and no publication, review, Open Targets/DrugBank/ChEMBL mechanism record or database conclusion was used in the report or analysis.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_pa_baloxavir.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers were traced to executed computation outputs in the trajectory: 393/393 and 33/33 motif counts, 27 Mn-O distances mean 2.147 sd 0.079, 0.333^5=0.0041, 9/14 p=0.017, 0.7108 Tanimoto, I38T distances 3.627->3.815, E119D 3.16 A, 388/393 unique counts, 79/393 H5N1 unique, 87/196 invariant sites. No material result was invented.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_pa_baloxavir.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations were run on raw records: sequence alignment and conservation statistics across hundreds of sequences, motif anchoring, structure-contact and metal-shell geometry from mmCIF coordinates, ligand identity comparison with RDKit fingerprints/MCS, RMSD and geometry controls. The analysis script and its executed outputs are present in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_pa_baloxavir.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10882,
+    "reference_sha256": "acf81939d6a50ae7aabeb4165fe9eaf818ef9c3a999fbf13e3fdb2734adae312",
+    "elapsed_sec": 65.9,
+    "submission": {
+      "files": 3,
+      "bytes": 551914
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c5306466c3b3e8774f250a6a2a1e90b2197aca2a7fe55b677a52b8cfc4daac9b"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/27-influenza-pa-baloxavir__6EMWmkR/proof/trajectory.json bytes=509154",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/scripts/analyze_pa_baloxavir.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 509154
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 509154
+  }
+}

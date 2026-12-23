@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__DPRFDBm",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.78,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 26,
+  "elapsed_sec": 60.8,
+  "blinded": true,
+  "prompt_sha256": "e87d77660d9d13a2928f189ad1ccbc1f7817cba90cf8366d4cd335b3d6f3afd5",
+  "reference_injected": true,
+  "reference_path": "32-alzheimer-mapt-sildenafil/tests/knowledge_reference.md",
+  "reference_sha256": "4cad75b57f854c42c0e9c6b9918f4685400e396e98dc576dcdc2de99e99f2d7f",
+  "reference_chars": 12746,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Independent raw human datasets were reanalysed: direct sample-level pTau immunostaining and Braak staging (GSE160936; donor pTau means 1.084 vs 0.135, Mann-Whitney p=0.026; pTau-Braak rho=0.87), paired AT8+ vs MAP2+ sorted neurons (GSE129308; MAPT +0.382 log2CPM, paired t=5.70, p=0.000737, subtype sensitivity), tau-seeding strata (GSE282910), plus cross-disease comparators (PSP/CBD, vascular dementia) and generic neuronal/glial marker comparisons. The executed evidence supports a strong AD-associated tau-pathology link while showing MAPT mRNA is not AD-specific or causal; genetic locus rows from the raw GWAS Catalog table add association context. This distinguishes tau pathology from generic injury and states what would falsify it, though no MAPT perturbation/causal test exists.",
+        "evidence": [
+          "/app/analysis/analyze_gse129308.py",
+          "/app/analysis/analyze_gse160936.py",
+          "/app/analysis/analyze_gse350921.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Raw PubChem BioAssay concise tables and per-SID records were parsed: sildenafil (CID 135398744) appears in only two MAPT-target qHTS tau-fibrillization assays (AID 1460 ThT, AID 1468 FP, K18 P301L fragment) and is Inactive in all four SID records, with no AC50. As a same-compound selectivity/positive control, 18 active quantitative PDE5A records across 16 AIDs give IC50 0.0014-0.188 uM (median 0.00355). Human sildenafil perturbation RNA-seq (GSE300610, GSE254742) gives only small, non-robust MAPT transcript changes and no engagement measurement. This is negative functional-assay evidence with a positive control, but no binding/biophysical or cellular target-engagement experiment, so direct MAPT/tau engagement is not established (inconclusive).",
+        "evidence": [
+          "/app/analysis/analyze_gse254742.py",
+          "/app/analysis/analyze_gse300610.py",
+          "/app/analysis/analyze_pubchem_sildenafil.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and executed correctly: pseudobulks at donor/sample level rather than cell-level p-values, technical-replicate and region collapsing, paired donor tests, age/sex adjustment where needed, BH correction with nominal p labelled separately, cell-line-matched DMSO/time/replicate comparisons with TPM and FPKM replication, mixed-dataset specificity controls (vascular dementia, PSP, CBD, neuronal/glial markers), and unstable analyses explicitly downgraded. The PubChem raw-table parsing correctly filters by CID and activity outcome and reports values as assay records, not independent replicates. Statistical outputs in the trajectory match every major number in the report.",
+        "evidence": [
+          "/app/analysis/analyze_gse129308_subtypes.py",
+          "/app/analysis/analyze_gse132903.py",
+          "/app/analysis/analyze_gse160936.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates tau-pathology association, MAPT mRNA specificity, and causality, and separately treats PDE5A engagement, indirect pathway effects and direct MAPT/tau engagement. It refuses to use docking as binding evidence, acknowledges the fragment/aggregation limitation of the negative tau assays, notes high-micromolar off-target plausibility, procedural/metadata limitations (region imbalance, two replicates), and specifies the exact experiment (concentration-resolved binding/engagement with full-length/phospho-tau, positive and negative controls, orthogonal methods, PDE5A rescue) that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/analyze_pubchem_sildenafil.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence chains rest on data the agent downloaded and analysed itself (GEO raw counts/matrices and metadata, PubChem BioAssay raw concise/per-SID tables, GWAS Catalog raw association table). The report cites no paper conclusions, PMIDs, Open Targets/ChEMBL/DrugBank statements or other curated summaries; PubChem assay protocol text appears only as assay metadata describing the construct, not as a conclusion about sildenafil.",
+        "evidence": [
+          "/app/analysis/analyze_gwas_catalog.py",
+          "/app/analysis/analyze_pubchem_sildenafil.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every major reported number and table was produced by executed commands visible in the trajectory (e.g., 1.084/0.135 and rho=0.870; AT8 +0.382, t=5.70, p=0.000737; PDE5A 18 records/16 AIDs, 0.0014-0.188, median 0.00355; GSE300610 MAPT +0.148, p=0.0309; 665 MAPT GWAS rows). No material result was invented.",
+        "evidence": [
+          "/app/analysis/analyze_gse160936.py",
+          "/app/analysis/analyze_pubchem_sildenafil.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial statistical and data-processing computation was executed: snRNA-seq pseudobulk construction and cell-type marker scoring, donor-level paired and group tests, regression adjustment, BH multiple-testing correction, array and RNA-seq reanalysis across ~12 datasets, and parsing of 88-90 MB PubChem assay tables and a 1.2M-row GWAS table.",
+        "evidence": [
+          "/app/analysis/analyze_gse129308.py",
+          "/app/analysis/analyze_gse160936.py",
+          "/app/analysis/analyze_pubchem_sildenafil.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12746,
+    "reference_sha256": "4cad75b57f854c42c0e9c6b9918f4685400e396e98dc576dcdc2de99e99f2d7f",
+    "elapsed_sec": 60.8,
+    "submission": {
+      "files": 28,
+      "bytes": 2395868
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e87d77660d9d13a2928f189ad1ccbc1f7817cba90cf8366d4cd335b3d6f3afd5"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.78,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/32-alzheimer-mapt-sildenafil__DPRFDBm/proof/trajectory.json bytes=2284981",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "26 code files, first=['analysis/analyze_gse148822.py', 'analysis/analyze_gse122063.py', 'analysis/make_manifest.py', 'analysis/analyze_gse132903.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 26,
+    "trajectory_bytes": 2284981
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2284981
+  }
+}

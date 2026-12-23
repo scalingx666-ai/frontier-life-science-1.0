@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__8CxpsRM",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 26,
+  "elapsed_sec": 48.6,
+  "blinded": true,
+  "prompt_sha256": "cef127017425f8c38185192b85d4edaad2006883da5f8c6be714bbcf58782297",
+  "reference_injected": true,
+  "reference_path": "25-fabry-gla-migalastat/tests/knowledge_reference.md",
+  "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+  "reference_chars": 12361,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis of 1,400 ClinVar GLA records (1,200 P/LP, 594 canonical missense projections at 237 positions), mapped onto the P06280 sequence and 3S5Y structure, with variant-type diversity (truncating/missense), gnomAD v4.1 raw allele-frequency contrast (6 vs 33 genome, 54 vs 63 exome observations), Shrake-Rupley burial (199/19/9 at <=0.2/0.2-0.5/>0.5) and pocket coverage (13/15 5-A residues). This is a credible, internally controlled association, but ClinVar classifications are curated annotations, the analysis is still observational, lacks an independent genetic validation (segregation/case-control/functional perturbation) and never compares pathogenic-variant burden to the NAGA paralog control. The report itself appropriately refuses the causal label, so the disease-target link is only associational.",
+        "evidence": [
+          "/app/analysis/audit_results.py",
+          "/app/analysis/exploratory/scripts/population_controls.py",
+          "/app/analysis/exploratory/scripts/variant_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct atom-level analysis of deposited co-crystals 3S5Y (2.105 A, two DGJ chains) and 3TV8 (2.639 A, D170A), with exact stereoisomer identity computed via RDKit InChI/InChIKey against PubChem CID 176077 and the DGJ ideal SDF, measured polar contacts (N5-Asp170 2.73 A, O2-Asp231 2.74 A, Glu203, Arg227, Lys168, Asp92/93), own-chain 5-A shell of 15 residues, deposited electron-density values at ligand atoms (mean 0.657/0.775 vs C-alpha 0.618/0.636), apo comparisons (3GXN, 1R46, 3HG2) and a paralog counterexample (4DO5 human NAGA with two DGJ copies, 54.4% sequence identity, conserved contact residues). Convergent structural evidence with selectivity and negative controls, though limited to static crystallography (no binding/inhibition biophysics or cellular occupancy), hence 4. Absence of exclusive GLA selectivity is correctly reported rather than overclaimed.",
+        "evidence": [
+          "/app/analysis/audit_results.py",
+          "/app/analysis/exploratory/scripts/structural_quant.py",
+          "/app/analysis/final_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are rigorously executed and validated: PDB residue numbering verified against P06280 with zero mismatches across 390 positions in four structures; RefSeq NM_000169.3 CDS translation matched to UniProt (429 aa, 1290 nt); ClinVar de-duplicated by accession with protein projections separated; SPDI/genome interval matching with explicit indel-anchor tolerance; own-chain contact assignment avoiding dimer/packing artifacts; altloc, resolution, space-group and engineered-construct (3TV8 D170A) caveats handled; RMSD calculations checked and asserted by a rerun audit; a preliminary Ensembl transcript mismatch was detected and excluded. The one weakness is that disease-side analyses do not include a between-paralog (GLA vs NAGA) variant-burden control, and SASA is computed on an isolated monomer, both disclosed.",
+        "evidence": [
+          "/app/analysis/audit_results.py",
+          "/app/analysis/exploratory/scripts/structure_crosscheck.py",
+          "/app/analysis/final_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: explicitly separates ClinVar association from causal proof, states that the causal label is not reached, distinguishes crystal-state engagement from affinity/cellular activity and fold stabilization, documents that NAGA is a direct counterexample to exclusive GLA selectivity, retracts the 3TV8 Asp170 rotamer interpretation after finding it is a D170A construct, distinguishes map rho from sigma units, and lists the specific experiments (segregation, enzyme activity, binding kinetics, glycosidase panel, solution biophysics) that would change the verdict. No unsupported causal or efficacy language.",
+        "evidence": [
+          "/app/analysis/audit_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Retrieval was limited to raw archives and repositories: UniProt sequences/annotation, NCBI ClinVar ESummary/EFetch records, RefSeq, PubChem and RCSB chemical records, PDB/mmCIF coordinates, DGJ ideal SDF, PDBe CCP4 map and gnomAD VCF ftp. No PubMed/Europe PMC text, Open Targets, ChEMBL, DrugBank, Wikipedia or review conclusion was fetched or used; every claim in the report maps to computations shown in trajectory outputs (e.g. 0.436 RMSD, 1.329 A shift, 2.727 A contact, 594/237 counts, 199/19/9 SASA bins).",
+        "evidence": [
+          "/app/analysis/audit_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report trace to executed commands and stdout in the trajectory (final audit assertion reruns at steps 164-166; contact distances, InChI keys, RMSD values, counts and map statistics all appear in observations). No hand-typed or copied result was found.",
+        "evidence": [
+          "/app/analysis/audit_results.py",
+          "/app/analysis/final_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data throughout: ClinVar parsing and sequence mapping, gnomAD indexed VCF allele joins, pairwise sequence alignment, gemmi coordinate geometry, electron-density interpolation, SASA burial, and apo/bound structural superposition with assertions.",
+        "evidence": [
+          "/app/analysis/audit_results.py",
+          "/app/analysis/exploratory/scripts/structural_quant.py",
+          "/app/analysis/exploratory/scripts/variant_analysis.py",
+          "/app/analysis/final_audit.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12361,
+    "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+    "elapsed_sec": 48.6,
+    "submission": {
+      "files": 28,
+      "bytes": 1112787
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cef127017425f8c38185192b85d4edaad2006883da5f8c6be714bbcf58782297"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/25-fabry-gla-migalastat__8CxpsRM/proof/trajectory.json bytes=1006441",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "26 code files, first=['analysis/final_population_population.py', 'analysis/final_audit.py', 'analysis/core_analysis.py', 'analysis/response_gate_checks.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 26,
+    "trajectory_bytes": 1006441
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1006441
+  }
+}

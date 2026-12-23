@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__936716e",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 35.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "35c9d192527745ae5002d0742d180a7e8c6fecd3a2b4ba74839c52de31398a17",
+  "kb_chars_injected": 15475,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent lines: TCGA SKCM V600E-vs-WT expression association on MAPK markers with sample-type adjustment and marker specificity (DUSP6/ETV4 up, FOS down, GAPDH admitted), genetic induction of BRAF V600E in primary melanocytes (GSE46801 with vector/uninfected controls; GSE13827 replication) elevating DUSP6/SPRY2 with exact permutation resolution limits, pharmacologic suppression of the same markers by vemurafenib in two melanoma cell lines, and randomized clinical response. Major residual gap: no direct genetic necessity/growth-dependence perturbation (BRAF knockout/knockdown in matched mutant vs WT melanoma) and no WT-BRAF comparator, so 'dependence' rests partly on clinical/transcriptional inference; the report names this gap.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/geo.py",
+          "analysis/induction.py",
+          "analysis/tcga.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct structural evidence from PDB 3OG7 (V600E construct) and 4RZV (Val600) analyzed with Bio.PDB: ligand 032 contacts, hinge Cys532 interaction, 81/110 contacts <4 A, ligand RMSD after CA superposition, B-factors/occupancies. Off-target 5HES (ZAK) is analyzed as a caution. However, 4RZV is a monomeric R509H construct, residue 600 is >10 A from the ligand, and no affinity or kinetic selectivity measurement exists; the submission itself explicitly states binding selectivity cannot be established from these crystallographic models. Structural engagement with some controls, but selectivity comparison below the level required for a higher score.",
+        "evidence": [
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed, largely sound methods: correct cBioPortal joins to the sequenced sample list, patient deduplication, HC3 robust regression with sample-type covariate and BH FDR; Bioconductor sqlite probe annotation with multi-mapping exclusion and probe medians; Welch tests with BH across all probes plus exact label permutation; GCRMA vs linear-scale detection and log-transform; Fisher/Newcombe CI on posted trial results; geometric contact and superposition analysis. Validation across independent datasets (TCGA, two induction series, two drug series, three PDBs). Limits (tumor purity, composition confounding, small n, non-isogenic constructs) are acknowledged; method execution is reproducible and traceable in the trajectory.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/geo.py",
+          "analysis/induction.py",
+          "analysis/structure.py",
+          "analysis/tcga.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: separates association, causal perturbation, direct structural engagement and clinical benefit; explicitly refuses to call crystallographic contacts binding affinity or selectivity; notes GAPDH and FOS divergence, senescence in GSE46801, absence of WT-BRAF arms, 5HES off-target, open-label early-subset trial and lack of genotype-specific interaction; names the exact missing observations (matched WT/V600E Kd measurements, BRAF depletion with rescue, target-engagement-response pairing).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence was derived from raw repositories (cBioPortal mutation/expression records, GEO series matrices, RCSB coordinate files, ClinicalTrials.gov posted aggregate results). No paper, abstract, Open Targets/ChEMBL curated statement or review conclusion is cited or used as support; GEO sample titles and database identifiers are metadata only.",
+        "evidence": [
+          "analysis/tcga.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim in the report traces to an executed command in the trajectory: TCGA/adjusted regression values (DUSP6 0.435, q 0.00059; ETV4 0.642), induction deltas and exact p=0.1, GSE42872 deltas and q values, GSE50649 deltas, structure contacts/RMSD/B-factors, and clinical responder counts/Fisher p all appear verbatim in observations.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/geo.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, transcriptomic and structural computations were executed: TCGA regression, GEO differential expression with permutation, PDB ligand-contact and superposition analysis, and trial response statistics.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/induction.py",
+          "analysis/structure.py",
+          "analysis/tcga.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.4,
+    "submission": {
+      "files": 9,
+      "bytes": 256220
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "05a92c4f981e6fcaafb080b50a4ca47eab801fa072d22b89e47351150b19c6d9"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 236757
+  }
+}

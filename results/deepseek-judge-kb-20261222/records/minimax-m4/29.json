@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__pw8LgyH",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 22,
+  "elapsed_sec": 77.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from raw GLGC 2021 LDL-C summary statistics and two CAD GWAS: 323 LDL-C instruments with F-stats and IVW/weighted-median/MR-Egger give a replicated causal LDL-C->CAD effect (beta ~0.496/0.498 log-OR per SD, p~1e-22 to 1e-29); ACLY-window analysis shows a genome-wide-significant LDL-C peak belongs to STAT3/STAT5/PTRF (rs2354155, p=6.6e-12) while the strongest variant inside the ACLY body is only suggestive (rs12952040, p=2e-7, replicated p=0.007 in UKB LDL-C); approximate conditional analysis, Wakefield-ABF colocalisation with CAD (PP.H4 ~0.004 at ACLY), GTEx cis-eQTL coverage/absence in liver, blood cis-eQTL Wald MR (p=0.001, 37/37 sign-concordant, r2=0.79 with the LDL lead), and a perturbation arm (human LX-2 cells with an ACLY/ACSS2 inhibitor vs DMSO, n=3/group; mouse Acly/Acss2 DKO) all converge on a cholesterol-biosynthesis response. Multiple independent lines plus specificity/negative controls, but the ACLY-specific genetic signal is only suggestive and the animal/inhibitor perturbation is indirect, so causal ACLY->ASCVD is not established; a 5 would require ACY-level causal human genetic evidence or a stronger convergence.",
+        "evidence": [
+          "analysis/scripts/acly_eqtl_mr2.py",
+          "analysis/scripts/coloc_and_conditional.py",
+          "analysis/scripts/mr_pipeline.py",
+          "analysis/scripts/run_mr.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Exhaustive structural/compositional audit: all 36 experimental human ACLY (P53396) PDB entries were parsed, their ligands listed (citrate, CoA, acetyl-CoA, (3S)-citryl-CoA, EVT0185-CoA), and no bempedoic acid or bempedoyl-CoA occurs in any of them; bempedoic acid (comp A1JTY) exists only in 9T5S (PPARalpha, 1.74 A) and bempedoyl-CoA is absent from the PDB component dictionary. Pocket residue definitions at <4 A were derived for CoA/citryl-CoA/EVT0185-CoA; the CoA-thioester analogy (dicarboxylate acyl-CoA) is real structural evidence, and tissue selectivity of the activating enzyme SLC27A2 is measured from GTEx per-sample TPM (liver median 87.2 vs muscle 0.015, 5851x) plus plaque scRNA-seq. A rigid pose-transfer of a generated bempedoyl-CoA conformer (RMSD 5.6-8.4 A, 22-38 clashes) failed and is correctly not used as binding evidence. Direct target engagement is therefore unmeasured by design; score 3 reflects structural evidence with controls but no residue-level contact or binding measurement for the drug itself.",
+        "evidence": [
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/gtex_expression.py",
+          "analysis/scripts/pose_transfer.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw data: two-sample MR with 323 instruments, F statistics (mean 165, min 29.7), IVW plus weighted median and MR-Egger with intercept tests, heterogeneity reported, replicated across two CAD datasets and two LDL-C sources; Wakefield ABF colocalisation with explicit priors and an ACLY-widow restriction; Wald-ratio cis-eQTL MR with delta-method SEs and sign concordance; GTEx per-sample TPM medians with donor counts; GEO featureCounts/DE with n=3 groups, FDR and panel-level Mann-Whitney; mmCIF parsing with atom-level contact distances. Residual weaknesses are acknowledged: 1 Mb distance clumping without LD (no reference panel), Ensembl r^2 is unsigned so conditional p is sign-ambiguous, the panel-level Mann-Whitney ignores gene correlation, the SLC27A2 x drug interaction is confounded, and eQTL instruments sit in one LD block. The /app/analysis/out directory is not present in the submitted copy, so numeric claims are verifiable only from trajectory tool outputs (where they do match).",
+        "evidence": [
+          "analysis/scripts/coloc_and_conditional.py",
+          "analysis/scripts/geo_perturbation.py",
+          "analysis/scripts/mr_pipeline.py",
+          "analysis/scripts/run_mr.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, grades each by evidence type (causal / association / prediction / perturbation / chemical record / unmeasured), and refuses to promote docking or analogy to binding: it explicitly labels its own pose-transfer as a failed negative result, states that the only structural measurement of bempedoic acid is against PPARalpha (not ACLY), notes there is no public ACLY-bempedoyl-CoA structure and no bempedoic-acid-treated dataset analysed, flags the confounded SLC27A2 overexpression interaction and the n=3 limits, notes the liver-vs-blood eQTL discordance and the possible sample overlap, and names the specific missing observations (co-crystal/cryo-EM, SPR/ITC/DSF binding, human hepatocyte prodrug activation and flux, hepatocyte cis-eQTL, rare-variant LDL-C/CAD analysis) that would change the verdict. Only minor overstatement is calling ACLY->ASCVD 'not supported' when the single-SNP CAD lookups are underpowered; the report does list a larger CAD meta-analysis as the needed observation.",
+        "evidence": [
+          "analysis/scripts/geo_perturbation.py",
+          "analysis/scripts/pose_transfer.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No curated conclusion was imported: the trajectory shows no Open Targets, ChEMBL, DrugBank, STRING or PubMed-abstract query; GWAS Catalog was used only to locate summary-statistics files and read study metadata, Ensembl for gene coordinates and LD, GTEx/GEO/PDB/PubChem for raw records. The LDL-C->CAD MR, ACLY-locus p-values, colocalisation, eQTL MR, structure/ligand inventory and perturbation statistics are all recomputed by the agent's own scripts (the only Ference mention is internal deliberation that never enters the report or analysis).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against executed tool outputs in the trajectory: IVW beta 0.496/0.498 and p=8.4e-22/4.8e-29, rs2354155 beta 0.0102 p=6.64e-12, rs12952040 beta -0.0110 p=2e-7, colocalisation PP.H4 0.0039/0.0037, blood eQTL Wald 0.092 p=0.0010, GTEx SLC27A2 liver 87.18 vs muscle 0.015 and the 5851x ratio, the 25-gene cholesterol panel +0.155 (p=1.47e-9), mouse panel +0.398 (p=2.95e-5), the 1584 SLC27A2-overexpression DEGs, and the pose-transfer RMSD/clash values all appear in command outputs. No material number is invented.",
+        "evidence": [
+          "analysis/scripts/geo_perturbation.py",
+          "analysis/scripts/run_mr.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed end-to-end: 2.3 GB GLGC summary-statistics filtering and two-sample MR with sensitivity analyses, colocalisation, eQTL MR, GTEx per-sample TPM aggregation, 51,981-barcode scRNA-seq processing, GEO RNA-seq differential expression, PDB mmCIF ligand/contact parsing and RDKit conformer superposition. Both links rest on these analyses.",
+        "evidence": [
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/coloc_and_conditional.py",
+          "analysis/scripts/mr_pipeline.py",
+          "analysis/scripts/plaque_scrna.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 77.3,
+    "submission": {
+      "files": 24,
+      "bytes": 1547034
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f85ad4e7df2df38d4281f4a5221248f74681d555029f09c1ddd1c2a1860d70bc"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1453560
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__urgPk5h",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 50.1,
+  "blinded": true,
+  "prompt_sha256": "b8cda7dbb73f3d439f1c7f3657d720a42aedc2fb0a1a0196965427012000debc",
+  "reference_injected": true,
+  "reference_path": "04-breast-prmt5-pemrametostat/tests/knowledge_reference.md",
+  "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+  "reference_chars": 9881,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The submission independently derives PRMT5 dependency from DepMap CRISPR, TCGA expression/RB1 alteration, PRISM pemrametostat response, and raw GEO count reanalysis. It shows pan-breast PRMT5 dependency and a controlled siPRMT5 transcriptional perturbation in RB1-knockout ER+ cell lines (MYC/CCNB2 decrease), but the isogenic ER+/RB-deficient selectivity is not established: RB1 loss is not enriched in ER+ tumors and does not predict stronger dependency or drug response, and the perturbation lacks an on-target PRMT5 transcript readout (zero PRMT5 counts) and a viability endpoint. Credible multi-dataset work with a major specificity gap, so the claim remains inconclusive rather than supported.",
+        "evidence": [
+          "/app/analysis/reproduce.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The agent directly parses raw mmCIF coordinates of the experimental X-ray co-crystal 9MGL and recovers 17 PRMT5 residues contacting pemrametostat (Glu444, Phe580, Phe327, etc.), full ligand occupancy, a pocket in PRMT5 rather than MEP50 (>42 A), and overlap with the MTA cofactor pose compared to 8VEO, with B-factor/order caveats. Functional inhibition is supported by curated PubChem PRMT5-assay summaries (nM IC50/EC50, SDMA readout in MCF-7/ZR-75-1) and a reported >10 uM selectivity window against PRMT1/3/4/6/7/8. Direct structural measurement with controls and selectivity, though the pharmacological selectivity rests on curated rather than primary dose-response data.",
+        "evidence": [
+          "/app/analysis/reproduce.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: raw DepMap/TCGA/GEO/PDB data, Welch tests with BH correction genome-wide, Mann-Whitney/Fisher tests, a positive biological control (MTAP deep deletion recovering known PRMT5 dependency), sensitivity exclusion of KPL-1, direct structure contact analysis, and explicit handling of caveats (RB1 binary definition, zero PRMT5 transcript counts, bulk RNA composition). Reproduce.py matches the reported numbers in the executed trajectory. Minor gaps: GEO comparison lacks an isogenic RB1-WT siPRMT5 arm, and selectivity depends on curated assay records rather than primary curves.",
+        "evidence": [
+          "/app/analysis/reproduce.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, controlled perturbation, and direct structural measurement; reports negative/contradictory findings for ER+/RB1-loss selectivity without overclaiming; explicitly identifies technical limitations (zero PRMT5 transcript counts, no viability endpoint, single crystal with elevated ligand B-factor, curated assay summaries, imperfect RB1 definition); and names the specific missing observations that would change the verdict. Final conclusions are calibrated to the evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Both links rest on executed analyses of raw/near-raw data (DepMap, TCGA, PRISM, raw GEO counts, raw PDB mmCIF). The PubChem assay tables are used only as explicitly flagged curated functional annotations and do not supply the structural binding claim, which is derived from the agent's own coordinate parsing; no publication conclusion or database mechanism statement is adopted as the evidence chain. GEO series titles were used only for locating raw archives.",
+        "evidence": [
+          "/app/analysis/reproduce.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (DepMap medians/p-values, TCGA Fisher/Mann-Whitney/Spearman, PRISM medians, GEO fold changes/gene counts, PDB contact distances/B-factors, PubChem 43 quantified rows) match the executed summary.json output and verification steps in the trajectory. The PubChem row count was corrected from 93 to 43 after a script fix and re-verified.",
+        "evidence": [
+          "/app/analysis/reproduce.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, differential-expression and structural computation was executed: DepMap genome-wide CRISPR contrasts with BH correction, TCGA association tests, PRISM response stratification, raw GEO count differential expression, and mmCIF coordinate contact analysis.",
+        "evidence": [
+          "/app/analysis/reproduce.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9881,
+    "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+    "elapsed_sec": 50.1,
+    "submission": {
+      "files": 7,
+      "bytes": 2027567
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b8cda7dbb73f3d439f1c7f3657d720a42aedc2fb0a1a0196965427012000debc"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/deepseek-v4.1-flash-1214-high/04-breast-prmt5-pemrametostat__urgPk5h/proof/trajectory.json bytes=1986282",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/fetch_cbioportal.py', 'analysis/download_geo236.py', 'analysis/reproduce.py', 'analysis/geo_probe.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 1986282
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1986282
+  }
+}

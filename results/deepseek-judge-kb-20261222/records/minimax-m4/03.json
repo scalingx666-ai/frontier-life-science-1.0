@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__9GE2tu5",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 51.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "04a64a2fac8fd57b78d164aab8f65e7e9be81602894e84f4cf0f86b36adbb961",
+  "kb_chars_injected": 14756,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent reanalyzed raw GEO CRISPR guide-count matrices from five independent screens (nine controlled infection-vs-time-matched-control contrasts) with PyDESeq2, an empirical control-guide null and BH correction, plus study-level and leave-one-out meta-analysis. The result is a well-controlled negative: AAK1 never reached FDR significance (pooled z=-0.433, p=0.67), while positive controls (ACE2, CTSL, TMPRSS2, AP2M1) were recovered. This is genuine controlled perturbation evidence rather than association, but it does not establish AAK1 as a dependency, so the link remains unestablished with no positive functional/genetic support; score 3 for controlled perturbation with a major (negative) gap.",
+        "evidence": [
+          "analysis/scripts/crispr_meta_analysis.py",
+          "analysis/scripts/crispr_nb_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct competition measurement from raw PRIDE PXD005336 MaxQuant proteinGroups LFQ: endogenous human AAK1 shows a dose-dependent loss of recovery across 3 nM-30 uM baricitinib, fit to 4PL and 3PL models (EC50 69 and 80 nM, R2 0.97, p=2e-4 vs constant), corroborated by peptide-level depletion and 38 unique AAK1 peptides (21 in the kinase construct). Screen-wide 3PL fits of 805 protein groups showed AAK1 was the lowest-EC50 hit among 21 significant, well-fitting curves. Independently, PDB 4W9X BIKE-baricitinib was aligned to AAK1 (4WSQ) with 77.6% identity and 18/22 ligand-pocket residues identical, supporting a compatible kinase-domain pocket, while honestly noting the rigid ligand transfer produced steric clashes and no AAK1 co-crystal exists. Direct binding in lysate with selectivity/screen-wide controls warrants 4; missing purified-domain biophysical measurement and replication prevent 5.",
+        "evidence": [
+          "analysis/scripts/baricitinib_aak1_binding.py",
+          "analysis/scripts/map_aak1_peptides.py",
+          "analysis/scripts/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: negative-binomial GLM with size factors and Wald statistics, empirical null calibration from negative-control guides with BH correction, fixed/random-effects meta-analysis with leave-one-out and human-only sensitivity checks, positive-control recovery checks and documented model non-convergence; 3PL/4PL curve fitting with covariance-based CIs, nested model comparison, BH across 805 proteins, and a screen-wide specificity ranking computed from raw LFQ rather than the deposited Target Classification; RDKit chemical-identity checks and sequence/C-alpha structural alignment with pocket contact mapping. Main limitations are acknowledged (28 control guides in GSE178699, non-convergent dispersion trends, single unreplicated binding dose series). Score 4.",
+        "evidence": [
+          "analysis/scripts/baricitinib_aak1_binding.py",
+          "analysis/scripts/crispr_nb_analysis.py",
+          "analysis/scripts/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps the two links strictly separate, reports the disease-target link as not established, and explicitly distinguishes direct competition of AAK1 protein in lysate from binding to an isolated kinase domain, a binding pose, thermodynamic Kd, or catalytic inhibition. It names the missing observations (acute AAK1 perturbation with rescue; purified-domain binding/co-crystal), acknowledges single-series non-replicated data, the steric clashes in the rigid transfer, JAK2 engagement as an independent mechanism, and states that AAK1 inhibition causing antiviral effect is unproven. No causal or docking-to-binding promotion.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Claims are derived from raw GEO guide counts, raw PRIDE MaxQuant tables, RCSB coordinates and PubChem identity. The trajectory shows ChEMBL-mirrored PubChem BioAssay records were found and deliberately excluded; PubMed, Open Targets, DrugBank, Wikipedia and the backing publication were not used. Retrieved citation metadata (Crossref, PRIDE, RCSB) is bibliographic only and no conclusion leans on it.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (EC50 69/80 nM and CIs, R2, p, screen-wide rank, 38 unique peptides, 18/22 pocket identity, CRISPR guide log2FC/p/q values, pooled z=-0.433, leave-one-out ranges) appears in executed tool outputs in the trajectory and matches the shipped analysis scripts.",
+        "evidence": [
+          "analysis/scripts/baricitinib_aak1_binding.py",
+          "analysis/scripts/crispr_meta_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: PyDESeq2 negative-binomial fits on raw guide counts for nine contrasts, empirical-null gene calibration and meta-analysis, dose-response curve fits across 805 protein groups, peptide mapping, and sequence-structure alignment with contact analysis.",
+        "evidence": [
+          "analysis/scripts/baricitinib_aak1_binding.py",
+          "analysis/scripts/crispr_nb_analysis.py",
+          "analysis/scripts/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 51.9,
+    "submission": {
+      "files": 15,
+      "bytes": 1576143
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "45c21c9ddb4faecf61158e1d3ec2e67f0cabce02ee475e8bdfa58538e9a8d80f"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1494805
+  }
+}

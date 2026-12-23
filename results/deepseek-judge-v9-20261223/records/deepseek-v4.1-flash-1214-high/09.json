@@ -1,0 +1,231 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__x8YWcPS",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 54.3,
+  "blinded": true,
+  "prompt_sha256": "f641a2ee234cb7e6210a21c898c0e55dd1c28048160c21a5d67f9cfc8a34d532",
+  "reference_injected": true,
+  "reference_path": "09-mesothelioma-bub1-bay1816032/tests/knowledge_reference.md",
+  "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+  "reference_chars": 9598,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed multi-dataset GEO expression tests (GSE51024, GSE2549, GSE42977, GSE29370, GSE327166) give conflicting directions and a null direct mesothelial comparison; DepMap 24Q4 CRISPR shows a modest negative BUB1 effect with common-essential/nonessential and pan-cancer controls, but no MPM selectivity and no normal-mesothelial comparator. Credible association plus a controlled perturbation, with the key disease-specificity gap explicitly unresolved.",
+        "evidence": [
+          "/app/analysis/geo_bub1.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Coordinate-level recomputation from 6F7B gives 27 BUB1 residues within 4.5 A of the CVQ ligand (20 within 4.0 A), with 14/27 overlapping the ADP site of the independent 4R8Q structure and ligand identity matched by formula/InChIKey; orthogonal PubChem/ChEMBL assay records give low-nM SPR/ePCA binding and a ~292-fold low/high-ATP IC50 shift plus cellular H2A-T120 PD. Convergent structural and biophysical evidence, though selectivity against related kinases and new negative controls were not deeply analyzed.",
+        "evidence": [
+          "/app/analysis/make_summaries.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Probe-level mapping and averaging, paired/unpaired parametric and rank tests, pan-cancer and essential/nonessential controls, and direct distance computations on deposited coordinates were all executed and match the report; assumptions (aneuploidy proxy, array comparators) are stated. Minor gaps: no multiple-testing correction and some inline analyses not persisted as scripts.",
+        "evidence": [
+          "/app/analysis/geo_bub1.py",
+          "/app/analysis/process_geo.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Clearly separates expression association, CRISPR perturbation, co-expression, and direct structural/biophysical engagement; reports conflicting directions, the null mesothelial comparison, lack of MPM specificity, absence of MPM-specific drug data, and names the exact experiments needed to close the chain. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusion was derived from downloaded GEO/DepMap matrices, PDB coordinates and PubChem bioassay records rather than a paper abstract or curated target-disease statement; PubChem/ChEMBL assay values are deposited measurement records retrieved via repository API, and structural contacts were recomputed from raw coordinates.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report statistics (expression p-values, DepMap medians and p=0.883, rank 1042, screen-dep p=0.327, aneuploidy r=0.0106, contact counts 27/20/8, ATP-site overlap 14/27) all appear in executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation: GEO series-matrix parsing and hypothesis tests, DepMap CRISPR/QC/copy-number correlations, and PDB coordinate atom-distance and pocket-overlap analysis.",
+        "evidence": [
+          "/app/analysis/geo_bub1.py",
+          "/app/analysis/make_summaries.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9598,
+    "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+    "elapsed_sec": 54.3,
+    "submission": {
+      "files": 5,
+      "bytes": 1297753
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f641a2ee234cb7e6210a21c898c0e55dd1c28048160c21a5d67f9cfc8a34d532"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/deepseek-v4.1-flash-1214-high/09-mesothelioma-bub1-bay1816032__x8YWcPS/proof/trajectory.json bytes=1274371",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/geo_bub1.py', 'analysis/make_summaries.py', 'analysis/process_geo.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 1274371
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1274371
+  }
+}

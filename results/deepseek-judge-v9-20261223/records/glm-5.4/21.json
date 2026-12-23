@@ -1,0 +1,235 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__EiWwyCt",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 43.3,
+  "blinded": true,
+  "prompt_sha256": "4e645cc3cfb36a8b7e80dac42f3bffa592009689b1c7fd174c509760fa26d13e",
+  "reference_injected": true,
+  "reference_path": "21-pain-fever-ptgs-ibuprofen/tests/knowledge_reference.md",
+  "reference_sha256": "a55afef6d907c59a4f2e6a51687c3fe9d0ecb1145dcd5a2eab47ce162e4b4ed2",
+  "reference_chars": 12251,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent executed controlled transcriptional perturbation analyses on four independent GEO series (GSE367 hypothalamic LPS vs time-matched saline with restraint control, GSE161764 carrageenan DRG, GSE268606 direct PGE2 DRG, GSE268585 human sensory neurons), with BH FDR, permutation tests and a positive inflammatory control (Cxcl10). LPS induced hypothalamic Ptgs2 (+73 units at 3 h) while restraint and saline did not, but this is transcript-level only and does not establish causal fever set-point shift or acute nociceptor sensitisation; the two functional links are correctly reported as unmeasured/inconclusive. Controlled perturbation with a major causal gap = 3.",
+        "evidence": [
+          "/app/analysis/geo_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct measurement of deposited coordinates (1EQG ovine COX-1, 4PH9 mouse COX-2, 4RS0 H90W COX-2) places ibuprofen in the active site of both isoforms with measured heavy-atom distances to catalytic Tyr355/Arg120 (~2.4-3.0 A) across multiple ligand copies, plus hydrophobic/polar contact tables. This is genuine structural occupancy evidence, not docking. However there is no selectivity comparison, no negative-control ligand/pocket check, and no affinity or functional measurement; the agent explicitly declines to claim selectivity. Structural evidence with some controls = 3, but the stated binding claim is established.",
+        "evidence": [
+          "/app/analysis/structure_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and mostly rigorous: median-of-ratios size factors and log2 CPM with pseudocount for counts, OLS time-course contrasts, Welch tests with BH FDR across targeted genes, permutation preserving the 3/4/4 design, RDKit canonical-SMILES verification of the drug against the PubChem SDF, and exact coordinate distance calculations with stated cutoffs. Positive (Cxcl10) and challenge (restraint) controls plus three independent GEO datasets validate internal consistency. Limitations (two replicates, FPKM/probe-level inputs, small n, no functional readout) are explicit; no major leakage or confound is ignored.",
+        "evidence": [
+          "/app/analysis/drug_identity.py",
+          "/app/analysis/geo_analysis.py",
+          "/app/analysis/structure_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report carefully separates transcript-level association, crystallographic occupancy, solution affinity and functional inhibition, explicitly refuses to claim an IC50/Ki/selectivity ratio, labels the PGE2 sodium-channel trend as failing the corrected permutation test, and names the exact missing observations (within-neuron electrophysiology, local PGE2, body temperature, COX-specific loss/rescue, paired human enzyme dose-response). It also records that literature/ChEMBL-extracted assay values were excluded. No causal or potency language is used beyond what was measured.",
+        "evidence": [
+          "/app/analysis/geo_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All links rest on the agent's own analyses of downloaded PDB coordinates, PubChem identity, and GEO data. PubChem assay records containing ChEMBL/literature IC50 values were retrieved during a check and explicitly excluded from every calculation; no curated mechanism, review, Wikipedia, Open Targets or publication conclusion is used in the report.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (Ptgs2/Cxcl10 signals, log2FC and q values, sodium-channel permutation p values, contact distances) is traceable to executed script runs in the trajectory, and the final validation step asserted agreement between report numbers and the saved tables (e.g. Ptgs2 73.0, Cxcl10 q=0.012891, Ptgs1 log2FC -0.229004, 11956 tested genes).",
+        "evidence": [
+          "/app/analysis/geo_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: statistical differential-expression analyses across four GEO datasets with FDR and permutation testing, and geometric contact analysis of three crystal structures plus RDKit molecular identity checks.",
+        "evidence": [
+          "/app/analysis/drug_identity.py",
+          "/app/analysis/geo_analysis.py",
+          "/app/analysis/structure_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12251,
+    "reference_sha256": "a55afef6d907c59a4f2e6a51687c3fe9d0ecb1145dcd5a2eab47ce162e4b4ed2",
+    "elapsed_sec": 43.3,
+    "submission": {
+      "files": 7,
+      "bytes": 913183
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4e645cc3cfb36a8b7e80dac42f3bffa592009689b1c7fd174c509760fa26d13e"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/21-pain-fever-ptgs-ibuprofen__EiWwyCt/proof/trajectory.json bytes=869887",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/geo_analysis.py', 'analysis/structure_analysis.py', 'analysis/make_figures.py', 'analysis/net.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 869887
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 869887
+  }
+}

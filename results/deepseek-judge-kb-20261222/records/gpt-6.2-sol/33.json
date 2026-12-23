@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__CfKY58r",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 39.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "0e945a5b89c60b177515b1560a8048e9ca562b21383b81b24ec639dd5820d924",
+  "kb_chars_injected": 15940,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Individual-level GEO values from GSE43696, GSE67472 and GSE4302 were extracted and analysed with adjusted HC3 contrasts, yielding NOS2 elevation in asthma and a strong T2-state correlation (rho 0.63), with specificity controls (NOS1/NOS3 isoforms, smoker comparison, composition proxies) and a controlled IL-4/IL-13 induction in primary HBEC RNA-seq with exact permutation. A randomized NOS2-inhibitor trial was re-analysed showing large FeNO reduction without late-FEV1 benefit, distinguishing pathway readout from asthmatic driver. Multiple convergent lines plus controls, though the perturbation does not establish NOS2 causality in a human disease endpoint.",
+        "evidence": [
+          "analysis/airway_stats.py",
+          "analysis/cytokines.py",
+          "analysis/extract.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No direct NOS2 engagement evidence was produced: PubChem exact-CID assay intersections for beclomethasone forms vs 193 NOS2-indexed assays were empty, and no binding/occupancy/turnover experiment exists. Only indirect GR-pathway cellular activity (Tox21 AC50, GR-GFP translocation), an indirect fluticasone NOS2 RNA change, zebrafish exposure and TREXA eNO changes are shown. These support indirect pathway modulation, not drug-NOS2 binding.",
+        "evidence": [
+          "analysis/airway_stats.py",
+          "analysis/trial_assay.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Sound, pre-specified analyses: deposited sample values parsed directly from GEO, median-ratio normalization of RNA-seq counts, HC3 robust intervals, age/sex/composition adjustment, paired within-subject design with participant-ID assertions, exact permutation tests, and re-expression of registered trial ratios with controls (montelukast comparator, NOS1/NOS3 and smoker controls). Minor gaps: no multiple-testing correction across exploratory contrasts, normalized rather than raw microarray data, and small-n zebrafish proxy explicitly discounted.",
+        "evidence": [
+          "analysis/airway_stats.py",
+          "analysis/cytokines.py",
+          "analysis/extract.py",
+          "analysis/trial_assay.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates association, upstream induction, functional pharmacologic test and direct engagement; downgrades severity gradient to inconclusive; states the smoker comparison as evidence against disease exclusivity; labels the PubChem assay intersection a coverage result not an experimental negative; and specifies the exact binding/occupancy, selectivity, GR-blockade and catalytic-turnover experiments needed to change the verdict. No unsupported causal claims.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers are derived from executed analysis of GEO individual-sample files, RNA-seq counts, PubChem raw assay rows, and registered numerical trial result tables (a repository data record, not a paper conclusion or curated mechanism). No publication conclusion or database association assertion is used as evidence, and the report explicitly states none were used.",
+        "evidence": [
+          "analysis/airway_stats.py",
+          "analysis/trial_assay.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported contrasts (e.g. +1.08, 0.653, rho 0.630, NOS2 counts 5247/5129/3438, AC50 0.0331806 and 0.00266967, paired NOS2 -0.320, GW274150 -71% eNO and -0.09 L late FEV1, TREXA -0.27/-0.42) all match command outputs preserved in the trajectory. The only discrepancy is between two successive re-runs of the GSE4302 pairing (17/10 then 19/13); the report quotes the final run's output.",
+        "evidence": [
+          "analysis/airway_stats.py",
+          "analysis/trial_assay.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: SOFT parsing of sample-level expression, regression with robust intervals, paired change analysis, median-ratio count normalization and exact permutation tests, PubChem assay-index intersection, and extraction/re-expression of trial endpoint tables.",
+        "evidence": [
+          "analysis/airway_stats.py",
+          "analysis/cytokines.py",
+          "analysis/extract.py",
+          "analysis/trial_assay.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 39.2,
+    "submission": {
+      "files": 7,
+      "bytes": 434248
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cf15213d80cc9bbd0fa00bf2589a0a0783eb3640d9123bd1496390365bb6aecf"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 408631
+  }
+}

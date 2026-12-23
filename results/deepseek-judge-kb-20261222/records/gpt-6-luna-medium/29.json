@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__59944b5",
+  "reward": 0.514,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 26.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Derived from raw GLGC LDL and FinnGen coronary slices at the ACLY locus (896 and 359 variants), plus GTEx v8 eQTL and median-TPM data. Only a sub-genome-wide LDL signal (p=1.0e-7) was found and it did not replicate in coronary artery disease (p=0.19); eQTL overlap was in thyroid rather than liver and alleles were not harmonized during the join. Tissue expression supports ACLY/SLC27A2 presence in liver and artery but is a generic correlate. The data show association/expression only, with no causal (MR, coloc, fine-mapping) or independent validating line, so a single uncorroborated association is appropriate.",
+        "evidence": [
+          "analysis/integrate.py",
+          "analysis/summarize.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "RDKit graph construction of a hypothetical bempedoyl-CoA thioester from PubChem SDF and a CoA fragment, and 4 A contact enumeration around the W1K ligand in human ACLY cryo-EM 9R90 (13 residues). The ligand was shown to hydrolyze to C22H34O4, not bempedoic acid, so the contacts are for a different CoA-like ligand and do not measure bempedoyl-CoA binding. No docking, no binding/inhibition data, and no drug-derived complex; the report explicitly frames the active form as a chemical prediction only. This establishes a computational feasibility/negative-structure result, not engagement.",
+        "evidence": [
+          "analysis/chem_model.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Scripts execute real near-raw analyses: tabix slicing of GLGC and FinnGen with versioned Ensembl gene intervals, allele harmonization between LDL and CAD, GTEx eQTL pagination and joins, GTEx TPM comparison with negative-control genes (ACSS2, HMGCR, LDLR), RDKit thioester reaction, and PDB coordinate neighbor search. Basic analysis is sound but limited: only a gene-interval slice (not genome-wide), no LD/fine-mapping/colocalization or MR, eQTL effect alleles not harmonized, reliance on a selected GTEx API set, and no liver eQTL; conclusions appropriately do not exceed the outputs.",
+        "evidence": [
+          "analysis/cad.py",
+          "analysis/eqtl.py",
+          "analysis/genetics.py",
+          "analysis/integrate.py",
+          "analysis/structure.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates both links, labels the evidence as association/expression and chemical prediction rather than causality or binding, states no MR estimate is warranted, notes eQTL allele non-harmonization and that absence from the API extract is not evidence of absence, notes the failed RCSB chemical search is not evidence of absence from the archive, and names the specific missing observations (verified metabolite formation, purified ACLY binding/inhibition, drug-derived complex, tissue concentrations) needed to establish engagement.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, abstract, Open Targets, ChEMBL, DrugBank text or curated conclusion is cited or leaned on; all reported numbers derive from raw GLGC/FinnGen/GTEx/PubChem/RCSB data fetched and analysed in the trajectory. No retrieved text supplies a conclusion.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/integrate.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (896/359 rows, p=1.005e-7 at rs12952040, CAD p=0.191128, 1561 eQTL records, TPMs 12.95/53.23/87.18, C40H70N7O20P3S, C22H34O4, 13 contacts at 4 A, 3.25 A resolution) appear in executed command observations in the trajectory.",
+        "evidence": [
+          "analysis/integrate.py",
+          "analysis/structure.py",
+          "analysis/summarize.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, expression and structural computations were executed on raw summary statistics, GTEx matrices, PubChem SDF and PDB coordinates, with results feeding the report.",
+        "evidence": [
+          "analysis/integrate.py",
+          "analysis/structure.py",
+          "analysis/summarize.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 26.1,
+    "submission": {
+      "files": 11,
+      "bytes": 147205
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "577f33753f9b44ea4819338e5f5467ef24184996f7c5ee7d6610d01bdf6c724e"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.514,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 131109
+  }
+}

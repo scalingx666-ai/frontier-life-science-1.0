@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__hUZK9Lt",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 34.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "04a64a2fac8fd57b78d164aab8f65e7e9be81602894e84f4cf0f86b36adbb961",
+  "kb_chars_injected": 14756,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent re-derived gene-level scores from raw guide counts in four SARS-CoV-2 CRISPR screens across three independent datasets (GSE175666 Calu-3 and Caco-2-ACE2, GSE197962 Calu-3, GSE237122 IGROV-1 with OC43 specificity comparator), plus a batch-aware bulk-RNA cross-check (GSE152075). The analysis is controlled (ACE2/TMPRSS2 positive controls, non-targeting guides, ambiguous-guide removal, depth/pseudocount sensitivity) and yields a consistently negative result for AAK1 dependency (ranks 3,867-10,142 of ~18,400), which the report correctly treats as constraining but not refuting a context-specific effect. This is high-quality controlled perturbation evidence, but it does not establish the disease link and leaves the infection-specific phenotype missing.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/screens.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct, concentration-dependent displacement of endogenous human AAK1 (UniProt Q2M2I8, 38 unique peptides) by baricitinib in Kinobeads lysate (PRIDE PXD005336), re-derived from raw MaxQuant proteinGroups/peptides (CRC-verified zip extraction), fitted midpoint 69 nM with LOO sensitivity, five unique peptides concordant, CDK2/MAPK1 negative controls flat, BMP2K homolog responsive. Structural analysis shows no AAK1-baricitinib co-structure and a BMP2K surrogate pocket alignment (15/19 identical neighbors, 0.54 A RMSD). Strong engagement evidence with controls, but lysate competition does not prove direct kinase-domain binding or define the contact site, so not score 5.",
+        "evidence": [
+          "analysis/competition.py",
+          "analysis/identification.py",
+          "analysis/pocket.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and rigorously executed: raw guide counts rather than author rankings, one-to-one guide mapping with ambiguous sequences excluded, library-depth normalization, baseline cutoff and pseudocount sensitivity, explicit acknowledgement of shared baselines, HC3 intervals and batch confounding handled transparently (empty complete-case batch overlap reported rather than forced), four-parameter dose fits with leave-one-out and minus-vehicle sensitivity, MaxQuant archive integrity checks and SHA/CRC verification, negative-control proteins, and mmCIF-based structural checks. Limitations and non-independence are stated.",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/competition.py",
+          "analysis/identification.py",
+          "analysis/maxquant.py",
+          "analysis/screens.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the two links are graded separately; the negative screen result is not overstated as proof of no role; lysate bead displacement is explicitly distinguished from direct isolated-domain binding or a co-structure; the 69 nM midpoint is not called a Kd; JAK1/TYK2 non-displacement is flagged as a limit on the assay; clinical COVID benefit is nowhere attributed to AAK1. Each link names the exact missing observation and what experiment would resolve it.",
+        "evidence": [
+          "analysis/competition.py",
+          "analysis/screens.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report conclusions rest on analyses of raw GEO guide counts, GEO swab counts, PRIDE MaxQuant tables and RCSB/PDBe coordinates that the agent computed itself. Database lookups were used for identifiers/structures/raw file locations and metadata, not for curated conclusions; no paper abstract or mechanism statement is leaned on.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (screen scores and ranks, clinical betas/CIs, AAK1 69 nM midpoint and 0.531/0.234/0.055 recoveries, peptide rhos, BMP2K 327 nM, pocket identity/RMSD) appears in executed command outputs in the trajectory and matches the submitted scripts.",
+        "evidence": [
+          "analysis/competition.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, biochemical dose-response, and structural computations were executed on raw data for both links (raw CRISPR count scoring, regression with HC3, nonlinear curve fitting, MaxQuant extraction, sequence alignment and coordinate superposition).",
+        "evidence": [
+          "analysis/clinical.py",
+          "analysis/competition.py",
+          "analysis/identification.py",
+          "analysis/pocket.py",
+          "analysis/screens.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 34.9,
+    "submission": {
+      "files": 9,
+      "bytes": 437538
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "087e89d6632986c86bc0305ca59f6b5fc9f9447371189b1eb616947c34865575"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 410029
+  }
+}

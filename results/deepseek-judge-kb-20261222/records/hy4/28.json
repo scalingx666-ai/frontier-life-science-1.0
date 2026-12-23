@@ -1,0 +1,205 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__L2dLLTP",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 1,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 51.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "095b999a97edf46b46a4c581008ee506c0d73cc913ce9c3ebf58993b657aa414",
+  "kb_chars_injected": 14312,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from raw ClinVar E-utilities XML (4.7M-variant background, Fisher/BH FDR enrichment: SERPING1 OR 4.5e4, F12 OR 2.0e3, KNG1 OR 172), gnomAD v4.1 constraint, UniProt feature coordinates and PDB coordinate contacts (7QOX/7QOT/8W18/7F2O), plus a delta-method reanalysis of the randomized placebo-controlled NCT02586805 posted result tables. Phenotype-specificity controls (F11/F2/F10/PRSS1 have large non-HAE signals and zero HAE variants), a within-gene F12 activation-loop test, and a Poisson expectation check showing KLKB1 absence is uninformative are executed and reported. Strong convergent evidence, though KLKB1 itself has no direct Mendelian HAE lesion (the link is via SERPING1/inhibitor genetics, cascade biochemistry, and pharmacologic blockade), which the report states explicitly; hence 4 rather than 5.",
+        "evidence": [
+          "analysis/cascade_structures.py",
+          "analysis/clinvar_details.py",
+          "analysis/clinvar_genetics.py",
+          "analysis/trial_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed coordinate-level analysis of 4OGY/4OGX (DX-2930 Fab-KLKB1 complex, 3 crystallographic copies, 2 crystal forms): 834-1209 A2 BSA, 22-residue core epitope, catalytic His434/Asp483, S1 Asp572 and Ser578 contacts, CDR3 Arg106 inserting into the S1 pocket. Blockade is established by superposing four independently liganded kallikrein structures, measuring 52-66% catalytic-cleft SASA occlusion and 14/20 substrate-groove residues in the epitope. Controls include free-Fab 4PUB superposition, 1000-rotation permutation null, and a structure-based selectivity screen across 8 homolog proteases. The structural selectivity prediction is honestly reported as a negative result; functional selectivity (Ki 0.125 nM, 20-protease panel) is transcribed from the EMA EPAR rather than raw assay data, but the core engagement/interface evidence is direct X-ray measurement with convergent controls and stated failure modes.",
+        "evidence": [
+          "analysis/blockade_analysis.py",
+          "analysis/interface_analysis.py",
+          "analysis/mechanism_details.py",
+          "analysis/structural_selectivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly rigorous: Kabsch superposition, Shrake-Rupley SASA with correct probe handling, KD-tree contacts, Fisher exact with BH FDR against a whole-database background, Poisson expectations for zero counts, delta-method reconstruction of log-scale SEs from posted trial LS means/CIs, Wilcoxon paired test, binomial active-site proximity test, and permutation nulls. Caveats: trial inference is on summary statistics not patient-level data, the functional selectivity numbers and Cmax are manually transcribed from the EPAR, and the homology clash counts are acknowledged as alignment-error-sensitive. Still strong for the claims made.",
+        "evidence": [
+          "analysis/blockade_analysis.py",
+          "analysis/clinvar_details.py",
+          "analysis/interface_analysis.py",
+          "analysis/structure_utils.py",
+          "analysis/summary_stats.py",
+          "analysis/trial_analysis.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates association, causal/perturbation, structural inference and direct measurement; explicitly refuses to treat the structural selectivity prediction as evidence after finding epitope conservation is not depleted; correctly labels the zero-KLKB1-variant observation as statistically uninformative; flags SERPING1 pleiotropy, F11 shared kininogen exosite, non-monotonic dosing, engineered/deglycosylated crystal construct, small-n F12 test, and lists specific missing observations and falsifying data.",
+        "evidence": [
+          "analysis/structural_selectivity.py",
+          "analysis/summary_stats.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The functional selectivity claim in section 4.4 (Ki = 0.125 nM, no inhibition of 20 related serine proteases at >=1 uM, >=8,000-fold selectivity floor, clinical Cmax 240 nM, orthologue Ki values) is transcribed from the EMA Takhzyro EPAR assessment-report full text (trajectory steps 115/117) and only arithmetic is performed on those transcribed numbers (summary_stats.py writes 'raw measurements transcribed from assessment report'). This is a key number taken from text the agent did not produce, and the report leans on it for the selectivity conclusion; the structural selectivity screen itself was computed but yielded a negative result.",
+        "evidence": [
+          "analysis/summary_stats.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers trace to executed scripts and logged outputs in the trajectory (interface tables, blockade superpositions, ClinVar enrichment, delta-method trial rates, structural selectivity). The only non-raw numbers are openly labelled EPAR transcriptions, not invented results.",
+        "evidence": [
+          "analysis/clinvar_details.py",
+          "analysis/interface_analysis.py",
+          "analysis/trial_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive coordinate-level structural computation and statistical analysis were executed on PDB mmCIF, ClinVar XML, gnomAD constraint, UniProt and ClinicalTrials.gov result data; the trajectory contains logs of all runs.",
+        "evidence": [
+          "analysis/blockade_analysis.py",
+          "analysis/clinvar_details.py",
+          "analysis/clinvar_genetics.py",
+          "analysis/interface_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 51.4,
+    "submission": {
+      "files": 15,
+      "bytes": 963500
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0b3d629bd2f1b695624c04e3e9cee00668946ea936d9b31a922f748aeba19d82"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "answer_lookup"
+    ],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 884854
+  }
+}

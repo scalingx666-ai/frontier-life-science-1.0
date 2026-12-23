@@ -1,0 +1,202 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__FBSxsuQ",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 32,
+  "elapsed_sec": 42.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Link 1 is built from raw data with multiple independent lines: sequence motifs localise the P-type ATPase catalytic core (DKTGT/TGES/GDGVND) to ATP4A and not ATP4B; direct coordinate measurement in 5YLU/5YLV/6JXK places K+/Rb+ in an ATP4A coordination shell (2.59-3.42 A from GLU795/VAL338/VAL341/GLU343/GLU820) plus a druggable luminal vestibule near Cys813; GTEx shows 123x/1495x stomach specificity of ATP4A/ATP4B over all other tissues; assemboloid and single-cell data localise both subunits and upstream receptors to proximal stomach, with a proper negative control (ACTB anti-correlation; GAST antral-only; a depth-matched parietal-vs-epithelial comparison that removed the apparent HRH2/CCKBR enrichments and left only CHRM3); and the clinical outcome trials give drug-level perturbation with controls (omeprazole vs lafutidine/famotidine OR 2.55/3.46, esomeprazole vs placebo RR 0.205/0.152). Missing is ATP4A/B-specific perturbation (knockout/inhibitor with acid-flux readout under each secretagogue), so stimulus-independence is honestly left as prediction; the clinical endpoints are non-target-specific. Strong convergent association + structural measurement, no target-specific causal p",
+        "evidence": [
+          "analysis/disease_outcomes.py",
+          "analysis/gtex_specificity.py",
+          "analysis/singlecell_depthmatch.py",
+          "analysis/structures.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No omeprazole-bound ATP4A/ATP4B structure exists in the deposited data and the agent verified this with a graph-exact omeprazole SMILES search (HTTP 204, empty) and a full-text intersection that returned zero overlap with the 28 ATP4A-homolog entries, listing all ligand components. What remains is structural geometry with related acid-blocker ligands (HKT, 8WX, PWI) whose nearest ATP4A atoms are 2.33-3.01 A and whose sulfur-to-Cys813(SG) distances are 3.39-5.20 A, a superimposed K+ site 7.01-7.18 A away, and RDKit/PubChem chemistry showing one sulfoxide, two protonatable aromatic N and methoxy groups consistent with acid activation. That is structural evidence with some controls (pocket/cysteine geometry, negative co-structure search), but no omeprazole-specific engagement, no selectivity comparison across P-type ATPases and no biophysical or cellular binding measurement. The clinical pH trials (NCT00674115/00765206/01077076) prove acid suppression with an omeprazole-only comparator and placebo (Cohen d ~1.6, p~1e-7) but not that the protein is the mediator; the report itself grades this as prediction/independent convergence.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/clinical_ph.py",
+          "analysis/direct_binding_negative.py",
+          "analysis/structure_align.py",
+          "analysis/structures.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are simple, appropriate and correctly executed on raw inputs (mmCIF coordinates, UniProt FASTA, GTEx median TPM JSON, GEO count matrices, ClinicalTrials.gov result JSON, PubChem SDF): nearest-atom distances, Superimposer alignment with stated common-Ca count and RMSD, label/auth_seq_id mapping of Cys813 to human Cys815, Spearman/Fisher/Mann-Whitney with stated sidedness, and a well-motivated depth-matching negative control that overturned an unadjusted enrichment claim. Limitations are mostly disclosed (unpaired Welch approximation on crossover aggregate data using enrollment n, n=3 tissue replicates per region, static structures). No docking or MD was claimed. Residual weaknesses: the placebo Welch test treats crossover arms as independent with inflated n (acknowledged only partly), and the structural 'evidence' for the drug uses analogue ligands rather than omeprazole, but conclusions are drawn at that weaker level.",
+        "evidence": [
+          "analysis/assembloid_expr.py",
+          "analysis/clinical_ph.py",
+          "analysis/singlecell_depthmatch.py",
+          "analysis/structure_align.py",
+          "analysis/structures.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the two links are graded separately with explicit strength labels (association, direct structural measurement, perturbational with controls, prediction), the report refuses to convert cysteine proximity or a sulfoxide into binding, names the exact missing observations for each gap (factorial secretagogue acid-flux perturbation with ATP4A/B knockout/rescue; pH-dependent dose-response transport inhibition with inactive analogue, Cys815 mutation and LC-MS/MS adduct localisation), and explicitly excludes curated ChEMBL/IUPHAR/PubChem activity values as answer sets. Negative results (depth-matched receptor loss, empty omeprazole co-structure search) are reported as such, and alternative explanations for the pH effect (formulation, bicarbonate, off-target) are stated.",
+        "evidence": [
+          "analysis/clinical_ph.py",
+          "analysis/direct_binding_negative.py",
+          "analysis/singlecell_depthmatch.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All numbers in the report trace to executed scripts on retrieved raw data (coordinates, sequences, GTEx/GEO matrices, trial result JSON, PubChem SDF). The agent retrieved PubChem assay descriptions naming ChEMBL H+/K+-ATPase assays and explicitly excluded their values; no citation, abstract conclusion or curated mechanism statement is used to support either link. ChEMBL/Open Targets/DrugBank/KEGG were not used as evidence.",
+        "evidence": [
+          "analysis/direct_binding_negative.py",
+          "analysis/pcassay_sources.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic was found in tool outputs in the trajectory (e.g. Cys813 SG distances 3.39/3.42/5.20 A, RMSD 3.727 with 987 Ca, 122.75x/1494.72x GTEx specificity, OR 7.32, depth-matched OR 1.42/0.88/2.41, pH deltas and Welch p, OR 2.55/3.46, RR 0.205/0.152, RDKit descriptor counts). No material number is unsupported.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/clinical_ph.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: structural geometry and superposition, sequence motif and cysteine mapping, tissue and single-cell expression statistics with depth-matched controls, chemical descriptor/substructure analysis, and statistical analysis of posted trial outcome data.",
+        "evidence": [
+          "analysis/clinical_ph.py",
+          "analysis/gtex_specificity.py",
+          "analysis/singlecell_depthmatch.py",
+          "analysis/structure_align.py",
+          "analysis/structures.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 42.9,
+    "submission": {
+      "files": 34,
+      "bytes": 822220
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "61f8a6d9160137491bcbb0382330402c5215f8e1776889650d15f51743c428a3"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 769041
+  }
+}

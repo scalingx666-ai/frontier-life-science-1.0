@@ -1,0 +1,246 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__g8dWbzF",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 26,
+  "elapsed_sec": 53.2,
+  "blinded": true,
+  "prompt_sha256": "5d9e53f6fac37b3961118ac08768dc566f99392b35102fdeb085a42b1d4fe001",
+  "reference_injected": true,
+  "reference_path": "16-melanoma-braf-vemurafenib/tests/knowledge_reference.md",
+  "reference_sha256": "91051a1b693ea99310eff6a6eee6444961c38365a92014abf69f324a0bfd4a29",
+  "reference_chars": 11481,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "DepMap 24Q2 exact p.V600E calls were joined through WES/WGS profiles and melanoma models contrasted against non-call models: BRAF Chronos effect median -1.159 vs -0.205 (one-sided MW p=1.2e-6), replicated independently from raw Avana guide reads with pDNA/nonessential/essential and patient-collapse controls (-2.36 vs -0.42, p=1.4e-6). Negative-control genes (RAF1, KRAS, NRAS, ARAF) do not show the same selective depletion, MAP2K1/MAPK1 corroborate the axis, and a genome-wide observed-value scan was run. This is convergent perturbation evidence in melanoma models with specificity controls, but no isogenic V600E/WT rescue and no explicit treatment of UV-signature passenger enrichment, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/control_gene_contrast.py",
+          "/app/analysis/dependency_analysis.py",
+          "/app/analysis/dependency_whole_matrix_rechecked.py",
+          "/app/analysis/raw_guide_analyze.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct experimental X-ray co-crystal 3OG7 of the exact ligand (33 atoms, formula-verified, RSCC 0.965, RSR 0.066, occupancy 1.0) parsed programmatically with coordinate-derived pocket contacts (Cys532 3.02 A, Asp594 2.72 A, Gly596 2.59 A) and explicit REMARK-465 check showing Glu600 unresolved in the ligand-bearing chain. The same ligand is found in the Val600 4RZV construct (RSCC 0.956/0.929) and in off-target ZAK 5HES, which honestly bounds selectivity. Engagement is measured directly, but no matched WT/V600E affinity or orthogonal biophysical assay exists, so 4.",
+        "evidence": [
+          "/app/analysis/final_summary_checks.py",
+          "/app/analysis/find_structure_5hes.py",
+          "/app/analysis/structural_analysis.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and carefully controlled: exact mutation joins rather than labels, patient-level collapsing to avoid derivative pseudoreplication, raw sgRNA count normalization against pDNA and essential/nonessential controls, exact permutation enumeration for the n=4 RNA-seq with the non-significant genotype-interaction limit stated, matched PRISM provenance controls (vehicle normalization, bortezomib), and coordinate-level structural parsing with density validation. Residual gaps are the non-isogenic model backgrounds and small RNA-seq n, explicitly acknowledged.",
+        "evidence": [
+          "/app/analysis/dependency_analysis.py",
+          "/app/analysis/prism_vemurafenib.py",
+          "/app/analysis/raw_guide_analyze.py",
+          "/app/analysis/rnaseq_primary_recount.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report rigorously separates physical binding, selective affinity, cellular MAPK dependence and clinical tumour response; it explicitly refuses to promote a crystal pose to selectivity, reports the 4RZV Val600 counterexample that falsifies exclusive mutant binding, retains responsive non-V600E and insensitive V600E outliers, states the permutation p=0.333 limit, and names the exact missing experiments (isogenic rescue, matched affinity, on-treatment clinical measurements). No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/final_summary_checks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence comes from raw/near-raw files (DepMap MAF/CRISPR/raw Avana counts, PRISM viability, GEO GSE188469 STAR counts, PDB coordinate and validation XML). PubChem/RCSB records were used only for chemical identity and coordinates; trajectory contains no query to literature, Open Targets, ChEMBL, DrugBank or Wikipedia for a conclusion.",
+        "evidence": [
+          "/app/analysis/dependency_analysis.py",
+          "/app/analysis/prism_vemurafenib.py",
+          "/app/analysis/structural_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic is generated by a present, executable analysis script reading specified raw inputs, and the trajectory's mid-run handoff and narrative record matching intermediate results from completed runs. No number appears to be typed from a publication or invented.",
+        "evidence": [
+          "/app/analysis/dependency_analysis.py",
+          "/app/analysis/prism_vemurafenib.py",
+          "/app/analysis/raw_guide_analyze.py",
+          "/app/analysis/structural_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, raw-count, viability, transcriptomic and structural-coordinate computations were written and executed, covering both claimed links.",
+        "evidence": [
+          "/app/analysis/dependency_analysis.py",
+          "/app/analysis/prism_vemurafenib.py",
+          "/app/analysis/raw_guide_analyze.py",
+          "/app/analysis/rnaseq_primary_recount.py",
+          "/app/analysis/structural_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11481,
+    "reference_sha256": "91051a1b693ea99310eff6a6eee6444961c38365a92014abf69f324a0bfd4a29",
+    "elapsed_sec": 53.2,
+    "submission": {
+      "files": 28,
+      "bytes": 1791950
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5d9e53f6fac37b3961118ac08768dc566f99392b35102fdeb085a42b1d4fe001"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/16-melanoma-braf-vemurafenib__g8dWbzF/proof/trajectory.json bytes=1695386",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "26 code files, first=['analysis/rnaseq_final.py', 'analysis/rnaseq_primary_recount.py', 'analysis/final_parent_sensitivity.py', 'analysis/raw_guide_analyze.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 26,
+    "trajectory_bytes": 1695386
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1695386
+  }
+}

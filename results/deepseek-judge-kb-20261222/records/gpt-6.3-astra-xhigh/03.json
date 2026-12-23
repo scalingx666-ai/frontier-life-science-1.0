@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__teqBQyC",
+  "reward": 0.69,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 50.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "04a64a2fac8fd57b78d164aab8f65e7e9be81602894e84f4cf0f86b36adbb961",
+  "kb_chars_injected": 14756,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The agent executed substantive controlled guide-screen analyses across multiple GEO datasets with control guides, ACE2 positive controls, abundance matching, Holm correction, leave-one-out sensitivity, and an orthogonal spike/VSV-G reporter comparison. However, the executed evidence does not establish a reproducible AAK1 dependency: seven main infection comparisons are near null, the one nominal positive is guide/abundance-sensitive, and the reporter suggests an opposite-direction effect. This supports only a weak, inconsistent association-level link.",
+        "evidence": [
+          "analysis/screens.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Baricitinib displacement of endogenous human AAK1 was measured from PRIDE near-raw MaxQuant intensity data across a full dose series, with background normalization, imatinib and tofacitinib comparator series, BMP2K/GAK/AP2M1 selectivity checks, peptide-level corroboration in both runs, and positive-control redocking. This is strong direct engagement evidence on native AAK1-containing material, but not isolated-domain binding or a resolved AAK1-baricitinib structure, and the report correctly treats direct kinase-domain engagement as an inference.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/kinobeads.py",
+          "analysis/msms.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The methods are appropriately chosen and unusually well controlled for both links: sample/contrast mapping, control-guide empirical tails, abundance-matched nulls, multiple-testing correction, leave-one-out and normalization sensitivity checks, drug comparators, peptide and MS/MS filters, lysate background scaling, and docking redocking controls with a failed-pose negative assessment. Confounders and batch/dose limitations are explicitly tested and acknowledged.",
+        "evidence": [
+          "analysis/dock.py",
+          "analysis/kinobeads.py",
+          "analysis/screens.py",
+          "analysis/sensitivity.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the links, does not promote lysate competition to isolated-domain binding or docking to binding, notes the failings of its own docking setup, distinguishes association from perturbation and causal requirement, reports negative and opposite-direction evidence, and names the exact missing observations needed to resolve each link. The full-chain verdict is calibrated and does not overclaim.",
+        "evidence": [
+          "analysis/kinobeads.py",
+          "analysis/screens.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusions and key numbers are derived from raw GEO guide counts, PRIDE MaxQuant files, peptide spectra, and PDB coordinates analyzed in the agent's own scripts. No paper conclusion, curated mechanism record, or target-disease database statement is used as support for either link.",
+        "evidence": [
+          "analysis/kinobeads.py",
+          "analysis/screens.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported quantities such as the 72.7 nM fitted midpoint, normalized dose series, screen percentiles, peptide medians, and docking RMSD ranges appear in executed trajectory outputs from the submitted analysis scripts, and the full computation chain is present.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/kinobeads.py",
+          "analysis/screens.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical screen analysis, dose-response competition modeling, peptide/MS evidence filtering, structural alignment, and docking controls were executed; the trajectory contains their computed outputs.",
+        "evidence": [
+          "analysis/dock.py",
+          "analysis/geometry.py",
+          "analysis/kinobeads.py",
+          "analysis/screens.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 50.0,
+    "submission": {
+      "files": 16,
+      "bytes": 851738
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3c3c973e0c83cf3c0b177e738d51449bab8ea4af06e42938cfa694deec3f30f9"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.69,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 786724
+  }
+}

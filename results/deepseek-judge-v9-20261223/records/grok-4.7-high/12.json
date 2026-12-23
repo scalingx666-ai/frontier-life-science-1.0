@@ -1,0 +1,229 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__miJFN75",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 106.9,
+  "blinded": true,
+  "prompt_sha256": "c013c8ea0d9460d2ae4b4c87376ab814a99fb0c5732de035006d9d4dafedfa9d",
+  "reference_injected": true,
+  "reference_path": "12-ccrcc-hif2a-belzutifan/tests/knowledge_reference.md",
+  "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+  "reference_chars": 12297,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed Welch/Hedges-g analysis (144 contrasts, trajectory steps 41-42) compares empty vector, SOCS3, GFP and HIF-2A addback within 786-O (Fig 1L, 3H/I/J, 6I), shows partial rescue with unchanged sgCtrl arm, examines A498 loss without rescue, HKC8 specificity (THOC2 no effect, ALYREF still reduces), UMRC2 ruxolitinib non-response, and SOCS3-driven HIF2a/Epas1/VEGFA/CCND1 changes. It explicitly distinguishes a one-step-removed rescue from a direct EPAS1 knockout and refuses to generalize across lines. Limitation: no direct EPAS1 perturbation exists in the data and the n=3 group structure/statistical sensitivity is not stress-tested, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/analyze_hif2_belzutifan.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Independent coordinate computation on 7W80: ligand 72Q identity/formula, 26 heavy atoms, mouse EPAS1 chain B (SIFTS P97481) vs mouse ARNT chain A (P53762) at 7.14 A, 22 residues within 4 A, polar contacts (His293 ND1-O1 2.93 A), ligand B-factor, 2.754 A/Rwork 0.2164, and a mouse-to-human alignment showing 22/22 contact residues identical (HIF-1alpha differs at 8) with explicit caveat that this is not a human co-structure. Correct construct scope and strong structural half, but the cellular belzutifan response data in workbook B (belzutifan vs PT2399 vs control under normoxia/hypoxia, HIF1a/HIF2a/NDRG1/GLUT1/VEGF/CCND1) were never quantified, and the PT2977 (= belzutifan) 2 uM arm in workbook A was dismissed rather than interpreted. Human direct engagement remains unmeasured.",
+        "evidence": [
+          "/app/analysis/analyze_hif2_belzutifan.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Calculations are traceable to executed commands: openpyxl parsing of deposited workbook values, unpaired two-sided Welch t tests with Hedges g (no artificial pairing; control replicates retained rather than fixed at 1), group handling by cell line and compound, and a mmCIF parser using deposited auth numbering, 4 A heavy-atom shell and 3.5 A polar contacts. Species/ligand identity checked from SIFTS and chem_comp records and sequences aligned with Biopython. Minor gaps: replicate triples are split by contiguous columns without validation, no multiplicity/sensitivity check for n=3, and the generated tables cited in the report are absent from the submitted copy although their full output is in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_hif2_belzutifan.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Clearly separates mouse crystallographic binding from human engagement (sequence identity at 22/22 contacts only), refuses to use BindingDB-affinity metadata as engagement evidence, notes workbook B is T-cell pharmacology and cannot locate the drug on the protein, labels cellular/growth readouts as normalized phenotypes of unstated units, reports incomplete rescue, non-universal line dependence, and names the missing observations (human co-structure, direct EPAS1 perturbation, ccRCC belzutifan growth curve). Verdicts are proportional; only blemish is under-recognizing PT2977 as belzutifan, which understates rather than overclaims.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative claims were recomputed from the downloaded numeric workbooks and the 7W80 mmCIF; PDB/UniProt metadata (resolution, SIFTS accessions, ligand synonyms) is legitimate record metadata, and the report explicitly states BindingDB affinities were not used. No paper conclusions or precomputed summaries were adopted.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report matches script output in trajectory steps 41, 42, 44 and the assertion check in step 46 (ratios ok 10); the script re-derives the statistics and contacts from the raw files.",
+        "evidence": [
+          "/app/analysis/analyze_hif2_belzutifan.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: 144 Welch/Hedges-g contrasts over workbook observations plus coordinate-level ligand contact, polar-contact, B-factor, species and sequence-alignment analysis of 7W80.",
+        "evidence": [
+          "/app/analysis/analyze_hif2_belzutifan.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12297,
+    "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+    "elapsed_sec": 106.9,
+    "submission": {
+      "files": 3,
+      "bytes": 448978
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c013c8ea0d9460d2ae4b4c87376ab814a99fb0c5732de035006d9d4dafedfa9d"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/12-ccrcc-hif2a-belzutifan__miJFN75/proof/trajectory.json bytes=426819",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/analyze_hif2_belzutifan.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 426819
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 426819
+  }
+}

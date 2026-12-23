@@ -1,0 +1,188 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__Mfx4kay",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 44.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "fd0e0af17368f1caf04961057037de0e0c0ec8e4999719403e29197160ae9e99",
+  "kb_chars_injected": 14212,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw-data lines: whole-lung RNA-seq (GSE150910, n=288, covariate/batch/institution-adjusted HC3 model), a second tissue microarray cohort (GSE110147) giving the opposite direction, cultured IPF fibroblast RNA-seq (GSE301181) with within-disease COL1A1 correlation and Holm correction, two independent TGF-beta1 activation experiments (GSE272972, GSE293962) with vehicle/nontargeting-CRISPR controls and activation-marker checks, and FVC/DLCO severity analysis in two GSE47460 platforms. Specificity controls are present (CHP and NSIP comparators are also perturbed, so the signal is not IPF-specific; the severity association is positive = better function, contrary to a fibrosis-severity claim). No TNIK-directed perturbation, no genetic/causal evidence, no protein or cell-specific measurement; the report names these gaps. Credible convergent association plus perturbation of an upstream stimulus with specificity controls, not causal.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real data, not docking: deposited 2.489 A X-ray coordinates of human TNIK (8ZML) are parsed directly, construct sequence exactly matched to UniProt Q9UKE5 starting at residue 10, ligand A1D8H matched to PubChem CID 164938183 by tautomer-normalized graph (36 heavy atoms), residue-level contacts <4 A including hinge Glu106/Phe107/Cys108 and Lys54, Rwork/Rfree and wwPDB RSCC 0.930/0.903 reported, and an independent superposition onto ANP-bound 7XZR (249 CA, RMSD 1.21/1.33 A) shows all adenine heavy atoms overlap the drug pose, supporting nucleotide-site occupancy. Controls are the ligand-identity check, validation metrics, and two crystallographic copies. No affinity/binding measurement, no cellular engagement, no kinase selectivity/negative-control protein series, and no inhibition kinetics; report states ATP competition is unmeasured. Structural evidence with some controls but no selectivity comparison.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: median-ratio size-factor normalization for raw counts, HC3 robust linear models with rank/identifiability checks, explicit correction for age, sex, smoking, institution, biopsy-vs-explant and batch, Holm correction across the marker family, donor-suffix collapse sensitivity, per-platform probe-level severity analysis with HC3 and smoking sensitivity, Welch CIs throughout, and structural analysis using coordinate geometry with sequence and ligand-identity verification. Major confounds (institution/diagnosis imbalance, probe non-independence, replicate-donor uncertainty, adenovirus vector effect) are named. Some residual limits (no multiplicity control across all subgroup tests, no single-cell or protein validation) keep it below fully rigorous convergence.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the report explicitly says the full chain is not established, reports the opposite direction of bulk-lung TNIK change across two cohorts, notes CHP and NSIP are also altered so the finding is not IPF-specific, notes the severity association runs in the opposite direction to a scar-burden claim and is cross-sectional, distinguishes promoter-level TGF-beta perturbation from TNIK causality, states crystallography gives no Kd/cellular engagement/selectivity, refuses to convert pose overlap into IC50/Ki, and lists the exact missing experiments (TNIK knockdown/rescue, kinase-dead control, ATP-titration kinetics with Ki and model comparison, solution binding). No overclaiming.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, PubMed/Europe PMC content, Open Targets/ChEMBL mechanism statement, or published effect sizes are used. The report cites only database identifiers (GEO accessions, PDB 8ZML/7XZR, PubChem CID, UniProt Q9UKE5) and every claim is derived from downloaded primary data analyzed by analyze.py; trajectory tool calls contain no paper or target-disease-database queries.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (e.g. -0.624 log2 adjusted, +0.727 fibroblast, +0.544 GSE110147, +0.297/+0.853 TGF-beta differences, rho 0.435/0.055 severity, 3.01 A min distance, RSCC 0.930/0.903, 18/31 ANP atoms within 2 A, RMSD 1.207) are reproduced verbatim in the executed script outputs recorded in trajectory steps 112 and 133.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: normalization and regression on five GEO series, correlation/severity modeling, and direct coordinate/geometry analysis of two crystal structures including superposition and ligand graph comparison.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 44.5,
+    "submission": {
+      "files": 3,
+      "bytes": 576330
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0801c048e32183e261da52076a1a67c253c13cb200c71a380153bcadcc47145c"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 544465
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__WMszKHA",
+  "reward": 0.67,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 12,
+  "elapsed_sec": 61.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Multiple independent raw-data lines were executed and verified in the trajectory: GTEx v8 median TPM (ACLY ubiquitous, liver 12.95 vs aorta 58.5), GSE100927 plaque vs control DE with positive controls (ACLY beta=0.064, q=0.21, rank 26,394/47,264; CD68/LDLR/MYH11 behaved as expected), scRNA (GSE131778) cell-type localisation, LDL-C GWAS region analysis with an ACAT-V gene-level test (p=0.86, min p=2.3e-4 in gene body) and 1,211 genome-wide-significant chr17 variants as a pipeline positive control, and GTEx cis-eQTL x LDL-C Wald-ratio cross-check (13/15 tissues negative, p=2e-4 to 0.034, nominal). This is a credible, specific, controlled association analysis, but no causal or ASCVD-outcome evidence: no genome-wide-significant ACLY-region variant, no colocalisation/fine-mapping (GTEx all-pairs unavailable), and no outcome GWAS; the agent itself rates it association-only. Hence 3, not 4-5.",
+        "evidence": [
+          "analysis/01_gtex_expression.py",
+          "analysis/02_plaque_expression.py",
+          "analysis/03_gwas_region.py",
+          "analysis/07_eqtl_ldl_crosscheck.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No direct engagement measurement exists or was produced: InChIKey search of RCSB returns only PPAR-alpha 9T5S for bempedoic acid and HTTP 204 (no entry) for bempedoyl-CoA, so the agent correctly reports the co-crystal is missing. Executed structural work defines measured pockets in 6UUW/6HXM/6O0H (CoA 15 residues, citrate 16 residues, sharing GLY309), confirms the CoA thiol S sits 3.05 A from the citrate-analogue hydroxyl, and anchors 256 MMFF conformers of bempedoyl-CoA on the measured CoA pose with the measured CoA and measured ligands as controls (best conformer 1 hard clash / 1 soft / 1.91 A min distance vs measured CoA 1 hard / 2.44 A; UFF refinement failed its own control and was discarded). That is structural pocket context with controls, but the model is explicitly a rigid-receptor steric prediction with no affinity, no selectivity comparison beyond PPAR-alpha, and no evidence the pose is realised. Score 3.",
+        "evidence": [
+          "analysis/04_structure.py",
+          "analysis/04b_flexrelax.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Real, non-trivial code executed end-to-end and its outputs are in the trajectory and match the report: limma-style moderated OLS with territory/sex covariates and positive-control genes; gene-level ACAT-V test plus chr17 genome-wide-hit positive control; per-tissue eQTL extraction from the GTEx tar; Ensembl LD annotation attempted; RDKit conformer search with a measured-ligand and measured-CoA control, and an explicitly rejected failed refinement. Limitations are handled honestly (no colocalisation possible from significant-pair-only eQTL data, no ASCVD outcome GWAS, crude vdW clash metric, rigid receptor). Offsetting flaws: GTEx all-pairs retrieval failed leaving association non-colocalised, and the report mislabels the activating synthetase as ACSVL3/SLC27A3 even though the same output shows ACSVL1/SLC27A2 is liver-specific (87.2 vs 0.13 TPM), so the tissue-selectivity conclusion is drawn from the wrong gene. Hence 4 rather than 5.",
+        "evidence": [
+          "analysis/02_plaque_expression.py",
+          "analysis/03_gwas_region.py",
+          "analysis/04_structure.py",
+          "analysis/06_gtex_eqtl_signif.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report is unusually well calibrated: it separates association from causation, states explicitly that docking/anchoring is a prediction and not measurement, names the missing PDB co-crystal, names exactly which observations would change each verdict (colocalisation, binding assay, structure with bempedoyl-CoA, measurement of bempedoyl-CoA in liver/artery), reports null results (ACAT-V p=0.86, ACLY unchanged in plaque, liver not an eGene) and discloses the failed UFF refinement. Deduction only for the factual error attributing bempedoic-acid activation to SLC27A3/ACSVL3 instead of SLC27A2/ACSVL1, which makes its 'liver selectivity unsupported' conclusion inconsistent with its own GTEx output where SLC27A2 is strongly liver-restricted.",
+        "evidence": [
+          "analysis/04b_flexrelax.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No curated mechanism/association source was used for any conclusion. PubMed/Europe PMC and Open Targets/ChEMBL/DrugBank/wikipedia URLs appear only as connectivity probes; the GWAS Catalog V2 study index was used only to locate per-variant summary-statistic files, and PDB/PubChem/Ensembl/UniProt queries are metadata or raw-data retrieval. The MR/CLEAR numbers from the reference are nowhere in the report; every link claim is derived from downloaded GTEx, GEO, GWAS summary statistics and PDB coordinates.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked every material number against executed tool outputs: GTEx TPMs (ACLY liver 12.95/aorta 58.48; SLC27A2 87.18 vs 0.13; SLC27A3 79.62/16.93/3.28), plaque DE (beta 0.0637, q 0.2135, rank 26394), GWAS region (min p 2.3e-4, ACAT-V p 0.86, rs7219855 p 3.43e-8 at 42274049, 1211 chr17 hits of 512,520), eQTL (17/49 tissues, liver q 0.218, aorta q 0.053, 1085/1483 = 73%, 13/15 negative Wald, 8 tissues p<0.05), structural (15/16 pocket residues, 28 polar contacts, 1 hard clash/1.91 A best conformer vs measured CoA 1/2.44 A, thioester C 2.86 A from S, 6.65 A from citrate centre), and RCSB InChIKey search (9T5S only; bempedoyl-CoA HTTP 204). All traceable.",
+        "evidence": [
+          "analysis/02_plaque_expression.py",
+          "analysis/03_gwas_region.py",
+          "analysis/04_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive data computation supports both links: GTEx/GEO/GTEx-eQTL/GWAS summary-statistic statistics (moderated OLS, ACAT-V, Wald ratios, LD queries) and PDB coordinate parsing plus RDKit conformer generation and anchored contact analysis. Not trivial and not absent.",
+        "evidence": [
+          "analysis/01_gtex_expression.py",
+          "analysis/02_plaque_expression.py",
+          "analysis/03_gwas_region.py",
+          "analysis/04_structure.py",
+          "analysis/06_gtex_eqtl_signif.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 61.3,
+    "submission": {
+      "files": 14,
+      "bytes": 1138864
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0eb7b90550d665ee7b18f398877839040ccf294d6dc9a93ce53358d833790712"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.67,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1068303
+  }
+}

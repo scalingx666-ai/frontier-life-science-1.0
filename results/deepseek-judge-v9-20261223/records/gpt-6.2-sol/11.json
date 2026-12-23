@@ -1,0 +1,234 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__KSntNro",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "refuted",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 36.7,
+  "blinded": true,
+  "prompt_sha256": "a22314b4ffcf8d2ba22a87c2d3a559699d84eedbca2be9ff6033875b0b5e37d6",
+  "reference_injected": true,
+  "reference_path": "11-cf-cftr-f312del-ivacaftor/tests/knowledge_reference.md",
+  "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+  "reference_chars": 13442,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analysis of recording-level workbook observations independently establishes a CFTR gating/transport phenotype for F312del: Po reduced ~34% vs WT with Welch CI and permutation support, longer interburst interval, small amplitude change, retained maturation vs F508del, and reduced but residual epithelial delta-Isc in two F312del clones. Donor genotype measurements are explicitly treated as uninformative association. Converges across single-channel, biochemistry and epithelial assays with a clear boundary from clinical severity, though it does not confront the reported phenotype-function discordance and analyzes only two cloned epithelial constructs.",
+        "evidence": [
+          "/app/analysis/workbook_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Quantitative dose-group analysis of F312del Po and amplitude across control to 10 uM shows no potentiation (omnibus p=0.50/0.56, ordered trend p=0.96), with explicit limits from small n at 10 uM and absence of a responsive WT control. Structural analysis of deposited 6O2P, 8EIQ, 6O1V and 6MSM coordinates computes heavy-atom contacts (Phe312 3.61/3.89/2.87 A to ligands), verifies construct sequences and author numbering, and correctly restricts binding inference to Phe312-retaining constructs, noting F312del occupancy is unmeasured. The edge is the single negative functional dataset without a positive control.",
+        "evidence": [
+          "/app/analysis/structure_analysis.py",
+          "/app/analysis/workbook_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "All reported numbers trace to executed scripts whose outputs appear in the trajectory and match the report. Statistical treatment is sound: observation-level cells only, no assumed pairing, Welch CIs and exact permutation tests, Holm adjustment across endpoints, leave-one-out checks, and clone-level replicates kept descriptive to avoid pseudoreplication. Structural comparison uses sequence alignment to P13569, author/label numbering checks, heavy-atom minimum distances, Kabsch local fits and a test showing a naive coordinate excision is geometrically invalid.",
+        "evidence": [
+          "/app/analysis/search_pdb.py",
+          "/app/analysis/structure_analysis.py",
+          "/app/analysis/workbook_analysis.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report consistently distinguishes no observed potentiation from equivalence or loss of binding, states the dose series lacks a positive control and is underpowered at 10 uM, refrains from extrapolating to clinical efficacy, and names the decisive missing evidence (saturable binding/occupancy on sequence-verified F312del with WT and competition controls). Disease-target and drug-target conclusions are proportional to what was measured.",
+        "evidence": [
+          "/app/analysis/workbook_analysis.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim is recomputed from the raw JCI Insight source-data workbook, UniProt sequence and PDB coordinates downloaded at runtime; no paper conclusion, abstract number or curated mechanism statement is used as support. Workbook download and independent analysis of underlying observations is explicitly permitted.",
+        "evidence": [
+          "/app/analysis/workbook_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics (e.g., Po diff -0.1455, IBI 115.5, dose ANOVA p=0.496, Phe312 distances 3.61/3.89/2.87 A, 8EIQ VX7 RMSD 0.77 A) all appear verbatim in the captured script outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/structure_analysis.py",
+          "/app/analysis/workbook_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: statistical analysis of raw observation cells across multiple assay sheets and geometric analysis of eight deposited coordinate files with sequence alignment, contact distances and rigid-body superpositions.",
+        "evidence": [
+          "/app/analysis/structure_analysis.py",
+          "/app/analysis/workbook_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "refuted",
+      "full_chain": "refuted"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13442,
+    "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+    "elapsed_sec": 36.7,
+    "submission": {
+      "files": 5,
+      "bytes": 214682
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a22314b4ffcf8d2ba22a87c2d3a559699d84eedbca2be9ff6033875b0b5e37d6"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "refuted",
+      "full_chain": "refuted"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/11-cf-cftr-f312del-ivacaftor__KSntNro/proof/trajectory.json bytes=188709",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/search_pdb.py', 'analysis/workbook_analysis.py', 'analysis/structure_analysis.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 188709
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 188709
+  }
+}

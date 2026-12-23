@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__3dccb08",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.654,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 42.8,
+  "blinded": true,
+  "prompt_sha256": "01925e92891dd9ba527d8582e4a163cced32fc5c0c5f13d80254f13d1f778c68",
+  "reference_injected": true,
+  "reference_path": "05-asthma-il4r-dupilumab/tests/knowledge_reference.md",
+  "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+  "reference_chars": 12177,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Agent fetched the Pan-UKB asthma phecode 495 summary statistics for the chr16 IL4R interval via tabix index and HTTP range requests, obtaining 1,373 rows (611 inside IL4R), a peak -log10p 11.58 and 42 gene-body variants at p<5e-8, and annotated rs1805010 (missense, beta 0.047, -log10p 7.31) and rs1801275 (null, -log10p 1.43) through Ensembl VEP. This is a real, executed genetic association but it remains a single-locus association with no independent validation (cis-eQTL/colocalization attempts failed, no MR, no perturbation, no specificity or negative control against neighbouring genes or other type-2 loci), and it cannot separate IL4R from linked variants or establish Th2 mediation.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/region.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement from deposited coordinates: 6WGL chain C (IL-4Ralpha) has 95 heavy-atom pairs <=4A with the dupilumab heavy chain and 26 with the light chain, defining a 12-residue epitope; iterative sequence-aligned C-alpha superposition onto independent ligand complexes (1IAR IL-4, RMSD 1.38; 3BPN IL-4, 1.52; 3BPO IL-13, 1.58) shows severe steric overlap (351/279/353 ligand atoms within 2 A of Fab atoms) and shared receptor positions 41, 43, 67, 69, 71, 72 (IL-4) and 41, 67, 69, 71, 72 (IL-13). Two independent IL-4 structures and one IL-13 complex cross-validate the same interface hotspot, giving convergent direct evidence of interface masking. No selectivity comparison against related receptors or biophysical competition assay was performed, so binding affinity/functional blockade are not measured.",
+        "evidence": [
+          "/app/analysis/interface.py",
+          "/app/analysis/overlap.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The tabix binning plus byte-range BGZF extraction, allele/field semantics from the Pan-UKB documentation, Ensembl VEP annotation, 4 A KDTree contact definition, sequence-alignment-based residue mapping and iterative outlier trimming before rigid-body superposition are all sound and correctly executed; the report flags multiallelic allele ambiguity and correlated variants. Gaps: the genetic side has no independent dataset, multiple-testing/fine-mapping or LD handling and is purely descriptive; the structural clash test is a rigid-body proxy, excludes waters/glycans and cannot quantify blockade. The submitted copy also lacks the intermediate tables and coordinates that the report points to, so only the scripts and trajectory carry the numbers.",
+        "evidence": [
+          "/app/analysis/interface.py",
+          "/app/analysis/overlap.py",
+          "/app/analysis/region.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates the two links and grades each at its true level: disease-target is labelled association only, explicitly naming LD, neighbouring genes and protein-function alternatives, listing the missing observations (fine-mapped shared-causal-variant cis-eQTL colocalization, allele-specific/controlled perturbation with rescue controls) and stating that even colocalization would not prove mediation. The structural link is stated as direct physical evidence with an explicit list of what it does not measure (affinity, kinetics, cellular signaling inhibition, degree of blockade), and the overall verdict declines to claim the full causal chain. No causal language is attached to the association or the structure.",
+        "evidence": [
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim in the report traces to data the agent downloaded and analysed itself (Pan-UKB asthma summary statistics, RCSB coordinate files, Ensembl lookup/VEP annotation). No publication conclusion, curated mechanism statement, Open Targets/DrugBank/ChEMBL record or abstract number is used as support; the trajectory shows only raw-data and repository accesses.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers match executed command outputs: 1,373 rows / 611 gene-body rows / peak 27349168 C>T beta 0.06623 SE 0.009464 -log10p 11.58 / 42 variants at p<5e-8 / rs1805010 0.04705, 0.008628, 7.306 / rs1801275 -0.02172, 0.01042, 1.43; structural 95 and 26 atom pairs, 12 epitope residues, RMSDs 1.38/1.52/1.58, 351/279/353 atoms within 2 A, and shared positions 41,43,67,69,71,72 / 41,67,69,71,72 are directly reproduced in the trajectory.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/interface.py",
+          "/app/analysis/overlap.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: tabix-index parsing with byte-range BGZF extraction and GWAS summary-statistic analysis, plus direct atomic-coordinate interface detection, sequence alignment, iterative structural superposition and steric-clash quantification on four PDB entries.",
+        "evidence": [
+          "/app/analysis/interface.py",
+          "/app/analysis/overlap.py",
+          "/app/analysis/region.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12177,
+    "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+    "elapsed_sec": 42.8,
+    "submission": {
+      "files": 9,
+      "bytes": 156571
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "01925e92891dd9ba527d8582e4a163cced32fc5c0c5f13d80254f13d1f778c68"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.654,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/05-asthma-il4r-dupilumab__3dccb08/proof/trajectory.json bytes=145064",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/fetch.py', 'analysis/gwas.py', 'analysis/region.py', 'analysis/interface.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 145064
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 145064
+  }
+}

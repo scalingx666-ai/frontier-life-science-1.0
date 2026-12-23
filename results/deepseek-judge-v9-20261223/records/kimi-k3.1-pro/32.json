@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__Ay7sSAX",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 59.5,
+  "blinded": true,
+  "prompt_sha256": "e55da24407625024e5b05fd3cb91a6f6ceb998d7ad69b2997a1d32bb072da70d",
+  "reference_injected": true,
+  "reference_path": "32-alzheimer-mapt-sildenafil/tests/knowledge_reference.md",
+  "reference_sha256": "4cad75b57f854c42c0e9c6b9918f4685400e396e98dc576dcdc2de99e99f2d7f",
+  "reference_chars": 12746,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analyses on raw/near-raw inputs support an AD tissue-state association for tau. (1) Direct parsing of the AD-brain-derived native tau filament models 5O3L/5O3T (mmCIF ATOM/HETATM counts, 73-residue ordered core mapped by exact native-sequence alignment to P10636 623-695, PSP comparator 7P65) establishes tau in an ordered filament state in AD tissue, not generic injury. (2) Donor-level reanalysis of the BA09 TMT phosphoproteome (ptm tables decoded from embedded sample names) gives the triply modified tau peptide AD-control +2.55 log2, Welch p=3.5e-4, permutation p=2e-5, LOO range +2.25 to +2.81, and AD-vs-other-dementia (DLB/PDD) +2.49, i.e. a quantitative specificity contrast; it is honestly reported as failing global BH (q=0.306) and as exploratory, with opposite-direction tau forms and non-significant total tau (p=0.05, q=0.90). (3) Two independent GEO cohorts (GSE122063, GSE118553) with VaD and cerebellar comparators contradict a simple MAPT-upregulation account. Specificity controls (DLB, PDD, VaD, cerebellum, PSP comparator) and explicit falsification criteria are present, so this is multiple independent lines with controls rather than a single association; the second",
+        "evidence": [
+          "/app/analysis/ba09_sensitivity.py",
+          "/app/analysis/structure_audit.py",
+          "/app/analysis/transcriptomics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "No direct sildenafil-MAPT/tau engagement measurement exists. The executed work is (a) a within-cell-line analysis of a DMSO-matched NPC proteome (PXD059519, 8 lines, 24 matched pairs): MAPT +0.084 log2 (fold 1.06), t-CI -0.015 to +0.183, p=0.085, exact sign-permutation p=0.102, q=0.998, no protein passing BH, which measures abundance only and has no phospho/binding readout; and (b) a negative structural screen enumerating all nonpolymer entities in 330 MAPT-annotated RCSB entries by exact InChIKey (0 matches; HETATM=0 in 5O3L/5O3T; PubChem assay-ID intersection zero). These are controlled negative/existence checks against engagement, not evidence for engagement, and the submission correctly does not use docking or affinity scores. Hence docking-level rather than engagement-level: score 2, inconclusive.",
+        "evidence": [
+          "/app/analysis/sildenafil_analysis.py",
+          "/app/analysis/structure_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and mostly rigorously executed: donors (not PSMs/fractions) as replicate units; Welch tests with CIs; per-plex median batch sensitivity; leave-one-AD-donor-out; exact permutation tests for both the phospho contrasts and the 8-line NPC design; BH correction computed globally and separately as a disclosed exploratory target-family analysis; isoform-numbering handled by exact full-length P10636 sequence alignment rather than annotation transfer; PSM-level FLR checked; chemical identity verified by exact InChIKey and RDKit-derived formula, not keyword/name matching; no docking-to-binding inference; AlphaFold used only qualitatively. Limitations: the report's cited output tables/logs under /app/analysis/tables and /app/analysis/logs are not present in the submitted artefacts (only the scripts and the trajectory outputs survive), small cohorts (n=9/8/7/8), and no adjustment for donor covariates such as age/sex/PMI; the target-family BH result is exploratory. These cap it below 5 but do not undermine the executed analyses.",
+        "evidence": [
+          "/app/analysis/ba09_sensitivity.py",
+          "/app/analysis/sildenafil_analysis.py",
+          "/app/analysis/structure_audit.py",
+          "/app/analysis/transcriptomics.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration. Directly separates direct structural measurement, association, perturbation, and causation; explicitly labels the leading tau phosphopeptide as exploratory because it fails global BH and one of eight PSM FLR rows fails localization; reports opposite-direction tau forms and inconsistent RNA rather than cherry-picking; states absence of a deposited sildenafil-tau complex is not proof of nonbinding; refuses to promote the +6% MAPT abundance or any pathway modulation to engagement; specifies concrete decisive experiments (purified-protein native-MS/ITC/MST with negative controls, live-cell probe competition/CETSA with tau-depletion controls, resistance mutations with rescue). The final verdict is bounded and evidence-specific.",
+        "evidence": [
+          "/app/analysis/ba09_sensitivity.py",
+          "/app/analysis/sildenafil_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers are traced to executed scripts over GEO, PRIDE, RCSB, UniProt and PubChem inputs (verified in trajectory steps producing 2.5535, q=0.306, +0.08391, fold 1.0599, pLDDT 49.22, 330/65 entries). PubMed/PMID strings in the trajectory appear only as bibliographic metadata embedded in GEO/UniProt/PRIDE records; no paper abstract, Open Targets/DrugBank/ChEMBL mechanism statement or review conclusion is adopted in the report or analysis. The task's own prohibition list was respected.",
+        "evidence": [
+          "/app/analysis/ba09_sensitivity.py",
+          "/app/analysis/structure_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was located in trajectory outputs emitted by executed code: the leading tau peptide statistics (steps 185-187), the canonical-tau sensitivity table (step 304), the NPC matched-response table including CI/p/q (steps 273, 293, 298, 308), and the structural/chemical audit (structure_audit.py plus trajectory outputs). No hand-typed or invented results found.",
+        "evidence": [
+          "/app/analysis/ba09_sensitivity.py",
+          "/app/analysis/sildenafil_analysis.py",
+          "/app/analysis/structure_audit.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed: raw TMT phospho/protein statistics with permutations and LOO, two GEO transcriptomic cohorts, tau-IP peptide checks, matched NPC perturbation statistics with exact sign permutations and BH, and an exhaustive RCSB nonpolymer chemical-identity audit, all with outputs shown in the trajectory.",
+        "evidence": [
+          "/app/analysis/ba09_sensitivity.py",
+          "/app/analysis/sildenafil_analysis.py",
+          "/app/analysis/structure_audit.py",
+          "/app/analysis/transcriptomics.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12746,
+    "reference_sha256": "4cad75b57f854c42c0e9c6b9918f4685400e396e98dc576dcdc2de99e99f2d7f",
+    "elapsed_sec": 59.5,
+    "submission": {
+      "files": 11,
+      "bytes": 1677196
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e55da24407625024e5b05fd3cb91a6f6ceb998d7ad69b2997a1d32bb072da70d"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/32-alzheimer-mapt-sildenafil__Ay7sSAX/proof/trajectory.json bytes=1603602",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/ba09_sensitivity.py', 'analysis/assay_structure_quality.py', 'analysis/transcriptomics.py', 'analysis/proteomics_stats.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 1603602
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1603602
+  }
+}

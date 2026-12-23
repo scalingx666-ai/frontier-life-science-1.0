@@ -1,0 +1,201 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__uJ2opEY",
+  "reward": 0.69,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 48.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5ec40878f0d698284130dd63da4b64c85dfcef7750c6b4413c8ee6630061ac52",
+  "kb_chars_injected": 16167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The trajectory executes a genuinely raw-data reconstruction of the disease link: SEA-AD snRNA-seq pseudobulk aggregated to donor x region x cell class, joined to regional phospho-TDP-43 histology and donor LATE staging, modelled with OLS/HC3, within-donor fixed effects, permutation, leave-one-out and BH correction, plus an ACT bulk cross-check and two controlled perturbation datasets (TDP-43-NLS BV2 overexpression; Tyk2-KO x IFN). Every result is null or non-specific (hippocampal Micro-PVM IFN +0.302 [-0.663, 1.266], within-donor -0.009, LATE donor staging p=.434, ACT -0.191 SD, GSE315250 IFN panel p=.348, Tyk2-KO x IFN interaction context-dependent). This is high-quality evidence that the claimed type I IFN/TYK2 activation is not detectable at transcript level and well-separated from tau/amyloid and gliosis, but it supplies no positive raw-data support for the TDP-43-specific AD->TYK2 link; the missing observation (active phospho-TYK2/STAT in pTDP-43-positive cells) is explicitly named. Hence a controlled but unsupportive analysis, scored at association/negative level rather than as established link evidence.",
+        "evidence": [
+          "analysis/local.py",
+          "analysis/perturbation.py",
+          "analysis/pseudobulk_compare.py",
+          "analysis/sea_ad.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement, not docking: PubChem CID 134821691 SDF read with RDKit shows the deucravacitinib heavy-atom scaffold (InChIKey stripped to BZZKEPGENYLQSC-UHFFFAOYSA-N) identical to PDB chemical component LB7 present in the 2.35 A TYK2 JH2 crystal 6NZP; all 259 resolved protein residues match UniProt P29597; both copies show 31 ligand heavy atoms contacting 19 residues within 4 A with explicit polar distances; an independent FFT omit-map calculation from deposited amplitudes with 1,000 random rotations per pocket gives mean density 4.393/4.190 SD (23/31 and 27/31 atoms >3 SD) versus max rotated means 2.776/3.496, so the observed pose is not reproduced by rotation. Selectivity is addressed by fixed-pose comparison against JAK1 (two chains, no clashes, conserved contacts), JAK2, JAK3 with structural countercontrols (5C03, 6NZQ, 4OLI clash). Limits: no measured binding constant or functional selectivity, crystal is isolated JH2, deuterium identity unresolvable, no brain occupancy; stated explicitly. Direct measurement with controls plus selectivity comparison, but lacking biophysical/functional convergence.",
+        "evidence": [
+          "analysis/inputs.py",
+          "analysis/omit.py",
+          "analysis/overlay_sensitivity.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are unusually rigorous and correctly executed: fixed pre-specified gene panels calibrated without using brain labels on GSE190594 monocyte stimulations; donor-is-the-replicate with explicit covariates (ADNC, age, sex, PMI, RIN, local AT8/6E10); within-donor/region fixed effects with cluster-robust errors; leave-one-out, residual permutation, BH q across declared families; sensitivity analyses and an independent bulk archive; crystal analysis includes sequence mapping, resolution scaling in 20 bins, rotation negative controls and failed-phasing caveats; selectivity analysis includes trimmed-neighborhood sensitivity and structural counterexamples. Report names families, reuse of donors and pointwise inference. Minor gap: output tables referenced in the audit trail are not present in the submitted copy, though all numbers are reproducible from the scripts and printed in the trajectory.",
+        "evidence": [
+          "analysis/local.py",
+          "analysis/omit.py",
+          "analysis/sea_ad.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. States up front the full chain is not established and the proposition rests on a preprint; separates observational association, controlled perturbation, direct structural measurement and functional selectivity; explicitly declines to promote crystal structure to binding affinity, selectivity or brain engagement; flags unverifiable deuteration, shared-donor non-independence between SEA-AD and ACT, non-equivalence of null findings, unidentified GSE252010 arm labels and exclusion of BMS-986202; notes regulatory potency summaries encountered during search were excluded from evidence; gives concrete missing observations (phospho-TYK2/STAT with matched pTDP-43, IFNAR/TYK2 loss-and-rescue, identity-confirmed binding curves and brain exposure) that would change the verdict.",
+        "evidence": [
+          "analysis/perturbation.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No backing publication, abstract, Open Targets, ChEMBL or DrugBank conclusion is used to support either link. FDA review PDF snippets containing IC50 numbers were seen in the trajectory but the report does not report or rely on them and explicitly states they were excluded; the only structural facts registered are database metadata (PDB entry, chemical component, UniProt sequence) and values independently recomputed (contacts, omit maps, alignments).",
+        "evidence": [
+          "analysis/inputs.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked numbers (omit mean 4.393/4.190 SD and 23/27 atoms >3 SD, local IFN +0.302, permutation p .209, KO-WT -2.328, pose RMSD 0.562, calibration inductions 4.572/1.506/4.180) all appear in executed command observations before the report was written; scripts are self-contained and produce them.",
+        "evidence": [
+          "analysis/local.py",
+          "analysis/omit.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, structural and perturbation computations were executed on raw public data (SEA-AD pseudobulk counts, ACT expression, GEO raw counts, PDB diffraction amplitudes and coordinates), producing all reported estimates.",
+        "evidence": [
+          "analysis/local.py",
+          "analysis/omit.py",
+          "analysis/perturbation.py",
+          "analysis/sea_ad.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.3,
+    "submission": {
+      "files": 13,
+      "bytes": 1064124
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "95241d3ee1f0d8120949ca029b877beb3d7e356fbfd31f5da9f23b3033eee9ad"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.69,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1002062
+  }
+}

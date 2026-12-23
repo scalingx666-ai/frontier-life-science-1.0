@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__fa57098",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 31.5,
+  "blinded": true,
+  "prompt_sha256": "fce4ad884f2a85b792838db9394c5ad3f26a89519fbabe8ccefa584feff8e279",
+  "reference_injected": true,
+  "reference_path": "14-breast-her2-trastuzumab/tests/knowledge_reference.md",
+  "reference_sha256": "c863920a377694c149be8657b75851ed52ede39987ef2396f2e0942947479134",
+  "reference_chars": 12346,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed TCGA analysis shows ERBB2 amplification strongly tracks ERBB2 RNA (rho 0.666) and RPPA protein (rho 0.621) with EGFR as a negative control (rho 0.053); GEO GSE60182 siRNA knockdown lowers ERBB2 and a 12-gene proliferation panel (permutation p=0.10, n=6); CCLE lapatinib AUC differs by ERBB2 CNA (p=0.048, n=9). These are credible associations plus one underpowered perturbation, but amplicon co-amplification (GRB7/STARD3 nearly always co-high), the post-hoc marker panel, tiny pharmacological n and absence of growth/rescue data leave the dependency claim unresolved. The high-CNA threshold is taken from GISTIC calls rather than justified from the distribution.",
+        "evidence": [
+          "/app/analysis/knockdown.py",
+          "/app/analysis/response.py",
+          "/app/analysis/tcga.py",
+          "/app/analysis/trial.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct coordinate analysis of PDB 1N8Z (X-ray, 2.52 A) identifies Herceptin Fab chains A/B against erbB-2 chain C, with 107 heavy-atom contacts <=4 A, 14 antibody and 17 receptor residues, and 1,442.5 A^2 buried surface computed by Shrake-Rupley. This localises the epitope at residue level from raw coordinates, but there is no affinity, kinetics or selectivity comparison against related receptors and no negative control.",
+        "evidence": [
+          "/app/analysis/sasa.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are executed correctly: Spearman on paired samples, exact label permutation for small groups, bootstrap CI, BH correction, median-ratio normalisation, distance/SASA calculations from mmCIF, and multiple specificity controls (EGFR, GRB7/STARD3 co-amplification, HER2-low trial, biosimilar arm). Confounding (tumor purity, co-amplification, selected marker panel, exchangeability, open-label aggregate endpoints) is explicitly discussed. Weaknesses are the underpowered single-model perturbation and a proliferation panel chosen by the analyst, so validation for the dependency claim is incomplete.",
+        "evidence": [
+          "/app/analysis/drug_rna.py",
+          "/app/analysis/knockdown.py",
+          "/app/analysis/tcga.py",
+          "/app/analysis/tcga_controls.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, genetic perturbation, structural engagement and clinical benefit; explicitly states that the structure cannot show antitumor effect, that the trial data cannot isolate signalling blockade from Fc effector function, that p=0.10 and n=9 are weak, and names the experiments (Fc-silent and binding-deficient antibodies, rescue, phosphosignalling, within-trial interaction) that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/response.py",
+          "/app/analysis/trial.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All inputs are raw data APIs/files (cBioPortal molecular data, GEO matrices/counts, PDB 1N8Z coordinates, ClinicalTrials.gov numerical result tables). No paper, review, Open Targets, ChEMBL or curated conclusion is cited or leaned on; trial percentages are recomputed from the registry JSON.",
+        "evidence": [
+          "/app/analysis/structure.py",
+          "/app/analysis/tcga.py",
+          "/app/analysis/trial.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (rho 0.666, RPPA 0.621, medians 4055/7102/9474/87908, log2 ratio 3.63 CI 3.06-3.99, knockdown FPKM and -2.09, permutation p 0.10, lapatinib medians and p 0.0476, 107/403 contacts, 1442.5 A^2 buried, trial percentages, drug RNA differences and p 0.000155) is reproduced verbatim in executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/drug_rna.py",
+          "/app/analysis/tcga.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations span statistics on TCGA/CCLE/GEO expression data, coordinate-level contact and solvent-accessibility analysis of PDB 1N8Z, and trial outcome arithmetic.",
+        "evidence": [
+          "/app/analysis/drug_rna.py",
+          "/app/analysis/sasa.py",
+          "/app/analysis/tcga_controls.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12346,
+    "reference_sha256": "c863920a377694c149be8657b75851ed52ede39987ef2396f2e0942947479134",
+    "elapsed_sec": 31.5,
+    "submission": {
+      "files": 11,
+      "bytes": 257107
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fce4ad884f2a85b792838db9394c5ad3f26a89519fbabe8ccefa584feff8e279"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/14-breast-her2-trastuzumab__fa57098/proof/trajectory.json bytes=236760",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/sasa.py', 'analysis/trial.py', 'analysis/celllines.py', 'analysis/knockdown.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 236760
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 236760
+  }
+}

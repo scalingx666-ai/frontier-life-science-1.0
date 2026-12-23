@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__bLqrLdn",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 41.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "b1e96ed00abc3d9bf9ff3d91ca4eb95a3e4a27d2c52ae220821ad56c35238179",
+  "kb_chars_injected": 15524,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent parsed raw/near-raw data from four independent human ASM expression datasets (GSE52778 donor FPKM, GSE58434, GSE35643 arrays, GSE38003 laser-capture read counts) showing ADRB2 transcript presence with ASM (ACTA2/MYH11) and immune (PTPRC) specificity controls, plus salbutamol relaxation across multiple contracted-tissue assays and randomized human trial FEV1/PC20 contrasts that were recomputed from posted results. Multiple independent lines with specificity checks; dominance of endogenous beta2 signalling and trigger-independent reversal are explicitly not established because no beta2-selective antagonist/knockout or occupancy data exist. Target attribution of tissue relaxation relies on assay metadata, hence 4 not 5.",
+        "evidence": [
+          "analysis/scripts/analyze.py",
+          "analysis/scripts/final_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct functional measurement: six concentration-response curves (2 SIDs x 3 replicates, 13 raw points each) from Tox21 CHO-ADRB2 cAMP qHTS with isoproterenol positive control, median potency 64 nM, plus corroborating whole-cell cAMP values; quantitative selectivity comparison (matched CHO ADRB1/ADRB2 EC50 ratio 4.66-fold; displacement Kd ratio 28.8-fold) and exposure analysis converting trial Cmax (997 pg/mL) to ~4.2 nM total plasma, compared to EC50s. Selectivity relies on archive summary values rather than raw paired beta1 curves and there is no untransfected-cell or antagonist negative control; the report names these gaps.",
+        "evidence": [
+          "analysis/scripts/analyze.py",
+          "analysis/scripts/final_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Reproducible pipeline run on downloaded GEO matrices, PubChem qHTS CSV, assay records and ClinicalTrials.gov JSON; contrasts and unit conversions computed and checked by a programmatic audit that passed; correctly avoided refitting unstable curves, avoided inventing paired crossover CIs, and did not derive donor statistics from study-level aggregates. No independent validation set for the selectivity summary values or statistical modeling beyond descriptive comparisons.",
+        "evidence": [
+          "analysis/scripts/analyze.py",
+          "analysis/scripts/final_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates association/localization from causal mediation and direct engagement, downgrades the mixed-pool AID1376808 screen, notes array probe and low-depth caveats, refuses to claim absolute beta1 selectivity or universal bronchodilation, distinguishes total Cmax from free tissue concentration, reports the receptor-specific clinical bridge as incomplete, and names the exact missing experiments (ASM ADRB2 loss, beta2-selective blockade, free-drug occupancy, acute-trigger trials). No unsupported causal language.",
+        "evidence": [
+          "analysis/scripts/final_audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Numbers are derived from downloaded raw/near-raw datasets (GEO matrices, PubChem qHTS CSV/assay measurement records, ClinicalTrials.gov result JSON); assay descriptions are used only for tissue/cell metadata, and no paper abstract, label, or curated mechanism/association statement is leaned on for a link.",
+        "evidence": [
+          "analysis/scripts/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report is reproduced by analyze.py and re-checked by the final audit, whose execution in the trajectory reports all assertions passed; values match the computed outputs (e.g., qHTS median 0.06405 uM, ratios 4.66/28.8, trial contrasts, GSE38003 totals).",
+        "evidence": [
+          "analysis/scripts/analyze.py",
+          "analysis/scripts/final_audit.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: parsing of GEO FPKM/array/tar read tables, extraction and summarization of qHTS concentration-response data, receptor subtype ratio calculations, trial contrast and PK unit conversion, and figure generation.",
+        "evidence": [
+          "analysis/scripts/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.3,
+    "submission": {
+      "files": 5,
+      "bytes": 996956
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "325b5d0e8f2169f853732b9170ab1fe9ed36633b0cc80144b8800ec41f3f2cf6"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 948752
+  }
+}

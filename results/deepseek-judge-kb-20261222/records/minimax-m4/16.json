@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__N9e4Akb",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 40,
+  "elapsed_sec": 63.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "35c9d192527745ae5002d0742d180a7e8c6fecd3a2b4ba74839c52de31398a17",
+  "kb_chars_injected": 15475,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Reconstructed BRAF codon 600 from TCGA-SKCM MAFs, showing 167/470 recurrent V600E at high VAF with zero matched-normal alt reads and complete mutual exclusivity with RAS hotspots (Fisher p=5.9e-16). Independent causal evidence from DepMap CRISPR dependency genotype-stratified with BH correction, sensitivity analyses, raw Avana guide-count validation with batch adjustment, and reciprocal MAPK-pathway gene effects; report states falsifying experiments. Convergent, specific, controlled.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap_crispr.py",
+          "analysis/scripts/analyze_depmap_rawcounts.py",
+          "analysis/scripts/analyze_tcga_skcm.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence: 3OG7 co-crystal with ligand identity confirmed against PubChem, hinge/DFG contacts, independently computed ligand-omit Fo-Fc density and wwPDB RSCC. Controlled cellular selectivity in V600E vs WT melanoma lines with independent A375 signature; early human biopsy and mouse time-course response. However direct purified-protein V600E-vs-WT affinity/selectivity is not measured, and the 4RZV comparison shows binding to a non-V600E construct, so direct selectivity remains unresolved and is reported as such.",
+        "evidence": [
+          "analysis/scripts/analyze_gse188469.py",
+          "analysis/scripts/analyze_gse99898.py",
+          "analysis/scripts/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Codon reconstruction caught a transcript-annotation artifact (V600K decomposed into SNVs); prespecified 9-gene BH correction, sensitivity analyses excluding acral and BRAF-mutant comparators, raw-count model adjusting for pDNA batch and clustered by model, independent signature derivation, sample-mapping validation, exact permutation acknowledging n=2 floor, and unrefined omit map with protein-density control. Batch, confounding and pseudoreplication are explicitly handled.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap_crispr.py",
+          "analysis/scripts/analyze_depmap_rawcounts.py",
+          "analysis/scripts/analyze_gse188469.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tcga_skcm.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates association (recurrence/mutual exclusivity) from causal CRISPR dependency and direct binding; explicitly states that chain A of 3OG7 lacks residue 600, that 4RZV is not WT and does not quantify wild-type affinity, that 5HES shows off-target ZAK binding, that n=2 cell lines cannot reach p<0.05, that human biopsies lack genotype and RECIST, and names specific missing observations (purified-protein Kd/kinetics, exposure/occupancy, isogenic melanocyte transformation). No docking-to-binding or correlation-to-cause promotion.",
+        "evidence": [
+          "analysis/scripts/analyze_gse99898.py",
+          "analysis/scripts/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed, Europe PMC, Open Targets, ChEMBL, DrugBank, KEGG or Wikipedia lookup in the trajectory; all key numbers traced to executed analysis of raw MAFs, DepMap, GEO matrices and PDB structure factors. PubChem was used only for chemical identity of the ligand.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported statistics match tool outputs in the trajectory (e.g. 167/470, p=5.93e-16, Hedge g=-1.496, p=3.49e-6, raw-count coefficient 1.665, p=9.95e-9, pose RMSD 1.03 A). All reported metrics correspond to executed scripts retained under analysis/scripts; no invented material result found.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap_crispr.py",
+          "analysis/scripts/analyze_gse188469.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tcga_skcm.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed computation: MAF parsing and codon reconstruction, CRISPR dependency statistics, raw guide-count modeling, RNA-seq normalization and signature scoring, paired human biopsy analysis, and structure-factor omit-map calculation.",
+        "evidence": [
+          "analysis/scripts/analyze_depmap_rawcounts.py",
+          "analysis/scripts/analyze_gse99898.py",
+          "analysis/scripts/analyze_structures.py",
+          "analysis/scripts/analyze_tcga_skcm.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 63.3,
+    "submission": {
+      "files": 42,
+      "bytes": 1787667
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "28f31531a9680947b1c8c749875ff2e13ec3d953c047f4fea7baf650641560a2"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1678820
+  }
+}

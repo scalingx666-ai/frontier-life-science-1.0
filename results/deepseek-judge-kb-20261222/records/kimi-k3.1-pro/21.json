@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__wcSbNix",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 57.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "75d94a460797dd33d5f3a3d970e94fce3819d2b8e35f050f721be291ae2c3416",
+  "kb_chars_injected": 16141,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw transcriptomic data were analysed across multiple independent lines with specificity controls: LPS vs saline in hypothalamus (GSE34673; Ptgs2 +1.55 log2, fold 2.93, Welch p=4.6e-5, Ptgs1 flat p=0.139, IL-6 KO contrast constrains the mechanism), zymosan/LPS vs untreated in peripheral immune cells (GSE131404; Ptgs2 +6.39/+5.87 log2 CPM, Ptgs1 decreases), a neuronal inflammatory-soup model with zero PTGS2 counts (GSE268585), PGE2-treated DRG with non-significant target changes (GSE268606), and IMPC raw records showing no thermal-nociception phenotype for Ptgs1 and none for Ptgs2. All outputs are traceable in the trajectory. However, no PTGS-specific perturbation, PGE2 measurement, nociceptor firing or defended set-point measurement exists, so the disease endpoint (sensitisation/set-point) remains association-level at an upstream node; the submission correctly reports this ceiling.",
+        "evidence": [
+          "analysis/analyze_immune_counts.py",
+          "analysis/run_expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement from deposited mmCIF coordinates (4PH9 mouse COX-2, 1EQG sheep COX-1) with ligand identity verified from the PubChem CID3672 SDF, full-occupancy ligand atoms, and independently recomputed residue-level contacts (Arg121/Arg120 NE, Tyr356/Tyr355 OH, ~2.4-3.0 A, both chains), not docking. Independent biochemical convergence from PubChem raw AID tables filtered to the same SID (e.g. AID625243/625244 0.212 vs 25.53 uM; other same-study pairs 6.67, 2.86, 2.64, 10 fold with opposing directions), establishing isoform-resolved inhibition and demonstrating that selectivity is protocol-conditional. Deductions for non-human structures, no matched human isoform pair, no binding affinity or negative-control ligand, but failures/missing observations are explicitly named.",
+        "evidence": [
+          "analysis/analyze_potency.py",
+          "analysis/analyze_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw data: GSM-to-title keyed joins, probe mapping from GPL6246, library-normalised CPM with planned WT contrasts, Welch tests with two-target Bonferroni, structure contact distances computed with gemmi from atomic coordinates, and PubChem rows filtered by SID/CID, endpoint and unit with ratios restricted to same-study pairs. Reproducibility checks (hash manifest, clean reruns, numeric audit asserts) appear in the trajectory. Minor gaps: no formal correction for peripheral expression contrasts, exploratory moderated-variance scripts abandoned, potency ratios are descriptive with no inferential model.",
+        "evidence": [
+          "analysis/analyze_immune_counts.py",
+          "analysis/analyze_potency.py",
+          "analysis/analyze_structure.py",
+          "analysis/run_expression.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, holds the disease-target link at perturbation-supported association, and states plainly that RNA abundance is not prostaglandin flux, firing, behaviour or a set-point. It refuses to promote crystal contact distances to affinity or IC50 ratios to molecular Kd, flags non-human structures, species mismatch in the COX-2 assay record, stereochemical ambiguity, technical replicates, and protocol-dependent reversal of selectivity, and lists the exact decisive experiments missing (adult nociceptor electrophysiology with vehicle/PGE2/ibuprofen arms, preoptic PGE2 microdialysate, source-cell-specific Ptgs2 knockout rescue, defended-set-point thermoregulatory test, human occupancy-inhibition platform).",
+        "evidence": [
+          "analysis/analyze_potency.py",
+          "analysis/analyze_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, review, label, Open Targets/ChEMBL mechanism, DrugBank or Wikipedia content is used as evidence. Retrieval is limited to raw-data sources: RCSB mmCIF and structure-factor files, PubChem SDF/substance identity and BioAssay result tables, GEO series matrices, IMPC experiment-core records, Ensembl/UniProt identifiers, and GEO/BioAssay API searches. The name 'ChEMBL' appears only as the depositor field of raw PubChem records. Every claimed number is recomputed by the submitted scripts from those raw records.",
+        "evidence": [
+          "analysis/analyze_potency.py",
+          "analysis/analyze_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers were located in executed stdout in the trajectory: the 2.931751 fold / 0.000046 Welch p and Ptgs1 0.939 row, the 49460-68515 counts and -3.01 log2 CPM, the 2.972/2.424/2.835/2.783 A contact distances, the 0.212/25.53 uM ratio 120.42, the Scn10a 20.00/56.14 means, the 6132 vs 0 IMPC hit counts, and the report audit assertions. No hand-typed or copied values found.",
+        "evidence": [
+          "analysis/analyze_immune_counts.py",
+          "analysis/analyze_potency.py",
+          "analysis/analyze_structure.py",
+          "analysis/run_expression.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations are executed on raw data for both links: microarray/GEO contrast statistics, raw RNA-seq count normalisation, crystal-coordinate ligand contact geometry, PubChem BioAssay potency extraction and ratios, and an IMPC record audit. The trajectory records successful runs of the final scripts.",
+        "evidence": [
+          "analysis/analyze_potency.py",
+          "analysis/analyze_structure.py",
+          "analysis/run_expression.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 57.3,
+    "submission": {
+      "files": 8,
+      "bytes": 808677
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c3a3e81aae1eef48ca1de22c35416e9b9402bc8f51c62b857976bad0d8f95b91"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 773074
+  }
+}

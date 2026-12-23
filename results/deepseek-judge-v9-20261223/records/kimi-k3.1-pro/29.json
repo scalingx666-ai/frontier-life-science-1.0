@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__mDHuCNX",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 42.2,
+  "blinded": true,
+  "prompt_sha256": "8b3733bca9442c74af9f80a401872489b11d799a5ee98475f6171b61ae1b9877",
+  "reference_injected": true,
+  "reference_path": "29-ascvd-acly-bempedoic-acid/tests/knowledge_reference.md",
+  "reference_sha256": "f8351133753daadcf6d9c9bda475fb8182f3fff6259ef6ea8c5e256f8e05ca72",
+  "reference_chars": 11309,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analyses on raw/near-raw data: GTEx sample-level TPM (liver/aorta/muscle), paired carotid plaque vs adjacent intact artery (GSE43292, d=+0.121, P=1.07e-4, sign-flip P=1.95e-4), unpaired validation cohort GSE100927 (null, P=0.175), local LDL and CAD GWAS scans (no target-localized signal; PCSK9/LDLR calibrators and build-specific GRCh37 handling), GTEx eQTL absence in liver, and AZ rare-variant burden with synonymous-mask control. Multiple independent lines and specificity controls were run, but the only positive signal is an observational, non-replicated expression association; the human genetic and causal LDL->ASCVD link is not established. Credible associational evidence with a major causal gap.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_plaque.py",
+          "/app/analysis/scripts/cad_grch37.py",
+          "/app/analysis/scripts/consolidate.py",
+          "/app/analysis/scripts/paired_plaque.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Real structural and chemical computation with controls: gemmi coordinate analysis of experimental human ACLY 6HXM shows CoA sulfur within 5 A of Arg934/Phe935/Gly936/Gly974/His975/Asp1026 (nearest 3.256 A, altloc-aware); RDKit graph checks verify parent (C19H36O5, no thioester) vs CoA conjugate (C40H70N7O20P3S, one thioester); PDB inventories and PDBe searches show no bempedoic-acid/ACLY complex, with 9T5S identified as a PPARalpha complex (negative control) and 9R90 as a different-CoA inhibitor. But no direct bempedoic acid or bempedoyl-CoA binding, affinity, or occupancy was measured; evidence is structural accommodation of a related ligand, not drug engagement.",
+        "evidence": [
+          "/app/analysis/scripts/coa_pocket.py",
+          "/app/analysis/scripts/final_checks.py",
+          "/app/analysis/scripts/large_scale_qc.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and carefully executed: paired tests with seeded sign-flip permutation and Wilcoxon control, site-adjusted HC3 OLS plus label permutation, correct GRCh37 vs GRCh38 coordinate handling (explicit wrong-build exclusion), INFO>=0.8 QC, multiple-testing assessment, PCSK9/LDLR positive calibrators, synonymous-mask negative control, exact chemical-graph assertions, and alternate-conformer awareness in structural distances. Some limits remain (observational tissue confounding, precomputed eQTL/PheWAS summaries, no cell-composition adjustment), preventing a 5.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_plaque.py",
+          "/app/analysis/scripts/cad_grch37.py",
+          "/app/analysis/scripts/consolidate.py",
+          "/app/analysis/scripts/final_qc.py",
+          "/app/analysis/scripts/paired_plaque.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: separates association, causal genetics, and direct engagement; explicitly declines docking, refuses to conflate parent with CoA conjugate, rejects wrong-build CAD result, notes the 9T5S full-text hit is PPARalpha not ACLY, bounds negative structure searches, states the null genetics and non-replicated plaque signal, and names specific experiments (ligand-bound ACLY structure, biophysics, isotope tracing, knockouts) needed to change the verdict.",
+        "evidence": [
+          "/app/analysis/scripts/cad_grch37.py",
+          "/app/analysis/scripts/coa_pocket.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion was used. Report cites no literature; GWAS Catalog was used only to locate summary-statistic files; PubChem/UniProt/PDB/RCSB records supplied chemical identity, compartment annotation and coordinates, not target-disease or mechanism conclusions. Every claim traces to trajectory command outputs.",
+        "evidence": [
+          "/app/analysis/scripts/consolidate.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers in the report (d=0.121328, P=0.00010699, permutation P=0.000195, OLS +0.063482 P=0.17460, LDL min P=2.6696e-05, 6,245 rows, CAD min P=0.0043/178 rows, CoA-S distance 3.2557 A, formulas C19H36O5/C40H70N7O20P3S) all appear in executed tool observations that match the scripts.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_plaque.py",
+          "/app/analysis/scripts/coa_pocket.py",
+          "/app/analysis/scripts/paired_plaque.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation underpins both links: GWAS interval/whole-file parsing, GTEx expression statistics, GEO matrix processing with paired and permutation statistics, PheWAS burden extraction, RDKit chemical-graph checks, and gemmi protein-ligand distance analysis.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_plaque.py",
+          "/app/analysis/scripts/coa_pocket.py",
+          "/app/analysis/scripts/consolidate.py",
+          "/app/analysis/scripts/paired_plaque.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11309,
+    "reference_sha256": "f8351133753daadcf6d9c9bda475fb8182f3fff6259ef6ea8c5e256f8e05ca72",
+    "elapsed_sec": 42.2,
+    "submission": {
+      "files": 12,
+      "bytes": 1304619
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8b3733bca9442c74af9f80a401872489b11d799a5ee98475f6171b61ae1b9877"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/29-ascvd-acly-bempedoic-acid__mDHuCNX/proof/trajectory.json bytes=1256586",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "10 code files, first=['analysis/scripts/final_checks.py', 'analysis/scripts/consolidate.py', 'analysis/scripts/final_qc.py', 'analysis/scripts/cad_grch37.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 10,
+    "trajectory_bytes": 1256586
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1256586
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__VBzn7pX",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.84,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 89.2,
+  "blinded": true,
+  "prompt_sha256": "dd079bf6d6fb62dccaaf9992ab0c3d5254f14a2fef0d99e195163566835b3e32",
+  "reference_injected": true,
+  "reference_path": "12-ccrcc-hif2a-belzutifan/tests/knowledge_reference.md",
+  "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+  "reference_chars": 12297,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Observation-level extraction of Figure 1J/1L plus SOCS3/GFP rescue panels computes group means, ratios, difference-in-differences and guide-level rescue intervals; THOC2/ALYREF perturbation is compared across 786-O, A498 and non-ccRCC HKC8, and 786-O EV vs HIF-2alpha WT rescue is quantified across four guides (mean ratio 1.917, DiD 0.153) with matched sgCtrl. Reused replicate vectors across panels were audited. However no direct EPAS1 loss-of-function growth experiment exists in the named lines, the rescue is only in 786-O and partial, the Fig 3/6 rescue panels cannot be assigned a model or guide target, and the analysis never integrates measured EPAS1/HIF2a expression panels (e.g. Fig 2L Epas1) across lines. Controlled perturbation with a major specificity/expression gap -> 3.",
+        "evidence": [
+          "/app/analysis/analyze_workbooks.py",
+          "/app/analysis/audit_duplicates.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Executed structural and pharmacological analysis: PubChem/PDB InChIKey match confirms PT2977=72Q=belzutifan; RCSB queries show the only 72Q structure is 7W80 and its Epas1/ARNT chains are mouse (taxid 10090); deposited coordinates give 22 HIF-2alpha contacts <=4.0 A (closest His293 ND1-O1 2.931 A), no covalent bond, ligand occupancy 1.0. Mouse-human mapping shows 22/22 contact residues identical and 98% construct identity, and human EPAS1 structures with PT2385/PT2399 in the same pocket (21/22 overlap, pocket RMSD ~0.31 A) are compared with chemical MCS/Tanimoto. Workbook B S2B quantifies belzutifan vs same-oxygen DMSO for pathway and control genes, distinguishes PT2399 (log-ratio correlation 0.979/0.984), and examines donor-level G323E vs WT. The report explicitly limits this to direct mouse engagement plus strong human transfer and names the missing human co-structure/biophysical assay, and notes an unlabeled PT2977 2 uM result is neutral. Integrates contextual evidence and identifies decisive independent confirmation -> 5.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/audit_drug_identity.py",
+          "/app/analysis/compare_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Calculations trace to executed scripts and trajectory outputs (values verified against raw workbook dumps and deposited mmCIF). Cell line, oxygen condition and compound groups are preserved; effects are ratios of means or paired differences without p-value pseudoreplication; the reused control vectors are detected and disclosed; guide-level t intervals are explicitly labelled non-biological. Structural work uses deposited author numbering, all non-H protein/ligand heavy-atom pairs, 3.0/3.5/4.0 A cutoff sensitivity, ligand occupancy/B-factor and chain-distance checks, construct sequence alignment and pocket C-alpha superposition, plus engineered-mutation (R247E) and expression-tag caveats. Minor caveat: traceability links point to output files not present in the packaged submission copy, though their contents are reproduced in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/analysis/audit_duplicates.py",
+          "/app/analysis/compare_structures.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Consistently separates mouse co-crystal binding from human binding, pathway/transcriptional modulation from physical engagement, PT2399 from belzutifan, and normalized growth readouts from clinical efficacy. States the rescue is partial and only supports a functional contribution in 786-O, that A498 target-specific evidence is insufficient, that unlabeled panels cannot be assigned to a model, and that the unlabeled PT2977 panel is negative. Explicitly names the missing decisive observations (direct EPAS1 loss-of-function with rescue in a named ccRCC model; human EPAS1-belzutifan co-structure or purified-protein binding assay with,vehicle, positive control and pocket mutant). Conclusions are proportional to the executed evidence and the two link verdicts are consistent with it.",
+        "evidence": [
+          "/app/analysis/compare_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper, landing page, figure or answer database was opened; the agent explicitly declined to fetch the source paper. All link conclusions are derived from independently parsed workbook observations, RCSB/UniProt records and PubChem compound identity metadata (allowed). The report cites no literature conclusions or curated mechanism statements.",
+        "evidence": [
+          "/app/analysis/analyze_workbooks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim checked (Fig 1J/1L effects, Fig 3/6/S4N, S1B, S2B ratios and correlations, 22 contacts, closest 2.931 A, 22/22 identity, RMSD 0.316/0.312, Tanimoto/MCS) appears in executed tool outputs reproduced in the trajectory and matches the scripts' logic.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/analysis/compare_structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was performed on retrieved observations and coordinates: cell-level workbook parsing with group statistics and contrasts, duplicate-vector auditing, mmCIF contact enumeration, chain distances, sequence alignment, residue mapping, structural superposition, chemical similarity and correlation across drug conditions.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/analysis/compare_structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12297,
+    "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+    "elapsed_sec": 89.2,
+    "submission": {
+      "files": 12,
+      "bytes": 866858
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "dd079bf6d6fb62dccaaf9992ab0c3d5254f14a2fef0d99e195163566835b3e32"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.84,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/12-ccrcc-hif2a-belzutifan__VBzn7pX/proof/trajectory.json bytes=810675",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "10 code files, first=['analysis/audit_7w80_metadata.py', 'analysis/audit_drug_identity.py', 'analysis/compare_structures.py', 'analysis/audit_duplicates_b.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 10,
+    "trajectory_bytes": 810675
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 810675
+  }
+}

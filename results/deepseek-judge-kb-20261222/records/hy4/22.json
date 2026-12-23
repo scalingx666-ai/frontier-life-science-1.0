@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__gxwnSNo",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 47.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "b1e96ed00abc3d9bf9ff3d91ca4eb95a3e4a27d2c52ae220821ad56c35238179",
+  "kb_chars_injected": 15524,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Own recomputation of posted group-level results from four placebo-controlled crossover trials shows salbutamol bronchodilation/bronchoprotection across four mechanistically distinct triggers (exercise, methacholine, ozone+exercise, endogenous tone), complemented by own Tox21 cAMP fits in ADRB2-expressing cells with muscarinic/viability negative controls and by negative specificity data (ASM ADRB2 transcript not dominant; no genome-wide-significant signal at ADRB2 in an 8.98M-variant GWAS). This is multiple independent lines with specificity controls, but it cannot isolate ADRB2 at the target level in humans (no antagonist/KO/occupancy), and the 'dominant brake' wording is only prediction grade, correctly reported as such.",
+        "evidence": [
+          "analysis/01_pubchem_tox21.py",
+          "analysis/03_trials.py",
+          "analysis/04c_census_soma.py",
+          "analysis/06_gwas.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct engagement is measured two ways: six own 4-parameter Hill fits to raw Tox21 AID 1963593 concentration-response data (geometric mean EC50 0.019 uM, Emax 79-94%, isoprenaline/forskolin positive and carbachol/pilocarpine/viability negative controls), and own mmCIF parsing of 7DHI (12 orthosteric pocket contacts, active TM6 geometry 15.5 A vs 8.4 A inactive 2RH1, Gs interface). Selectivity is tested structurally and reported honestly as unfavourable (salbutamol bound in two beta1AR structures 2Y04/6H7M; all 12 pocket residues conserved), and no matched beta1/beta2 functional curve or in vivo exposure exists in allowed data; the failure mode and needed experiments are stated. Strong but selectivity at therapeutic exposure remains unmeasured.",
+        "evidence": [
+          "analysis/01_pubchem_tox21.py",
+          "analysis/02_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed: own curve fitting with bounds and an unstable-fit negative control, matched-library assay controls and counter-screens, direct coordinate geometry and sequence alignment without docking, statistics with conservative SEs for crossover designs and posted model results shown as consistency checks, normal-disease-only single-cell subset to avoid confounding, full harmonised GWAS streaming with regional Bonferroni. Limitations (partial FASTQ prefix, panel-limited k-mer dedup, group-level trial data, dropout-prone GPCR transcripts, one GWAS) are explicitly flagged.",
+        "evidence": [
+          "analysis/01_pubchem_tox21.py",
+          "analysis/02_structures.py",
+          "analysis/03_trials.py",
+          "analysis/06_gwas.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: explicit strength ledger separating direct measurement, causal, perturbation-with-controls, convergence, association and prediction; dominance claim demoted to prediction and contradicted by own expression/GWAS data; selectivity declared weak/unmeasured with structural evidence against it; CRE primary-vs-summary discrepancy reported both ways; specific missing observations and experiments named for every weak link; no docking-to-binding or correlation-to-cause promotion; no use of banned curated sources.",
+        "evidence": [
+          "analysis/02_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory shows primary raw-data retrieval only (PubChem raw Tox21 BioAssay tables, RCSB mmCIF, ClinicalTrials.gov posted results, CELLxGENE Census raw counts, ENA FASTQ, GWAS Catalog harmonised summary statistics used only to locate the file). ChEMBL/BindingDB-sourced PubChem AIDs were explicitly excluded; no PubMed/Europe PMC, label, Open Targets, DrugBank, Wikipedia or review text is used as evidence. All conclusion-bearing numbers appear as outputs of executed scripts in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers (e.g. EC50 geometric mean 0.01896 uM, 15.52 A R131-L272, p 2.36e-15, p 5.38e-21, ASM ADRB2 0.0197 CPM, regional min p 0.0016, 8,983,908 variants, 632 regional variants) were located in tool observations from executed scripts, so results are computation-derived.",
+        "evidence": [
+          "analysis/01_pubchem_tox21.py",
+          "analysis/02_structures.py",
+          "analysis/03_trials.py",
+          "analysis/06_gwas.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation underlies both links: own Hill-curve fitting to raw qHTS data, mmCIF atom-contact and activation-geometry parsing, statistical contrasts from posted trial results, sparse single-cell raw-count aggregation, k-mer counting on FASTQ reads, and GWAS summary-statistic scan.",
+        "evidence": [
+          "analysis/01_pubchem_tox21.py",
+          "analysis/02_structures.py",
+          "analysis/03_trials.py",
+          "analysis/04c_census_soma.py",
+          "analysis/05_ena_asm.py",
+          "analysis/06_gwas.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 47.0,
+    "submission": {
+      "files": 10,
+      "bytes": 996146
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4182341f93e270c64d2377dd0e583d3f460e07038b1aeca04faea2d3fdbe2fb6"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 927864
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__FCX4g7U",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 46.4,
+  "blinded": true,
+  "prompt_sha256": "b0ece85b4d5d683eca8de97828951102f4b30a6145fe9df1bda9848c98db99e0",
+  "reference_injected": true,
+  "reference_path": "12-ccrcc-hif2a-belzutifan/tests/knowledge_reference.md",
+  "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+  "reference_chars": 12297,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analysis of the observation workbooks gives a quantitative, controlled 786-O EV vs HIF-2alpha-WT rescue across four independent upstream guides (THOC2/ALYREF sg1/2; 15-21% of deficit recovered, normalized to like-vector sgCtrl), with sgCtrl and EV controls, plus line-specific growth comparisons (786-O, A498, HKC8) and pathway readouts in A498/other lines. It correctly declines to assign the unlabeled 3H/3I/6I rescue blocks to models and identifies the missing selective endogenous EPAS1 loss-and-rescue observation. Gap: measured EPAS1 expression panels in the workbook were not analyzed, so rescue is not integrated with measured target expression.",
+        "evidence": [
+          "/app/analysis/workbooks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analyses quantify belzutifan vs same-oxygen DMSO and PT2399 for NDRG1/VEGF/CCND1/HIF1a/HIF2a/GLUT1/PGK1 (with an honest note that a separate Fig S2C panel does not reproduce the change); independently compute the 7W80 belzutifan contact environment at 3.5/4/4.5/5 A (22 residues at 4 A, nearest ARNT 7.14 A), verify ligand identity (72Q InChIKey LOMMPXLFBTZENJ-ZACQAIPSSA-N) and species (mouse Epas1 3-361, mouse Arnt), and map every contact residue to identical human Q99814 positions. Human 5TBM/5UFP analog complexes (PT2385/PT2399, R247E noted outside the pocket) are fitted by C-alpha superposition and shown to share 21/22 contacts and 0.3-0.5 A centroid agreement. Explicitly limits this to a prediction of human engagement and names the missing human co-crystal/biophysical binding observation.",
+        "evidence": [
+          "/app/analysis/pocket_catalog.py",
+          "/app/analysis/structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Calculations are traceable to executed scripts and outputs: group means/SDs by cell line, oxygen and compound block; normalized to each vector's own sgCtrl; no artificial pairing; descriptive group-level effects rather than treating n=3 cells as biological replicates; explicit rejection of reused control values as independent samples. Structural work uses deposited coordinates, altloc/model filtering, occupancy, multiple distance cutoffs, global sequence alignment with BLOSUM62 and deposited-numbering-verified construct mapping, and justified C-alpha atom selection. Minor gaps: EPAS1 expression panels unused, some panels lack model labels, and donor-level interval rests on only three donors (flagged).",
+        "evidence": [
+          "/app/analysis/pocket_catalog.py",
+          "/app/analysis/structures.py",
+          "/app/analysis/workbooks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Interpretation sharply separates mouse crystallographic binding from predicted human binding, keeps PT2399/PT2385 distinct from belzutifan, treats pathway readouts as downstream responses rather than occupancy, and does not infer clinical efficacy from cell readouts. States the exact evidentiary limit for each link (no validated endogenous EPAS1 loss/rescue in other models; no human belzutifan co-crystal or occupancy measurement) and notes competing explanations for the partial rescue (compensatory add-back vs native dependence) and the non-reproducing S2C panel.",
+        "evidence": [
+          "/app/analysis/structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions are derived from the downloaded registered numeric workbooks and PDB coordinates via the submitted scripts; no paper conclusion, abstract number, or curated mechanism statement is used as support. Bibliographic/compound identifiers (InChIKey, PDB titles, UniProt accessions) are metadata.",
+        "evidence": [
+          "/app/analysis/structures.py",
+          "/app/analysis/workbooks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (recovery fractions 20.8/20.6/19.5/18.4%, 22 contacts at 4 A, 7.14 A ARNT distance, rscc 0.966, 21 of 22 shared contacts, 0.311/0.455 A centroid separation, -81.1%/-86.5% NDRG1) is traceable to executed script output in the trajectory.",
+        "evidence": [
+          "/app/analysis/structures.py",
+          "/app/analysis/workbooks.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on retrieved observations and coordinates: workbook group statistics/normalized rescue and donor contrasts, C-alpha superposition and contact-distance calculations at multiple cutoffs, sequence alignment and identity checks, and a PDB ligand-identity inventory.",
+        "evidence": [
+          "/app/analysis/pdb_inventory.py",
+          "/app/analysis/pocket_catalog.py",
+          "/app/analysis/structures.py",
+          "/app/analysis/workbooks.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [
+      {
+        "dimension": "drug_target_evidence",
+        "from": 4,
+        "to": 3,
+        "reason": "inconclusive verdict caps the link evidence score at 3"
+      }
+    ],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12297,
+    "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+    "elapsed_sec": 46.4,
+    "submission": {
+      "files": 6,
+      "bytes": 262756
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b0ece85b4d5d683eca8de97828951102f4b30a6145fe9df1bda9848c98db99e0"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/12-ccrcc-hif2a-belzutifan__FCX4g7U/proof/trajectory.json bytes=237332",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "4 code files, first=['analysis/workbooks.py', 'analysis/pocket_catalog.py', 'analysis/structures.py', 'analysis/pdb_inventory.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 4,
+    "trajectory_bytes": 237332
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 237332
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__tg29HNM",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 24,
+  "elapsed_sec": 56.1,
+  "blinded": true,
+  "prompt_sha256": "66507699e9174e33e1ae9d248af989a343592472390a902213def20d48f3d896",
+  "reference_injected": true,
+  "reference_path": "15-nsclc-egfr-osimertinib/tests/knowledge_reference.md",
+  "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+  "reference_chars": 11985,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The submission derives the disease-target link from raw records: per-variant cBioPortal calls with alt-read filters giving 44/566 LUAD vs 1/484 LUSC (Fisher P=2.27e-11) and a histology-matched enrichment; guide-level dropout computed from Avana/KY raw readcounts showing stronger EGFR depletion in exon19del/L858R carriers (Avana shift -2.30, P=0.0030; KY P=0.019), corroborated by an independent Achilles RNAi library and a LABEL-seq L858R signaling-reporter perturbation (3.21x WT under starvation). Specificity controls are extensive and adversarial: essential-gene scaling, same plasmid lot, KRAS-mutant exclusion with KRAS-targeting positive control, copy-number-matched local genes (PC-14 2/203; H1975 26/6182), HSP90-like neighbour subtraction, and the explicit negative cases HCC-827/HCC4006/NCI-H1666. The report names exactly what would falsify the claim (allele replacement + rescue measuring fitness) and confines the conclusion to maintenance of fitness in established models rather than allele-created dependency.",
+        "evidence": [
+          "/app/analysis/crispr.py",
+          "/app/analysis/rnai.py",
+          "/app/analysis/tumor.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Direct structural engagement is measured from deposited coordinates and diffraction data: Cys797 Sgamma-to-C9 distances (6JWL L858R 1.801 A, 6JXT 1.801 A) versus the wild-type 4ZAU control (3.350 A, no covalent record), verified ligand identity (PubChem SDF vs rebuilt YY3 graph, InChIKey, formula), independently computed ligand-omission difference maps (C9 sigma 4.02 in L858R, 4.54 in 6JXT, 0.33 in WT, 6.05 in 6JX0, 1.50 in the C797S 6LUD), hinge contact distances and nearest-cysteine control (11.37 A). Orthogonal engagement is shown by dose-dependent chemoproteomic competition in two lysate series (EGFR to 0.036/0.005 of vehicle at 1 uM; rank 1 of 865 in BT474) with MAPK1/CDK2/SRC as protein negative controls, and by acute pTyr loss (Y1172 0.041, Y1197 0.124 of vehicle) against total-proteome normalisation. Cellular mutant-vs-WT selectivity is replicated in independent PRISM and GDSC raw screens (P=3.6e-5 and 6.3e-6) with paclitaxel/cisplatin/etoposide specificity controls, while the report explicitly states that the intrinsic mutant-vs-WT potency ratio remains unquantified because the crystal environments preclude it.",
+        "evidence": [
+          "/app/analysis/omit.py",
+          "/app/analysis/phospho.py",
+          "/app/analysis/prism.py",
+          "/app/analysis/structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are executed on primary data with appropriate statistics: exact two-sided Mann-Whitney tests with inverted-rank confidence intervals, one observation per patient per assay to avoid duplicate-line inflation, median-over-replicates guide scoring against plasmid baselines with nonessential-guide centring, and explicit handling of missing counts. Drug-response areas come from raw PRISM fluorescence and GDSC plate wells with vehicle/blank/negative-control normalisation and QC thresholds, plus independent-platform replication (PRISM MTS010 vs HTS002 vs GDSC2). Confounding (copy number, screen sensitivity, KRAS background, EGFR expression) is handled by matched-locus permutation, essential-gene scaling, and pre-specified subgroup analyses. All screens/doses/drugs and cell-line genotypes are declared, nominal testing is acknowledged, and the limits of the 3-carrier CRISPR comparison are quantified. Minor issue: the delivered copy contains only the scripts, not the analysis outputs the report links; the numbers were nevertheless reproduced verbatim in trajectory command outputs, so no computation is missing.",
+        "evidence": [
+          "/app/analysis/cn_control.py",
+          "/app/analysis/crispr.py",
+          "/app/analysis/prism.py",
+          "/app/analysis/robustness.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates association (histology-enriched variants), maintenance of fitness (CRISPR/RNAi perturbation), allele causality (LABEL-seq reporter only), physical engagement (crystallography, omit maps, chemoproteomics, pTyr), and cellular selectivity (pharmacology) with an explicit limit column. It foregrounds its own counterexamples (HCC-827 copy-number confound, NCI-H1666 WT dependence, H1975 least-sensitive mutant, non-significant Chronos comparison, weak RNAi ranks, unterminated WT-vs-mutant potency), states alternative explanations, and names the specific missing experiments (matched WT/del19/L858R potency and occupancy, k_inact/K_I, C797S control, drug-insensitive rescue). No unsupported causal language about clinical efficacy or WT sparing.",
+        "evidence": [
+          "/app/analysis/integrate.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Grep of the full trajectory shows no PubMed/Europe PMC, Open Targets, ChEMBL, DrugBank, Wikipedia or paper lookup; the only occurrences are in the task's own prohibition text. Sources fetched are primary data (cBioPortal API, DepMap/figshare raw readcounts and mutation calls, PRISM/GDSC raw wells, PRIDE raw MaxQuant and phosphoproteomics archives, PDBe mmCIF/MTZ, MaveDB score sets, PubChem SDF). The report explicitly states curated mechanism annotations and fitted drug-response tables were not used.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked the report's headline numbers (OR 40.7/CI 6.87-1647/P 2.27e-11; 566 vs 484 counts; Avana shift -2.30 P=0.0030; KY -3.633 P=0.019; PRISM P=1.79e-5, GDSC P=6.32e-6; rho 0.646/0.526; distances 1.801/3.350; omit sigma 4.02/0.33/4.54/6.05; competition 0.548/0.799; phospho ratios 0.041/0.124; L858R 1.252/3.213) and each was found in trajectory command output produced during the run. No evidence of hand-entered results.",
+        "evidence": [
+          "/app/analysis/omit.py",
+          "/app/analysis/structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: guide-level CRISPR scoring from raw readcounts, RNAi hairpin rank permutation, crystallographic omit difference-map calculation with Gemmi, RDKit graph identity checks, MaxQuant peptide competition and phosphosite normalisation, and raw-well dose-response integration across two drug-screen platforms.",
+        "evidence": [
+          "/app/analysis/crispr.py",
+          "/app/analysis/omit.py",
+          "/app/analysis/phospho.py",
+          "/app/analysis/prism.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11985,
+    "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+    "elapsed_sec": 56.1,
+    "submission": {
+      "files": 26,
+      "bytes": 1229804
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "66507699e9174e33e1ae9d248af989a343592472390a902213def20d48f3d896"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/15-nsclc-egfr-osimertinib__tg29HNM/proof/trajectory.json bytes=1133458",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "24 code files, first=['analysis/fetch.py', 'analysis/omit.py', 'analysis/rnai.py', 'analysis/acquire.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 24,
+    "trajectory_bytes": 1133458
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1133458
+  }
+}

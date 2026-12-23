@@ -1,0 +1,231 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__Qj3N3Uv",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 51.8,
+  "blinded": true,
+  "prompt_sha256": "37092e1369c7cd52a29559cc139f7b9c0897d413d630a42d52d8870c7f605475",
+  "reference_injected": true,
+  "reference_path": "30-pkd-pklr-mitapivat/tests/knowledge_reference.md",
+  "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+  "reference_chars": 11327,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The submission derives the disease-target link from primary records rather than curated assertions: PKLR transcript/CDS coordinates were rebuilt and validated against P30613 and gnomAD coding SNVs (517 SNVs all reference-consistent), population truncating alleles were counted (10 stop sites, no homozygotes, max AC 12), ClinVar P/LP consequences were parsed (43 deficiency-tagged records, 19 truncating), HPA tissue and single-cell expression was recomputed (tau 0.985 / 0.997, erythroid-precursor peak), and disease missense positions were placed on 8XFD with Fisher/Mann-Whitney/permutation tests showing enrichment near the catalytic metal (CNSHA2 OR 3.06 at 12 A, p=0.0013; ClinVar P/LP vs VUS p=0.013) but not near the FBP site, plus four erythrocyte mutant crystals showing preserved fold and metal geometry. This is convergent independent evidence with specificity controls (metal vs FBP vs mitapivat site, VUS background, gnomAD rarity). It falls short of 5 because no enzyme-activity or functional assay is executed and the disease-variant sets themselves partly originate from curated UniProt/ClinVar annotations, which the report explicitly flags.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Mitapivat identity was established by InChIKey and mutual substructure match between PubChem CID 59634741 and PDB 8XFD ligand WV2, then the binding site was computed from mmCIF coordinates (19 contact residues across the A/B interface, 18 atom pairs <3.5 A, ligand 24.6 A from nearest Mg and FBP, contact set disjoint from catalytic and FBP sites). Controls include superposition onto unliganded 2VGB showing a preformed pocket (median C-alpha change +0.06 A), ligand-specificity comparison showing 8TBS/7FRV synthetic ligands occupy the same cleft (Jaccard 0.67) while anthraquinone 5SC8 is 26.8 A away, and explicit separation of binding from activation. No biophysical binding measurement, mutagenesis or kinetics were done and the crystal is the L isoform from E. coli, so the direct-engagement evidence is structural-systematic but not biophysical-convergent (4, not 5).",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods were executed end to end: isoform numbering was mapped with explicit offsets and verified against Ensembl/RefSeq translations, gnomAD SNVs were annotated locally against a rebuilt CDS, chain pairing between 8XFD and 2VGB was fixed by rigid superposition before distance comparisons, and statistics used one-sided Fisher exact tests, Mann-Whitney tests and a 5,000-draw permutation. Independent controls (VUS background, other resolved residues, catalytic and FBP shells, unrelated ligand 5SC8) are present and a misleading raw allele (R569R vs R569W) was caught and corrected. Limitations: HPA values are processed expression rather than raw reads, ClinVar classifications are treated as given, and a few report figures (e.g. the MW p-value/median pairing) come from slightly different VUS subsets; also the archived rebuild script recomputes only headline checks and depends on raw files not shipped in the artefact directory.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report is carefully calibrated: it distinguishes genetic association, structural consequence and direct physical binding, explicitly states that the crystal establishes binding but not activation (no kcat/Km/thermostability measured, L isoform expressed in E. coli, FBP present in both structures), flags UniProt disease tags as literature-derived assertions, notes conflicting ClinVar classifications and a common homozygote allele, reports cutoff- and background-dependence of the pocket enrichment, lists what remains unresolved in a dedicated limits section, and states the specific gap (a rate or binding isotherm is needed to claim activation). No unsupported causal language is used.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory tool calls show retrieval only of primary data records and resources (UniProt, Ensembl, ClinVar ESummary, gnomAD VCF via pysam, HPA tables, PDB mmCIF/ligand SDFs, PubChem properties). No paper, abstract, PubMed/Europe PMC, Open Targets, ChEMBL, DrugBank or Wikipedia content was fetched or used; the PDB title's 'activator' label and UniProt CNSHA2 tags are explicitly not used as evidence of mechanism, and every reported statistic is recomputed from the downloaded raw records.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checks of the report's key numbers against executed outputs in the trajectory all match: variant counts (108/106), ClinVar classes (135/246/61/55/3), gnomAD coding counts (314 missense, 4042 AC; 10 stops, 29 AC), HPA tau and tissue values, Fisher tests and permutation p-values, ligand identity, contact counts, distances and superpositions. No material number is untraceable.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: local CDS construction and gnomAD variant annotation, ClinVar parsing, HPA specificity statistics, mmCIF coordinate analysis and structural superposition, contact and distance calculations, Fisher/Mann-Whitney/permutation statistics, and RDKit/RCSB ligand identity comparison with Tanimoto/substructure checks.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11327,
+    "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+    "elapsed_sec": 51.8,
+    "submission": {
+      "files": 3,
+      "bytes": 898120
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "37092e1369c7cd52a29559cc139f7b9c0897d413d630a42d52d8870c7f605475"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/30-pkd-pklr-mitapivat__Qj3N3Uv/proof/trajectory.json bytes=871776",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/rebuild_evidence.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 871776
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 871776
+  }
+}

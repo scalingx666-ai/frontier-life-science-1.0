@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__vmJCUmd",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 29,
+  "elapsed_sec": 69.8,
+  "blinded": true,
+  "prompt_sha256": "3500519f43bf6aeaa8ad42bee431c8f3f6940eee7d238775f2e7ec2d0fec9ac8",
+  "reference_injected": true,
+  "reference_path": "07-osteoarthritis-ctss-riluzole/tests/knowledge_reference.md",
+  "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+  "reference_chars": 10431,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Genuine raw-data analysis: CTSS analysed in three OA scRNA cohorts (GSE104782, GSE255460, GSE324993) with patient/library-stratified permutations and pseudobulk fixed-effects models, plus a paired medial/lateral microarray cohort (GSE98460). Reproducible enrichment in an inflammatory/catabolic-like chondrocyte state (InfC 6.61 CP10K, log2FC 6.515; stratified permutation p<1e-4; InfC pseudobulk OA-vs-control p=0.0196; de novo Leiden cluster q=0.00193) is a credible association with independent convergence and specificity controls (cell-type-equalized CTSS shows no OA-control difference, p=0.781). However, no functional/genetic or perturbation evidence exists, donor-level significance in GSE324993 is p=0.4, and the link to ECM degradation/cartilage degeneration is mixed to contradictory (GSE98460 CTSS lower in MMP13-high medial compartment, p=0.016; no S0-S4 trend). Association-level with a major functional gap; verdict inconclusive.",
+        "evidence": [
+          "/app/analysis/gse98460_analysis.py",
+          "/app/analysis/oa104782.py",
+          "/app/analysis/oa255460_library.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct biochemical measurement from raw PubChem AID 501 data (recomputing % inhibition from deposited fluorescence fields reproduces -6.462% and -8.183% for riluzole at 5 uM in a human CTSS assay, outcome Inactive), plus a structural inventory showing no CTSS-riluzole complex and a Vina docking study with redocking/cross-docking positive controls, a surface-box negative control, and 50 property-matched decoys (42/50 score at least as well as riluzole). This is controlled structural/biochemical evidence, but the only direct measurement is a single-concentration negative screen with no dose-response or orthogonal binding assay, and docking is prediction only; direct engagement is unsupported/contradicted at 5 uM yet weak binding above 5 uM cannot be excluded. Verdict inconclusive.",
+        "evidence": [
+          "/app/analysis/dock_analyze.py",
+          "/app/analysis/pubchem_ctss_assays.py",
+          "/app/analysis/rcsb_intersection.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed correctly: cell-level statistics explicitly labelled and not used as donor-level proof; patient/library-stratified permutation nulls, donor-level pseudobulk with fixed effects and clustered errors, paired compartment Wilcoxon with BH, and de novo clustering. Docking includes ligand redocking/cross-docking RMSD controls, a noncatalytic surface box, and a property-matched decoy set; assay statistics are recomputed from raw fluorescence with plate controls. Minor gaps: the GSE98460 covariate-adjusted OLS is rank-deficient (documented warning) and decoys were docked with one seed versus five for riluzole, but these do not change conclusions.",
+        "evidence": [
+          "/app/analysis/dock_analyze.py",
+          "/app/analysis/oa255460_library.py",
+          "/app/analysis/oa255460_perm.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report carefully separates association from causality and predicted pose from measured binding, reports contradicting/inconclusive results (GSE98460 medial-lateral direction, GSE324993 donor-level p=0.4, no S0-S4 trend, decoy calibration erasing docking specificity), labels cell-level pseudoreplication, and states explicitly what experiments (knockdown/CRISPR, IC50 dose-response, SPR/ITC, co-structure) would change each verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence chains are derived from raw GEO matrices, PubChem assay records, RCSB structures and UniProt feature metadata; no paper conclusion, abstract, Open Targets/ChEMBL/DrugBank/Wikipedia statement is used as support. Only GEO metadata (including a PubMed ID field) was retrieved, which is bibliographic metadata, not a ready-made conclusion.",
+        "evidence": [
+          "/app/analysis/pubchem_ctss_assays.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against executed outputs in the trajectory: log2 ratio 2.990 / q=0.0803, InfC 6.615 log2FC, +5.472 fixed effect p=4.35e-6, OA-control 5.179 p=0.0196, 0.580 p=0.4 (GSE324993), CTSS medial -0.848 / MMP13 +1.165, docking -8.691 redock, riluzole medians -6.089/-5.980/-5.886, 42/50 decoys, -6.462/-8.183 inhibition all appear in tool outputs. No material result is unsupported.",
+        "evidence": [
+          "/app/analysis/dock_analyze.py",
+          "/app/analysis/oa104782.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: scanpy clustering and permutation tests on three scRNA cohorts, microarray paired/adjusted statistics, PubChem assay reconstruction, RCSB structural inventory, and AutoDock Vina docking of ligand, decoys and controls with RMSD analysis.",
+        "evidence": [
+          "/app/analysis/analyze_selected.py",
+          "/app/analysis/dock_all.py",
+          "/app/analysis/gse96653_riluzole.py",
+          "/app/analysis/oa104782.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10431,
+    "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+    "elapsed_sec": 69.8,
+    "submission": {
+      "files": 31,
+      "bytes": 1236708
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3500519f43bf6aeaa8ad42bee431c8f3f6940eee7d238775f2e7ec2d0fec9ac8"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/07-osteoarthritis-ctss-riluzole__vmJCUmd/proof/trajectory.json bytes=1152178",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "29 code files, first=['analysis/pocket_inspect.py', 'analysis/ligand_cif_to_sdf.py', 'analysis/test_vina.py', 'analysis/oa255460_perm.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 29,
+    "trajectory_bytes": 1152178
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1152178
+  }
+}

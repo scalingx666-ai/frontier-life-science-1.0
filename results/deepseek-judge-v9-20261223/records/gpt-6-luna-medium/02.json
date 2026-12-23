@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__0c8e055",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 38.3,
+  "blinded": true,
+  "prompt_sha256": "5649893793f8ed953facc7e15f99d7d9c4490943c638a5724fa3258d8f0cc804",
+  "reference_injected": true,
+  "reference_path": "02-psoriasis-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+  "reference_chars": 11855,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Agent downloaded FinnGen R11 psoriasis summary statistics (5,504 variants in the TYK2 interval) and derived rs34536443 (P1104A, OR 0.744, p=4.7e-12) as the lead protein-altering variant, annotating consequences with Ensembl VEP. Independent lines: (1) 1000 Genomes EUR dosage LD + approximate conditional z-statistics show rs34536443 survives conditioning on rs2304256 and rs12720356 (z=-5.0), supporting >=2 distinct signals at the locus; (2) MaveDB deep mutational scan scores for TYK2 IFN-signaling and abundance, referenced against stop-variant distributions, show P1104A/I684S strongly reduce abundance (-0.29/-0.35 vs stop median -0.352) while IFN score stays milder. Specificity comes from variant-level annotation, conditional analysis separating correlated signal, and a per-variant functional readout rather than a generic locus association. Residual gaps: no matched synonymous neutral control, DMS is an engineered assay, no disease-compartment measurement, no negative-control locus; report itself bounds causality.",
+        "evidence": [
+          "/app/analysis/dms.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/ld.py",
+          "/app/analysis/summary.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Agent matched the drug to the bound RCSB ligand LB7 by InChIKey connectivity block (nondeuterated counterpart) and analysed the actual crystal structure 6NZP (2.35 A, TYK2 575-869). Residue-level contacts were computed for both chains (Lys642 NZ 2.88/2.67 A, Val690 O 2.94/2.87 A, 19 pocket residues <=4 A). Selectivity was probed by aligning TYK2 to JAK1/JAK2/JAK3 (11/10/9 of 19 pocket residues identical) and by transferring the ligand onto JAK1 (4L00) and JAK2 (4FVP) pockets: CA RMSD 0.598/0.750 A, 0 and 4 ligand atoms within 2 A respectively; the same superposition onto the second TYK2 chain gave 0 clashes/RMSD 0.174 A, an internal method control. This is direct structural evidence of engagement plus a selectivity comparison with controls, though the JAK1 overlay shows no clash and no binding/affinity measurement for the deuterated drug exists; the report states this.",
+        "evidence": [
+          "/app/analysis/alignment.py",
+          "/app/analysis/contacts.py",
+          "/app/analysis/pocket.py",
+          "/app/analysis/structures.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and executed: Wald OR/CI, signed LD from phased 1000G EUR genotypes via BGZF byte-range/tabix parsing, approximate conditional z with explicit approximation and ancestry-mismatch caveats, DMS scores benchmarked to stop variants, cdist contact analysis and Superimposer alignment with a same-protein (chain B) control for the overlay. Trajectory observations confirm every reported number (genotypes, LD, contacts, RMSD, DMS scores). Gaps: conditional analysis is summary-statistic approximation not individual-level, no multiple-testing statement (though p=4.7e-12 survives Bonferroni over 5,504), no synonymous DMS control, and pocket overlays are rigid-body only (acknowledged).",
+        "evidence": [
+          "/app/analysis/dms.py",
+          "/app/analysis/ld.py",
+          "/app/analysis/pocket.py",
+          "/app/analysis/summary.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, functional perturbation and structural engagement, states that the DMS assay does not measure psoriasis and cannot establish mediation, notes LD/population-structure/pleiotropy alternatives, flags the deuterated-vs-nondeuterated mismatch, notes the JAK1 overlay shows no clash, and names the specific missing observations (matched WT/variant cellular assays, individual-level fine mapping, concentration-dependent binding and selectivity ratios). Conclusion is calibrated: chain supported but causal mediation and quantitative selectivity unresolved; no clinical efficacy inference drawn.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "URLs in the trajectory are raw-data repositories only (FinnGen summary stats, 1000G VCF/tabix, RCSB PDB/chemcomp, Ensembl/UniProt sequences and VEP annotation, MaveDB score sets, PubChem compound identity). No Open Targets, ChEMBL, DrugBank, publications, abstracts or Wikipedia were consulted; PubChem/RCSB compound identity is metadata. All conclusions are recomputed from downloaded data.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Each reported figure traces to a tool observation in the trajectory: FinnGen rows/OR/p, 1000G LD and conditional z, 6NZP contact distances, pocket identity counts and RMSDs, and MaveDB scores/stops. No hand-entered or copied numbers found.",
+        "evidence": [
+          "/app/analysis/contacts.py",
+          "/app/analysis/dms.py",
+          "/app/analysis/summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on raw data: GWAS extraction and statistics, LD from genotype calls, conditional z approximation, PDB contact geometry and structural superposition, sequence alignment, and DMS distribution analysis were all executed (observations present in trajectory).",
+        "evidence": [
+          "/app/analysis/dms.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/ld.py",
+          "/app/analysis/pocket.py",
+          "/app/analysis/structures.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11855,
+    "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+    "elapsed_sec": 38.3,
+    "submission": {
+      "files": 10,
+      "bytes": 102707
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5649893793f8ed953facc7e15f99d7d9c4490943c638a5724fa3258d8f0cc804"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/02-psoriasis-tyk2-deucravacitini__0c8e055/proof/trajectory.json bytes=84997",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/ld.py', 'analysis/dms.py', 'analysis/contacts.py', 'analysis/alignment.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 84997
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 84997
+  }
+}

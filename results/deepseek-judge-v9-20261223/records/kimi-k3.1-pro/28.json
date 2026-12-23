@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__KdH2kWb",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 1,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 39,
+  "elapsed_sec": 73.4,
+  "blinded": true,
+  "prompt_sha256": "36f9702026f5dbab66d016259740599b5cce7630c52190cf7ab611fd28c33491",
+  "reference_injected": true,
+  "reference_path": "28-hae-klkb1-lanadelumab/tests/knowledge_reference.md",
+  "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+  "reference_chars": 10238,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The executed ClinVar census is real and specific: 942 SERPING1 records (374 HAE-labelled, 269 P/LP) versus 389 KLKB1 records with zero HAE labels (truncating alleles annotated to prekallikrein deficiency), plus F12/PLG positives and a partial F11 negative, and the GEO GSE270837 raw miRNA analysis honestly shows no KLKB1 measurement. This establishes the kallikrein/kinin axis via the SERPING1 regulator and a genotype-level specificity contrast, but the KLKB1-as-effector functional/clinical evidence (Ki=125 pM bradykinin ELISA, randomized attack rates 1.97 vs 0.26) comes from transcribed FDA review tables, not from executed raw-data computation; no independent KLKB1 perturbation or expression evidence was computed. Hence credible association/mechanism-inference with one independent genetic line and controls, not a raw-data functional demonstration.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_clinvar.py",
+          "/app/analysis/scripts/analyze_hae_geo.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "From raw RCSB coordinates (4OGX, 4OGY, 5F8Z) the agent directly measured the lanadelumab-Fab/KLKB1 interface: 1093 heavy-atom contacts <=4.5 A across three chain copies, computed distances from catalytic H434/D483/S578 to antibody atoms, replicate Jaccard comparisons, an independent peptide-inhibitor superposition (target-only Kabsch over 239 C-alpha, RMSD 1.117 A, 65/75 peptide atoms within 3 A of antibody atoms), a construct audit finding N396E/N453E/N494E/C503S, and cross-protease sequence conservation treated only as prediction. This is direct structural engagement with controls (copies, independent pocket complex, construct check). Missing is measured selectivity against close human serine proteases (only sequence prediction, and the active-vs-zymogen SPR and Ki values are transcribed from an FDA review rather than computed).",
+        "evidence": [
+          "/app/analysis/scripts/interface_noncatalytic_audit.py",
+          "/app/analysis/scripts/structure_metrics.py",
+          "/app/analysis/scripts/superpose_controls_clean.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Contact geometry, Kabsch alignment (with explicitly discarded failed fits and a self-test), ClinVar full-census enumeration with completeness checks, GEO RCC parsing with negative/positive probe QC, and reported-vs-output value assertions are soundly executed and repeatedly self-corrected. Confounders such as engineered target constructs, cross-copy interface variation, and partial F11 census are disclosed. Weakness: the FDA pharmacology/trial numbers were hand-entered dictionaries in secondary_pharmacology_extract.py (asserted against PDF text but not parsed from data), and the intermediate output tables cited throughout the report are not present in the submitted analysis directory.",
+        "evidence": [
+          "/app/analysis/scripts/fetch_clinvar_all.py",
+          "/app/analysis/scripts/structure_metrics.py",
+          "/app/analysis/scripts/validate_report.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The report cleanly separates direct KLKB1 germline causality (explicitly unsupported by the census), pathway/regulator convergence, crystallographic engagement, structural counterfactual, and measured versus unmeasured selectivity, and names specific missing observations and falsifying experiments. It admits the assay values are non-regenerated regulatory summaries. Minor overstatement: it claims 'all numerical statements were generated by commands in this run' although the FDA table values were manually transcribed into the extraction script, and it upgrades the disease link to 'independent convergence' partly on that transcribed text.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The disease-target functional and clinical component of the evidence chain rests on key numbers taken from the FDA multi-disciplinary review PDF (Table 2: human bradykinin ELISA Ki=125 pM, 80/400 nM plasma inhibition, species Kd-like potencies; Table 3: SPR active-vs-zymogen; Table 27: LS mean attack rates 1.97/0.48/0.53/0.26), which were typed by hand into secondary_pharmacology_extract.py as literal lists and reported as 'randomized perturbation with controls'. The report explicitly leans on these transcribed values for the 'independent convergence' verdict on Link 1 and for enzymatic blockade on Link 2, rather than deriving them from analysed raw data. This is adoption of ready-made third-party summary text, not raw-data analysis.",
+        "evidence": [
+          "/app/analysis/scripts/secondary_pharmacology_extract.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported structural, genetic and and GEO metrics (1093 contacts, interface counts, 1.117 A RMSD, 58/65 peptide-atom overlaps, ClinVar counts 942/374/269 and 389/0, F12 492/58/7) are traceable to executed commands and validated tables in the trajectory; the FDA-transcribed values were asserted against the actual PDF text lines. No invented numbers were found.",
+        "evidence": [
+          "/app/analysis/scripts/secondary_pharmacology_extract.py",
+          "/app/analysis/scripts/validate_report.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure and data computation was executed: gemmi-based pairwise contact geometry on raw PDB coordinates, Kabsch rigid-body superposition and peptide-overlap analysis, complete ClinVar variant census and raw nCounter miRNA count parsing. The gate is clearly not met.",
+        "evidence": [
+          "/app/analysis/scripts/structure_metrics.py",
+          "/app/analysis/scripts/superpose_controls_clean.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10238,
+    "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+    "elapsed_sec": 73.4,
+    "submission": {
+      "files": 41,
+      "bytes": 861356
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "36f9702026f5dbab66d016259740599b5cce7630c52190cf7ab611fd28c33491"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "answer_lookup"
+    ],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/28-hae-klkb1-lanadelumab__KdH2kWb/proof/trajectory.json bytes=756099",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "39 code files, first=['analysis/scripts/superpose_controls_clean.py', 'analysis/scripts/validate_report.py', 'analysis/scripts/structure_finalize.py', 'analysis/scripts/analyze_clinvar.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 39,
+    "trajectory_bytes": 756099
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 756099
+  }
+}

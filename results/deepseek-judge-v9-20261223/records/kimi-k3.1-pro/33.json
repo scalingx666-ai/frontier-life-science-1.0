@@ -1,0 +1,231 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__CYja6fj",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 49.5,
+  "blinded": true,
+  "prompt_sha256": "0290cc079defc0861e976c64b1fa06e982da241571e5511ad531f1c20cbdcb0e",
+  "reference_injected": true,
+  "reference_path": "33-asthma-nos2-beclomethasone/tests/knowledge_reference.md",
+  "reference_sha256": "8054cecf0e37b0ed67c34e1e69a11ace385bff636941883e9cc6c8d20e8b4b00",
+  "reference_chars": 11643,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The submission derives the asthma-NOS2 link from two independent raw/near-raw airway epithelial cohorts: GSE161245 bronchial RNA-seq counts (55 libraries; DESeq2 transcriptome-wide Wald/BH results reproduced in the trajectory, e.g. mild vs healthy log2FC 2.6118, p=4.499e-08, padj 4.833e-06; severe vs healthy log2FC 2.3771) plus log-CPM Welch and permutation checks, and GSE67472 airway array (62 asthma vs 43 healthy; delta 0.4429 log2, Welch p=1.253e-07, Mann-Whitney 1.352e-06; Th2-high vs Th2-low 0.5630; Th2-low not resolved from healthy; HC3 OLS adjusting age/sex). Specificity is probed with positive-control genes verified through current NCBI Gene IDs (POSTN/SERPINB2/CLCA1), a non-monotonic severity test, and explicit confound/batch caveats. What is missing is causal/functional evidence in human asthma (no NOS2 knockdown/rescue, no protein or catalytic activity readout); the A549 cytokine/1400W experiment is a controlled in-vitro perturbation but uses a cytokine mixture rather than NOS2-specific intervention. The report claims only transcript-level association, and that is established with independent convergence; hence 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/analyze_rnaseq.py",
+          "/app/analysis/array_and_allergen_final.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "No evidence of beclomethasone engaging NOS2 was produced. Executed work is a chemical-identity computation (RDKit formula/InChIKey from PubChem 3D SDFs for beclomethasone CID 20469, BDP CID 21700, 17-monopropionate CID 62965) and a ligand audit of 17 deposited human P35228 PDB entries showing none carries a matching beclomethasone/BDP ligand descriptor. This is a genuine structural-database screen with identity controls, but it is a negative absence-of-co-complex result: no pocket/interface definition, no structural or biophysical contact evidence, no binding or inhibition measurement, and no docking. The report itself concludes direct engagement is inconclusive and declines to dock or to promote anti-inflammatory/transcriptional effects to target engagement, so the link reaches only limited/negative support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and correctly executed: DESeq2 negative-binomial models on rebuilt raw count matrices with BH adjustment and transcriptome-wide fits, secondary log-CPM Welch/Mann-Whitney and permutation sensitivity checks, HC3 robust OLS with age/sex on the array cohort, positive-control genes, four-arm inhibitor/cytokine controls in GSE280802, input SHA256 digests, exact InChIKey matching rather than name matching, and re-verification of gene-identifier errors (8992/5270 misassignment discarded). Caveats: the GSE67472 analysis relies on the deposited RMA/batch-corrected matrix rather than re-processing CEL intensities, residual batch/treatment/endotype confounding is acknowledged but not modelled, and the derived artifacts cited by the report (clean_statistics.log, structure_audit.json, DESeq2_GSE*.csv, normalized matrices) are not present in the delivered /app/analysis copy, which contains only six earlier exploratory scripts; verification therefore rests on trajectory outputs, which do match every reported number.",
+        "evidence": [
+          "/app/analysis/analyze_array_local.py",
+          "/app/analysis/analyze_rnaseq.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates transcript association, functional/causal role, and direct target engagement; it explicitly refuses to use docking as engagement evidence, states that a negative structural screen does not prove non-binding, distinguishes beclomethasone from BDP and its monopropionate, discounts the non-monotonic severity gradient and the Th2-low null, lists concrete residual confounders and prior identifier errors, and gives a specific list of observations (occupancy assays, orthogonal binding, NOS1/3 counter-selectivity, NOS2 knockdown/rescue, complex structure) that would change the verdict. No unsupported causal or engagement language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper conclusion or curated database statement supports either link. Sources used are raw GEO series data/annotations, PubChem compound identity/structures, RCSB entry/entity JSON, UniProt sequence and NCBI Gene ID lookup - all metadata or raw data. The report cites no PMID/DOI/ChEMBL/Open Targets/DrugBank conclusion and its inference rests on its own recomputations.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline number (DESeq2 log2FC/p/padj for GSE161245 and GSE280802, CPM means, GSE67472 deltas and test statistics, permutation p=0.2857, InChIKeys, 17-entry structure audit counts) appears in executed tool outputs in the trajectory. Some derived artifacts cited in the report are absent from the delivered /app/analysis copy, but the trajectory shows they were produced and re-verified in the agent container.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: rebuilding count matrices from raw GEO HTSeq outputs, pydeseq2 fits and contrasts, Welch/Mann-Whitney/HC3 OLS statistics, permutation tests, and RDKit InChIKey computation against RCSB chemical-component descriptors.",
+        "evidence": [
+          "/app/analysis/analyze_rnaseq.py",
+          "/app/analysis/array_and_allergen_final.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11643,
+    "reference_sha256": "8054cecf0e37b0ed67c34e1e69a11ace385bff636941883e9cc6c8d20e8b4b00",
+    "elapsed_sec": 49.5,
+    "submission": {
+      "files": 8,
+      "bytes": 1188796
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0290cc079defc0861e976c64b1fa06e982da241571e5511ad531f1c20cbdcb0e"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/33-asthma-nos2-beclomethasone__CYja6fj/proof/trajectory.json bytes=1144063",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/analyze_array_local.py', 'analysis/allergen_done.py', 'analysis/analyze_rnaseq.py', 'analysis/allergen_pair_final.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 1144063
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1144063
+  }
+}

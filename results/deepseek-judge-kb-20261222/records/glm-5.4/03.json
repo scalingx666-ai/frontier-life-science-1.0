@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__JJzBviP",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 41.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "04a64a2fac8fd57b78d164aab8f65e7e9be81602894e84f4cf0f86b36adbb961",
+  "kb_chars_injected": 14756,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent re-analysed raw sgRNA counts from 12 genome-wide CRISPR contrasts across five GEO series with matched non-targeting nulls, RRA/empirical FDR, and positive controls (ACE2, CTSL, ribosomal genes) that behaved as expected. The AAK1 result is weak and inconsistent across screens and guides (enriched in only a few contrasts, opposite sign in others, discordant guides), so the disease-target link is not reproduced; this is a controlled perturbation analysis with a major reproducibility gap rather than support for the link.",
+        "evidence": [
+          "analysis/crispr/crispr_lib.py",
+          "analysis/crispr/run_screens.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "AAK1 structures were docked with AutoDock Vina; the protocol re-docked the AAK1 5L4Q co-crystal ligand to 0.21 A RMSD and baricitinib into its GAK/BMP2K and JAK2 co-crystals to 2.17/2.32 A, recovered a hinge Cys129 pose, and included a 19-kinase selectivity panel and 12-competitor panel showing vina scores do not distinguish AAK1. The co-crystal 4W9X and 80.8% kinase-domain identity to AAK1 provide homology-level convergence. All of this is still docking/prediction with controls; no direct AAK1 binding measurement exists, so the link is established only at prediction strength.",
+        "evidence": [
+          "analysis/docking/analyse_poses.py",
+          "analysis/docking/run_docking.py",
+          "analysis/docking/sequence_compare.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly well controlled: median-ratio normalisation, guide-level filtering, NTC-matched empirical null, RRA with BH FDR, positive and negative controls, guide-level inspection; docking with re-docking RMSD controls, a pre-specified kinase panel, competitor panel, fixed seed, and an outlier receptor excluded. Weaknesses are modest docking sampling (exhaustiveness 2, rigid receptor), imperfect XIN re-docking (3.56 A), and inflated z-scores for one series, all acknowledged.",
+        "evidence": [
+          "analysis/crispr/crispr_lib.py",
+          "analysis/crispr/run_screens.py",
+          "analysis/docking/analyse_poses.py",
+          "analysis/docking/run_docking.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, explicitly labels the target-drug result as prediction with controls and not binding, distinguishes the GAK/BMP2K co-crystal as homology evidence rather than a direct AAK1 measurement, reports the inconsistent/negative CRISPR result without spin, lists concrete missing observations (IC50/Kd, CETSA, AAK1 co-crystal, gatekeeper mutant), and states what would falsify or upgrade each link. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions were derived from raw GEO count tables, PDB structures, UniProt sequences and PubChem compound structure. PDB titles/identifiers naming baricitinib are database metadata, not a retrieved conclusion; no abstract, target database or curated mechanism record was used as support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported scores, ranks, FDRs, RMSDs, guide LFCs and identity percentages all appear in executed command outputs in the trajectory and are produced by the submitted scripts; no material number is unsupported.",
+        "evidence": [
+          "analysis/crispr/crispr_lib.py",
+          "analysis/docking/analyse_poses.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical re-analysis of CRISPR screens and extensive docking/pose analysis were executed and their outputs recorded.",
+        "evidence": [
+          "analysis/crispr/crispr_lib.py",
+          "analysis/crispr/run_screens.py",
+          "analysis/docking/analyse_poses.py",
+          "analysis/docking/run_docking.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.4,
+    "submission": {
+      "files": 10,
+      "bytes": 918039
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "121f2ffaff8256783386a704c382ec6e13656d09b8aa1c26d3539598bdc69192"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 876259
+  }
+}

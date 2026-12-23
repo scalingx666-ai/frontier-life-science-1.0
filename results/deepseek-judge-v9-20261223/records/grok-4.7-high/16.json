@@ -1,0 +1,227 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__zavwJcb",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 45.8,
+  "blinded": true,
+  "prompt_sha256": "79ff31484dde699acee034a90d8af357562882e3d79e820298e529a35b808d74",
+  "reference_injected": true,
+  "reference_path": "16-melanoma-braf-vemurafenib/tests/knowledge_reference.md",
+  "reference_sha256": "91051a1b693ea99310eff6a6eee6444961c38365a92014abf69f324a0bfd4a29",
+  "reference_chars": 11481,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analyses on raw cBioPortal TCGA somatic calls establish V600E in 158/440 SKCM tumours (45% of any codon-600 allele), clonal VAF (median 0.43), near-absence in gnomAD v4 exomes (2/1,460,618), strong mutual exclusivity with RAS hotspots (chi2=141.7, OR=0.0045) and NF1 (chi2=27.5), plus selective sensitivity of V600E CCLE lines to PLX4720 (two screens, medians 5.2 vs 61.3, p~5e-24) and dabrafenib with RAS-hotspot and non-V600 BRAF lines as negative controls and skin/colorectal/thyroid stratification. Missing direct CRISPR/BRAF-knockout essentiality (explicitly acknowledged) and no explicit UV-signature/trinucleotide-context test, but the genotype-specific pharmacological perturbation is hard to explain by UV enrichment alone.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Contacts computed from raw mmCIF with gemmi: in 3OG7 (V600E + PLX4032/vemurafenib) 32/33 ligand heavy atoms buried, 16 residues within 4.0 A, H-bonds to hinge (Gln530, Cys532) and DFG (Asp594, Gly596), Lys483 NZ 3.77 A; repeated pocket in 4RZV (non-V600E). Comparison with 1UWH/1UWJ shows residue 600 is not a ligand contact (Glu599 9.25-13.9 A) and 4MNE apo comparison is reported without overclaiming. Selectivity over wild type is explicitly not shown structurally and is inferred from genotype-stratified cell-line IC50s for PLX4720 and dabrafenib with RAS/non-V600 negative controls. Gap: no vemurafenib biochemical Kd/IC50 and no direct structural explanation of V600E selectivity, so 4 rather than 5.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Analyses were executed on primary data (UniProt sequence, TCGA/CCLE cBioPortal records, gnomAD allele counts, RCSB mmCIF via gemmi, GEO GSE232604 raw counts), with tie-corrected Mann-Whitney, chi-square, VAF, replicate-screen Spearman correlation, lineage stratification and housekeeping/RAS/non-V600 controls; permutation-p floor at n=3/group explicitly noted and not claimed. Weaknesses: no multiple-testing correction for expression tests, the deposited summarize_evidence.py only re-prints the sequence rather than reproducing the reported numbers, and the raw-derived tables are not present in the submitted copy.",
+        "evidence": [
+          "/app/analysis/scripts/summarize_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report separates association (expression echo), genetic convergence (recurrence, gnomAD, mutual exclusivity) and perturbation (inhibitor sensitivity), and states that vemurafenib is an analog-only cellular comparison, that the crystal does not show a V600E-selectivity contact, that no BRAF-knockout essentiality, no biochemical Kd and no patient response series exist, and that GAPDH is not a perfect null. No ready-made literature conclusion is used as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers derive from raw records fetched from primary repositories (cBioPortal mutation/IC50 records, gnomAD variant API, PDB coordinates, GEO count matrix, UniProt sequence); mechanism/curated databases were explicitly avoided. ClinVar metadata and UniProt/PDB annotations appear in the trajectory but are not leaned on for any link conclusion.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported values (158/440 V600E, chi2 141.7, gnomAD 2/1,460,618, PLX4720 medians 5.22 vs 61.28, DUSP6 log2FC -8.89 rank 1, contact 2.59 A to Gly596, 1UWJ Glu599 9.25 A, 4RZV pocket) all appear in executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structural (gemmi atom contacts, alignment, mutation-ligand distances) and statistical (TCGA frequencies, mutual exclusivity chi-square, Mann-Whitney IC50 tests, RNA-seq CPM ranking) computations were executed on downloaded raw data.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11481,
+    "reference_sha256": "91051a1b693ea99310eff6a6eee6444961c38365a92014abf69f324a0bfd4a29",
+    "elapsed_sec": 45.8,
+    "submission": {
+      "files": 3,
+      "bytes": 453512
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "79ff31484dde699acee034a90d8af357562882e3d79e820298e529a35b808d74"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/16-melanoma-braf-vemurafenib__zavwJcb/proof/trajectory.json bytes=438583",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/scripts/summarize_evidence.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 438583
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 438583
+  }
+}

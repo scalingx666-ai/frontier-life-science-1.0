@@ -1,0 +1,246 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__4YDH22k",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 44.9,
+  "blinded": true,
+  "prompt_sha256": "7f32947f60174ca985e0a4b63290446a1a3dfd27932751f28cb62f1dfa1c1b02",
+  "reference_injected": true,
+  "reference_path": "31-hcm-myh7-mavacamten/tests/knowledge_reference.md",
+  "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+  "reference_chars": 12355,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent itself rebuilt a variant-level HCM series for MYH7 from raw Ensembl phenotype-region assertions, annotated all 3,429 locus/alt alleles through VEP, joined gnomAD v4.1 site counts, and computed motor-domain enrichment of P/LP missense residues versus rare gnomAD missense background (OR 2.86, p 1.2e-13) and versus VUS (OR 1.87), plus missense constraint and a GWAS locus check that found no MYH7-specific common-variant signal. This is a credible, specificity-controlled association, but the disease assignment still rests on ClinVar curator labels rather than new case-control, segregation, or functional data, and the GWAS did not independently validate MYH7; hence 3 rather than 4.",
+        "evidence": [
+          "/app/analysis/analyze_disease_variants.py",
+          "/app/analysis/annotate_clinvar_vep.py",
+          "/app/analysis/fetch_gnomad_region.py",
+          "/app/analysis/parse_clinvar.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural engagement is derived from six downloaded mmCIF structures: XB2 (formula/MW verified) makes recurrent <=5 A contacts to a 13-16 residue MYH7 motor-domain pocket (human P12883 numbering verified by alignment), with nucleotide-site ligands 24.8-27.8 A away, ligand-negative entries as controls, and apo/drug RMSD controls showing no uniform lever displacement. Independently, raw donor cardiac-fiber force-pCa data (71 fibers, 6 donors, 0.5 uM mavacamten) show donor-paired reductions in Fmax (~-31%) and submaximal force with donor-level statistics and multiplicity handling. Affinity, ATPase kinetics, and isoform selectivity are absent, so 4 (structural plus functional with controls) is appropriate.",
+        "evidence": [
+          "/app/analysis/analyze_force.py",
+          "/app/analysis/compare_motor_conformations.py",
+          "/app/analysis/download_inputs.py",
+          "/app/analysis/structure_contacts.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are correctly executed and mostly conservative: donor-level pairing rather than fiber pseudoreplication, Holm adjustment, Hill-fit R2 reported, active-force reconstruction independently validated against the supplied column (max error 0), allele orientation and reference-base QC (3,204/3,204 VEP colocated allele matches), multiple-testing-aware locus windows, GWAS p-value recomputation from beta/SE, sequence-verified residue numbering and explicit apo/drug structural controls. Limitations: the genetic evidence has no external case-control validation, and the fiber analysis has no documented randomization and n=6. Solid, validated basic analysis without leakage/batch confounding issues.",
+        "evidence": [
+          "/app/analysis/analyze_disease_variants.py",
+          "/app/analysis/analyze_force.py",
+          "/app/analysis/analyze_gwas_locus.py",
+          "/app/analysis/annotate_clinvar_vep.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates the two links, labels ClinVar assertions as assertions rather than causality, reports counterweights (49 P/LP alleles also VUS, 177 P/LP alleles present in gnomAD, max AC 202), explicitly states that the GWAS gives no independent MYH7 assignment, refuses to treat structural occupancy as affinity/kinetics/selectivity, documents that the force assay is not purified MYH7, notes the Wilcoxon p is the minimum possible at n=6 and not multiplicity-robust after Holm, and lists five specific unresolved questions and the evidence that would change the verdict. No causal overclaiming.",
+        "evidence": [
+          "/app/analysis/analyze_force.py",
+          "/app/analysis/build_report.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report and scripts state and show that no Open Targets, DrugBank, ChEMBL, KEGG, STRING, Wikipedia or published conclusion/number was used. ClinVar HCM labels are variant-level records used as stratifying assertions, not a curated target-disease conclusion; GWAS Catalog metadata was used only to locate the raw summary-statistics file, whose associations were recomputed by tabix and beta/SE; structures, gnomAD counts, VEP annotations and the Figshare raw workbook were analyzed directly.",
+        "evidence": [
+          "/app/analysis/analyze_gwas_locus.py",
+          "/app/analysis/annotate_clinvar_vep.py",
+          "/app/analysis/download_inputs.py",
+          "/app/analysis/parse_clinvar.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "build_report.py reads every reported number from JSON/TSV tables produced by the analysis scripts with no hard-coded result literals; the trajectory shows the scripts executed (including earlier fixes of hard-coded reference values and a reversed Hill sign), and the final end-to-end run_all.sh completed with all raw-input hashes verified. Reported statistics (e.g., Fisher tables, donor means, RMSDs, contact lists) trace to computation code in the submitted scripts.",
+        "evidence": [
+          "/app/analysis/analyze_disease_variants.py",
+          "/app/analysis/analyze_force.py",
+          "/app/analysis/build_report.py",
+          "/app/analysis/structure_contacts.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: VEP-annotated variant integration with Fisher enrichment and constraint tests, GWAS tabix locus scan, structure contact/alignment/RMSD analysis on 8 mmCIF files, and nonlinear Hill fitting of single-fiber force-pCa data with donor-paired statistics and multiplicity correction.",
+        "evidence": [
+          "/app/analysis/analyze_disease_variants.py",
+          "/app/analysis/analyze_force.py",
+          "/app/analysis/analyze_gwas_locus.py",
+          "/app/analysis/compare_motor_conformations.py",
+          "/app/analysis/structure_contacts.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12355,
+    "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+    "elapsed_sec": 44.9,
+    "submission": {
+      "files": 16,
+      "bytes": 1593750
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7f32947f60174ca985e0a4b63290446a1a3dfd27932751f28cb62f1dfa1c1b02"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/31-hcm-myh7-mavacamten__4YDH22k/proof/trajectory.json bytes=1483565",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "14 code files, first=['analysis/structure_inventory.py', 'analysis/analyze_force.py', 'analysis/parse_clinvar.py', 'analysis/annotate_clinvar_vep.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 14,
+    "trajectory_bytes": 1483565
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1483565
+  }
+}

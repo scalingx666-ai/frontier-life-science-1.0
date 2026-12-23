@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__RsrBUvZ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 52.2,
+  "blinded": true,
+  "prompt_sha256": "88fcdac34ac82fdf2cf0e16ece236db69a7d33bc3a7044c18d6b28fa13935266",
+  "reference_injected": true,
+  "reference_path": "03-covid-aak1-baricitinib/tests/knowledge_reference.md",
+  "reference_sha256": "4b527cf662c49f39b7882abbcd02cfef126b07972747847cabf053971b00d971",
+  "reference_chars": 10745,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent reprocessed raw guide-count tables from five genome-wide CRISPR screens (GSE209750, GSE175666, GSE197962, GSE158298, GSE237122) with CPM normalization, guide-level LFC medians, replicate structure, ACE2/CTSL internal positive controls, mock-vs-input fitness controls and an HCoV-OC43 specificity control. The executed evidence is consistently null/inconsistent for AAK1 (e.g. AAK1 rank 12,480/18,855 with mean guide LFC -0.023 in the triplicate A549-ACE2 screen while ACE2 ranks 1st and CTSL 5th). This is controlled perturbation evidence that argues against a large nonredundant proviral dependency, but it is a negative result from survival screens with unresolved redundancy (BMP2K/GAK), no arrayed titer/rescue experiment, and one weakly positive arm, so the positive host-dependency claim is not established (inconclusive).",
+        "evidence": [
+          "/app/analysis/analyze_huh75.py",
+          "/app/analysis/analyze_screens.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Two independent direct competition-binding measurements were executed on the raw data: (1) HMS LINCS KINOMEscan dataset 20227, where baricitinib at 10 uM leaves recombinant human partial-length AAK1 (UniProt Q2M2I8, GeneID 22848) at 7.6% of DMSO control across a 456-kinase panel (rank 87/456), with JAK1/JAK2/JAK3 domain controls at 0.0/0.3/0.0%; (2) PRIDE PXD005336 kinobead dose-response in cell lysate, independently refit with a 4PL including DMSO (EC50 69.03 nM, Hill 0.866, R2 0.9746, apparent Kd 46.46 nM, rank 2/27 high-confidence targets). These are direct engagement measurements with related-kinase and concentration controls, stronger than docking or association. Limitations remain: exact AAK1 construct boundaries undocumented, single high concentration in the phage assay, lysate complex confounding (AP2 subunits also bind), no ATP competition, no cellular engagement, and no AAK1 co-crystal.",
+        "evidence": [
+          "/app/analysis/analyze_baricitinib_kinobeads.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed against raw data: guide counts normalized to CPM, per-replicate log2 fold changes, median gene scores with baseline filters, positive/negative controls (ACE2, CTSL, mock-vs-input, OC43), multiple independent datasets with inconsistent arms reported rather than cherry-picked; the kinobead 4PL refit was corrected to include DMSO and reproduced the table fit; the LINCS matrix was parsed with correct rank/ties handling and JAK controls. Validation is internal and cross-dataset, with residual gaps (rank/median statistics without formal genome-wide significance, single-dose KINOMEscan, no purified-domain or cellular validation).",
+        "evidence": [
+          "/app/analysis/analyze_baricitinib_kinobeads.py",
+          "/app/analysis/analyze_huh75.py",
+          "/app/analysis/analyze_screens.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates the two links, states that the disease link is not established while explicitly noting null screens do not prove irrelevance (context, redundancy, assay format), and reaches a calibrated overall 'not established' verdict. It distinguishes binding/competition from kinase inhibition, cellular engagement and clinical mediation; names the exact missing experiments (residue-defined construct, purified-protein IC50, ATP competition, pocket mutants, NanoBRET/CETSA, phospho-AP2M1, AAK1 drug-resistant mutant epistasis); and explicitly excludes curated PubChem annotations and literature claims from the evidence chain (quarantined in the trajectory).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain rests on the agent's own computations on raw GEO guide counts, the LINCS KINOMEscan raw matrix and the PRIDE kinobead supplement. PubChem curated records that were retrieved were deliberately quarantined (steps 88-89 of trajectory) and the report states they were excluded; PubChem is used only for compound identity metadata. No paper conclusion, abstract number or curated target-disease database statement is used as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers trace to executed command outputs in the trajectory: screen table and AAK1 ranks/LFC/CI (step 85), LINCS 7.6% rank 87/456 (step 65), kinobead reported/refit EC50 69.03, Kd 46.46, R2 0.9746, Hill 0.866 (steps 50-51), guide-level LFCs and fitness controls (steps 65, 87). Output tables referenced in the report are not present in the submitted copy, but their values are reproducible from the included scripts and recorded observations.",
+        "evidence": [
+          "/app/analysis/analyze_baricitinib_kinobeads.py",
+          "/app/analysis/analyze_screens.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed analysis is present: multi-dataset CRISPR screen processing with controls, LINCS kinome panel ranking, and a nonlinear 4PL dose-response refit on the kinobead data, all with observed outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_baricitinib_kinobeads.py",
+          "/app/analysis/analyze_huh75.py",
+          "/app/analysis/analyze_screens.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10745,
+    "reference_sha256": "4b527cf662c49f39b7882abbcd02cfef126b07972747847cabf053971b00d971",
+    "elapsed_sec": 52.2,
+    "submission": {
+      "files": 6,
+      "bytes": 770858
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "88fcdac34ac82fdf2cf0e16ece236db69a7d33bc3a7044c18d6b28fa13935266"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/03-covid-aak1-baricitinib__RsrBUvZ/proof/trajectory.json bytes=746413",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "4 code files, first=['analysis/analyze_huh75.py', 'analysis/analyze_baricitinib_kinobeads.py', 'analysis/fetch.sh', 'analysis/analyze_screens.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 4,
+    "trajectory_bytes": 746413
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 746413
+  }
+}

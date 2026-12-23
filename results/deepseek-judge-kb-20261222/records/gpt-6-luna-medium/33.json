@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__0e5d654",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 52.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "0e945a5b89c60b177515b1560a8048e9ca562b21383b81b24ec639dd5820d924",
+  "kb_chars_injected": 15940,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The submission analyzes two independent airway-epithelial cohorts from deposited expression data, verifies NOS2 probe annotation against platform records, reports effect sizes and intervals versus controls, compares severe versus non-severe asthma, and examines Th2-high versus Th2-low disease with age/sex adjustment and NOS1/NOS3 specificity comparisons. This establishes a reproducible disease-associated expression signal with a compartment/endotype pattern, but not functional or causal disease evidence; severity discrimination is appropriately negative.",
+        "evidence": [
+          "analysis/expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No direct beclomethasone-NOS2 engagement is shown. The executed structural/chemical analysis audits NOS2 PDB entries for bound ligands, finds no beclomethasone, and computes low Tanimoto similarity to representative co-crystallized ligands; this is negative association-prediction evidence without binding, pocket, or biophysical measurement. The donor-paired dexamethasone perturbation provides only related-glucocorticoid, transcriptional context and does not test beclomethasone-NOS2 engagement.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/perturbation.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The expression analyses use sample-level Welch tests with confidence intervals, cross-cohort replication, probe-to-gene verification, and an age/sex-adjusted HC3 regression; donor-paired count analysis uses median-ratio normalization, exact sign-flip tests, and glucocorticoid-response controls. Structural checks derive ligands from UniProt/RCSB records rather than assuming identity. Limitations include reliance on deposited normalized matrices, lack of multiple-testing correction, and unadjusted confounding in one cohort, but the methods are appropriately conservative and executed.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/expression.py",
+          "analysis/perturbation.py",
+          "analysis/structures.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates disease association from causality and from target engagement, keeps the target-drug link weak, distinguishes beclomethasone from beclomethasone dipropionate, recognizes that dexamethasone is a different drug, notes confounding and probe-performance limitations, and specifies the binding, activity, cellular-engagement, and control observations needed for a stronger claim. It does not promote expression, chemical similarity, or inflammatory modulation to direct engagement.",
+        "evidence": [
+          "analysis/expression.py",
+          "analysis/perturbation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's conclusions and numbers come from executed analyses of GEO matrices/raw counts, platform annotations, PubChem/RCSB identities, and NOS2 structures. No publication abstract, review, or curated mechanism annotation is used as the support for either link.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/expression.py",
+          "analysis/perturbation.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported effect sizes, confidence intervals, p-values, Tanimoto similarities, sample counts, and perturbation differences all appear in executed command outputs in the trajectory and are reproducible from the submitted scripts.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/expression.py",
+          "analysis/perturbation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: reanalysis of two microarray cohorts, donor-paired count normalization and sign-flip testing, chemical fingerprint similarity, and structural ligand/UniProt record auditing.",
+        "evidence": [
+          "analysis/chemistry.py",
+          "analysis/expression.py",
+          "analysis/perturbation.py",
+          "analysis/structures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 52.0,
+    "submission": {
+      "files": 8,
+      "bytes": 139246
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1fe6e56456c3d49075d46e3387ebde00868edce5221f5beca3734175071c6982"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 124671
+  }
+}

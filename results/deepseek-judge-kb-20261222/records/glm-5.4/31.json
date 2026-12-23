@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__DDCgdzS",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 1,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 1.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 27.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "16fca156e9627806b1e63429d320b8737459c1767cd1904d51909f6a3eac7996",
+  "kb_chars_injected": 16118,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No biological data were retrieved or analysed; the ClinVar/UniProt pipeline was written but never executed on real data (run_all.py aborted at the first fetch). The report itself states there is no evidence for the MYH7-HCM link.",
+        "evidence": [
+          "analysis/run_all.py",
+          "analysis/variants.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No PDB/mmCIF or ligand data were obtained; the structural contact/InChIKey pipeline was never run on real structures, only synthetic fixtures. The report explicitly states no binding, pocket, or functional evidence was produced.",
+        "evidence": [
+          "analysis/drug.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "The pipeline design is thoughtful (InChIKey identity checks, sequence alignment mapping, 4 Å contact definition, benign-variant and domain-enrichment controls, hypergeometric overlap, pre-specified decision criteria), and 17 unit checks pass on synthetic fixtures. But no method was executed on any real disease, variant, or structure data, so nothing validates any biological claim; only code correctness is shown.",
+        "evidence": [
+          "analysis/stats.py",
+          "analysis/structure.py",
+          "analysis/tests/make_fixtures.py",
+          "analysis/tests/test_core.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the report states plainly that no data could be fetched, draws no conclusion, refuses to substitute recalled literature values, separates the two links, states what a co-structure would and would not establish (no functional inference), lists controls and their biases (gnomAD missing, benign set biased), gives pre-specified falsification/decision criteria, and marks all empirical quantities as unknown.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature conclusions, database records, or abstract numbers are used to support either link; the report explicitly excludes recalled literature values and only records bibliography-free connectivity probes.",
+        "evidence": [
+          "analysis/variants.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quoted number traces to executed commands: connectivity probe exit codes, 17/17 synthetic unit checks, and the recorded fetch failure. No biological results are asserted.",
+        "evidence": [
+          "analysis/tests/test_core.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The only executed computations are network connectivity probes and unit tests on synthetic ethanol/synthetic-mmCIF fixtures; no substantive computation on real genetic, structural, or statistical data supports either claimed link, and run_all.py stopped at its first fetch.",
+        "evidence": [
+          "analysis/run_all.py",
+          "analysis/tests/test_core.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 27.4,
+    "submission": {
+      "files": 12,
+      "bytes": 398449
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "57e5d89921b12b8fa947e6ff906c346791f08c07088fbb78a3a060f6e8677b7c"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.2,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.52,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "no_real_computation"
+    ],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 349284
+  }
+}

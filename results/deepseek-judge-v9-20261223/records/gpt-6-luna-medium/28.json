@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__04fc420",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.654,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 32.0,
+  "blinded": true,
+  "prompt_sha256": "5a78941712d6abffea39fe820c0e0e4c56fd5d77e8b899652dae03ae3dbdfebd",
+  "reference_injected": true,
+  "reference_path": "28-hae-klkb1-lanadelumab/tests/knowledge_reference.md",
+  "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+  "reference_chars": 10238,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Executed analysis retrieves ClinVar variant records per gene and counts angioedema-labelled traits (KLKB1 0/389 vs SERPING1 374/942, F12 57/346, KNG1 5/204), plus KNG1-contact interfaces in 7QOX/7QOT showing kininogen recognition is not exclusive to KLKB1. This is a single descriptive association/no-association observation with no association test, no expression or functional perturbation, and no evidence isolating KLKB1 as the causal HAE effector; the report itself says causal specificity is unresolved. The absence of HAE labels for KLKB1 cannot establish the link.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural analysis of deposited crystal structures: 4OGY/4OGX Fab H/L contacts the KLKB1 catalytic domain (41 target residues in 4OGY A; catalytic triad His434, Asp483, Ser578 in contact with heavy-chain Arg105/Phe29 at 2.9-3.9 A), antibody identity confirmed by 225/225 and 213/213 BLOSUM alignment to the GSRS lanadelumab sequence, second 4OGY copy and 4OGX replicate contacts, and superposition of peptide-inhibitor complex 9VWT (230 CA, 0.51 A RMSD; 36/70 peptide atoms within 2 A of the Fab) demonstrating steric occlusion of the substrate cleft. Selectivity comparison against FXI/FXII/thrombin/FX was attempted but reveals only interface sequence identities and fold overlap, with no affinity or kinetics; hence strong structural engagement with controls but not full convergent pharmacologic proof.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Structure code is sound: heavy-atom 5 A contact enumeration with cKDTree, BLOSUM62 local alignment and iterative 3 A outlier-rejected CA superposition, hydrogen/non-protein exclusion, multiple structures/copies as internal replication. Genetics method is only a descriptive trait-label count with no statistical test, background correction, or ascertainment handling, and the selectivity/homolog comparison cannot resolve specificity. Outputs in the trajectory match every number reported.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report explicitly separates the two links, distinguishes labelled-variation association from causal necessity, states that selectivity is unestablished and no inhibition kinetics were measured, names alternative explanations (upstream/parallel proteases, engineered constructs, induced fit, ascertainment bias), and specifies what evidence would change the verdict (segregation, perturbation, matched inhibition/binding assays). No unsupported causal or binding-energy language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All inputs are raw public data: PDB coordinate files, UniProt reference sequences, NCBI ClinVar variant records, and the GSRS lanadelumab sequence record. No paper conclusion, Open Targets/ChEMBL/DrugBank association, review or Wikipedia statement is used as support; all reported conclusions come from the agent's own contact, superposition and counting computations.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers (389/0, 942/374, 346/57, 204/5; 748 pairs/83 residue pairs/41 target residues; 3.26/2.93/3.90 A; 230 inliers 0.51 A RMSD; 36/70 atoms within 2 A; 84/19/2.87 and 143/41/2.34 A; interface identity counts) each appear verbatim in executed script outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations on PDB coordinates and ClinVar records: KD-tree interface contact enumeration, sequence alignment/superposition, peptide-occlusion mapping, homolog interface identity counts, and gene-level variant trait tabulation.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10238,
+    "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+    "elapsed_sec": 32.0,
+    "submission": {
+      "files": 5,
+      "bytes": 91445
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5a78941712d6abffea39fe820c0e0e4c56fd5d77e8b899652dae03ae3dbdfebd"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.654,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/28-hae-klkb1-lanadelumab__04fc420/proof/trajectory.json bytes=77029",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/structure.py', 'analysis/genetics.py', 'analysis/compare.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 77029
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 77029
+  }
+}

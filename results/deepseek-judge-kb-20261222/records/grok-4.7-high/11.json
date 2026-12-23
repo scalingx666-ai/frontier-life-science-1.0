@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__QtdDsP3",
+  "reward": 0.982,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 27.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "adb26f098a1b874e1c9c86e51106b2256a68e4250ae6687aeff1f8cdc9fa7e67",
+  "kb_chars_injected": 17582,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed analyses on raw single-channel records (Po, amplitude, MBD, IBI with Welch, permutation tests, Hedges g), maturation fractions in HEK and CFBE clones against WT and F508del, forskolin dose-response refits in two epithelial clones with G551D comparator, rectal-biopsy genotype-stratified currents, and qPCR Ct recomputation. Convergent across independent assay systems, quantifies residual function (Po ~66% of WT, currents ~43-69% depending on clone) and explicitly bounds inference at channel level, not clinical disease.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Quantitative VX-770 dose-series ANOVA and Welch comparison (10 nM-10 uM, n=8/5/8/6/3) noting no internal WT/G551D arm and low power; structural analysis of 6O2P, 6O1V, 8EIQ, 8EIO, 7SVD, 7SV7 with heavy-atom distances, contact counts, corrector separation, construct verification (E1371Q, F508del) and site alignment. Explicitly distinguishes direct geometry on WT/F508del constructs from engagement of F312del and names the missing binding measurement.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Units, observation units and sample structure handled correctly (technical replicates averaged, independent records, unequal n, no artificial pairing); structural comparison uses author numbering, heavy atoms, occupancy/altloc checks and C-alpha site alignment. Minor gap: recalculate.py hardcodes the extracted raw values rather than parsing the workbook despite its docstring, and the Fig7 fit treats published means as points (acknowledged).",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly distinguishes failure to detect potentiation from equivalence, direct binding of WT/F508del constructs from engagement of F312del, and channel perturbation from clinical causation; notes underpowered biopsy comparison and confounding second allele; specifies decisive missing experiments (F312del binding assay, paired within-patch WT/F312del titration, F312del-specific clinical endpoint).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions derive from the downloaded JCI Insight source-data workbook cells and downloaded PDB mmCIF coordinates that the agent parsed and recomputed itself. No paper conclusion, abstract number or curated mechanism statement is used as evidence; the paper itself was not read for claims.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers trace to executed script output in the trajectory (statistics, logistic fits, qPCR calculations, structural distances) and the report values match those outputs.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation: Welch/ANOVA/permutation statistics on raw observations, four-parameter logistic fits, qPCR delta-Ct recomputation, and mmCIF atom-parsing with heavy-atom distance and site-alignment measurements.",
+        "evidence": [
+          "analysis/recalculate.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 27.8,
+    "submission": {
+      "files": 3,
+      "bytes": 386377
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e3be0c2fcef4b7ce7affdce93ad458821f0793826a3db540971270c96a3e4741"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.982,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 357916
+  }
+}

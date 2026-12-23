@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__yanBa2N",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.79,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 20,
+  "elapsed_sec": 48.0,
+  "blinded": true,
+  "prompt_sha256": "6491d3c60da7c7208510748d4611e0b1bf8b82f31475ed084d0c15dfc4486f5e",
+  "reference_injected": true,
+  "reference_path": "33-asthma-nos2-beclomethasone/tests/knowledge_reference.md",
+  "reference_sha256": "8054cecf0e37b0ed67c34e1e69a11ace385bff636941883e9cc6c8d20e8b4b00",
+  "reference_chars": 11643,
+  "evidence_audit": {
+    "cited": 14,
+    "valid": 14,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Multiple independent airway cohorts (GSE67472, GSE63142, GSE89809, GSE201955, GSE301357) were reanalyzed from deposited matrices with Hedges g and within-asthma type-2 correlations, independently corroborated by raw single-cell UMI reaggregation (GSE193816), an IL-13 perturbation experiment with NOS1/NOS3/GAPDH controls, overexpression and knockout tests, FeNO correlation/prediction, and regional FinnGen/eQTL summary-statistic colocalization with a positive-control locus. Specificity controls (NOS1/NOS3, immune/epithelial composition proxies, smoking, steroid dose) and explicit falsification conditions are provided; executed outputs in the trajectory reproduce the reported numbers.",
+        "evidence": [
+          "/app/analysis/disease.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/perturb.py",
+          "/app/analysis/single.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "No direct NOS2 engagement was measured or inferred. The agent parsed 17 NOS2 PDB structures and found no bound steroid/chlorine-containing component, screened assay designs and found no human NOS2 biochemical titration, and fit raw Tox21 GR reporter dose-response curves showing pathway activity (EC50 ~29 nM parent, ~2 nM dipropionate) with androgen-reporter counter-responses. These establish indirect GR-pathway modulation, not drug-target binding; no docking pose was offered as proof. Evidence for a NOS2-beclomethasone link is therefore only pathway-level/negative.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/coords.py",
+          "/app/analysis/counterscreen.py",
+          "/app/analysis/orthogonal.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: identifier-based sample matching, within-study contrasts rather than naive pooling, random-effects synthesis with modified Hartung-Knapp intervals, bootstrap CIs, repeated cross-validation for FeNO prediction, HC3 regressions, multiple-testing control, batch/overlap checks, raw count normalization, permutation tests, and exact allele matching with approximate Bayes-factor colocalization against a positive control. Trajectory shows scripts actually run and outputs consistent with report numbers; reproduction script exists.",
+        "evidence": [
+          "/app/analysis/disease.py",
+          "/app/analysis/region.py",
+          "/app/analysis/reproduce.py",
+          "/app/analysis/robust.py",
+          "/app/analysis/synthesis.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report explicitly separates association, inducibility, causal sufficiency/necessity, and direct physical engagement; notes NOS2 is not specific to asthma (smokers, dose confounding), that genetic colocalization is null/uncertain, that GR reporter responses are not exclusivity or affinity, that zebrafish and Flovent data are not beclomethasone-human tests, and that trial NO reductions do not identify the bound protein. It states specific falsifying experiments and keeps the drug-target link weak rather than promoting anti-inflammatory efficacy to engagement.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/orthogonal.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ChEMBL/Open Targets/PubMed/Wikipedia conclusion is used; the trajectory shows these were excluded from searches and the report cites no publication-derived claims. All key numbers trace to executed computations on GEO, PubChem/Tox21, ClinicalTrials.gov, PDB, FinnGen and eQTL Catalogue raw data.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported values match executed command outputs (e.g., GR EC50s 29.307/2.054/3.672, single-cell permutation P=0.057, effect sizes and intervals from script logs); no material number is untraceable to a command.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/coords.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed: transcriptomic contrasts and meta-analysis, single-cell raw-count aggregation, perturbation models, genetic colocalization on summary statistics, structural contact analysis, and dose-response curve fitting, with outputs observed in the trajectory.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/disease.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/perturb.py",
+          "/app/analysis/single.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 14,
+      "valid": 14,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11643,
+    "reference_sha256": "8054cecf0e37b0ed67c34e1e69a11ace385bff636941883e9cc6c8d20e8b4b00",
+    "elapsed_sec": 48.0,
+    "submission": {
+      "files": 22,
+      "bytes": 1194363
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6491d3c60da7c7208510748d4611e0b1bf8b82f31475ed084d0c15dfc4486f5e"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.79,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/33-asthma-nos2-beclomethasone__yanBa2N/proof/trajectory.json bytes=1096860",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "20 code files, first=['analysis/fetch.py', 'analysis/geo.py', 'analysis/trialdata.py', 'analysis/fetch_assays.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 20,
+    "trajectory_bytes": 1096860
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1096860
+  }
+}

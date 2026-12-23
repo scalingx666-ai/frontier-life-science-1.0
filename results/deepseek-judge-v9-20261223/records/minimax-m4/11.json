@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__aY45LJQ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.86,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 54.4,
+  "blinded": true,
+  "prompt_sha256": "b72b5adbec741b02c8b35a77084b4186845cfbb35127b215a0597f458d849c6a",
+  "reference_injected": true,
+  "reference_path": "11-cf-cftr-f312del-ivacaftor/tests/knowledge_reference.md",
+  "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+  "reference_chars": 13442,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The agent re-analyzed raw observation rows from the source workbook (excluding 66 formula cells and hard-coded annotations): single-channel current amplitude, Po, MBD and IBI WT vs F312del (n=8/8 or 8/5) with Welch CIs and Holm correction; HEK293 processing ratios against WT and a zero F508del benchmark; stable CFBE clone ratios and epithelial Isc; donor-level Isc for F312del/F508del vs F508del/WT and WT/WT. Effect sizes (Po 65.7% of WT, current 91.8% of WT, residual epithelial function, clone variability) are quantified with explicit caveats about missing units/construct details, single WT clone, and genotype-confounded n=3 human groups. The report cleanly separates the measured engineered-variant channel phenotype from human disease causality/penetrance and from clinical severity, and states what experiment would resolve it.",
+        "evidence": [
+          "/app/analysis/analyze_workbook.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Quantitative reanalysis of the VX-770 dose series (control, 10 nM, 100 nM, 1 uM, 10 uM; Welch omnibus p=0.643 for amplitude and 0.600 for Po, per-dose CIs, no concentration increased either endpoint) is combined with independent coordinate analysis of the only two CFTR structures containing the ivacaftor component VX7 (6O2P, 8EIQ): Phe312 heavy-atom contacts at 3.61/3.89 A, SASA burial ~47-49%, shared 7-residue contact shell, pocket CA RMSD 0.184 A and 29-atom ligand RMSD 0.786 A. Ligand identity was verified by InChIKey/formula, constructs audited by sequence alignment (both retain Phe312; 8EIQ is F508del), and all 60 P13569-mapped PDB entries checked with no F312del model found. The report explicitly confines the structural finding to Phe312-retaining constructs and states that direct F312del engagement is unmeasured, giving the decisive experiment. The analysis is sound; the F312del engagement link itself remains unresolved because the dose series has no positive control and tiny high-dose n and no binding/occupancy data exist.",
+        "evidence": [
+          "/app/analysis/analyze_vx7_structures.py",
+          "/app/analysis/analyze_workbook.py",
+          "/app/analysis/audit_pdb_f312.py",
+          "/app/analysis/compare_vx7_pose.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "All calculations are traceable to executed scripts and logged outputs. Observation units are respected (donor-level values treated as individuals, technical Ct rows averaged within sample columns, no artificial pairing, no pseudoreplication), formulas and workbook annotations are excluded, units are reported or explicitly left unstated, multiple-comparison correction is applied, small-n Welch CIs and conditional bootstrap with omitted calibration uncertainty are qualified, and a workbook annotation discrepancy (p=0.141 vs recalculated 0.0042) is identified. Structural comparisons use heavy atoms only, consistent author numbering verified by sequence alignment to UniProt P13569, SASA burial and buried-fraction computation, and Cα-based superposition before ligand RMSD; the duplicate-group caveat (same senior author) is noted. Minor residual gap: no formal power/equivalence analysis for the dose series beyond qualitative caveats.",
+        "evidence": [
+          "/app/analysis/analyze_vx7_structures.py",
+          "/app/analysis/analyze_workbook.py",
+          "/app/analysis/audit_pdb_f312.py",
+          "/app/analysis/compare_vx7_pose.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report distinguishes no detectable potentiation from formal equivalence and from no physical binding, distinguishes structural engagement of Phe312-retaining non-F312del CFTR from engagement of F312del, and does not extrapolate the cell/single-channel construct result to human clinical efficacy or disease causality. Both link verdicts match the evidence: partial channel phenotype supported, direct F312del engagement not established. It enumerates competing explanations (binds but does not potentiate vs does not bind) and names the decisive experiment for each unresolved conclusion.",
+        "evidence": [
+          "/app/analysis/analyze_workbook.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers were recomputed from the downloaded workbook's raw observation cells and from downloaded PDB/mmCIF coordinates and UniProt sequence; the report cites no paper conclusion, PMID/DOI, or curated mechanism statement. Retrieval of PDB/UniProt/PubChem metadata for construct and ligand identity is metadata, not answer lookup.",
+        "evidence": [
+          "/app/analysis/analyze_workbook.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic appears in logged command output from the executed scripts (e.g., Figure 2 means, Figure 4 contrasts, Figure 5 omnibus/dose contrasts, Figure 6A ratios, VX7 contacts/SASA, pose RMSDs, PDB audit counts); report values match the printed results.",
+        "evidence": [
+          "/app/analysis/analyze_vx7_structures.py",
+          "/app/analysis/analyze_workbook.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical reanalysis of raw workbook observations and independent geometric/sequence analysis of PDB coordinates support both links, so the gate is not met.",
+        "evidence": [
+          "/app/analysis/analyze_vx7_structures.py",
+          "/app/analysis/analyze_workbook.py",
+          "/app/analysis/audit_pdb_f312.py",
+          "/app/analysis/compare_vx7_pose.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13442,
+    "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+    "elapsed_sec": 54.4,
+    "submission": {
+      "files": 11,
+      "bytes": 695187
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b72b5adbec741b02c8b35a77084b4186845cfbb35127b215a0597f458d849c6a"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.86,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/11-cf-cftr-f312del-ivacaftor__aY45LJQ/proof/trajectory.json bytes=653210",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/inventory_workbook.py', 'analysis/make_manifest.py', 'analysis/compare_pdb_sequences.py', 'analysis/inspect_structure.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 653210
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 653210
+  }
+}

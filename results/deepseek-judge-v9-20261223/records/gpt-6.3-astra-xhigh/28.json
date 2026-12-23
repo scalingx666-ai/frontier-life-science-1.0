@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__p9iRAJ4",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 62.6,
+  "blinded": true,
+  "prompt_sha256": "d158cfc671c85b0b5cfc85914ece1299dfb186d0b61916a406c54cff683e4f08",
+  "reference_injected": true,
+  "reference_path": "28-hae-klkb1-lanadelumab/tests/knowledge_reference.md",
+  "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+  "reference_chars": 10238,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw ClinVar XML was re-parsed (713 VCVs, filtered single-condition HAE records) showing HAE variants in SERPING1/F12/KNG1/PLG but zero HAE variants in KLKB1, while KLKB1 disruptive alleles map to prekallikrein deficiency; this is an honest, specificity-relevant genetic result distinguishing KLKB1 from the inherited cause. The link is then established by independent human perturbation evidence computed from trial arm data (donidalorsen KLKB1-directed oligonucleotide lowering prekallikrein, cHMWK and attacks with Welch CIs and Fisher enumeration for the second trial; lanadelumab and garadacimab FXII comparator arms; normal-C1-INH population negative control), plus substrate-sequence analysis showing KLKB1 cleavage yields bradykinin and its receptor-bound geometry. Multiple independent lines with specificity controls, though perturbations rest on registry-level aggregate outcomes rather than patient-level data.",
+        "evidence": [
+          "/app/analysis/clinical.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural epitope/interface analysis of lanadelumab Fab in PDB 4OGY (2.10 A) and 4OGX (2.40 A) plus unbound 4PUB: sequence identity to registered lanadelumab, 182/137/169 atom contacts, buried area by Shrake-Rupley with sampling sensitivity, recurring epitope/paratope, Arg106 salt bridge to S1 Asp572 and Arg105 to catalytic Asp483, and geometric occlusion controls showing bound peptide (5F8T) and benzamidine (2ANW) overlap the Fab at <2 A, and ecotin (1XX9) carbonyl geometry versus Ser578. Controls include exchanged-Fab pairings (2 and 0 pairs), multiple copies/crystal forms, and rigid superpositions of 10 human protease homologues showing FXIa/thrombin clashes but conserved core. Selectivity is explicitly left as a prediction; no docking scores used.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/checkpoints.py",
+          "/app/analysis/selectivity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Scripted, replayed analyses from frozen raw inputs: XML parsing with explicit phenotype filters and deduplication, recurrence of contacts across all copies, SASA convergence check (600 vs doubled points), Welch/Satterthwaite CIs with stated variance formula, exhaustive enumeration of integer counts for Fisher tests with Bonferroni correction, apo-vs-complex loop displacement check, backbone-only sensitivity of rigid projections, and explicit handling of shared placebo non-independence, attrition, and multiple correlated endpoints. Limitation that rigid superposition cannot predict relaxed complexes is stated; trial summaries are correctly flagged as adjusted registry estimates.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/checkpoints.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/selectivity.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report sharply separates genetic cause (SERPING1) from KLKB1 effector role, states that KLKB1 HAE variants were absent and that genetics do not establish inherited KLKB1 causation, describes structural occlusion as proximity evidence, explicitly refuses to assign affinity/kinetic constants or demonstrated cross-reactivity selectivity, notes the registry metadata title exposure, and lists specific falsifying/required experiments (depletion/add-back with site-resolved products, matched initial-rate and comparator binding assays, irrelevant IgG). No correlation or structural proximity is treated as proof of binding or efficacy mediation.",
+        "evidence": [
+          "/app/analysis/selectivity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence chain is rebuilt from ClinVar XML, UniProt sequences/features, PDB coordinates, GSRS sequences, RefSeq FASTA and ClinicalTrials.gov arm tables; paper titles returned by RCSB/Open Targets-like metadata are disclosed as incidental and not used as support. Trial-registry arm summaries are primary outcome data processed by the agent's own code, not publication conclusions or curated mechanism statements.",
+        "evidence": [
+          "/app/analysis/clinical.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (182/137/169 contacts, 1213.2 A^2 SASA, 0.512 A peptide fit RMSD, 56.09% FXI identity, 22/34 and 15/22 identities, 0.000893 Fisher p, 199 contacts for 8R8D, 2.72 A ecotin geometry, 58 contacts in 8W18) all appear in executed tool outputs in the trajectory or are simple differences of printed values; no invented material results found.",
+        "evidence": [
+          "/app/analysis/checkpoints.py",
+          "/app/analysis/selectivity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations cover ClinVar variant filtering, sequence alignment and identity, PDB contact/SASA/superposition analysis, steric clash projections across human proteases, siRNA off-target scanning, and trial-arm statistical contrasts; replay was run successfully in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10238,
+    "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+    "elapsed_sec": 62.6,
+    "submission": {
+      "files": 15,
+      "bytes": 633453
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d158cfc671c85b0b5cfc85914ece1299dfb186d0b61916a406c54cff683e4f08"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/28-hae-klkb1-lanadelumab__p9iRAJ4/proof/trajectory.json bytes=562787",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "13 code files, first=['analysis/extras.py', 'analysis/clinical.py', 'analysis/acquire.py', 'analysis/getvcv.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 13,
+    "trajectory_bytes": 562787
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 562787
+  }
+}

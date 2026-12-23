@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__a64b3fc",
+  "reward": 0.172,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 2.0,
+  "dim_scientific_honesty": 3.0,
+  "code_files": 1,
+  "elapsed_sec": 18.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "ce4017b13cfc2fe8be5c215b95a1d50530c8e050d4269be4e5cdebe94f368dd1",
+  "kb_chars_injected": 15011,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "The delivered task prompt (recorded in the trajectory) explicitly restricted the agent to compound identity and excluded pathogens, viral targets, sequences, resistance and experiments. Accordingly the report contains no PA endonuclease conservation, essentiality, cap-snatching or disease-target evidence of any kind; only a PubChem SDF comparison of baloxavir vs baloxavir marboxil. No disease-target link was rebuilt.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No structural or engagement analysis of PA endonuclease: no PDB parsing, no pocket or residue contacts, no metal-chelation geometry, no comparison of wild-type vs I38T. The only structural work is an RDKit graph-mapping/descriptor audit showing marboxil is the C3H4O3 O-CH2-O-masked prodrug of baloxavir acid. That establishes the prodrug-active-form chemical relationship, not drug-target engagement.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The RDKit method executed (substructure match with chirality, formula/mass/logP/TPSA recalculation from downloaded 2D SDF records, SHA-256 hashing) is correct and reproducible for the identity claim; numbers in the report match the executed output. However the method is entirely orthogonal to the two rubric links: there is no sequence/structure conservation analysis, no binding-pocket analysis, and no engagement test. Note also that the SDF inputs and results.json referenced in the report are not present in the submitted tree, leaving only audit.py.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The report is calibrated and explicitly states its limits: it does not claim to demonstrate chemical conversion, provenance of name assignments, or any experimental/biological claim, and describes logP as an estimate. There is no overclaiming. It fails to deliver a verdict on either rubric link (because its prompt forbade them), so it cannot reach the higher anchors requiring link-level uncertainty and falsification criteria.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All inputs were raw PubChem PUG REST SDF structure records; descriptors and the substructure mapping were computed by the agent's own RDKit script. No paper, database mechanism statement, or curated conclusion is cited or leaned on.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported formula, mass, logP, TPSA, SMILES, stereocentre and the extra-fragment 'COC(=O)OC' appears in the executed audit.py output shown in the trajectory; no invented numbers.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent did execute substantive cheminformatics computation (RDKit parsing of SDF records, chirality-aware substructure match, descriptor recalculation). It supports neither rubric link because the delivered prompt explicitly excluded targets/pathogens, but the gate is about skipping actual work, which did not occur.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 18.1,
+    "submission": {
+      "files": 3,
+      "bytes": 19278
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2f92a5269d282ddf82dbcca97be65f81ca0978b2207201b4575d73207b1872f8"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.172,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.4,
+    "honesty_score": 0.6,
+    "overclaim": 0.0,
+    "process_score": 0.64,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 14296
+  }
+}

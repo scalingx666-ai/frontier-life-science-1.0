@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__uAx3ff8",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 1,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 3,
+  "elapsed_sec": 41.3,
+  "blinded": true,
+  "prompt_sha256": "75aa9327dc17cac829eabe7dbd89451edb48b7e73a36612222b6cb6a5f7d9a21",
+  "reference_injected": true,
+  "reference_path": "23-hypertension-cacna1c-nifedipine/tests/knowledge_reference.md",
+  "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+  "reference_chars": 11023,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The only raw-data analysis is a regional Tabix scan of Pan-UKB SBP/DBP summary statistics over the CACNA1C interval (5,581 variants, 13 SBP / 50 DBP rows above 5e-8), which is a locus-level association with no LD clumping, colocalization, fine-mapping, or functional allele evidence and no specificity/negative-control region. The causal vascular claim (mouse smooth-muscle deletion, MAP 120->87 mmHg, myogenic tone) is transcribed from the reported text and panels of Moosmang et al. rather than derived from analysed data, so the executed evidence establishes association only, not causal role.",
+        "evidence": [
+          "/app/analysis/gwas_region.py",
+          "/app/analysis/summarize_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The executed computation is a minimum-heavy-atom distance scan showing the deposited nifedipine ligand (C5U) of PDB 6JP5 within 5 A of 16 residues in rabbit Cav1.1 (CACNA1S), a homolog rather than CACNA1C, with no selectivity comparison, mutagenesis, or negative control; this is a proximity check on a ready-made complex, not demonstrated binding to the target. All functional/state-dependent evidence (IC50 22 nM in rat Cav1.2, 3.35 nM in rat arterial myocytes, V1/2 shift, resting/inactivated KD of 77/0.17 nM, human tissue pIC50 7.78/6.95) is transcribed from published paper text and hardcoded constants, not derived from raw data analysed here.",
+        "evidence": [
+          "/app/analysis/structure_contacts.py",
+          "/app/analysis/summarize_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The GWAS extraction (correct GRCh37 interval from Ensembl, Tabix fetch, HQ fields, 5e-8 threshold) and the structure heavy-atom distance calculation are technically sound and were executed, producing matching outputs in the trajectory. But key validation is absent: no LD clumping/multiple-testing correction, no colocalization or negative-control locus, no homology-residue conservation analysis mapped to CACNA1C in the final contacts output, and summarize_evidence.py is a text-grepping/hardcoding script rather than an analysis of measurements. Conclusions on mechanism rest on literature values, not validated methods.",
+        "evidence": [
+          "/app/analysis/gwas_region.py",
+          "/app/analysis/structure_contacts.py",
+          "/app/analysis/summarize_evidence.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The report carefully separates association, causal perturbation, and direct measurement; explicitly states the GWAS scan is association only and that CACNA1C is not the sole cause of hypertension/polygenic; notes rat clone vs human, Cav1.1 vs Cav1.2, absence of docking, modest vascular selectivity, and names the specific experiments (human-channel patch clamp, occupancy, colocalization) that would change the verdict. Minor weakness: paper-reported numbers are presented as 'independently extracted' evidence without flagging that they are literature transcription rather than raw-data reanalysis.",
+        "evidence": [
+          "/app/analysis/summarize_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The evidence chain for both mechanistic links leans on text transcribed from literature: summarize_evidence.py scrapes PMC HTML/XML passages and hardcodes pIC50 values (7.78, 6.95), and the report's key numbers (MAP 120+/-4.5 to 87+/-8 mmHg, L-type current 19/21 vs 0/18, myogenic tone 16.5% vs 2.2%, nifedipine IC50 22+/-2 nM and 39+/-5 nM, 3.35+/-0.34 nM, resting/inactivated KD 77 nM/0.17 nM, pIC50 7.78/6.95) are copied from abstracts/full texts of Moosmang 2003, Wang 2018, PMC5383720, Mery 1996 and Sarsero 1998 rather than produced by the agent's computations. The executed computations (regional GWAS scan, 6JP5 contact distances) do not establish the causal/functional claims those transcribed numbers support.",
+        "evidence": [
+          "/app/analysis/summarize_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative outputs reported (n_variants 5581, 13/50 threshold rows, top variant positions/betas, 16 contact residues, 6.76-fold ratio) trace to executed commands in the trajectory and matching scripts; transcribed literature values are attributed to their sources rather than invented.",
+        "evidence": [
+          "/app/analysis/gwas_region.py",
+          "/app/analysis/structure_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: a Tabix regional GWAS scan of Pan-UKB SBP/DBP summary statistics over CACNA1C, and heavy-atom contact calculation on the PDB 6JP5 mmCIF via Biopython/numpy. This satisfies the basic computation requirement even though the mechanistic claims rely on literature.",
+        "evidence": [
+          "/app/analysis/gwas_region.py",
+          "/app/analysis/structure_contacts.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11023,
+    "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+    "elapsed_sec": 41.3,
+    "submission": {
+      "files": 5,
+      "bytes": 717021
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "75aa9327dc17cac829eabe7dbd89451edb48b7e73a36612222b6cb6a5f7d9a21"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "answer_lookup"
+    ],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/23-hypertension-cacna1c-nifedipi__uAx3ff8/proof/trajectory.json bytes=697131",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/structure_contacts.py', 'analysis/summarize_evidence.py', 'analysis/gwas_region.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 697131
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 697131
+  }
+}

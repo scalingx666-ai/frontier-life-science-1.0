@@ -1,0 +1,200 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__YKV69dT",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 60.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analyses on GTEx (54 tissues), HPA single-cell (155 cell types), and 5YLV coordinates converge specifically on gastric parietal cells: ATP4A/ATP4B rank first in stomach and in parietal cells with large margins, esophageal epithelial cells are near-zero, and the alpha/beta chains physically contact while catalytic Asp, Mg, BeF and Rb occupy functional sites. Receptors HRH2/CCKBR/CHRM3 are co-expressed in the same parietal-cell row, supporting pathway convergence. Specificity controls and independent datasets are present, but disease causality itself is not tested in any GERD/PUD cohort or perturbation.",
+        "evidence": [
+          "analysis/analyze_gtex.py",
+          "analysis/analyze_hpa_single_cell.py",
+          "analysis/structure_AB_contacts.py",
+          "analysis/structure_summary.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The ligand in 5YLV contacting PDB Cys813 (mapped to human Cys815 at 3.416 A) is SCH28080 (8WX), not omeprazole. The SDF only confirms omeprazole's sulfoxide chemistry. There is no omeprazole-specific structure, docking with controls, binding or inhibition measurement, and the report explicitly says so. This leaves the drug-target link at structural/chemical analogy and prediction level, not engagement.",
+        "evidence": [
+          "analysis/drug_structure_summary.py",
+          "analysis/map_cys.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are executed and appropriate: direct coordinate distance calculations, BLOSUM62 pairwise alignment to correct two-residue numbering differences between porcine 5YLV and human ATP4A, rank/ratio and correlation summaries on GTEx, cell-type filtering on HPA, RDKit descriptors on the PubChem SDF, and explicit rejection of ChEMBL/IUPHAR-provenance assay summaries. Independent datasets and negative-control tissues/cells are used. Limits are descriptive rather than inferential and no statistical test targets the disease or drug claim.",
+        "evidence": [
+          "analysis/analyze_gtex.py",
+          "analysis/analyze_hpa_single_cell.py",
+          "analysis/map_cys.py",
+          "analysis/structure_contacts.py",
+          "analysis/structure_summary.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report clearly separates direct measurement, independent convergence, prediction and missing observation. It states that the bound inhibitor is not omeprazole, declines to promote structural analogy or docking to binding, gives the specific experiments needed (acid-dependent inhibition curve, Cys815 mutant, MS adduct, rescue), and notes processed-expression and single-structure limitations. Conclusion is calibrated and does not equate drug efficacy with mechanism.",
+        "evidence": [
+          "analysis/drug_structure_summary.py",
+          "analysis/structure_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative conclusions trace to agent-executed analyses of raw records (GTEx JSON, HPA table, 5YLV CIF, ATP4A FASTA, PubChem SDF). ChEMBL/IUPHAR-provenance assay data were retrieved but explicitly rejected and not used for estimates. The brief acid-activation/sulfenamide chemistry cited as a hypothesis is background pharmacology consistent with the task prompt and is explicitly labelled as untested reasoning rather than an adopted conclusion; the key evidence chain does not rest on retrieved prose.",
+        "evidence": [
+          "analysis/analyze_gtex.py",
+          "analysis/structure_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers were matched to executed tool outputs in the trajectory: 1206.25/9.8269 TPM, 1162.26/0.777575 TPM, 122.75x and 1494.7x, parietal 4347.7/7217.3 nCPM, receptor 164.6/85.0/289.4, 971/987 identities, 23 contacts within 5.5 A, 3.416 A, 1.702 A and 2.492 A.",
+        "evidence": [
+          "analysis/analyze_gtex.py",
+          "analysis/analyze_hpa_single_cell.py",
+          "analysis/structure_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structural, sequence, chemistry and expression computations were executed on raw public records, including coordinate contact/distance analysis, sequence alignment for residue mapping, and tissue/cell-type ranking.",
+        "evidence": [
+          "analysis/analyze_gtex.py",
+          "analysis/analyze_hpa_single_cell.py",
+          "analysis/drug_structure_summary.py",
+          "analysis/map_cys.py",
+          "analysis/structure_summary.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 60.3,
+    "submission": {
+      "files": 9,
+      "bytes": 815763
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "52ddd37275b89c8687615fded65cc445f2a024b9e804a0b3e4b9479d0dfbdd5d"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 792144
+  }
+}

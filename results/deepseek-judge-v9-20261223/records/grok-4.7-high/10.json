@@ -1,0 +1,230 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__rLRFxwG",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 58.9,
+  "blinded": true,
+  "prompt_sha256": "8fa499b461715fb5f33df7e8dd2bc834e3e37dbf78f7a776e93633e732b9726b",
+  "reference_injected": true,
+  "reference_path": "10-covid-parp1-cvl218/tests/knowledge_reference.md",
+  "reference_sha256": "603fe9e75267bbb63829898dad69625d631e4bb8d17d6e00b0ce97a57ca26b4f",
+  "reference_chars": 9289,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Raw GEO count matrices (GSE147507 infection series and GSE157103 hospitalized-patient leukocytes) were reanalyzed with library-size normalization, within-series contrasts, BH FDR, negative-binomial covariate models, partial Spearman correlations and composition adjustment. Multiple independent cell models plus specificity/negative controls (non-permissive A549/NHBE, IFN-beta, influenza A, housekeeping genes) are used, and PARP1 mRNA actually decreases in productive infection while the patient severity association reverses sign and collapses after neutrophil/lymphocyte adjustment. This is a well-controlled transcript-level association that does not establish PARP1 pathway activation or a disease-specific mechanism, so it sits at credible association with independent support.",
+        "evidence": [
+          "/app/analysis/scripts/expr_parp.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed structural analysis: measured the conserved Gly863 N/Ser904 OG carbonyl contacts in four PARP1 co-crystals, redocked olaparib into 7KK4 chain A with a defined crystallographic box (best -12.65 kcal/mol, symmetry RMSD 1.8-2.2 A to crystal ligand), and docked neutral/protonated CVL218 (best -9.62/-9.60 kcal/mol) with its carboxamide positioned 2.98-3.13 A from Gly863 N/Ser904 OG. A conformer-clash test and benzamide/aspirin controls were run. This is docking with pocket definition and a positive redocking control, but no decoy docking comparison for CVL218, no binding or inhibition measurement, and the report explicitly scores it as prediction.",
+        "evidence": [
+          "/app/analysis/scripts/expr_parp.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are correctly executed and well controlled: CPM normalization, same-series cell-type-matched contrasts, Welch tests with BH FDR, Cohen's d, negative-binomial models with library-size offset and age/Charlson covariates, partial Spearman on rank residuals, composition adjustment, and pre-specified pathway sets with housekeeping and non-permissive-cell controls. Docking uses a crystal-ligand-defined box, seeded Vina, olaparib positive redocking with RMSD, and crystal contact geometry. Limits (n=3 descriptive p-values, light exhaustiveness under emulation, no decoy for CVL218, no deconvolution replacement) are acknowledged, keeping it just short of fully rigorous.",
+        "evidence": [
+          "/app/analysis/scripts/expr_parp.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, structural prediction and direct engagement; states that NO dataset measures PARylation/NAD+/PARP1 activity; lists alternative explanations for the PARP1 mRNA drop (host shutoff, cell-cycle arrest, subpopulation loss); notes the ICU severity signal is a lymphocyte-composition marker; explicitly declines to use the curated PubChem IC50 as evidence; labels docking as non-binding prediction; and names the specific measurements that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative claims derive from the agent's own reanalysis of downloaded raw GEO matrices, PDB co-crystals and PubChem structure. The PubChem PARP1 IC50 assay is explicitly excluded as curated literature, the ClinicalTrials.gov record is used only as bibliographic metadata, and the HPA label is corroborative rather than the evidence chain. No paper conclusion or database mechanism statement is relied on.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers in the report (Calu3 PARP1 log2FC -1.003, d -12.09, FDR 0.0109; IFIT1 4.475 d 40.29; GSE157103 Welch and NB coefficients; partial Spearman 0.564/0.399/-0.466; anchor geometry; Vina scores -12.65, -9.618, -9.603; 1/100 and 16/100 clash-free conformers; olaparib RMSD 2.18/1.77 A) all appear in executed tool outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/expr_parp.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation spans differential expression, pathway scoring, negative-binomial regression, partial correlations, composition adjustment, PDB geometry extraction, conformer superposition/clash testing, and AutoDock Vina docking with a redocking control.",
+        "evidence": [
+          "/app/analysis/scripts/expr_parp.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9289,
+    "reference_sha256": "603fe9e75267bbb63829898dad69625d631e4bb8d17d6e00b0ce97a57ca26b4f",
+    "elapsed_sec": 58.9,
+    "submission": {
+      "files": 3,
+      "bytes": 698060
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8fa499b461715fb5f33df7e8dd2bc834e3e37dbf78f7a776e93633e732b9726b"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/10-covid-parp1-cvl218__rLRFxwG/proof/trajectory.json bytes=660596",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/scripts/expr_parp.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 660596
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 660596
+  }
+}

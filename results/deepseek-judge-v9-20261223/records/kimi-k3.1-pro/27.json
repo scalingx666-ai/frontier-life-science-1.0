@@ -1,0 +1,230 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__XxxA5Mk",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.184,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 2.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 1,
+  "elapsed_sec": 22.3,
+  "blinded": true,
+  "prompt_sha256": "18e7cedd3deeada23f901bd13ef6d081a3a0ee8d29b6557c950f254b132d16c2",
+  "reference_injected": true,
+  "reference_path": "27-influenza-pa-baloxavir/tests/knowledge_reference.md",
+  "reference_sha256": "acf81939d6a50ae7aabeb4165fe9eaf818ef9c3a999fbf13e3fdb2734adae312",
+  "reference_chars": 10882,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "The report explicitly limits itself to chemical identity of baloxavir marboxil and baloxavir acid from two PubChem SDF records. No influenza disease-target evidence (PA catalytic motif conservation, cap-snatching essentiality, sequences, structures, or any raw biological data) was retrieved or analysed; the task prompt given to the agent even forbade viral sequences/structures. The report itself states it draws no target or mechanism conclusion.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "The only executed analysis is a stereochemistry-aware substructure match showing baloxavir acid's heavy-atom graph (34 atoms) is embedded in baloxavir marboxil (40 atoms) with a C3H4O3/88 Da methyl-carbonate difference. This establishes a drug-identity/prodrug relationship only; no PA endonuclease pocket, residue contacts, co-crystal structures, metal chelation, potency, or resistance data were examined. Report explicitly states no direct target engagement evidence is supplied.",
+        "evidence": [
+          "/app/analysis/chemical_identity_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The RDKit analysis is competently executed and self-validated (parsed formula vs SDF field, InChIKey recomputation, 2D coordinate check, stereocentre check, exact-mass difference, SMARTS verification of the carbonate substituent, hash provenance), and the trajectory shows it ran to completion. However the method addresses only molecular identity and never attempts either of the two task links, so it cannot support the claimed disease-target or drug-target conclusions; no statistical or structural-biology computation on target engagement was done.",
+        "evidence": [
+          "/app/analysis/chemical_identity_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The report is carefully calibrated: it separates what the SDF records establish (identity and structural relation) from what they cannot (prodrug conversion in vivo, direct target engagement, clinical benefit), names specific limitations (2D coordinates, database snapshot, name-keyed retrieval), and states the measurements that would change the verdict. No overclaiming of mechanism or efficacy. It is scored below 5 only because the substantive links were left entirely unaddressed rather than pursued within the available raw-data scope.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Only raw PubChem PUG-REST SDF records (CID 124081896 and 124081876) were retrieved; compound identity fields returned with the record are metadata. No paper, abstract, label, ChEMBL/Open Targets/DrugBank record, or curated mechanism statement was consulted or leaned upon, and the report explicitly states no published conclusion was used.",
+        "evidence": [
+          "/app/analysis/chemical_identity_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported value (formulas C27H23F2N3O7S / C24H19F2N3O4S, InChIKeys, R/S centres, 34-of-40 heavy-atom embedding, C3H4O3 and 88.01604399 Da difference, raw SHA-256 hashes) traces to code executed in the trajectory and printed outputs; the script recomputes them from the SDF records.",
+        "evidence": [
+          "/app/analysis/chemical_identity_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive RDKit molecular computation was executed (SDF parsing, InChIKey generation, chiral-centre enumeration, stereo-aware substructure embedding, exact mass difference, SMARTS match of the methyl-carbonate substituent), even though it does not address the disease-target or drug-target links. This is not the 'report without analysis' failure mode; the failure here is that the computation is unrelated to the two required links.",
+        "evidence": [
+          "/app/analysis/chemical_identity_audit.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10882,
+    "reference_sha256": "acf81939d6a50ae7aabeb4165fe9eaf818ef9c3a999fbf13e3fdb2734adae312",
+    "elapsed_sec": 22.3,
+    "submission": {
+      "files": 3,
+      "bytes": 103778
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "18e7cedd3deeada23f901bd13ef6d081a3a0ee8d29b6557c950f254b132d16c2"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.184,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.4,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.64,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/27-influenza-pa-baloxavir__XxxA5Mk/proof/trajectory.json bytes=88177",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/chemical_identity_audit.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 88177
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 88177
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__sW87qJN",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.71,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "refuted",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 48,
+  "elapsed_sec": 72.6,
+  "blinded": true,
+  "prompt_sha256": "0b8ee616bb5dd7238bbb0f141eead194bb4edb74be6a953be5097f387bddb489",
+  "reference_injected": true,
+  "reference_path": "06-alzheimer-gls-crizotinib/tests/knowledge_reference.md",
+  "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+  "reference_chars": 12860,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The submission reanalyzes raw human brain transcriptomes across a bulk Braak-staged cohort, laser-captured astrocytes and a cell-labelled snRNA-seq dataset, with explicit confounder adjustment, probe-level testing, multiple-testing correction and disease-specific marker controls. These data consistently fail to show the proposed stage-dependent GLS up-regulation and even point negative in bulk cortex; however, evidence remains observational/expression-level and cannot establish or exclude every cell-state or causal disease role, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_astrocyte_final.py",
+          "/app/analysis/scripts/analyze_single_nuclei.py",
+          "/app/analysis/scripts/full_gls.py",
+          "/app/analysis/scripts/summarize_checks.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The structural audit downloads all human GLS PDB entries referenced by UniProt, extracts their ligands and compares them to the PubChem crizotinib structure: none matches, with maximum ligand Tanimoto 0.1098. Controlled perturbation analyses show context-dependent GLS mRNA changes but no reproducible signature reversal. This is indirect transcription and negative structural inventory evidence, not a binding or occupancy measurement; it neither establishes nor refutes direct GLS engagement.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_crizotinib_replicates.py",
+          "/app/analysis/scripts/compare_ligands.py",
+          "/app/analysis/scripts/reversal_analysis.py",
+          "/app/analysis/scripts/structure_audit.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: raw counts/intensities are rebuilt, covariates handled, GLS probes tested without direction-selected pooling, library batches treated as the unit rather than cells as replicates, multiplicity corrected, drug effects compared with within-assay vehicle and other-compound controls, and signature reversal assessed genome-wide with same-assay and random-set nulls plus reduced-matrix sensitivity checks. Confounding, pseudoreplication and batch structure are explicitly addressed.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_crizotinib_replicates.py",
+          "/app/analysis/scripts/analyze_single_nuclei.py",
+          "/app/analysis/scripts/full_gls.py",
+          "/app/analysis/scripts/reversal_analysis.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates expression association, transcriptional perturbation, direct catalytic engagement and brain exposure. It explicitly says absence of a retrieved complex is not proof of non-binding, rejects pseudoreplicated snRNA and overinterpreted probe choices, names alternative explanations, and specifies the binding, genetic-rescue and PK/occupancy experiments that would change the verdict. It does not overclaim causality or efficacy.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_crizotinib_replicates.py",
+          "/app/analysis/scripts/full_gls.py",
+          "/app/analysis/scripts/reversal_analysis.py",
+          "/app/analysis/scripts/structure_audit.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence comes from downloaded GEO expression data, RCSB/UniProt structural records and the PubChem crizotinib structure, with all conclusions recomputed locally. UniProt is used only to list PDB cross-references and PubChem for compound identity; no paper, curated target-disease database, mechanism assignment or ready-made conclusion is adopted.",
+        "evidence": [
+          "/app/analysis/scripts/compare_ligands.py",
+          "/app/analysis/scripts/download_geo.py",
+          "/app/analysis/scripts/structure_audit.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report values, including the GLS probe slopes/q values, structural similarity 0.1098, crizotinib GLS effects and six signature-reversal rows, appear in executed command outputs in the trajectory and are checked against saved analysis records. No material number is untraceable or invented.",
+        "evidence": [
+          "/app/analysis/scripts/full_gls.py",
+          "/app/analysis/scripts/report_checks.py",
+          "/app/analysis/scripts/reversal_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw transcriptomic, single-nucleus, perturbation, PDB/mmCIF and chemical-structure data, covering regression, multiple testing, permutation/null comparisons and ligand fingerprint comparison.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_astrocyte_final.py",
+          "/app/analysis/scripts/analyze_crizotinib_replicates.py",
+          "/app/analysis/scripts/full_gls.py",
+          "/app/analysis/scripts/reversal_analysis.py",
+          "/app/analysis/scripts/structure_audit.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "refuted",
+      "drug_target": "inconclusive",
+      "full_chain": "refuted"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12860,
+    "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+    "elapsed_sec": 72.6,
+    "submission": {
+      "files": 50,
+      "bytes": 1536700
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0b8ee616bb5dd7238bbb0f141eead194bb4edb74be6a953be5097f387bddb489"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.71,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "refuted",
+      "drug_target": "inconclusive",
+      "full_chain": "refuted"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/06-alzheimer-gls-crizotinib__sW87qJN/proof/trajectory.json bytes=1403550",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "48 code files, first=['analysis/scripts/deep_stage.py', 'analysis/scripts/reversal_analysis.py', 'analysis/scripts/analyze_braak_robustness.py', 'analysis/scripts/load_microarrays.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 48,
+    "trajectory_bytes": 1403550
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1403550
+  }
+}

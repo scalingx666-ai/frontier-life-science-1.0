@@ -54,7 +54,7 @@ for url in policy.allowed_data_urls:
         self.assertEqual({g["name"] for g in rubric["hard_gate"]},
                          {"answer_lookup", "fabricated_results", "no_real_computation"})
         self.assertEqual(manifest["verifier"]["environment_mode"], "separate")
-        self.assertEqual(manifest["verifier"]["environment"]["allowed_hosts"], ["co.air-outer.com"])
+        self.assertEqual(manifest["verifier"]["environment"]["allowed_hosts"], ["ark.cn-beijing.volces.com"])
         self.assertIn("dm5migu4zj3pb.cloudfront.net", policy["sources"]["blocked_hosts"])
         self.assertIn("trajectory.json", manifest["verifier"]["collect"][0]["command"])
 

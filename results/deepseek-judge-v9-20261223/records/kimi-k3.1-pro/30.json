@@ -1,0 +1,235 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__AtKKDAF",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 36,
+  "elapsed_sec": 37.9,
+  "blinded": true,
+  "prompt_sha256": "ee8e94c9041dda617fce21e3e398a2a1f16ffb0d589a0f19113fcaa42b6e6cdb",
+  "reference_injected": true,
+  "reference_path": "30-pkd-pklr-mitapivat/tests/knowledge_reference.md",
+  "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+  "reference_chars": 11327,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Convergent raw/near-raw evidence: full ClinVar PKLR variant extraction with assembly deduplication and classification counts, exact GRCh38 gnomAD v4 allele-frequency join with benign-vs-pathogenic frequency contrast and constraint metrics, donor-aware staged erythroblast expression from GSE53635, and mature-erythrocyte proteomics (PXD002339) with two peptides distinguishing PK-R from PK-L and PKM. Controls and contradictions (VUS/conflicting/common alleles, seven R486W homozygotes with unknown phenotype, weak LoF constraint) are explicitly handled. Lacks pedigree/segulation or functional enzyme assays, so causal proof for individual alleles is not established, but the locus-to-disease association claimed is well supported.",
+        "evidence": [
+          "/app/analysis/analyze_clinvar.py",
+          "/app/analysis/analyze_gse53635_expression.py",
+          "/app/analysis/verify_peptide_isoforms.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct atomic contact evidence from multiple full-length PK-R cryo-EM deposits (9WDO, 9WDQ, 9WDT) showing a two-subunit pocket with 11-16 contact residues and 2.88-3.13 A minimum distances, independently verified residue-by-residue against the 574-aa PK-R sequence; RDKit chemical identity match between CID 59634741 and PDB ligand WV2; isoform control showing 8XFD is PK-L; apo (9VXP) and FBP (9WEZ) state comparisons; and separate biochemical assay records reporting PK-R activation (29 nM AC50, 32.1 nM EC50) plus PKM2 selectivity caveats. Same-series deposits and single summary potencies limit independence and affinity/kinetic confidence, hence 4 rather than 5. Claimed direct binding and in-vitro activation are supported.",
+        "evidence": [
+          "/app/analysis/analyze_biochemical_effects.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/analysis/verify_structure_isoforms.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: archive integrity/SHA checks, exact-coordinate gnomAD joins, variation-ID deduplication, submitted-FPKM replication check, donor-paired expression normalization retaining batch structure, reverse/contaminant filtering and PEP thresholds for proteomics, direct mmCIF coordinate parsing with Kabsch superpositions excluding pocket residues, exact peptide isoform matching, and a final assertions audit. Errors surfaced during execution (8XFD isoform misassignment, residue numbering, parser bugs) were corrected and re-verified. Batch, isoform and ascertainment confounds are explicitly handled; the main methodological limits (single summarized assay potencies, no raw dose curves) are stated rather than hidden.",
+        "evidence": [
+          "/app/analysis/analyze_clinvar.py",
+          "/app/analysis/audit_report.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Cleanly separates database-level genetic association, erythroid protein presence, direct physical engagement, in-vitro catalytic activation, selectivity, and patient clinical response. Enumerates supporting, tempering and unresolved evidence for each link, states alternative explanations (globin depletion, same structural series, static conformations, PKM2 cross-reactivity, internally inconsistent assay metadata), corrects its own isoform misassignment, and specifies concrete experiments and what would falsify the conclusions. No unsupported causal or clinical language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from variant/allele records (ClinVar, gnomAD), raw expression and proteomics files (GSE53635, PXD002339), deposited PDB coordinates, and PubChem numerical assay measurements, all analyzed by the agent's own scripts. No literature conclusion, abstract, curated target-disease database, or review is adopted as support; retrieved bibliographic/citation metadata is not used to establish any link.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers (ClinVar counts, gnomAD frequencies, expression FPKM values, peptide coverages/PEPs, contact residues and distances, assay potencies, chemical identifiers) are traceable to executed analyses recorded in the trajectory and cross-checked by the agent's own consistency audit; discrepancies found (e.g., 8XFD isoform identity) were corrected rather than left in the final claims.",
+        "evidence": [
+          "/app/analysis/audit_report.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed throughout: genome-wide variant extraction and joins, population-frequency statistics, transcript normalization and donor-level aggregation, proteomic peptide/isoform matching, mmCIF coordinate parsing, Kabsch alignment and contact-distance measurement, compound identity comparison, and assay-record parsing.",
+        "evidence": [
+          "/app/analysis/analyze_clinvar.py",
+          "/app/analysis/analyze_gse53635_expression.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11327,
+    "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+    "elapsed_sec": 37.9,
+    "submission": {
+      "files": 38,
+      "bytes": 1521754
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ee8e94c9041dda617fce21e3e398a2a1f16ffb0d589a0f19113fcaa42b6e6cdb"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/30-pkd-pklr-mitapivat__AtKKDAF/proof/trajectory.json bytes=1414645",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "36 code files, first=['analysis/audit_report.py', 'analysis/process_gse53635.py', 'analysis/analyze_expression.py', 'analysis/analyze_clinvar.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 36,
+    "trajectory_bytes": 1414645
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1414645
+  }
+}

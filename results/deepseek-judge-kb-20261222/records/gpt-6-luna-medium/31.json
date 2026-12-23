@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__9e0af0b",
+  "reward": 0.664,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 22.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "16fca156e9627806b1e63429d320b8737459c1767cd1904d51909f6a3eac7996",
+  "kb_chars_injected": 16118,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed analysis of 6,054 raw ClinVar MYH7 records shows enrichment of pathogenic/likely pathogenic classifications in the HCM query (338/4,298) and a motor-region positional enrichment (193 P vs 121 B at <=800 residues; OR 4.79, p=0.0154). Comparison with DCM and non-HCM records provides partial specificity, but there are no case/control carrier frequencies, segregation, functional perturbation, or independent population data, and ClinVar ascertainment is uncontrolled.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/variants.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent verified XB2 in the selected PDB entries has the same RDKit canonical isomeric SMILES as PubChem mavacamten, confirmed human beta-cardiac myosin P12883 in the structures, and computed <4 A ligand-protein heavy-atom contacts in 9GZ1, 9GZ2, 9YP9 and 9YR7 (minimum 2.16-2.84 A). Conformational comparisons show state variation. This supports direct physical association, but there is no selectivity comparison, binding-affinity/occupancy measurement, negative control, or functional ATPase/force measurement; multiple related structures are not independent assays.",
+        "evidence": [
+          "analysis/conform.py",
+          "analysis/contacts.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The computations are real and broadly appropriate: E-utilities retrieval and parsing, Fisher exact tests, RDKit identity checks, Bio.PDB parsing and distance calculations, and CA superposition with a stated converter/lever vector. Limitations include no correction for multiple testing or ClinVar reporting/coverage, no negative-control or shuffled-ligand distance test, no uncertainty analysis for the custom conformational geometry, and descriptive structure comparisons whose experimental contexts differ.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/conform.py",
+          "analysis/contacts.py",
+          "analysis/variants.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently distinguishes disease association from causality, physical binding from functional inhibition, and structural observations from independent binding assays. It explicitly notes submitter dependence and ascertainment, shared HCM/DCM annotations, lack of case-control, segregation and functional data, inability of a bound conformation to determine ATPase direction/magnitude or state occupancy, and absence of genotype-specific correction or clinical mediation evidence. It states the specific measurements needed to resolve the gaps and makes no unsupported causal claim.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions and numbers are derived from raw ClinVar API records, PubChem SDF, and RCSB coordinate files retrieved and analyzed by the agent. No literature, Open Targets, ChEMBL mechanism statements, Wikipedia, abstract conclusions, or curated association values are used as evidence.",
+        "evidence": [
+          "analysis/structure.py",
+          "analysis/variants.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material count, Fisher result, contact list, minimum distance, RMSD and angle in the report matches executed command output in the trajectory; no invented number was found.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/conform.py",
+          "analysis/contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The submission executed substantive raw-data analyses on both links: ClinVar records were downloaded and statistically analyzed, and PDB structures were parsed for ligand identity, residue contacts and conformational geometry.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/conform.py",
+          "analysis/contacts.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 22.8,
+    "submission": {
+      "files": 9,
+      "bytes": 56184
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3581eba400cafcf2442277a09f5e506f709c8555f6cd0f95dd76698a1593c0ad"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.664,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 44470
+  }
+}

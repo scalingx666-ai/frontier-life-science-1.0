@@ -1,0 +1,202 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__ca8dc6b",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 39.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "be8fbb91ae5e2e106561d4b65025b036951d855c06a66ba99d31affdef3a2b11",
+  "kb_chars_injected": 17218,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw GEO series matrices GSE33000 (310 AD/157 HD/157 control) and GSE48350 (25 donors, 73 samples) were processed directly with probe mapping, covariate-adjusted OLS (HC3 / donor-clustered SE), BH correction, probe-level and neuronal-score sensitivity analyses, and an HD neurodegeneration comparator. This yielded a modest AD-lower MAPT RNA association that flips sign after neuronal-composition adjustment and a null Braak-stage slope, i.e. association evidence that is not disease-specific. An independent structural line (5O3L peptide sequence exact match to UniProt P10636 and inter-chain contacts 29-32) confirms tau assembly in an AD-labelled specimen but carries no prevalence or specificity. Multiple independent data lines with controls, but no functional/causal or progression evidence, so 3.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/sensitivity.py",
+          "analysis/verify_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Sildenafil was identified by InChIKey BNRNXUUZRGQAQC-UHFFFAOYSA-N, matched to RCSB component VIA, all six deposited VIA structures were downloaded, and protein-ligand heavy-atom contacts were counted (e.g. 59 pairs at 4 A in 1TBF); the contacted polymer aligns to PDE5A (O76074, local score 594) and not MAPT (P10636, score 9). No retrieved polymer maps to MAPT. This is controlled structural evidence that the drug engages PDE5A rather than MAPT, and the GSE254742 raw-count perturbation shows a nonmonotonic MAPT RNA response with no binding inference. It supplies a structural negative/selectivity result, not direct MAPT engagement, so 3.",
+        "evidence": [
+          "analysis/perturbation.py",
+          "analysis/structure.py",
+          "analysis/verify_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw downloads: GEO matrix parsing with platform annotation, median probe aggregation, OLS with age/sex/region covariates, HC3 and donor-clustered standard errors, BH FDR, per-probe and neuronal-score sensitivity checks, HD comparator and Braak-stage analysis with a stage>=3 restriction; structural work verifies compound identity via InChIKey, counts contacts from coordinates, and confirms protein identity by sequence alignment; perturbation uses raw counts and CPM normalization. Missing negatives include no multiple-testing across the six structures and no formal test of the composition adjustment, but the design is validated with independent data and negative comparators.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/perturbation.py",
+          "analysis/sensitivity.py",
+          "analysis/structure.py",
+          "analysis/verify_structure.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps the two links separate, explicitly notes that the AD expression signal reverses after neuronal adjustment and that Braak-stage association is null, labels bulk RNA as not a measure of aggregated/phosphorylated tau, calls the structural drug result no MAPT engagement, and refuses to infer binding from downstream phospho-tau/RNA changes. It names the specific observation required (concentration-dependent binding on defined human tau species with nonspecific-binding and aggregation controls plus orthogonal assay and cellular target engagement), flags the nonmonotonic dose response, replicate-vs-donor limitation, and library composition/toxicity alternatives, and states what would falsify the claim.",
+        "evidence": [
+          "analysis/perturbation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper conclusion, abstract, curated database statement or Wikipedia text is used as evidence. The only retrieved metadata are structure/sequence/trial-independent raw data records (Geo matrices, platform annotations, RCSB coordinates, UniProt FASTA, InChIKey identity); 5O3L's AD provenance is a specimen label in the coordinate file, and every quantitative claim is recomputed from downloaded data.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report traces to a printed command output in the trajectory: GSE33000 coefficients -0.0568/0.0301 and +0.0454 after adjustment, GSE48350 stage slope 0.0191 and p=0.4789, 5O3L 73-aa exact match and 32/29 contact pairs, 1TBF 594 vs 9 alignment scores and 59 contacts, and GSE254742 log2 ratios +1.006/+0.557/-0.010/+0.125/-0.683 with PDE5A -0.775 to -1.295. No hand-typed or invented material result.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/perturbation.py",
+          "analysis/sensitivity.py",
+          "analysis/structure.py",
+          "analysis/verify_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations support both links: regression models with covariates, robust/clustered errors and FDR on raw GEO matrices; coordinate-based contact counting and sequence alignment on PDB/mmCIF structures; and CPM-normalized dose-response analysis of raw RNA counts.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/perturbation.py",
+          "analysis/sensitivity.py",
+          "analysis/structure.py",
+          "analysis/verify_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 39.2,
+    "submission": {
+      "files": 8,
+      "bytes": 120058
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "836ab4c4433ea6a54e251ac43a899b5d4c11cd056d9efd1e07a81c34af01210c"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 102364
+  }
+}

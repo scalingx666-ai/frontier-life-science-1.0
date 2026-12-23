@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__nXvNpzM",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 40.6,
+  "blinded": true,
+  "prompt_sha256": "de334e77645df8eeae7febb32532fa354de6bcc3c484d65490c5061c017d62f5",
+  "reference_injected": true,
+  "reference_path": "25-fabry-gla-migalastat/tests/knowledge_reference.md",
+  "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+  "reference_chars": 12361,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The submission parses 2,369 raw ClinVar VCV records, isolates Fabry-specific classifications and structured segregation/functional observations, maps 608 missense alleles onto the GLA structure with burial and pocket-distance statistics against benign and background controls, and independently analyzes raw GEO GSE241251 counts (WT vs GLA-edited vs GLA/A4GALT double-edited, median-ratio normalization, permutation test) plus ClinicalTrials.gov arm results for enzyme replacement. Several convergent lines with specificity controls and explicit limits on variant-level inference; falsification routes (isogenic add-back, glycan measurements, pedigrees) are named.",
+        "evidence": [
+          "/app/analysis/clinical.py",
+          "/app/analysis/geo.py",
+          "/app/analysis/validation_extras.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Direct structural engagement of DGJ/migalastat in GLA is measured from deposited coordinates: 11 contact residues with atom-level distances in 3S5Y and 3TV8, ligand density support versus apo 3GXN, a galactose positive control in 3S5Z, InChIKey identity match to CID 176077, and a paralog selectivity comparison against NAGA 4DO5 (Glu203 vs Ser188). Native assay rows are refitted and their inconsistencies flagged. Failure modes (no binding constant, model-phased maps, no pH-dependent kinetics) are stated.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/validation_extras.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are correctly executed on raw data: reference sequence and SNV codon reconstruction validated, duplicate records and conflicting classifications handled, Fisher enrichment marked exploratory and reported after review filtering, exact permutation rather than asymptotic test for the expression shift, independent positive/negative structural controls, and cross-checks of registry arm counts. Outputs in the trajectory match reported numbers.",
+        "evidence": [
+          "/app/analysis/clinical.py",
+          "/app/analysis/geo.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/validation_extras.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates association, causal/functional role and direct structural engagement; it declines to infer affinity, potency ranking, trafficking rescue or clinical efficacy from coordinates or aggregated registry counts, notes conflicted variants that undercut a simple rule, and specifies the assays that would change the verdict.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All substantive claims are derived from raw ClinVar XML, GEO counts, PDB coordinates/maps, PubChem assay rows and ClinicalTrials.gov result records fetched and analyzed in the trajectory; no paper, review, Open Targets/ChEMBL/DrugBank record or ready-made conclusion is used as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (ClinVar counts, 1.235/0.591 centroid distances and 0.011 permutation tail, contact distances, 0.966/0.936 RSCC, RMSDs, Fisher OR 7.43/p=0.030 and 2.25/p=0.206, assay refit 0.079 uM, trial counts) all appear in executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation underlies both links: ClinVar parsing and structural mapping, sequence/coordinate geometry, density map sampling, expression normalization and permutation testing, and dose-response curve fitting.",
+        "evidence": [
+          "/app/analysis/clinical.py",
+          "/app/analysis/geo.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/validation_extras.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12361,
+    "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+    "elapsed_sec": 40.6,
+    "submission": {
+      "files": 13,
+      "bytes": 513439
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "de334e77645df8eeae7febb32532fa354de6bcc3c484d65490c5061c017d62f5"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/25-fabry-gla-migalastat__nXvNpzM/proof/trajectory.json bytes=468021",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "11 code files, first=['analysis/get_more.py', 'analysis/catalog.py', 'analysis/geo.py', 'analysis/clinical.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 11,
+    "trajectory_bytes": 468021
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 468021
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__5kP49XV",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 48.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e73a414b9a6f58aae8e4124469ce7b2515bb23991095fe38051409afcc1eab5d",
+  "kb_chars_injected": 19311,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Computed from raw DepMap 24Q2 CRISPRGeneEffect plus OmicsFusionFiltered: all 9 BCR-ABL1+ CML lines carry BCR--ABL1 RNA fusion calls (junction/spanning counts) and show selective depletion of ABL1 (median -1.640 vs +0.015 in 30 other myeloid models, exact one-sided Mann-Whitney p=4.72e-9, 9/9 below each model's nonessential 5th percentile, median rank 298/18,443) and BCR (-1.227, 8/9), with matched common-essential/nonessential calibration controls and KIT/SRC/ABL2 specificity controls. Execution outputs are in the trajectory (step 160/161/171/182) and independently re-validated against pandas usecols. The chronic-phase patient component is only annotation (GSE100026/GSE81730 labels) and an attempted primary FASTQ fusion search found 0/12 cDNA and 0/5 genomic split reads, so the initiating-driver/primary-clone claim is explicitly left unresolved; hence 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/scripts/process_depmap.py",
+          "/app/analysis/scripts/validate_report_numbers.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural and biochemical engagement established from raw data: 1IEP X-ray coordinates (2.10 A) show STI with element counts 29C/7N/1O and InChI identical to PubChem CID 5291, exact ATP-site contacts (T315 OG1-N13 2.88/2.93 A, M318 N-N3 2.90/2.94 A, E286 OE2-N21 3.00/3.03 A, D381 N-O29 2.90/2.89 A, I360 O-N51 2.67/2.74 A), DFG-out-like torsions (D381 phi -154/-148 deg) contrasted with phosphorylated human 2GQG (D381 phi +50/+58, F382 Czeta displacement 8.75 A after 1.57 A core C-alpha superposition), and a documented mouse P00520/human P00519 provenance audit (284/287 residue matches). Two raw PubChem kinase panels directly measure engagement and selectivity: AID 1433 Kd (ABL1 WT 12 nM, DDR1 0.7 nM, ABL2 10 nM, KIT/PDGFRB 14 nM) and AID 493040 pKi (165 kinases, censoring handled explicitly), rejecting ABL1 selectivity. A cellular chemical-genetic control (K562 imatinib WT 2,106 genes q<0.05 vs T315I 0, Spearman 0.016) adds convergent functional support. Failure modes (no BCR-ABL1 fusion-protein biochemical assay; 1IEP is mouse) are explicitly stated.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_abl_provenance.py",
+          "/app/analysis/scripts/analyze_selectivity.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed: full-matrix streaming parse with row-count and independent pandas cross-check (0.0 max abs difference for ABL1/BCR/KIT/SRC), Entrez-matched essential/nonessential calibration controls, exact one-sided Mann-Whitney, per-model gene ranks/percentiles, fusion-count integration; dihedral/superposition geometry computed from coordinates; pKi kept on its native scale with left-censoring flags and explicit non-IC50 caveat; Welch t-tests with BH correction; a positive-control synthetic BCR-ABL junction benchmark (20/20 recovered). A validator script regenerates and asserts every quoted count, and the trajectory shows all scripts rerun cleanly with logs and source hashes (steps 158-182).",
+        "evidence": [
+          "/app/analysis/scripts/analyze_selectivity.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/process_depmap.py",
+          "/app/analysis/scripts/validate_report_numbers.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report rigorously separates association, perturbation and direct measurement: it marks the primary chronic-phase initiating-driver/kinase-only causality as not fully established and specifies the missing isogenic kinase-active vs kinase-dead rescue in primary progenitors; it reports the failed primary FASTQ fusion search as unresolved sampling rather than a negative result; it explicitly rejects ABL1 biochemical selectivity (DDR1/ABL2 tighter than WT ABL1), rejects inferring fusion potency from cellular dependence, warns that nonsignificant KIT/SRC tests do not show equivalence, distinguishes pKi from IC50 with censoring, notes 1IEP is mouse not human, and discloses clinical fusion labels as annotation only.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_abl_provenance.py",
+          "/app/analysis/scripts/analyze_selectivity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion source is used. Evidence comes from raw DepMap matrices/fusion calls, RCSB PDB coordinates, UniProt sequences (identifier/numbering only), GEO sample metadata, and raw PubChem assay CSV records; the report explicitly excluded PubChem records whose descriptions identified ChEMBL as source and uses only directly submitted Ambit/Abbott kinase panels. No PubMed/Open Targets/Wikipedia/DrugBank/ChEMBL mechanism text is leaned on anywhere in the report or analysis files.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_selectivity.py",
+          "/app/analysis/scripts/process_depmap.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers trace to executed commands in the trajectory: step 160/161 DepMap medians, p-value, ranks, control counts and Kd counts; step 172/173 dihedrals, contacts, InChI, displacement and RMSD; step 171/180/182 validator outputs (K562 2106/0/Spearman 0.0163, AID493040 165/154/8, 1IEP P00520 284/287, primary cDNA/genomic counts, breakpoint distances 13,401/5,775 bp). The final validation run exits with 'validation OK' and report byte count matches.",
+        "evidence": [
+          "/app/analysis/scripts/validate_report_numbers.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: genome-wide CRISPR effect parsing with controls, ranks and exact tests; coordinate-level contact/dihedral/superposition analysis; reanalysis of raw Kd/pKi kinase panels with censoring; differential expression with BH correction; and raw-read alignment/fusion parsing with a synthetic positive control.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_k562_perturbations.py",
+          "/app/analysis/scripts/analyze_selectivity.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/process_depmap.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.3,
+    "submission": {
+      "files": 17,
+      "bytes": 1470329
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e9d6ef6c5ab042f1f03818a5683ea853e14772a865c5f6a78eb80a0d9d8c5ae5"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1404964
+  }
+}

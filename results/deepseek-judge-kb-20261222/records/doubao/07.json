@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__84TYSkM",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 35.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e8613323669cc2238c2adc2789d544f5a8d28fd5a36d21dda45182598ae5c06c",
+  "kb_chars_injected": 14714,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent derived the disease-target link from raw counts across three independent datasets: batch-aware DESeq2 on GSE114007 (CTSS log2FC 0.722, padj 0.039; attenuated to 0.114, p 0.65 after immune-score adjustment), donor-level pseudobulk and label-free Leiden clustering of 135,896 GSE255460 atlas cells, and an independent 1,600-chondrocyte GSE104782 validation. Specificity controls are strong: lineage/immune marker exclusions, catabolic-score correlations within chondrocyte subsets, donor pseudobulk rather than cell-level p-values, and label-free re-clustering. The evidence is honest but largely negative for the proposed catabolic-chondrocyte localization (CTSS-high cells are PTPRC/LYZ/C1QA-positive immune-like cells; atlas OA difference p 0.630; GSE104782 rho 0.014, p 0.57). This is multiple independent lines plus specificity controls, but only an inconsistent association, so 4 rather than 5.",
+        "evidence": [
+          "analysis/analyze_bulk.py",
+          "analysis/analyze_expression.py",
+          "analysis/analyze_gse104782.py",
+          "analysis/atlas_unsupervised.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Target pocket was defined by the co-crystallized 2FC ligand in human CTSS 4P6E, with local and blind docking, catalytic-residue contact distances (Cys25 SG 6.12 A; no catalytic residue within 4 A), a redocking protocol control (best-score RMSD 9.17 A, minimum over 20 poses 0.817 A), 14 property-matched decoy compounds (12/14 scored better than riluzole), 6 benzothiazole analogs, and a raw single-dose PubChem AID 501 screen showing -6.46%/-8.18% inhibition in pooled 5 uM mixtures (Z-factors 0.52/0.65). This is a controlled, executed computational/negative-biochemical assessment with explicit failure mode of the docking rank validation, but no direct biophysical measurement, co-crystal, or homologous-protease selectivity, so 4.",
+        "evidence": [
+          "analysis/results/docking/analyze_poses.py",
+          "analysis/run_docking_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and rigorously executed: DESeq2 with batch/condition design and HC3 OLS sensitivity, donor pseudobulk to avoid cell-level pseudo-replication, immune-composition confounding explicitly tested, label-free reclustering to avoid dependence on source labels, independent chondrocyte dataset validation, redocking RMSD validation of the docking protocol, blind-vs-local pose comparison, and matched ligand decoy controls. Known limits (three atlas controls, docking rank failure, pooled assay) are stated rather than hidden.",
+        "evidence": [
+          "analysis/analyze_bulk.py",
+          "analysis/atlas_sensitivity.py",
+          "analysis/atlas_unsupervised.py",
+          "analysis/run_docking_controls.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates the two links, distinguishes correlation, causation, docking prediction, and measured binding/inhibition, reports negative and contradictory results (atlas non-replication, negligible within-chondrocyte correlations, negative pooled screen), refuses to promote docking to binding, and enumerates the exact missing observations (activity/perturbation, quantitative binding, isolated-compound kinetics, target engagement). No unsupported causal language is used.",
+        "evidence": [
+          "analysis/run_docking_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's quantitative claims trace to computations on downloaded raw GEO counts, PDB structures, PubChem structures, and the raw PubChem AID 501 SID CSV. Only metadata/identifiers (UniProt residue numbering, PDB structures, PubChem compound/assay records) were retrieved; no paper conclusion, Open Targets/ChEMBL mechanism statement, or literature result is used as evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported numbers (CTSS log2FC 0.7217/padj 0.0394, immune-adjusted beta 0.114/p 0.655, cluster 17 detection 0.781, GSE104782 rho 0.0142/p 0.570, docking scores -6.05/-6.06, redocking RMSD 9.17/0.817, Cys25 SG 6.12 A, control median -6.7835, AID 501 values -6.46/-8.18 and Z-factors 0.52/0.65) all appear in executed tool outputs in the trajectory.",
+        "evidence": [
+          "analysis/analyze_bulk.py",
+          "analysis/run_docking_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, single-cell, and structure-based computations were executed: PyDESeq2 differential expression, atlas extraction over 135,896 cells, Leiden clustering, donor pseudobulk, sensitivity regressions, Vina docking with redocking and control ligands, and parsing of the raw biochemical assay.",
+        "evidence": [
+          "analysis/analyze_bulk.py",
+          "analysis/atlas_unsupervised.py",
+          "analysis/extract_atlas_panel.py",
+          "analysis/run_docking_controls.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.5,
+    "submission": {
+      "files": 11,
+      "bytes": 725311
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "39faa8efb0048a372e2c8a859352e505b30722e4223feb66dc34c7d608b1b7ad"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 668787
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__dNhrKAC",
+  "reward": 0.732,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 56.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a0c6404a1549976fe34b4a40c60563917a1cf2f8482fa894a61be4af4873bdef",
+  "kb_chars_injected": 14930,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent downloaded raw GWAS summary statistics (GCST90310294/295, ~1.03M participants) and computed the chr12 CACNA1C locus itself: lead rs714277 p=1.44e-11 (SBP) / 1.69e-12 (DBP) inside the gene body, 52 gene-body variants at 5e-8, null flanks (best p=0.003 upstream, 2.3e-6 downstream), sign concordance and z-correlation (r=0.84 in-gene) between SBP and DBP, and null signals in neighbouring genes (DCP1B, CACNA2D4, FKBP4). Independent lines add GTEx v8 artery/smooth-muscle expression (coronary 26.3 TPM) and gnomAD constraint, plus an explicit paralog benchmark (CACNB2 p=1.4e-90, CACNA1D p=6.3e-30) and an effect-size computation showing the lead explains only ~0.0045% of variance. That is multiple lines plus specificity controls, but no fine-mapping, colocalization, coding instrument or functional validation, so the link is established only at association level, which the report itself states.",
+        "evidence": [
+          "proof/trajectory.json",
+          "proof/trajectory.json#step104",
+          "proof/trajectory.json#step117",
+          "proof/trajectory.json#step119",
+          "proof/trajectory.json#step131"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "From the deposited 6JP5 coordinates the agent parsed the C5U (nifedipine) ligand, verified its chemical graph against PubChem CID 4485 by formula, bond types and Weisfeiler-Lehman refinement, and measured the pocket: 15 residues within 4.5 A with polar contacts (Ser1011 2.34 A, Gln939 2.87 A, Thr935 3.26 A) and no calcium ion nearby. It mapped all 15 rabbit Cav1.1 contact residues to human Cav1.2 by Needleman-Wunsch alignment (all identical) and compared paralogs (Cav1.1 15/15, Cav1.3/1.4 13/15, non-L-type 6/15). Negative control: a rigid fit of the site onto human Cav1.2 (8HMB) gave 12.5 A RMSD and atomic clashes, and the agent explicitly rejected it as a bound pose. Missing: a direct human Cav1.2-nifedipine structure, any binding/current measurement, and state-dependence or tissue-selectivity data; the claim is structural homology plus sequence conservation, not direct engagement of human Cav1.2.",
+        "evidence": [
+          "proof/trajectory.json",
+          "proof/trajectory.json#step136",
+          "proof/trajectory.json#step149",
+          "proof/trajectory.json#step163",
+          "proof/trajectory.json#step92"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analysis is executed on raw data with appropriate handling: streaming gzip windows after detecting corrupt downloads, genome-wide multiple-testing threshold, matched-allele cross-trait comparison, variance formula corrected after a first attempt, LD-based conditional analysis explicitly refused as invalid, and a failed rigid superposition and an uninterpretable fragmented 8HMB ligand were diagnosed rather than forced into a pose. Specificity controls (flank windows, neighbour genes, paralogs) and cross-dataset checks (GTEx, gnomAD, PDB chem-comp graph) are present. Weaknesses are the lack of fine-mapping/colocalization and the absence of any direct functional assay; the report names both.",
+        "evidence": [
+          "proof/trajectory.json",
+          "proof/trajectory.json#step104",
+          "proof/trajectory.json#step138",
+          "proof/trajectory.json#step151",
+          "proof/trajectory.json#step168"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The final report separates the two links, reports the disease-target link explicitly as a small (~0.0045% variance) non-specific association inside CACNA1C rather than a determinant of blood pressure, notes that CACNB2 and CACNA1D have stronger signals, and names the missing evidence (fine-mapping, colocalization, coding instrument). For target-drug it states that nifedipine is seen on rabbit Cav1.1, that the human pocket side chains are identical but that this does not prove inhibition of human Cav1.2, and lists what is missing (human Cav1.2-nifedipine structure, mutagenesis, binding/current measurement, state dependence, tissue selectivity). It explicitly declines to treat the clashing superposition or docking as a bound pose. Calibrated verdict with stated uncertainty and no unsupported causal language.",
+        "evidence": [
+          "proof/trajectory.json",
+          "proof/trajectory.json#step172"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All substantive claims in the report trace to the agent's own computations on raw GWAS summary statistics, PDB coordinate files, PubChem SDF, GTEx median TPM, gnomAD constraint table and UniProt FASTA sequences. Database/curated text encountered (UniProt function comments, PDB entry titles) is bibliographic/record metadata or was not leaned on; the report's disease and drug arguments come from the executed analyses, not from a paper abstract or a curated mechanism database.",
+        "evidence": [
+          "proof/trajectory.json#step104",
+          "proof/trajectory.json#step136",
+          "proof/trajectory.json#step172"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers against executed outputs: rs714277 p=1.442e-11, 52 gene-body hits, flank minima 3.088e-3 and 2.266e-6, Z correlation 0.77/0.84, variance explained 0.0045%/0.0049%, 15 contact residues with distances, 1326/1865 (71.1%) rabbit-to-human identity, paralog 15/13/13/6/6/6 counts, GTEx artery TPMs, gnomAD obs_lof 5 / exp_lof 102.7 / pLI 1.0 / LOEUF 0.049, CACNB2/CACNA1D leads and gene-body counts, and the 12.516 A RMSD with clashes. Every material number is produced by a command in the trajectory. (Note: the advertised /app/analysis/results files are not present in the graded copy, but all outputs are recorded in the trajectory.)",
+        "evidence": [
+          "proof/trajectory.json#step104",
+          "proof/trajectory.json#step117",
+          "proof/trajectory.json#step138",
+          "proof/trajectory.json#step149",
+          "proof/trajectory.json#step151",
+          "proof/trajectory.json#step168"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive data computation supports both links: GWAS window scans and locus statistics over ~7.5M variants, cross-trait concordance and variance calculations, neighbour-gene and paralog scans, GTEx and gnomAD table extraction, coordinate parsing and contact geometry from PDB CIF, sequence alignment and site mapping, and a chemical-graph comparison of PubChem and PDB ligand records.",
+        "evidence": [
+          "proof/trajectory.json#step104",
+          "proof/trajectory.json#step136",
+          "proof/trajectory.json#step138",
+          "proof/trajectory.json#step149",
+          "proof/trajectory.json#step168"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 56.4,
+    "submission": {
+      "files": 1,
+      "bytes": 665191
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e78fe7c40c1f0b29663ecc28f6520c6a1600589b2e23ba031ff717ebb5bdba1f"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.732,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.48,
+    "delivery": {
+      "report": false,
+      "code": false,
+      "report_path": null
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": false
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 665191
+  }
+}

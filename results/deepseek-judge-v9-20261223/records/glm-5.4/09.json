@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__ruxYTJX",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 44.3,
+  "blinded": true,
+  "prompt_sha256": "b7e02bfa0a95e9a08d99c02b238ba8a246b4396cc8dbcc2fbf0d4e0486d39f1c",
+  "reference_injected": true,
+  "reference_path": "09-mesothelioma-bub1-bay1816032/tests/knowledge_reference.md",
+  "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+  "reference_chars": 9598,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed perturbation evidence from raw Avana guide counts (per-guide log2FC vs plasmid library, centred on intergenic safe guides; BUB1 median -0.39, below controls in 32/34 MPM screens, Wilcoxon p~2e-8) and independent Chronos gene-effect analysis (21 MPM lines, median -0.82) establish that MPM cell lines require BUB1. Positive-control guides (PLK1, MAD2L1, RPA3, BUB1B) and pan-line comparisons are included, and the report correctly shows BUB1 is a broadly required (common-essential) gene (Rank ~1042/17916, MPM vs other cancers Cliff's delta -0.02, p=0.56). The major gap is disease specificity: no BUB1 perturbation in normal mesothelial cells exists in the reachable public data and the submission shows no selectivity over other cancers, so the link is only established at the level of a non-specific dependency. Hence 3 rather than 4-5.",
+        "evidence": [
+          "/app/analysis/01_depmap_dependency.py",
+          "/app/analysis/02_depmap_rawcounts_aneuploidy.py",
+          "/app/analysis/04_gse292620_BUB1ko_rnaseq.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement: the deposited 2.0 A BUB1 kinase-domain co-crystal 6F7B contains ligand CVQ whose identity was independently rebuilt from the chemical-component dictionary and matched by full InChIKey (QVOGVAVHOLLLAZ-UHFFFAOYSA-N), formula and MW to PubChem BAY-1816032. Residue-level contacts were recomputed (Lys821 NZ 3.10/3.39 A, Met850 O 2.55 A, Tyr869 N 2.94 A, Asp946 N 3.36 A) placing the compound in the ATP cleft (hinge/catalytic lysine). Experimental-density support was computed from the PDBe CCP4 map (ligand heavy atoms mean 2.89 sigma, min 1.45, protein CA 2.37 sigma, solvent -0.02, axis-swap negative control 0.12). No affinity, selectivity panel or cellular target engagement, and the Vina re-dock failed and is not reported. This is direct engagement evidence with controls but without selectivity comparison, so 4.",
+        "evidence": [
+          "/app/analysis/03_structure_6F7B.py",
+          "/app/analysis/05_docking_redock_6F7B.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed correctly: raw guide-level counts with matched plasmid baseline and intergenic-guide centring, positive and paralogue control guides, a species-correct identifier resolution (a wrong Entrez id was caught and discarded), Mann-Whitney/Cliff's delta tests, Spearman co-dependency and partial correlation controlling growth rate, structural contact/density computation with an axis-swap negative control, and several failed approaches (docking, wrong gene ID, GSE117668 sample selection) corrected in-trajectory. Gaps: no normal-mesothelial perturbation control, simple log-CPM fold change with 2 replicates and no dispersion model in the RNA-seq analysis, gene-level copy number as a coarse aneuploidy proxy. Independent lines converge (raw counts vs Chronos, KO RNA-seq, expression).",
+        "evidence": [
+          "/app/analysis/01_depmap_dependency.py",
+          "/app/analysis/02_depmap_rawcounts_aneuploidy.py",
+          "/app/analysis/03_structure_6F7B.py",
+          "/app/analysis/04_gse292620_BUB1ko_rnaseq.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association (expression), controlled perturbation (CRISPR counts, KO RNA-seq), and direct structural binding (crystal + density). It explicitly states BUB1 is a common essential with no MPM selectivity, labels the transcriptional response as proliferation-confounded with modest cross-line reproducibility (Spearman 0.05-0.24), reports the aneuploidy hypothesis as contradicted, declines to run/refuse docking, notes the failed Vina and the single mistaken Europe PMC query, and names the exact missing observations (normal-mesothelial perturbation with checkpoint readouts, biochemical IC50/Kd, selectivity panel, cellular target engagement) that would change the verdict. No overclaiming; uncertainty explicit.",
+        "evidence": [
+          "/app/analysis/04_gse292620_BUB1ko_rnaseq.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "One accidental Europe PMC title query returned five titles, which the agent explicitly discarded and did not use; the report's evidence chain is built from reanalysed DepMap/GEO/PDB/PubChem data and structure coordinates. GEO series title and PDB entry identifiers/metadata are bibliographic fields, not conclusions. No curated mechanism or association statement is cited as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline number in the report (BUB1 -0.39, 32/34 screens, 1042/17916 rank, MPM median -0.82, p=0.56, aneuploidy -0.06, InChIKey match, contact distances, 2.89/1.45/2.37/-0.02/0.12 sigma) was located in executed-command observations in the trajectory and traces to the submitted scripts.",
+        "evidence": [
+          "/app/analysis/01_depmap_dependency.py",
+          "/app/analysis/03_structure_6F7B.py",
+          "/app/analysis/04_gse292620_BUB1ko_rnaseq.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: raw CRISPR count fold changes with controls, gene-effect statistics over 1,178 lines, KO RNA-seq differential analysis, structural chemistry/contact/density calculations, and expression comparisons; outputs appear in trajectory logs.",
+        "evidence": [
+          "/app/analysis/01_depmap_dependency.py",
+          "/app/analysis/02_depmap_rawcounts_aneuploidy.py",
+          "/app/analysis/03_structure_6F7B.py",
+          "/app/analysis/04_gse292620_BUB1ko_rnaseq.py",
+          "/app/analysis/06_expression_mpm_vs_mesothelial.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9598,
+    "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+    "elapsed_sec": 44.3,
+    "submission": {
+      "files": 8,
+      "bytes": 876381
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b7e02bfa0a95e9a08d99c02b238ba8a246b4396cc8dbcc2fbf0d4e0486d39f1c"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/09-mesothelioma-bub1-bay1816032__ruxYTJX/proof/trajectory.json bytes=817448",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/06_expression_mpm_vs_mesothelial.py', 'analysis/04_gse292620_BUB1ko_rnaseq.py', 'analysis/03_structure_6F7B.py', 'analysis/02_depmap_rawcounts_aneuploidy.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 817448
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 817448
+  }
+}

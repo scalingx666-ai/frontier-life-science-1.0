@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__WBGTcz5",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 25,
+  "elapsed_sec": 45.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eaa58c31e1034bb1e9363b9ec929e1a5772a750f0df68c847b19d76022091716",
+  "kb_chars_injected": 16583,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw ClinVar GLA records (1,174 criteria-provided P/LP; 500 LoF), gnomAD v4 constraint (O/E 0.142, pLI 0.9998), exact ClinVar-gnomAD overlap (61 alleles), and structural enrichment of pathogenic missense positions in buried (OR 4.88, p=1.8e-12) and pocket-proximal residues (OR 2.56), plus permutation clustering, all independently recomputed and sensitivity-tested. Convergent multiple lines with population and benign-variant controls; causal claim appropriately backed by LoF burden rather than literal pedigree/functional rescue.",
+        "evidence": [
+          "analysis/scripts/analyze_gnomad.py",
+          "analysis/scripts/compare_clinvar_gnomad.py",
+          "analysis/scripts/map_variants_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct crystallographic engagement of human WT GLA (3S5Y, 2.105 A) and D170A GLA (3TV8) with exact DGJ/migalastat stereochemical identity (InChIKey match, 3GXT NOJ trap excluded), density support RSCC 0.936-0.966/EDIAm, 11-residue 4 A catalytic-pocket contact set, reproducible pose across four ligand copies, galactose-bound controls locating the substrate site, and explicit apo/conformational controls. Selectivity is tested with human GLB1/NAGA/MYORG DGJ structures and a raw GBA1 N370S qHTS curve, refuting GLA-exclusive binding. Missing quantitative affinity/biophysics and WT-vs-mutant functional rescue are stated, so 4 rather than 5.",
+        "evidence": [
+          "analysis/scripts/contact_consensus.py",
+          "analysis/scripts/control_ligand_contacts.py",
+          "analysis/scripts/ligand_validation.py",
+          "analysis/scripts/offtarget_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Correctly executed structural/statistical pipeline with multiple-testing correction, permutation nulls, sensitivity analyses excluding shared positions and restricting to multi-submitter alleles, apo-vs-apo and mutant/pH confounder controls, crystal-density ligand validation, and explicit identifiability checks on qHTS curves (rejecting non-identifiable GLA 4PL fit and duplicate AID 2590/2671). No hardcoded result values found in scripts; numbers trace to executed outputs.",
+        "evidence": [
+          "analysis/scripts/conformation.py",
+          "analysis/scripts/fit_pubchem_qhts.py",
+          "analysis/scripts/map_variants_structure.py",
+          "analysis/scripts/variant_structure_sensitivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Rigorously separates direct structural binding from mutant stabilization, trafficking rescue, clinical benefit and selectivity; reports negative/uncertain results (P/LP alleles in gnomAD, non-identifiable GLA qHTS fit, broad off-target DGJ binding, mouse Galc non-active-site pose) and names the exact missing observations (WT bound/apo pair, thermal stability, matched affinity panel, segregation, enzyme assays). No overclaiming of docking or clinical efficacy.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report explicitly excludes PubMed/Europe PMC, Open Targets, DrugBank, ChEMBL, BindingDB, KEGG, Wikipedia and chat answers; uses raw ClinVar, gnomAD, RCSB/PDB, UniProt features, PubChem SDF and raw BioAssay concentration-response data. ChEMBL-derived PubChem AIDs were deliberately discarded after inspection. No conclusion in report is adopted from a ready-made source.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers (1,174 P/LP, OR 4.88, RSCC 0.966, GBA1 IC50 1.22 uM, contact distances, conformational RMSDs) appear in executed command outputs in the trajectory and are produced by scripts on downloaded raw files; no invented or hand-typed results found.",
+        "evidence": [
+          "analysis/scripts/fit_pubchem_qhts.py",
+          "analysis/scripts/ligand_validation.py",
+          "analysis/scripts/map_variants_structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive analysis executed on raw ClinVar, gnomAD, PDB/mmCIF, wwPDB validation and qHTS data: SASA/burial Fisher tests, permutation clustering, ligand density parsing, contact geometry, conformational RMSDs, off-target catalytic distances, and nonlinear curve fitting.",
+        "evidence": [
+          "analysis/scripts/contact_consensus.py",
+          "analysis/scripts/fit_pubchem_qhts.py",
+          "analysis/scripts/map_variants_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 45.5,
+    "submission": {
+      "files": 27,
+      "bytes": 1681508
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "02447a88e39abcd404398f4d8dd7d872f40e94c2d75f9fb962d402f4f002ec13"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1590174
+  }
+}

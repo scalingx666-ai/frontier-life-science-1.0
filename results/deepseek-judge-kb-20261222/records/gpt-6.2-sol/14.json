@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__cTuD8CW",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 46.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eca2ecc33408340da73feaea563e7dcdf4f27f0b74735daba36118f0b5ff060d",
+  "kb_chars_injected": 16327,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Raw TCGA GISTIC/RNA/RPPA data show amplification (+2) is associated with ~12.4x median ERBB2 RNA and higher HER2 protein/pY1248 with monotone copy-rank correlations; independent DepMap DEMETER2 RNAi and 24Q4 CRISPR screens show amplified-selective ERBB2 dependency with controls (ERBB3 selective, EGFR/ERBB4/GRB7/RPA3/POLR2D near chance, donor deduplication, threshold sensitivity, JIMT-1 counterexample). Convergent and falsifiable.",
+        "evidence": [
+          "analysis/dependency.py",
+          "analysis/human.py",
+          "analysis/perturbation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural measurement from PDB 1N8Z: exact UniProt 23-629 match, 107 atom contacts across 32 residue pairs at 4 A, 2.60 A Arg50-Asp582 contact, 700/742 A^2 buried SASA, side-chain omit difference Fourier with 33/34, 36/38, 46/68 atoms >2 sigma vs 1.3% random baseline, withheld-reflection residual favors complete model. Specificity comparator pertuzumab and independent EM map (EMD-18188) translation-based placement check. Direct engagement, not docking.",
+        "evidence": [
+          "analysis/em_map.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Appropriate statistical design throughout: complete-case per-assay cohorts, Spearman/Mann-Whitney rank AUC, HC3 regression, bootstrap CIs, exact permutation and paired Wilcoxon, Fisher/Newcombe CIs, donor-level deduplication and threshold sensitivity; structural analysis uses deposited amplitudes with work/free split, omit map and random-site baseline. Multiple independent datasets and negative controls.",
+        "evidence": [
+          "analysis/dependency.py",
+          "analysis/human.py",
+          "analysis/structure.py",
+          "analysis/transcript.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates association (TCGA), necessity in models (RNAi/CRISPR), direct physical engagement (X-ray/EM), randomized clinical benefit, and mechanistic attribution; explicitly states that binding is not shown to be the causal mediator, that Fc effector vs signaling is not distinguished, notes missing rescue/binding-resistant HER2 experiment, limitations of RPPA, off-target RNAi, exploratory analyses, and non-independence of 8Q6J with 1N8Z.",
+        "evidence": [
+          "analysis/structure.py",
+          "analysis/transcript.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature/database conclusion is used as evidence; all claims derive from raw TCGA, DepMap, GEO, PDB coordinates/amplitudes and EM map files downloaded and analyzed. Retrieval was limited to raw data and metadata.",
+        "evidence": [
+          "analysis/human.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (12.38x, AUC 0.919/0.907, p=2.73e-7, 107 contacts, 700/742 A^2, omit z-scores, 31/63 vs 13/51, p=0.0121, Ki-67 p=0.0023, etc.) appears in observed command outputs in the trajectory, produced by the submitted scripts.",
+        "evidence": [
+          "analysis/dependency.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation executed: TCGA joins and regressions, DepMap RNAi/CRISPR statistics, diffraction omit-map calculation, SASA and contact analysis, EM density sampling, and GEO clinical/expression statistics.",
+        "evidence": [
+          "analysis/dependency.py",
+          "analysis/human.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.5,
+    "submission": {
+      "files": 17,
+      "bytes": 697797
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d007fdc22ef5f008d5318e64a29a406078bfa686881d38d975b7ccbcd076f40a"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 653971
+  }
+}

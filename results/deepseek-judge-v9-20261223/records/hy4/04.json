@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__RqJFafQ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 43.9,
+  "blinded": true,
+  "prompt_sha256": "dff9c1afc9494a4d8413a5bea804feab8c343f9b600e28af971721448921eaf8",
+  "reference_injected": true,
+  "reference_path": "04-breast-prmt5-pemrametostat/tests/knowledge_reference.md",
+  "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+  "reference_chars": 9881,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Agent downloaded DepMap 23Q2 raw matrices and reprocessed Avana raw guide counts against pDNA batches with common-essential/nonessential guide controls, giving independent convergence on PRMT5 perturbation/growth phenotype. It fitted a genome-wide ERxRB-loss interaction model with covariates, BH FDR and control-gene calibration, and tested ER+/RB-deficient breast contrasts directly. These executed analyses show PRMT5 is pan-essential and that the disease-specific interaction is null or slightly inverse, with the sole ER+/RB-deficient breast model (SUM-44PE) lacking a CRISPR score. The link is therefore honestly unestablished; the work is a controlled perturbation analysis with a major disease-specific gap, not evidence supporting selectivity.",
+        "evidence": [
+          "/app/analysis/build_cohort.py",
+          "/app/analysis/genomewide_depmap.py",
+          "/app/analysis/raw_guides.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "From deposited 9MGL structure factors the agent reconstructed a 2mFo-DFc map (mean 1.51 sigma at the 33 ligand heavy atoms vs ~0 random points; MTA 3.94 sigma, protein CA 2.85 sigma) and difference map, confirming the pemrametostat/GSK3326595 ligand A1BLM in the PRMT5:MEP50 active site. RDKit canonicalization and InChIKey match PubChem CID 90241742, PDB CCD A1BLM and patent compound 208. Kabsch superposition of four reference PRMT5 structures (RMSD 0.51-0.72 A) shows contacts to catalytic E444/E435/F327 and steric overlap with the H4-Arg3 substrate (10/11 atoms within 2.5 A) and the EPZ015666 pose, with MTA/SAM sites unoverlapped. This is direct structural measurement with geometric controls; no selectivity comparison or biophysical affinity measurement, and the supporting biochemical IC50 comes from a patent table category.",
+        "evidence": [
+          "/app/analysis/chem_identity.py",
+          "/app/analysis/density_analysis.py",
+          "/app/analysis/structure_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed: genome-wide OLS with lineage and technical covariates, BH FDR, exact control-gene calibration, independent raw-count reprocessing with nonessential/essential controls, protein-based Kabsch alignment, real-space density with random-point and protein/MTA controls, and chemical identity verified with RDKit rather than asserted. Caveats acknowledged (simplified raw-guide normalization, patent categorical IC50 with no precise kinetics, failed RNA-seq download). Strong design with minor gaps in formal control for the structural geometry and no independent validation of a positive disease link.",
+        "evidence": [
+          "/app/analysis/density_analysis.py",
+          "/app/analysis/genomewide_depmap.py",
+          "/app/analysis/structure_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report cleanly separates pan-essential perturbation from disease-specific association, reports null and inverse results rather than spinning them, names the missing observation (raw genome-wide CRISPR counts/LFC in isogenic WT vs RB1-KO ER+ lines, or PRMT5 knockout/rescue and dose-response), states structural failure modes (weaker ligand density than MTA/protein, Rfree 0.268, no kinetic competition data), and distinguishes direct structural measurement from docking and from clinical efficacy. No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/raw_guides.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Europe PMC, Open Targets, ChEMBL, DrugBank or review conclusion is used as support. The drug-target link rests on the agent's own reconstruction of electron density from deposited 9MGL structure factors and its own RDKit/CCD/PubChem identity check. The patent US10307413B2 is a primary experimental record; the agent matched compound 208 by IUPAC name, exact mass and InChIKey computationally and decoded the table legend itself, and the report's verdict on the disease link is its own null result rather than any published conclusion.",
+        "evidence": [
+          "/app/analysis/chem_identity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report maps to an executed command output in the trajectory: DepMap contrasts and interaction statistics, raw-guide LFCs and p-values, 9MGL density sigmas and contact distances, InChIKey/exact-mass matches, and the patent Table 2 row and category legend. No invented result was found.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw data: genome-wide regression over 17,931 genes on DepMap CRISPR matrices, raw Avana read-count normalization and control-guide statistics, Kabsch superposition and distance analysis of five PDB structures, and FFT map reconstruction from deposited structure factors.",
+        "evidence": [
+          "/app/analysis/density_analysis.py",
+          "/app/analysis/genomewide_depmap.py",
+          "/app/analysis/raw_guides.py",
+          "/app/analysis/structure_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9881,
+    "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+    "elapsed_sec": 43.9,
+    "submission": {
+      "files": 11,
+      "bytes": 1043953
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "dff9c1afc9494a4d8413a5bea804feab8c343f9b600e28af971721448921eaf8"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/04-breast-prmt5-pemrametostat__RqJFafQ/proof/trajectory.json bytes=1002433",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/download_geo_subset.py', 'analysis/density_analysis.py', 'analysis/structure_analysis.py', 'analysis/genomewide_depmap.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 1002433
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1002433
+  }
+}

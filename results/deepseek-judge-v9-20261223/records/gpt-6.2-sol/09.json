@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__4F7pRSz",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 35.2,
+  "blinded": true,
+  "prompt_sha256": "ce9c36ddcb935606d8f04289cfe4ab91fdf8968d5184041ab933e3565880c786",
+  "reference_injected": true,
+  "reference_path": "09-mesothelioma-bub1-bay1816032/tests/knowledge_reference.md",
+  "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+  "reference_chars": 9598,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent re-derived BUB1 CRISPR fitness dependency in 21 MPM lines from raw Avana guide-level read counts pulled by byte range (median guide dropout -0.965 log2; Chronos median -0.819) with essential/nonessential guide controls and pDNA-batch centering, plus independent GSE292620 BUB1-knockout RNA-seq showing BUB1 knockdown (-2.30/-0.72/-0.87 log2) and a nominal SAC transcriptional shift (permutation p=0.028). However MPM was not enriched vs other cancers (difference +0.003, CI spans zero) and no normal mesothelial comparator exists in the data, so the selective dependency link specific to MPM remains unresolved; controlled perturbation with a major specificity gap.",
+        "evidence": [
+          "/app/analysis/avana.py",
+          "/app/analysis/dependency.py",
+          "/app/analysis/rna.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct crystallographic engagement: ligand identity verified by InChIKey from PDB CCD CVQ and the PubChem SDF, 39 heavy atoms at occupancy 1.0, RSCC 0.954, RS R 0.061, 2.00 A diffraction with 1298 free reflections, all 39 ligand atoms above 1 sigma in the PDBe map, hinge contact Tyr869 N33-N 2.94 A, and superposition onto two independent ADP-bound BUB1 structures (4R8Q, 4QPM; CA RMSD 0.79/0.84) showing the ligand overlaps the adenine site (closest 0.43/0.38 A). No biochemical catalytic-inhibition or kinase-selectivity controls, which the report explicitly notes, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are correctly executed on raw data and outputs in the trajectory match the report: raw read-count retrieval with batch baseline and median centering on nonessential guides, 14 essential positive controls, Welch CIs/permutation tests, PyDESeq2 with line+condition blocking, exact within-line label permutation preserving gene correlation, copy-number/aneuploidy and WGD/essential-control confounding adjustments, and a crystallographic ligand-identity, density and superposition analysis. Validation against released Chronos and aneuploidy scores used only as benchmarks; limitations (shared screen measurements, nominal p) stated.",
+        "evidence": [
+          "/app/analysis/avana.py",
+          "/app/analysis/copy_number.py",
+          "/app/analysis/rna.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report rigorously separates controlled fitness perturbation, transcriptional association, structural binding and predicted ATP competition, and repeatedly names the missing observations (normal mesothelial comparator, rescue with drug-resistant BUB1, catalytic rate series, cellular target engagement). It explicitly reports negative/near-null findings (no lineage enrichment, no aneuploidy association) and declines to claim catalytic inhibition or clinical relevance.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key claims and numbers are derived from executed analyses on raw DepMap, GEO and PDB data; the report explicitly excludes ChEMBL-derived PubChem assay summaries rather than adopting them, and no publication or database conclusion is used as support.",
+        "evidence": [
+          "/app/analysis/rna.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material statistic in the report appears in executed command outputs in the trajectory (e.g., -0.965, 0.0278, RSCC 0.954, 2.939 A, RMSD 0.79/0.84); analysis scripts reproduce them.",
+        "evidence": [
+          "/app/analysis/avana.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, differential-expression, copy-number and structural computations were executed on raw data, with results recorded in the trajectory.",
+        "evidence": [
+          "/app/analysis/avana.py",
+          "/app/analysis/copy_number.py",
+          "/app/analysis/dependency.py",
+          "/app/analysis/rna.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9598,
+    "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+    "elapsed_sec": 35.2,
+    "submission": {
+      "files": 9,
+      "bytes": 489295
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ce9c36ddcb935606d8f04289cfe4ab91fdf8968d5184041ab933e3565880c786"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/09-mesothelioma-bub1-bay1816032__4F7pRSz/proof/trajectory.json bytes=446198",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/fetch.py', 'analysis/avana.py', 'analysis/rna.py', 'analysis/dependency.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 446198
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 446198
+  }
+}

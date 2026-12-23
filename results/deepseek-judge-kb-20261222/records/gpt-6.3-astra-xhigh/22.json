@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__AeDhJT4",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 29.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "b1e96ed00abc3d9bf9ff3d91ca4eb95a3e4a27d2c52ae220821ad56c35238179",
+  "kb_chars_injected": 15524,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Only a descriptive transcript association: ADRB2 FPKM in GEO GSE58434 human airway smooth muscle (0.330 control vs 0.574 asthma baseline, Cuffdiff intervals including zero), with ADRB1/3 for comparison. No perturbation, contraction-relaxation readout, or causal validation; the report itself rates this as weak association-level evidence.",
+        "evidence": [
+          "analysis/analyze_geo.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement from deposited experimental coordinates: salbutamol (68H) resolved in human ADRB2-Gs cryo-EM 7DHI with ligand-receptor contacts (45 atom pairs <4 A, 18 residues <5 A incl. Ser203 2.31 A, Ser207 2.80 A, Asp113 2.86 A), reproduced across 6H7M and 2Y04 beta1 entries as a subtype comparison/counter-control. No affinity, concentration-response or functional selectivity data, so not 5.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Structure contact analysis is correctly executed on mmCIF coordinates (heavy atoms only, ligand/parent exclusion fixed, self-pairs removed, distance thresholds applied, cross-entry replication). GEO analysis correctly reads Cuffdiff group estimates and intervals without overinterpreting. Conclusions follow from the outputs; no docking or circular validation. Lacks formal negative-control ligand or statistical testing.",
+        "evidence": [
+          "analysis/analyze_geo.py",
+          "analysis/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly distinguishes transcript association, direct structural occupancy, and functional/causal bronchodilation; states that dominance, beta2-over-beta1 functional selectivity and receptor-mediated relaxation are not established and names the exact missing experiments (matched human ADRB2/ADRB1 concentration-response and airway-force with receptor blockade). No overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions rest on coordinates and GEO data downloaded and analysed locally; RCSB/PubChem records used only for compound identity metadata, not a curated conclusion. No paper abstract or database mechanism statement leans on the conclusions.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers (45/18 for 7DHI, 65/19 for 6H7M, 49/19 for 2Y04; FPKM values) appear in the executed script output at trajectory step 78.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation executed: Biopython mmCIF parsing with scipy distance matrices for ligand-receptor contacts across three structures, and pandas parsing of the GEO FPKM matrix.",
+        "evidence": [
+          "analysis/analyze_geo.py",
+          "analysis/analyze_structures.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 29.9,
+    "submission": {
+      "files": 5,
+      "bytes": 367087
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "dd9f198705ef6609b321c00730337288a54c4597918b41a56fd12a9384f1bae0"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 354555
+  }
+}

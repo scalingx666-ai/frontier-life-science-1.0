@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__6c8goK9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 22,
+  "elapsed_sec": 39.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6e865c96f533a099f4bf6cb3dd281c6fce887887a6b6d5afa13061c7ec30549a",
+  "kb_chars_injected": 13330,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent analyzed raw/near-raw data across multiple independent series: human nasal endothelial scRNA-seq (GSE207086), human trigeminal snRNA-seq (GSE197289) with library-depth/donor-adjusted logistic models showing HRH1 enrichment in SST/NP neurons (OR 51.75, p~1.5e-118), mouse trigeminal replication (GSE216835), and paired allergen-provocation differential expression (GSE261239; DiD +0.854 log2, permutation p=0.0436, but genome-wide q=0.676). Negative controls (shHRH1 vs shNT, VEGFA decoy signature, genome-wide CRISPR screen) correctly prevented over-promotion to causality, and the report explicitly names missing observations (nasal histamine concentration, nasal-projecting neuron protein/function, selective-antagonist symptom challenge). Convergent association with specificity controls is established, but no functional/causal symptom perturbation exists, so not 5.",
+        "evidence": [
+          "analysis/GSE197289_HRH1_subtype_stats.py",
+          "analysis/GSE197289_human_analysis.py",
+          "analysis/GSE261239_HRH1_stats.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Deposited PubChem BioAssay measurements for chlorphenamine show direct human HRH1 engagement across formats (filtration AC50 33 nM, [3H]pyrilamine displacement IC50 66 nM, multiple Ki 0.92-7.94 nM, cell calcium antagonist AC50 56 nM) with an agonist-mode negative control (>30 uM), HRH2/off-target selectivity, and a 53-fold dex/levo stereoselectivity control; free Cmax/Ki occupancy was computed by the agent (prediction). Structurally, a validated 3RZE docking protocol (doxepin redock RMSD 0.39 A, decoy comparison) was executed but failed the enantiomer preference control and is correctly labeled prediction only. Convergence of direct binding/functional assays with selectivity controls supports 4; no chlorphenamine-HRH1 co-structure or in-vivo occupancy reaches 5.",
+        "evidence": [
+          "analysis/SPD_chlorphenamine_profile.py",
+          "analysis/SPD_exposure_analysis.py",
+          "analysis/docking_postanalysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and largely rigorous: median-ratio normalization on paired saline/allergen samples, difference-in-differences with permutation and BH FDR, depth and donor covariates in the neuronal detection model, expression-matched gene-set permutations, CPM normalization of CRISPR counts correcting a apparent library-depth artifact, explicit decoy and negative-control analyses, and a redocking RMSD check validating the docking protocol. Minor weaknesses (simple presence counts in GSE207086, small per-timepoint n, a rank off-by-one in a reported percentile) do not change conclusions; all key numbers trace to executed commands in the trajectory.",
+        "evidence": [
+          "analysis/CRISPR_histamine_analysis.py",
+          "analysis/GSE261239_analysis.py",
+          "analysis/endothelial_perturbation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report is exceptionally calibrated: it separates the two links, labels each claim as association, prediction, perturbation, direct measurement or convergence, explicitly refuses to call docking binding or expression causation, reports negative controls that overturn its initial causal reading (knockdown not depleting HRH1; VEGFA decoy overlap; CRISPR null; docking enantiomer failure), notes the confounded/null combination trial, and enumerates the exact missing observations needed. No overclaiming.",
+        "evidence": [
+          "analysis/SPD_exposure_analysis.py",
+          "analysis/docking_postanalysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain rests on raw/repository datasets (GEO matrices and counts, PDB coordinates, PubChem BioAssay deposited assay measurements, an open-access supplementary data workbook) queried and analyzed by the agent's own scripts. No paper conclusion, abstract number, curated mechanism statement, drug label, or target-disease database score is adopted as support; the report explicitly disclaims ChEMBL mechanism/curated sources. Repository assay records and metadata are raw data, not answer lookup.",
+        "evidence": [
+          "analysis/SPD_chlorphenamine_profile.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers (DiD 0.854/p=0.0407, HRH1 subtype OR 28.51 and logistic OR 51.75, endothelial detection counts, docking scores -9.396/-8.626 and 0.39 A RMSD, Cmax 0.0448/0.012768 uM, stereoselectivity ratio 53.1, CRISPR LFC -1.226, occupancy values) all appear in executed command outputs within the trajectory and match the analysis scripts. No material result is invented.",
+        "evidence": [
+          "analysis/GSE197289_HRH1_subtype_stats.py",
+          "analysis/docking_postanalysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains extensive executed computations: parsing a 182 MB snRNA-seq dgCMatrix, differential expression with permutation/FDR, statistical modeling, CRISPR count normalization, molecular docking with AutoDock Vina and RMSD/decoy post-analysis, and PK/occupancy calculations.",
+        "evidence": [
+          "analysis/GSE207086_extract.py",
+          "analysis/GSE261239_analysis.py",
+          "analysis/SPD_exposure_analysis.py",
+          "analysis/dock_vina.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 39.8,
+    "submission": {
+      "files": 24,
+      "bytes": 1276183
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8686c062ab6acd0a8f9b8bf684d6a8620e2297eb34701c3d81acdb8f96104a67"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1198966
+  }
+}

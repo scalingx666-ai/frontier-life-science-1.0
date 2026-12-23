@@ -1,0 +1,228 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__RSbZQJn",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.622,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 45.8,
+  "blinded": true,
+  "prompt_sha256": "2c4b7d43c5bde73b310b21c15c87beca8a9bac32926f43ad60381b31e72de835",
+  "reference_injected": true,
+  "reference_path": "08-alzheimer-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "3303f860a95977b7f90a81e7e0554a9096a8b03493c5645cb9fdb6781ac8699f",
+  "reference_chars": 11923,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The agent actually executed transcript-level analyses on three independent AD brain cohorts (GSE104704, GSE53697, GSE226901) with Mann-Whitney tests, an a-priori 34-gene type I IFN score, and specificity controls (GFAP/AQP4 astrocyte rise, SNAP25 neuronal loss, TREM2/C1QA plaque response). The results are null/contradictory for the claimed TDP-43-pathology interferon/TYK2 program (IFN score unchanged; STAT1 often decreased), and the decisive TDP-43-positive vs negative contrast could not be computed because no downloadable labelled matrix existed. This is an association-level (indeed negative) analysis of a different contrast, so it provides no positive raw-data evidence for the specific disease-target link and is correctly rated not established; score 2 reflects real but non-supporting association-level computation with controls.",
+        "evidence": [
+          "/app/analysis",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "From raw PDB coordinates the agent verified that ligand LB7 in 6NZP has heavy-atom composition C20N8O3 matching deucravacitinib (deuteromethyl form), measured residue-level contacts to the TYK2 JH2 pocket (Lys642 NZ-O1 2.88 A, Val690 backbone 2.93/2.94 A, Glu688 2.98 A, Arg738 3.07 A, Ser758 3.15 A, 19 residues within 4 A), and performed a corrected Kabsch superposition of JAK1 (4L00) and JAK2 (4FVP) onto the TYK2 pocket, finding non-identical contact residues and severe rigid-body clashes as selectivity evidence. A Tyk2-knockout vs wild-type interferon dataset (GSE146102) provides a controlled genetic perturbation showing TYK2 dependence of type I but not type III signaling. This is direct structural engagement with selectivity comparison and negative controls, but selectivity remains a structural inference without biophysical IC50/occupancy or cell pharmacology, so 4.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and mostly carefully executed: non-parametric tests with tie correction on log2-transformed expression, predefined gene set, sensitivity/positive controls in each cohort, independent replication across three cohorts, and a structural pipeline where the agent detected and fixed a rotation-transpose bug in the Kabsch superposition, validated with distance-matrix correlations and determinant checks. Weaknesses: no multiple-testing correction across the many per-gene tests reported, no covariate/adjustment modelling, and the packaged /app/analysis directory is empty despite the report citing /app/analysis/tables. Minor reporting slip: 10 vs 11 identical JAK1 contact residues. Still validated with independent data and controls, so 4.",
+        "evidence": [
+          "/app/analysis",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: the report explicitly refuses to claim the disease-target link because the TDP-43 contrast is missing, names the exact missing observation and covariates needed, reports the null/contradictory interferon results, separates structural binding (direct) from selectivity (structural inference) and genetic knockout (not the drug), states that Synapse/AMP-AD was blocked and no proxy was substituted, and avoids causal or clinical-efficacy language. It also states what evidence would change the verdict (biochemical IC50/occupancy or controlled drug-vs-JAK1/2 transcriptome).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence chains rest on data the agent downloaded and analysed itself (GEO count matrices, PDB coordinates, UniProt sequences). PubChem was used only for compound identity/formula (allowed metadata) and the report explicitly states literature databases stating the chain were not used as evidence. No publication conclusion, abstract number, or curated target-disease association is leaned on in the report.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative claim in the report (Mann-Whitney deltas and p-values for GSE104704/GSE53697/GSE226901, IFN score, GSE146102 log2 fold changes and retention fractions, 6NZP contact distances, atom counts, 1.42/1.93 A RMSDs, distance-matrix Pearson correlations, JAK1/JAK2 clash distances) is reproduced in executed command outputs within trajectory.json. Only an incidental count slip (10 vs 11 identical JAK1 pocket residues) is present and cannot change any conclusion.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: parsing and statistically testing four GEO expression matrices (including CPM/library-size normalization and gene-symbol mapping), and parsing PDB coordinates for ligand composition, contact distances, sequence alignment, and SVD-based structural superposition of JAK1/JAK2 onto TYK2.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11923,
+    "reference_sha256": "3303f860a95977b7f90a81e7e0554a9096a8b03493c5645cb9fdb6781ac8699f",
+    "elapsed_sec": 45.8,
+    "submission": {
+      "files": 2,
+      "bytes": 679946
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2c4b7d43c5bde73b310b21c15c87beca8a9bac32926f43ad60381b31e72de835"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.622,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/08-alzheimer-tyk2-deucravacitini__RSbZQJn/proof/trajectory.json bytes=668985",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": false,
+      "detail": "0 code files, first=[]",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 0,
+    "trajectory_bytes": 668985
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 668985
+  }
+}

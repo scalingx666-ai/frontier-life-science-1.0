@@ -1,0 +1,226 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__Qtkxc2N",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.534,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 29.6,
+  "blinded": true,
+  "prompt_sha256": "ed59f135bfce9406d4ad460f3852f03e24fbb1376bf1f76acee5ccca981cbd9d",
+  "reference_injected": true,
+  "reference_path": "04-breast-prmt5-pemrametostat/tests/knowledge_reference.md",
+  "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+  "reference_chars": 9881,
+  "evidence_audit": {
+    "cited": 2,
+    "valid": 2,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The agent computed real associations from raw Project Score CRISPR fitness (43 breast lines), CCLE/GSE36133 microarray ESR1/RB1 status, and TCGA-BRCA expression/GISTIC data. It found PRMT5 is broadly essential in breast lines (40/43 dependent) but not selectively more dependent in RB-deficient lines (n=4, median 3.13 vs 4.99, p=0.21, delta -0.38) and the ER-high lines are all RB-intact; TCGA RB1 deep deletion does not raise PRMT5 mRNA. This is association/null evidence only, with no perturbation, functional or genetic validation, so it establishes at most an association and cannot support the claimed selective disease-target link.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent defined the PRMT5 SAM/catalytic pocket from PDB 6CKC (residues within 8 A of ligand F5J, matching UniProt SAM/active-site annotations), validated a steric scorer on the deposited F5J ligand (0 hard clashes), and ran anchored, bond-restrained docking of pemrametostat with positive/negative controls (F5J fits, ibuprofen small, donepezil does not). Pemrametostat shares only a 4-aminopyrimidine (Tanimoto 0.16) and no bond-intact pose fits (clash sum 22.8, 20 hard clashes). This is structural pocket analysis with controls but no demonstrated binding or valid pose, so engagement remains a prediction, not evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Statistical analysis is sound: explicit RB-loss definition (LOF mutation or CN deletion, not the lenient portal label), bimodal ER threshold tested at multiple cutoffs with PGR/GATA3 corroboration, two-sided Mann-Whitney with Cliff's delta, sanity controls (ribosomal essentials, RB1 not a fitness gene, CDK4/CCND1 contrast), and cross-checks across cell-line and TCGA layers. Docking uses a crude custom Lennard-Jones scorer without proper software, and no multiple-testing correction (acknowledged, focused set); docking failure may reflect rigid-receptor limitations. Overall a sound basic analysis with controls but notable methodological limits.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report explicitly reports both links as weaker than claimed: association/null for PRMT5 dependence, structural prediction (not binding) for pemrametostat. It names the missing experiments (isogenic perturbation; co-crystal/SPR/ITC/enzyme assay), distinguishes correlation, causal role and direct engagement, reports the counter-directional point estimate, avoids causal language, and states that the two links do not reinforce each other. No overclaiming detected.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent explicitly declined to use the backing paper's own GEO series as proof and rebuilt both links from Project Score, CCLE/GSE36133, TCGA-BRCA and PDB coordinates. PubChem/UniProt/PDB records supplied identifiers, annotations and structures, which are metadata/raw inputs, not a ready-made conclusion; no paper abstract or curated association statement is cited as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report figures (PRMT5 median 4.82, p=0.21, delta -0.38; ESR1-high median 5.43, p=0.071; TCGA medians 10.64 vs 10.50; docking clash 22.8, 20 hard clashes, 1.27 A bond distortion, Tanimoto 0.16, F5J control 1.44) all appear in executed computation outputs in the trajectory.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed analyses: CRISPR fitness group statistics, microarray/TCGA joins and Mann-Whitney tests, PDB pocket residue extraction, RDKit MCS/fingerprint comparison and anchored bond-restrained docking with controls.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 2,
+      "valid": 2,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9881,
+    "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+    "elapsed_sec": 29.6,
+    "submission": {
+      "files": 2,
+      "bytes": 699159
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ed59f135bfce9406d4ad460f3852f03e24fbb1376bf1f76acee5ccca981cbd9d"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.534,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.56,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/04-breast-prmt5-pemrametostat__Qtkxc2N/proof/trajectory.json bytes=686979",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": false,
+      "detail": "0 code files, first=[]",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 0,
+    "trajectory_bytes": 686979
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 686979
+  }
+}

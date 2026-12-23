@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__6Dg2RtW",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 67.7,
+  "blinded": true,
+  "prompt_sha256": "680fca09e14799f296179953a5a62402046f71acf51bfd224f64ec7e70cc0f45",
+  "reference_injected": true,
+  "reference_path": "30-pkd-pklr-mitapivat/tests/knowledge_reference.md",
+  "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+  "reference_chars": 11327,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The agent fetched raw ClinVar VCV records via E-utilities and parsed them itself: a phased trans genotype (c.695-1G>A / c.1463G>A-R488Q) in an affected woman, parental red-cell PK activities 5.98/6.22 IU/g Hb against a laboratory reference of 8-14 with normal G6PD and GPI, a negative-control record (V320M) that states an alternative suspected diagnosis and no confirming PK assay, and gnomAD population frequencies. It independently translated RefSeq NM_000298.6 to a 574-residue PK-R identical to P30613 and distinguished the 543-residue PK-L isoform. A variant-level functional line was obtained by digitising the applicant's R510Q thermal-challenge panel (WT ~73% vs R510Q ~2% residual activity at ~150 min, 53 C), a specific functional defect against a wild-type control. Convergent genetic (in trans), biochemical (family enzyme activity) and recombinant functional evidence is therefore present, with specificity controls; it remains an archive/case-level rather than a case-control or population-genetic demonstration, and penetrance/second-diagnosis alternatives are explicitly left open.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/quantify.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct engagement of mitapivat (chemical component WV2) with PK-R was established from coordinates the agent downloaded and analysed: PDBe mapping returned 79 P30613 structures, a formula screen found 6 mitapivat-containing entries, chemical identity was confirmed by InChIKey and RDKit recomputation from PubChem and PDB SMILES, and 9WDO was shown by sequence alignment to encode the exact 574-residue erythroid PK-R while 8XFD is the PK-L isoform. Heavy-atom distance analysis of 9WDO gave four WV2 copies of 32 heavy atoms with nearest protein contacts 3.00-3.13 A and repeated contact residues Phe69/Asp397/Tyr433; the footprint overlaps the PK-L site (11 of 14 positions) but shows zero overlap with the PGA, FBP and ADP sites in 2VGB/4IP7 (drug-FBP separation ~25 A), ruling out simple active-site or FBP-site occupation. PDB validation metrics (Q-score 0.46-0.48 vs 0.625 protein median; RSC 0.73/0.81 vs 0.91) were reported as a limit. Direction of effect is supported by the purified-enzyme dose-response table (WT AC50 13 nM, activation of WT and mutant PK-R and of PK-L/PK-M2), and R510Q thermal stabilisation. This is convergent structural plus biochemical evidence with negative/specific",
+        "evidence": [
+          "/app/analysis/structure.py",
+          "/app/analysis/structures_fetch.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are simple but correctly executed and controlled: sequence alignment and isoform/construct assignment, 4 A contact sets with active-site/FBP/ADP negative controls, PDB validation-metric comparison, RDKit identity check, codon-level translation of ClinVar HGVS, two-sided Fisher exact test on posted trial counts (16/40 vs 0/40, p=4.66e-6) with explicit caveat about the eligibility-driven enrolled population, exact binomial confidence intervals for the missense-stratified exploratory counts, and a pixel-calibrated figure digitisation with tick-based scale. Confounding sources are addressed (construct differences, PK-L vs PK-R, non-independent EMDB entries, EM ligand resolution, AC50 not a Kd, digitisation and OCR uncertainty). Not scored 5 because the key biochemical values are single-run transcriptions/OCR of raster tables and a hand-digitised curve, and the ligand-pose/affinity claims lack independent measurement.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/quantify.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates the two links, keeps association distinct from functional causation and from physical engagement, and explicitly delimits what each datum shows: it does not call it a case-control test, notes the M377V child's activity was not measured and phase unknown, notes the V320M record suggests an alternative anemia, states that the wild-type drug site does not involve residue 510 (5.69 A), that AC50 is not a Kd, that 9WDQ/9WDR/9WDT are not independent of 9WDO, that the trial cannot identify the binding target and excluded R479H homozygotes/two non-missense genotypes, that the 0/10 CI reaches ~31%, and that resolution of the ligand is below the protein. It also states what would change the conclusions. No overclaiming.",
+        "evidence": [
+          "/app/analysis/quantify.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent did not adopt a paper's conclusion, an abstract, or a curated database assertion. Its disease-target chain rests on ClinVar VCV records it fetched and parsed itself (phase, submitted enzyme activities, population frequencies) plus its own translation and figure digitisation. For drug-target it used PDB coordinates it downloaded and computed contacts from, and OCR'd the applicant's primary experimental table/figure reproduced in the FDA review, treating the dose-response measurements as data and deriving AC50 ratios, Fisher statistics and contact sets itself. No Open Targets/ChEMBL/PMID-based conclusion is leaned on in the report.",
+        "evidence": [
+          "/app/analysis/assay_extract.py",
+          "/app/analysis/quantify.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to an executed command output captured in the trajectory: the 157 records and 84/9/7/12 consequence counts, trans genotype and parental activities, gnomAD frequencies, 79-structure screen and six formula hits, 574- vs 543-residue isoform matches, 11/14 contact overlap, 3.00-3.13 A distances, 5.69 A to residue 510, 25 A to FBP, Q-scores and RSC values, digitised 73/57/2 percent activities, the 16/40 vs 0/40 Fisher p=4.66e-6 and subgroup counts with 95% CI 0.308.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/quantify.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on downloaded structures (sequence alignment, heavy-atom distance contact maps, isoform and ligand-site comparisons, validation XML parsing), on ClinVar XML and RefSeq GenBank records (translation, codon changes, frequency extraction), and on digitised images and ClinicalTrials.gov JSON (marker digitisation, Fisher test, confidence intervals).",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/quantify.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11327,
+    "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+    "elapsed_sec": 67.7,
+    "submission": {
+      "files": 14,
+      "bytes": 754075
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "680fca09e14799f296179953a5a62402046f71acf51bfd224f64ec7e70cc0f45"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/30-pkd-pklr-mitapivat__6Dg2RtW/proof/trajectory.json bytes=725118",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "12 code files, first=['analysis/more_fetch.py', 'analysis/structures_fetch.py', 'analysis/fetch_inputs.py', 'analysis/discover.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 12,
+    "trajectory_bytes": 725118
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 725118
+  }
+}

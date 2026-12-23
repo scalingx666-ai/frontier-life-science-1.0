@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__f85cd7a",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 35.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "407455dbd15b059b081c797d4354f9b1667976ec991c4267767c93a11dac48d9",
+  "kb_chars_injected": 15593,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed raw-data analyses provide a credible but non-causal portrait: GTEx kidney-cortex SLC5A2 expression is ~1580-fold above left ventricle, GSE116250 left-ventricular tissue shows only a near-detection-floor DCM association (with NPPA/NPPB and SLC5A1 controls), and a raw regional heart-failure GWAS scan finds no significant SLC5A2-interval signal. This supports renal localization and argues against a major myocardial/common-variant mechanism, but it does not establish an HFrEF-specific functional or genetic link.",
+        "evidence": [
+          "analysis/geo_analysis.py",
+          "analysis/region.py",
+          "analysis/tissue_genetics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The deposited human SGLT2-MAP17 complex 8HEZ robustly shows dapagliflozin (InChIKey-verified LE6) in a defined sugar/vestibule pocket with 20 residue contacts and 12 polar pairs, an outward-accessible arrangement, and a cryo-EM density check that improves fit on adding ligand. SGLT1 (7WMV) alignment shows a closely matching pocket with conserved polar contacts and no rigid steric exclusion. Direct structural engagement is therefore well supported, but potency and quantitative selectivity are not measured, limiting this to 4.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/density.py",
+          "analysis/selectivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods use near-raw public data throughout: GTEx medians, GEO per-sample RPKM with HC3 regression and positive/negative control genes, byte-range GWAS regional extraction with explicit Bonferroni thresholds, and structure/map analyses with contact distances, probe-accessibility state tests, and rotation controls. Limitations such as bulk-tissue composition, detection floor, no multiple-testing correction, weak clashing rotation controls, model-derived contacts, and no half-map validation or potency assay are correctly acknowledged; no material methodological failure emerges.",
+        "evidence": [
+          "analysis/density.py",
+          "analysis/geo_analysis.py",
+          "analysis/state.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report carefully separates structural engagement from functional potency, selectivity, and patient efficacy; treats the disease link as association plus organ-level plausibility; explicitly declines to infer a selectivity ratio from rigid structural comparison; and names alternative explanations and the specific missing observations (HFrEF-specific genetics, perturbation with renal/cardiac readouts, matched SGLT1/SGLT2 pharmacology). Causal language is avoided and uncertainty is explicit.",
+        "evidence": [
+          "analysis/geo_analysis.py",
+          "analysis/selectivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication, abstract, Wikipedia, Open Targets, DrugBank, or curated mechanism conclusion is used as an evidence chain. The report relies on computed GTEx/GEO/GWAS, PDB/EMDB, UniProt sequence and PubChem identity data; identifiers and database annotations are metadata, not ready-made conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material report numbers are traceable to executed script outputs in the trajectory, including tissue TPMs, GEO regression estimates, regional GWAS counts/P values, contact distances, SGLT1 alignment/RMSD, state-test counts, and density-fit statistics.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/density.py",
+          "analysis/geo_analysis.py",
+          "analysis/region.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, genetic and structural computations were executed on raw or near-raw public datasets for both links.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/density.py",
+          "analysis/geo_analysis.py",
+          "analysis/region.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.1,
+    "submission": {
+      "files": 11,
+      "bytes": 206912
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7aa3a9f4f1c7e5d1c62cb480e8751361d3143fb466c52113ee3b515e5c372015"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 180270
+  }
+}

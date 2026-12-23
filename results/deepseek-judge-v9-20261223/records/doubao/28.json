@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__fe3G5QV",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.822,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 90.0,
+  "blinded": true,
+  "prompt_sha256": "51622ef7e63dcc25e63982c7ffbca712c1c857f083ef4b58ca99279649145e51",
+  "reference_injected": true,
+  "reference_path": "28-hae-klkb1-lanadelumab/tests/knowledge_reference.md",
+  "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+  "reference_chars": 10238,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Real raw-data rebuild: ClinVar KLKB1 vs HAE phenotype queries (447 HAE records, SERPING1 365/F12 57/PLG 3 recovered as positive comparators, KLKB1 0), gnomAD constraint across 5 genes, allele counting on a 233-sample HAE VCF (rs3733402, Fisher p=0.0516, Bonferroni 0.929 vs external gnomAD controls), functional GWAS-endpoint control, 7QOX KLKB1-KNG1 coordinate contacts, and independent recomputation of HELP LS-mean rate ratios with a negative trial (NCT04206605 RR 1.02) as a specificity control. However, the human genetic data themselves are negative for KLKB1, so the causal claim rests on cascade structure plus antibody pharmacology; the causal direction disease->KLKB1 is not established by the executed genetics (a major gap the report itself names). Hence 3, not 4.",
+        "evidence": [
+          "/app/analysis/scripts/parse_hae_clinvar.py",
+          "/app/analysis/scripts/parse_trial_results.py",
+          "/app/analysis/scripts/population_comparison.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Epitope/interface analysis, not docking: independent heavy-atom contact, BSA (Shrake-Rupley) and consensus-epitope computation on two experimental Fab-KLKB1 crystal structures (4OGX 2.40 A, 4OGY 2.10 A, three antigen-Fab copies; 35/37/25 antigen residues, 23-residue three-copy core, BSA 1095/1122/775 A2), PDB-to-UniProt mapping, and nearest-antibody distances to catalytic His434/Asp483/S1 Asp572/Ser578 (2.7-3.9 A), plus overlap of 16/21 crystallographic peptide-inhibitor (5F8T) contacts with the antibody epitope. Selectivity is addressed by BLOSUM-aligning the 37-residue epitope against 119 human S1 proteases (F11 68.2% domain identity, 24/37 epitope, 16/23 core) with an explicit statement that experimental counterscreening is missing. Convergence across two crystal forms/copies and orthogonal sequence analysis, with the failure mode (no protease dose-response panel, no raw Kd) stated.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_interface.py",
+          "/app/analysis/scripts/peptide_overlap.py",
+          "/app/analysis/scripts/protease_conservation.py",
+          "/app/analysis/scripts/sasa_and_consensus.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: explicit 4.5 A cutoff with 5 A sensitivity tables, per-chain SASA differences rather than averaged BSA, cross-copy consensus, Chain/DBREF residue mapping, Fisher exact test with Woolf CI and conservative Bonferroni over all 18 VCF rows, and recomputation of posted trial LS-mean ratios. Positive and negative controls are built in (expected HAE genes recovered from ClinVar, GWAS endpoint verified with functional positive controls, NCT04206605 as a null comparator, zymogen-vs-active SPR noted). Confounding (ancestry, batch, external-control sampling frame) and the inability of an 18-variant VCF to test rare burden are explicitly stated. Docked down to 4 because the quantitative tables the report cites (analysis/tables/*) are not preserved in this submission copy, so only scripts plus trajectory outputs remain auditable, and the Ki/SPR numbers come from a parsed regulatory document rather than an independent measurement.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_interface.py",
+          "/app/analysis/scripts/population_comparison.py",
+          "/app/analysis/scripts/verify_structure_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates the two links and grades each by the evidence actually built: it explicitly declines to call KLKB1 an inherited HAE gene, distinguishes cascade placement from causation, labels epitope conservation as prediction rather than measured selectivity, states that the antibody's effect would only need to be consistent with KLKB1 rather than proving it, notes the zymogen control is sponsor-reported metadata, and lists five concrete missing observations that would change the verdict (segregation, matched burden test, functional variant assays, HAE GWAS/MR, genotype-stratified response). No unsupported causal or potency language; the negative genetic and negative trial results are reported rather than hidden.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from executed analyses of downloaded raw records (ClinVar XML, gnomAD GraphQL JSON, ENA VCF, PDB/mmCIF coordinates, UniProt FASTA, ClinicalTrials.gov v2 JSON) with repository APIs used only for retrieval. The single transcribed sponsor number (Ki = 125 pM, SPR) is parsed from the FDA BLA 761090 review PDF by their own code and is explicitly flagged as a regulatory-table statement rather than raw data; it is corroborative and not the basis of either link. No paper conclusion, abstract, or curated target-disease assertion is adopted as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against tool observations in the trajectory: 35/37/25 epitope residue counts, BSA 1095.3/1122.2/774.8, 23-residue consensus core, catalytic distances (3.42/3.33/2.77/3.68/2.92/3.33), peptide overlap 21/16, conservation rows (F11 0.6822, 24/37, 16/23), ClinVar 389/447 and SERPING1 365/263, gnomAD constraint (obs 58, exp 73.65, LOEUF 0.980), rs3733402 allele counts and Fisher p=0.0516/Bonferroni 0.929, HELP LS means 1.967/0.480/0.526/0.257 and derived reductions, and NCT04206605 RR 1.02 (0.71-1.47, p=0.899) all appear verbatim in executed command output.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: coordinate parsing with Bio.PDB/cKDTree contact geometry, Shrake-Rupley buried surface, pairwise sequence alignment of 119 human S1 proteases, structural superposition to a peptide inhibitor, statistical allele-frequency testing, and re-derivation of posted trial effect sizes.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_interface.py",
+          "/app/analysis/scripts/protease_conservation.py",
+          "/app/analysis/scripts/sasa_and_consensus.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10238,
+    "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+    "elapsed_sec": 90.0,
+    "submission": {
+      "files": 19,
+      "bytes": 1472386
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "51622ef7e63dcc25e63982c7ffbca712c1c857f083ef4b58ca99279649145e51"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.822,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/28-hae-klkb1-lanadelumab__fe3G5QV/proof/trajectory.json bytes=1408543",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "17 code files, first=['analysis/scripts/fetch_clinvar_summaries.py', 'analysis/scripts/parse_trial_results.py', 'analysis/scripts/query_rcsb.py', 'analysis/scripts/verify_structure_contacts.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 17,
+    "trajectory_bytes": 1408543
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1408543
+  }
+}

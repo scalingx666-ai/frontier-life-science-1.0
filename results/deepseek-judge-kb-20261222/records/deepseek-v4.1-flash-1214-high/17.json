@@ -1,0 +1,188 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__U3fXXZ2",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 38.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "618b6a4cf0f698fe71b14b878d2f13b1c70cc6a60beb923732a5104767b0d2dd",
+  "kb_chars_injected": 15571,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report derives the disease-target link from raw/near-raw public data: it directly parses ex vivo cardiac amyloid fibril mmCIF models (WT and cardiomyopathy variants such as V30M, V122I, I84S, T60A) showing TTR chains in cross-beta geometry and variant side chains; counts ClinVar canonical TTR P/LP variants (132 records/125 distinct changes, cardiac/amyloid traits); checks gnomAD v4 allele frequencies with benign G26S as a specificity contrast and ancestry-specific V142I frequency; maps GTEx tissue expression (liver vs heart); and analyses GEO transcriptomic data and raw TTR aggregation kinetics. Multiple independent lines with specificity controls are present. It does not measure tetramer dissociation or ageing causality in human myocardium, and it explicitly names the missing prospective age/ancestry-adjusted cohort, which keeps it at 4 rather than 5.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed structure parsing of 10 human TTR crystal structures with the tafamidis component 3MI (2 WT, 8 variants), residue-level 4 A contacts to the thyroxine pocket (Lys15, Leu17, Ala108, Leu110, Ser117, Thr118, Thr119), dimer-interface SASA, and a tolcapone comparator structure as a non-tafamidis control. Orthogonally, PubChem CID 11001318 assay records supply confirmatory human TTR biophysical measurements (ITC Kd in the nM-uM range across WT/V30M, fluorescence-polarization IC50 0.41 uM, aggregation-inhibition IC50s), plus HDX-MS of other stabilisers showing the direction of dynamic stabilisation. No selectivity comparison against related proteins and no raw tafamidis-specific tetramer-dissociation kinetics; static co-complex plus endpoint records, so 4 not 5.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The script is a genuine, reproducible pipeline parsing PDB/mmCIF, ClinVar JSON, gnomAD GraphQL, GTEx, GEO matrices, PubChem tables, Zenodo kinetics and PRIDE HDX with Biopython/scipy statistics; the trajectory shows it was executed successfully and the report's quantitative claims (e.g., SASA 3TCT 1726 A2, GSE67784 +0.1067 log2 p=0.00707, V142I AFR AF 0.01654, ITC Kd 0.0093 uM, HDX 6.959) match the tool outputs. Processed data are handled with QC filters and controls (benign variant, tolcapone comparator, unliganded HDX baselines), though multiple testing is not formally corrected across all comparisons and several analyses are exploratory. Strong execution overall.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates association, causal/structural evidence and direct binding, keeps wild-type vs hereditary disease apart, does not upgrade docking or contact counting to affinity or efficacy, does not call M23/tolcapone tafamidis, retains the weak GSE67784 drug association as non-causal, and names precise missing observations (prospective age/ancestry-adjusted penetrance, raw tafamidis dose-response/tetramer-stability data, patient-level endpoint). Verdict language is calibrated with explicit uncertainty.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report and script build both links from parsed PDB/mmCIF coordinates, ClinVar variant records, gnomAD frequencies, GTEx/GEO data, PubChem assay tables, kinetics spreadsheets and HDX tables. PubChem/ClinVar/PDB records are data repositories, and the report explicitly avoids curated mechanism or literature conclusions; the trajectory shows literature searches but no report or analysis claim leans on them (no ATTR-ACT/approval citation is used as evidence).",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers in the report trace to executed commands in the trajectory and to the reproducible run_analysis.py outputs (e.g., run script step 225, result dumps step 226, summary step 280/281, SASA/contact dumps, PubChem assay values, HDX and GEO statistics). No material result appears invented or copied from a publication.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: structural contact/SASA analysis of fibrils and drug complexes, variant frequency and classification tabulations, differential expression and single-cell statistics, kinetic curve statistics and paired HDX analysis, all regenerated by run_analysis.py.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 38.2,
+    "submission": {
+      "files": 3,
+      "bytes": 1838661
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "139342de03d9c4f21dd15c09598b1b08b18dc242802dff00fcc12796495c0448"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1797612
+  }
+}

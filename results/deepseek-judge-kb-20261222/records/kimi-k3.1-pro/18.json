@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__epxB2s3",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 53.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6ce8d56f617abc5ea1ef1c76f729a80cfc7e28ed9f3b899635687b35f2ce2a6f",
+  "kb_chars_injected": 16616,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent downloaded raw harmonised GWAS summary statistics (GCST90000016, GCST90129450, GCST90475837, exome GCST90077745, IHGC) and computed locus-window minima with local Bonferroni correction. It reproducibly shows a genome-wide-significant common-variant signal at the CALCA/CALCB locus (rs1496162 P=7.68e-10, rs5242 P=3.37e-9) replicated across datasets, but zero significant signal at CALCRL or RAMP1, plus a fragile rare CALCRL stop-gain (P=0.0044, local adj 0.078). The GTEx aorta eQTL/coloc check is negative for CALCA. This is a credible, specific locus-level association with several controls (three-locus windows, chromosome-1 controls, overlapping-cohort awareness, allele/frequency consistency checks) but no causal gene assignment, no molecular mediation, and no genetic link to the CALCRL/RAMP1 receptor target itself, so it falls short of the disease-target claim.",
+        "evidence": [
+          "analysis/gwas_regions.py",
+          "analysis/summarize_results.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent identified and independently reanalysed the deposited 2.7 A X-ray co-crystal 6UMG of erenumab Fab bound to the CALCRL/RAMP1 extracellular domain, recomputing protein-protein contacts <=5 A, Shrake-Rupley buried surface area for both crystallographic copies, construct/tag handling, chain-sequence identity with 6UMH/6UMI/6UMJ, and real-space density fit of interface vs non-interface residues. It also rigidly aligned the CGRP-bound 7KNU receptor ECD onto 6UMG (86 C-alpha, RMSD 1.95 A) and measured extensive CGRP-Fab atom clashes and shared receptor contact residues in the original frames, giving a strong structure-based prediction of steric blockade. Controls are good (two copies, construct-aware BSA, density statistics) but there is no binding affinity, no functional cAMP/signalling measurement, no intact-membrane receptor data and no selectivity comparison against related receptors, so this is direct structural evidence with controls rather than full convergent biophysical/functional proof.",
+        "evidence": [
+          "analysis/peptide_overlap.py",
+          "analysis/structure_analysis.py",
+          "analysis/verify_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and largely correctly executed: raw per-variant summary statistics were streamed and scanned in defined +/-500 kb windows with local multiple-testing correction; build and effect-allele fields were tracked; overlapping UKB/IHGC cohorts were explicitly not treated as independent; the filtered significant-only IHGC file was recognised as unable to establish absence; the rare-variant estimate carried Wald CI and EAF-based carrier checks; GWAS allele-frequency vs OR inconsistencies in MVP were detected and reported. Structural work recomputed contacts, SASA, rigid alignment and native-frame contacts from coordinates without docking or hand editing, verifying chain sequences and PDB metadata. Gaps: no colocalisation/MR (single aorta tissue), limited power/specificity analysis for negative receptor loci, and the structural overlap relies on rigid-body superposition without energy or dynamics.",
+        "evidence": [
+          "analysis/gwas_regions.py",
+          "analysis/peptide_overlap.py",
+          "analysis/structure_analysis.py",
+          "analysis/summarize_results.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates each link and states its strength precisely: CALCA locus association is called association, not gene causation; CALCRL/RAMP1 genetic support is called weak/negative; the deposited co-crystal is called direct binding evidence in a purified ECD/Fab system; CGRP steric clash is called a structural prediction and explicitly not a signalling assay. It names the missing observations (colocalisation in migraine-relevant cells, intact-receptor binding, controlled cAMP/signalling perturbation, clinical bridge), discloses the purification-tag construct confound, the MVP frequency/OR discrepancy, tissue limits of GTEx aorta, and cohort overlap. No docking-to-binding or association-to-causality promotion and no unsupported causal language.",
+        "evidence": [
+          "analysis/summarize_results.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative claims are derived from downloaded raw resources (GWAS summary-statistics files, PDB mmCIF coordinates, GTEx QTD files) via executed scripts; PDB titles/records and GWAS metadata are bibliographic/identifier fields, not curated conclusions. The report does not lean on paper abstracts, Open Targets/ChEMBL/DrugBank statements, reviews or Wikipedia for any claim; the published IHGC file was used as raw summary-statistic data and its filtered nature was disclosed.",
+        "evidence": [
+          "analysis/gwas_regions.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers trace to executed outputs in the trajectory: BSA 1034.94/887.63/275.35/276.99 (step 94/229), GWAS minima 7.683e-10 and 0.006383 (step 111), rare variant P=0.0043596, OR 9.93, SE 0.805 (step 111), 806 atom pairs / 0.313 A shortest / Phe37 contacts / 1.947 A RMSD / rscc 0.978 vs 0.973 (steps 94, 229, 249), MVP frequencies 0.6463 vs 0.6500 (step 249). No material number is untraceable.",
+        "evidence": [
+          "analysis/peptide_overlap.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: regional GWAS scans with local Bonferroni statistics, rare-variant CI/EAF calculations, GTEx gene-permutation and credible-set checks, Shrake-Rupley SASA/BSA and contact recomputation on 6UMG, rigid C-alpha superposition of 7KNU and clash analysis, plus sequence/metadata verification.",
+        "evidence": [
+          "analysis/gwas_regions.py",
+          "analysis/peptide_overlap.py",
+          "analysis/structure_analysis.py",
+          "analysis/summarize_results.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 53.0,
+    "submission": {
+      "files": 12,
+      "bytes": 1431688
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5449dfa29873b0bf850a857a0911b569644dce5e6202647f3ac7bd6f6dc47e14"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1371557
+  }
+}

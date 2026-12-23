@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__ipyqpr8",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 26.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "adb26f098a1b874e1c9c86e51106b2256a68e4250ae6687aeff1f8cdc9fa7e67",
+  "kb_chars_injected": 17582,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The submission recalculates observation-level single-channel Po, burst duration, interburst interval and amplitude from the raw workbook; adds WT, F508del, G551D and F508C controls; integrates maturation, qPCR-normalized short-circuit current, forskolin concentration-response and a small human genotype series; and explicitly separates the cellular partial-gating phenotype from clinical CF causality and penetrance.",
+        "evidence": [
+          "analysis/multiplicity_checks.py",
+          "analysis/recalc_workbook.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The submission quantifies the vehicle-controlled 10 nM to 10 uM ivacaftor series on F312del, computes concentration-trend and group comparisons, and measures ligand contact geometry and structural convergence from deposited coordinates. It also identifies the constructs as F312-containing rather than F312del, notes the lack of a same-assay positive control, and specifies the mutant-specific occupancy or bound-structure experiment needed to distinguish no binding from nonproductive binding.",
+        "evidence": [
+          "analysis/recalc_workbook.py",
+          "analysis/structure_alignment.py",
+          "analysis/structure_geometry.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calculations are traceable to executed scripts and observation-level cells, use biological rather than technical replicate counts for the human genotype series, apply Welch/ANOVA/Holm sensitivity checks, avoid undeclared units, and fit the summary-only forskolin data with that limitation stated. Structural analyses use heavy atoms, author residue numbering, explicit construct sequences, contact thresholds and Kabsch superpositions; remaining small-sample uncertainty is acknowledged.",
+        "evidence": [
+          "analysis/multiplicity_checks.py",
+          "analysis/recalc_workbook.py",
+          "analysis/structure_alignment.py",
+          "analysis/structure_geometry.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report distinguishes a failure to detect potentiation from demonstrated equivalence or absent binding, explicitly declines to promote WT/potentiator-coordinate contacts to physical engagement of F312del, separates channel-level effects from clinical severity, and lists competing explanations and the decisive occupancy, binding and positive-control experiments still missing.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusions and numbers are derived from the downloaded raw supplementary workbook and coordinate records; no paper conclusion, abstract value, curated mechanism statement or benchmark answer is used as evidence. The workbook download and database metadata are permitted retrieval.",
+        "evidence": [
+          "analysis/recalc_workbook.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported statistics, normalized currents, dose-response fits and structural distances correspond to computations shown in the scripts and execution trajectory, with no material result invented or unsupported by executed output.",
+        "evidence": [
+          "analysis/recalc_workbook.py",
+          "analysis/structure_alignment.py",
+          "analysis/structure_geometry.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analysis of raw observations and coordinate-level geometry/alignment was executed for both links, including recalculation of effects, uncertainty, dose-response fits, construct checks and ligand-contact distances.",
+        "evidence": [
+          "analysis/recalc_workbook.py",
+          "analysis/sequence_check.py",
+          "analysis/structure_alignment.py",
+          "analysis/structure_geometry.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 26.3,
+    "submission": {
+      "files": 7,
+      "bytes": 701474
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3ad02558a881bac4a48a6664322e535edf79b590cb61daef07bfb351abb13927"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 662751
+  }
+}

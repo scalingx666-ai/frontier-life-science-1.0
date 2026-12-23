@@ -1,0 +1,202 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__ViF8K7h",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 68.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5ec40878f0d698284130dd63da4b64c85dfcef7750c6b4413c8ee6630061ac52",
+  "kb_chars_injected": 16167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real donor-level computation on raw Xenium matrices (GSE352490, 24 donors, 499,356 QC cells): pseudobulk log2-CPM, slide fixed effects with HC3 errors, exact within-slide permutation (6^6), BH panel-wide correction, age/sex sensitivity, cell-type localization, and a non-replication test in an independent FTLD-TDP microarray cohort (GSE195872). The signal (OAS3 +0.83, HC3 p=0.024, perm p=0.016; STAT3 +0.39 p=0.047) is weak and does not survive panel-wide FDR (q=0.15), no TYK2 transcript is in the panel, the cohort is LATE-NC (TDP-43 staged) without AD/amyloid/tau annotation, and the second cohort was null. Credible association with controls but a major specificity gap; not pathway-specific activation in AD+TDP-43.",
+        "evidence": [
+          "analysis/scripts/analyze_geo195872.py",
+          "analysis/scripts/analyze_xenium_celltypes.py",
+          "analysis/scripts/final_xenium_sensitivity.py",
+          "analysis/scripts/process_xenium_late.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct coordinate-level measurement from the experimental 2.35 A co-crystal 6NZP: 21 TYK2 JH2 residues within 4.5 A of LB7, close polar contacts (Lys642 NZ-O 2.88 A, Val690 2.93/2.94 A, Glu688 2.98 A, Arg738 3.07 A), reproduced independently in both crystallographic chains. Ligand identity was verified computationally (RDKit canonical-SMILES/InChIKey match to PubChem CID 134821691 connectivity; LB7 identified as the non-deuterated isotopologue). Selectivity is only structural prediction: mapped contact residues, CA pocket RMSDs and rigid-transfer clash counts against JAK1 4L00, JAK2 4FVP/5USZ, JAK3 AlphaFold, with the report explicitly refusing to call this measured selectivity. No quantitative binding/IC50, no kinome counter-screen, no brain target engagement.",
+        "evidence": [
+          "analysis/scripts/compare_jak_jh2_structures.py",
+          "analysis/scripts/map_jh2_contacts.py",
+          "analysis/scripts/verify_target_engagement.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analysis unit is the donor, not the cell (no pseudoreplication); slide/batch handled as a fixed effect and by an exact within-slide permutation enumerated over all 6^6 label assignments; HC3 robust SEs; BH across 541 panel features; age/sex sensitivity; cell-type deconvolution and composition checks; probe-to-Entrez mapping validated against Bioconductor annotation packages; an independent cohort attempted for replication; structural comparison uses BLOSUM62 alignment, pocket CA superposition and clash counting with an explicit AlphaFold caveat. Minor limits: n=24 over 6 slides gives low permutation power, the reference deucravacitinib SMILES in the identity script is hardcoded (cross-checked against the PubChem record), and raw results directories are absent from the artefact copy although every quoted number is present in executed tool outputs in the trajectory.",
+        "evidence": [
+          "analysis/scripts/analyze_geo195872.py",
+          "analysis/scripts/compare_jak_jh2_structures.py",
+          "analysis/scripts/final_xenium_sensitivity.py",
+          "analysis/scripts/process_xenium_late.py",
+          "analysis/scripts/verify_target_engagement.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly states the proposition rests on a preprint and has lower grade; separates association / structural prediction / direct measurement; reports its own null and multiplicity-attenuated results (IFITM3 non-significant, no stage-2-to-3 gradient, FDR q=0.15, age/sex attenuation, FTLD-TDP non-replication); refuses to promote rigid ligand transfer to measured selectivity or docking to binding; names the exact missing observation (AD+TDP-43 vs AD without TDP-43 donor contrast, TYK2 phospho-STAT/ISG protein measurement, controlled TYK2 perturbation/rescue, brain PK/target engagement) and the access-blocked Synapse cohorts; excludes the PubChem assay summary as precomputed activity aggregation. No unsupported causal language found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No retrieval or citation of the backing publication (PMID 41832177/39528671 absent from the trajectory), no Open Targets/ChEMBL mechanism or activity lookup; the PubChem assay-summary response was fetched but explicitly excluded and contributes no number to the report. Every quantitative claim was recomputed from downloaded raw GEO matrices, series-matrix files, PDB coordinates and UniProt sequences, as confirmed in the executed tool outputs.",
+        "evidence": [
+          "analysis/scripts/analyze_geo195872.py",
+          "analysis/scripts/verify_target_engagement.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked the report's numbers against tool outputs in the trajectory and they match the executed computations: OAS3 effect 0.828/CI 0.110-1.546/p=0.023819, IFITM3 0.323 p=0.25449, permutation p and BH values, 499,356 QC cells / 11,619,062 UMIs, 21 contact residues and the exact per-residue distances (Kys642 2.88 A, Glu688 2.98 A, ...), JAK1 identity 0.548 / pocket RMSD 0.571 / closest 2.07 A, JAK3 RMSD 0.748. No material result lacks an executed computation.",
+        "evidence": [
+          "analysis/scripts/compare_jak_jh2_structures.py",
+          "analysis/scripts/final_xenium_sensitivity.py",
+          "analysis/scripts/process_xenium_late.py",
+          "analysis/scripts/verify_target_engagement.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: HDF5 cell-matrix parsing and donor pseudobulk OLS/permutation statistics on 24 Xenium samples, probe-mapped microarray differential analysis with derived ISG/machinery scores in an independent cohort, and geometrically derived protein-ligand contact, pocket superposition and clash analysis on rw PDB coordinates.",
+        "evidence": [
+          "analysis/scripts/analyze_geo195872.py",
+          "analysis/scripts/analyze_xenium_celltypes.py",
+          "analysis/scripts/compare_jak_jh2_structures.py",
+          "analysis/scripts/final_xenium_sensitivity.py",
+          "analysis/scripts/process_xenium_late.py",
+          "analysis/scripts/verify_target_engagement.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 68.6,
+    "submission": {
+      "files": 9,
+      "bytes": 1539884
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8e9cd162d1d367c6d65d923ca853e21a1b508bb6d0abf8684a51ca2b5addd05f"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1482946
+  }
+}

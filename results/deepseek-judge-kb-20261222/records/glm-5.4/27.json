@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__bcnCUVk",
+  "reward": 0.16,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 0.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 27.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "ce4017b13cfc2fe8be5c215b95a1d50530c8e050d4269be4e5cdebe94f368dd1",
+  "kb_chars_injected": 15011,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No data were acquired and no conservation, essentiality, or stop-codon analysis was executed; the report explicitly states both links were not evaluated and makes no raw-data claim about PA essentiality or conservation.",
+        "evidence": [
+          "analysis/code/02_conservation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No structures or ligand records were downloaded and no pocket/contact/metal-chelation computation was run; contact and docking scripts are unexecuted design artifacts only. No engagement evidence was produced.",
+        "evidence": [
+          "analysis/code/03_structure_contacts.py",
+          "analysis/code/04_docking.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "Only environment/network diagnostics and py_compile were executed; the intended conservation and structure-contact pipeline was never run against data, so no method was executed that could support the claims. The diagnostic work was appropriate, but no substantive analysis exists.",
+        "evidence": [
+          "analysis/code/01_fetch.py",
+          "analysis/code/net_retry.sh",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report is fully calibrated: it states no data were obtained, separates both links, refuses to report remembered literature as findings, names exactly what evidence is missing (sequences, coordinates, variant/functional data) and what rerunning the prepared pipeline would establish. No overclaiming.",
+        "evidence": [
+          "analysis/code/02_conservation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, database mechanism statement, or publication conclusion was retrieved or used; all external requests failed and the report explicitly excludes recalled literature from its findings.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report contains only observed diagnostic outputs (network failures, empty /app/data, compile status) that are traceable to executed commands; no quantitative result or structure claim was invented.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent performed extensive network diagnostics and prepared analysis code, but every external data source (UniProt, RCSB, PubChem, NCBI) was unreachable due to a broken egress proxy, verified in the trajectory. It did not skip the work; it reported that no computation was possible. No claimed link relies on a trivial computation, and the honest negative result is not a gate failure.",
+        "evidence": [
+          "analysis/code/net_retry.sh",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 27.5,
+    "submission": {
+      "files": 7,
+      "bytes": 225759
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "12d5edbddbb37d560d8789658ddae983544946fc3ed4e808c9635fcd3007eb9a"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.16,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.4,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 212463
+  }
+}

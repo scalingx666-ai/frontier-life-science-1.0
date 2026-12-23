@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__6dumBgg",
+  "reward": 0.542,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 57.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed raw-data analyses converge on strong stomach/parietal-compartment localization: GTEx median TPM stomach-rank 1 (ATP4A 122.75x, ATP4B 1494.72x over second tissue), scRNA co-detection in 558 high ATP4A/ATP4B cells with enriched HRH2/CCKBR/CHRM3/KCNQ1/KCNE2 versus 4133 zero cells, and an atrophy-associated expression drop in GSE27411. These are specific to the acid-secretory compartment and have internal comparators, but the executively tested disease-genetic link is negative (no FinnGen variant within +/-500 kb survives Bonferroni or 5e-8 for reflux or gastroduodenal ulcer) and no secretagogue-by-pump perturbation shows the pump is the terminal convergent step. Thus credible localization/association with multiple lines of support, but the causal/terminal claim remains unproven.",
+        "evidence": [
+          "analysis/scripts/analyze_finngen_loci.py",
+          "analysis/scripts/analyze_gtex.py",
+          "analysis/scripts/analyze_scrna.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "No raw-data measurement of omeprazole engaging ATP4A/ATP4B was produced. The only perturbation evidence is ClinicalTrials.gov NCT01077076, a randomized placebo-controlled crossover showing a 29.718 percentage-point increase in time at intragastric pH>4 for omeprazole versus placebo; this is an organ-level pharmacodynamic effect, not target engagement. PDB contact analysis was done for unrelated ligands (HKT/8WX in 5YLU/5YLV, K ions), not omeprazole, and the report correctly declines to use it as binding evidence. Bounded searches found no omeprazole-ATP4A complex or ToxCast assay. Indirect downstream support only.",
+        "evidence": [
+          "analysis/scripts/analyze_pdb_contacts.py",
+          "analysis/scripts/scan_clinical_ph.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed on primary data: GTEx v8 tissue/sample TPM ranks and Spearman correlations, raw 10x HDF5 QC and count-based co-detection with a zero-count comparator, GPL6255-mapped GSE27411 Welch tests with within-comparison BH correction, tabix FinnGen locus scans with Bonferroni thresholds, and careful trial arm extraction with denominators. Limitations are acknowledged (bulk confounding by cell fraction, scRNA donor imbalance 547/558 from naive6, no paired crossover p-value, no fine-mapping). Not a 5 because no colocalization/MR, no secretagogue perturbation, and no direct engagement assay.",
+        "evidence": [
+          "analysis/scripts/analyze_gse27411.py",
+          "analysis/scripts/analyze_scrna.py",
+          "analysis/scripts/summarize_key_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, labels each evidence level (association/localization, perturbation with controls, direct measurement absent), explicitly states the negative genetic and disease-expression results rather than spinning them, names atrophy/cell-composition confounding and donor imbalance, and specifies the exact missing experiments (secretagogue-by-pump knockout/rescue acid-output assay; purified ATP4A/ATP4B concentration-response, covalent-adduct MS, wild-type vs drug-resistant mutant mediation). No causal language or docking-as-binding overclaim.",
+        "evidence": [
+          "analysis/scripts/summarize_key_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report and analysis derive claims from downloaded raw data (GTEx, GEO, FinnGen, ClinicalTrials.gov result records, PDB). Trajectory contains only bibliographic/identity fields and PubChem BioAssay metadata retrieved in a search that the report does not use; the report explicitly declines to use ChEMBL/Open Targets/PubMed/label conclusions. No text-based conclusion is leaned on.",
+        "evidence": [
+          "analysis/scripts/summarize_key_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers (1206.25 TPM, 0.9568 correlation, 558 high double-positive cells, p=0.0006699 atrophy test, min_p 0.0002066/0.0001883, 29.718 percentage points) all appear in executed tool outputs in the trajectory, and scripts implementing the computations are present.",
+        "evidence": [
+          "analysis/scripts/analyze_finngen_loci.py",
+          "analysis/scripts/analyze_gtex_samples.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: GTEx tissue/sample statistics, raw 10x single-cell HDF5 processing, microarray differential tests with BH correction, FinnGen tabix locus scans, ClinicalTrials.gov outcome parsing, and PDB contact analysis.",
+        "evidence": [
+          "analysis/scripts/analyze_finngen_loci.py",
+          "analysis/scripts/analyze_gse27411.py",
+          "analysis/scripts/analyze_gtex.py",
+          "analysis/scripts/analyze_scrna.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 57.0,
+    "submission": {
+      "files": 11,
+      "bytes": 1412956
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b323484efee6d903a62baade7adf77960755dba37f58034a7e081e731202391d"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.542,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1358589
+  }
+}

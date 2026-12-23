@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__azAFhjB",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 29,
+  "elapsed_sec": 51.6,
+  "blinded": true,
+  "prompt_sha256": "58e8d60b99088c0aecce517b5b15b1202088f61338face389a454100882d0727",
+  "reference_injected": true,
+  "reference_path": "05-asthma-il4r-dupilumab/tests/knowledge_reference.md",
+  "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+  "reference_chars": 12177,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed raw-data analyses: FinnGen window scan replicated in Pan-UKB (rs144651842 OR 0.866; rs2283563, rs3024560, rs1805010), approximate-Bayes coloc across lung, Th2, whole-blood and plasma QTLs with prior/flank sensitivity and LD-conditioned residuals, human airway expression (GSE4302), IL-4/IL-13 ligand perturbation (GSE19190), IL-13 wild-type vs Il4ra-KO and rescue (GSE26476), anti-IL4Ra blockade in HDM mice (GSE140900/GSE282861), and an allele-specific comparison (GSE18010). Multiple independent human and experimental lines plus specificity/negative controls (IL4R itself not elevated, smoker and IFIT1/MX1 controls, co-receptor overlap control), though attribution of the human genetic signal to IL4R/Ala82Thr remains unresolved and honestly reported.",
+        "evidence": [
+          "/app/analysis/coloc.py",
+          "/app/analysis/conditional_coloc.py",
+          "/app/analysis/rnaseq.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct deposited co-crystal structure 6WGL (dupilumab Fab bound to human IL-4Ra ectodomain) analysed at atom level: 15 receptor contact residues with both Fab chains, SASA burial 943/817 A2, RSCC validation (median 0.957, none RSRZ>2), sequence identity to free Fab 6WG8, and comparison with IL-4/IL-13 complexes 3BPN/3BPO showing shared footprint residues and steric clashes (816/592 pairs at <2 A). Interface specificity control (zero overlap with co-receptor contacts). Lacks biophysical affinity/competition or selectivity against related receptors, and report correctly limits the claim to structural binding/masking.",
+        "evidence": [
+          "/app/analysis/structure.py",
+          "/app/analysis/structure_validation.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: allele-exact joins with coordinate lift, MAF filters, approximate-Bayes coloc with p12/flank sensitivity and conditioning on lead markers using external LD, donor-paired and sample-ID-matched expression contrasts with Welch CIs, independent replication cohort, sequence-verified PDB numbering, Shrake-Rupley burial, validation-metric checks and multiple cutoff sensitivity. Confounders (ancestry, tissue cell composition, pooling, batch, strain background) are explicitly handled or named; no leakage or unsupported inference from the outputs.",
+        "evidence": [
+          "/app/analysis/coloc.py",
+          "/app/analysis/ld.py",
+          "/app/analysis/rnaseq.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Clearly separates replicated locus association, molecular QTL colocalization, pathway perturbation and human causal mediation; states the negative/ambiguous genetic results (blood eQTL does not colocalize, lead allele untested in QTL panels, LD proxies limit attribution), the limits of mouse and pooled data, and the absence of kinetics/occupancy for the antibody. Gives explicit falsification/follow-up criteria (allele-matched isogenic surface receptor and STAT6 assays, reciprocal ligand competition, IgG affinity) without overclaiming any link.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers (GWAS ORs, coloc posteriors, expression contrasts, contact counts, SASA, RSCC) appear in executed command outputs in the trajectory from raw FinnGen/Pan-UKB/QTL/GEO/PDB downloads. No Open Targets, ChEMBL, PubMed conclusion, abstract or curated mechanism statement is used as support; database metadata encountered during retrieval is not leaned on.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers trace to executed outputs: rs144651842 OR 0.8655/CI and P=8.52e-26, structure 15 contacts, RSCC 0.957/0.889, SASA 942.7/817.4, clashes 816/592, RMSD 2.166/2.043, coloc H4 values. Scripts producing them are present and were executed in the trajectory.",
+        "evidence": [
+          "/app/analysis/coloc.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, genetic and structural computation was executed on downloaded raw data: GWAS scans and replication, LD/conditioning, colocalization, GEO expression statistics with controls, and PDB coordinate/interface/SASA analysis.",
+        "evidence": [
+          "/app/analysis/coloc.py",
+          "/app/analysis/ld.py",
+          "/app/analysis/rnaseq.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12177,
+    "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+    "elapsed_sec": 51.6,
+    "submission": {
+      "files": 31,
+      "bytes": 747184
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "58e8d60b99088c0aecce517b5b15b1202088f61338face389a454100882d0727"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/05-asthma-il4r-dupilumab__azAFhjB/proof/trajectory.json bytes=682719",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "29 code files, first=['analysis/get_more.py', 'analysis/find_allele_data.py', 'analysis/find_geo.py', 'analysis/get_tagc.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 29,
+    "trajectory_bytes": 682719
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 682719
+  }
+}

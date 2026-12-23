@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__miJFN75",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 62.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "25252fd1362d36beb7ed350443119761cc5c9d4c5e9519620ce40e75a4976b6a",
+  "kb_chars_injected": 16278,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Recomputed Welch t-tests/Hedges g from the deposited JCI201639 workbook cells: 786-O EV vs SOCS3/THOC2/ALYREF knockdown, GFP vs HIF-2A addback (Fig 1L, 3H, 3I) including the sgCtrl arm showing no general growth stimulation, the negative panel 3J, HIF-2a protein abundance changes (Fig 2M-2R, 3C/3D, SF2N), and downstream VEGFA/CCND1/NDRG1 transcripts. Integrates line specificity (A498 loss-of-function without rescue, HKC8 non-ccRCC control where ALYREF still reduces readout, UMRC2 non-response) and explicitly notes the missing direct EPAS1 knockout growth curve. Not 5 because the causal claim rests on rescue of a HIF-2A-sensitive state rather than direct EPAS1 perturbation and no robustness/independent-method check beyond multiple guides.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed contact analysis of 7W80 from the deposited mmCIF: verified ligand 72Q is belzutifan by formula C17H12F3NO4S, InChIKey and 26 non-H atoms, found 22 EPAS1 residues within 4 A, polar pairs, ligand B-factor, nearest ARNT atom at 7.14 A, identified construct as mouse EPAS1 (P97481), aligned to human EPAS1 (22/22 contact residues identical; only T262L outside shell) and HIF-1A (8/22 differences), searched and confirmed no human co-structure, and explicitly separated this mouse coordinate measurement from human engagement and from the T-cell pharmacological association. Gaps: no quantitative analysis of the available belzutifan/PT2399 cellular response panels (Workbook B, including hypoxia/normoxia target-gene panels), PT2399 never distinguished in the analysis, and the only ccRCC drug arm (2 uM PT2977) is a single null dose.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Single reproducible script reads the raw workbook cells and the mmCIF, preserves line/guide/oxygen/compound grouping, keeps replicate-level n (n=3; n=7-10 in vivo), avoids artificial pairing, reports means, ratios, Welch t, df, p and Hedges g, and spot-checks reported ratios against the regenerated table. Structural comparison uses deposited auth numbering, a 4.0 A heavy-atom shell and 3.5 A polar pairs, and the agent replaced an initially naive same-index comparison with a real pairwise alignment after detecting index offsets. Minor gaps: about 100 tests without multiplicity correction or comment, and technical replicates treated as independent samples without discussion.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates physical binding from pathway modulation and clinical efficacy, refuses to treat the mouse 7W80 crystal as a human binding measurement, refuses to treat T-cell belzutifan responses or BindingDB metadata as engagement evidence, notes the 2 uM PT2977 arm is uninformative, states that rescue is not a gene deletion, and identifies competing explanations (ALYREF not HIF-2A-selective since HKC8 responds; HK-2/HKC CCND1 moves opposite; sgCtrl unchanged under HIF-2A addback) plus the decisive missing observations (human co-structure/human binding measurement; direct EPAS1 knockout growth curve). Verdicts are proportional to the data.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature or abstract retrieval appears in the trajectory; only raw supplementary workbooks, RCSB/UniProt records (identity, sequence, SIFTS metadata) and the 7W80 mmCIF were fetched. Every reported number traces to the executed script or the trajectory computations, not to paper text or curated conclusions.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics match the script output printed in the trajectory (step 42 printout and the step 46 ratio spot-check returning 'ratios ok 10'), and the alignment/contact numbers match the step 28/36/44 computations.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on both links: Welch t-tests and effect sizes over dozens of workbook contrasts and atom-level ligand contact geometry plus pairwise sequence alignment against human EPAS1/HIF-1A.",
+        "evidence": [
+          "analysis/analyze_hif2_belzutifan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 62.7,
+    "submission": {
+      "files": 3,
+      "bytes": 448978
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c12f79986bac355b05bb6d594f63095260ebdb74efe2b400c0401108e1dc1379"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 426819
+  }
+}

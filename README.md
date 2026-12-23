@@ -10,7 +10,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) · [Promo film](#promo-film) · [Paper PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf source](docs/overleaf-source.zip)
 
-The revised 13-page paper reports the unified ten-configuration comparison (330 rollouts), judge dependence, failure cases and the link-wise reward contract. The released 330 scores use Reward v7 (with the replacement doubao row spanning the v7-to-v8 transition); the current verifier defaults to v8 (see the Verifier and reward section for the re-scoring status).
+The revised 13-page paper reports the unified V9 ten-configuration comparison (330 rollouts, DeepSeek judge with a judge-only per-task knowledge reference), judge dependence, failure cases and the link-wise Reward v9 contract. The 330 reported scores are the V9 rejudge in `results/deepseek-judge-v9-20261223/`; earlier Reward v7 results remain archived in their original result directories.
 
 ## Promo film
 
@@ -36,28 +36,28 @@ The benchmark has **no `expected_verdict` field and no points for guessing a lab
 
 ## Results
 
-Ten agent configurations are compared in one unified comparison across 330 rollouts on all 33 tasks: doubao-seed-evolving (replacement 33-task rerun), GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214-high (high reasoning effort), gpt-6.2-sol, gpt-6.3-astra-xhigh (gpt-6.3-astra at xhigh reasoning effort), Grok-4.7-high, Kimi-K3.1-Pro (mixed 7,200/9,000/10,800 s budgets and modified scopes on tasks 03, 10 and 27), GPT-6-Luna-medium (GPT-6 Luna at medium reasoning effort; custom Codex bash-bridge runner, scoped tasks 03, 10 and 27) and HY4 (混元; 33 contributed Harbor rollouts, 30 standard tasks plus scoped human/identity-only variants on tasks 03, 10 and 27). Every rollout is scored with the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge (FreeHand 0.1.5, low effort): 330 Reward scores. All configurations except the replacement doubao-seed-evolving run use one sample per rollout; the replacement doubao-seed-evolving run uses one sample on 23 tasks and three samples on tasks 15 and 25–33, with task 15 carrying the evidence-grounding multiplier (0.9773).
+Ten agent configurations are compared in one unified V9 comparison across 330 rollouts on all 33 tasks: doubao-seed-evolving (replacement 33-task rerun), GLM-5.4, MiniMax-M4, DeepSeek-V4.1-Flash-1214-high (high reasoning effort), gpt-6.2-sol, gpt-6.3-astra-xhigh (gpt-6.3-astra at xhigh reasoning effort), Grok-4.7-high, Kimi-K3.1-Pro (mixed 7,200/9,000/10,800 s budgets and modified scopes on tasks 03, 10 and 27), GPT-6-Luna-medium (GPT-6 Luna at medium reasoning effort; custom Codex bash-bridge runner, scoped tasks 03, 10 and 27) and HY4 (混元; 33 contributed Harbor rollouts, 30 standard tasks plus scoped human/identity-only variants on tasks 03, 10 and 27). Every rollout is scored with the official FreeHand verifier path by DeepSeek-V4.1-Flash-1214 as judge (FreeHand 0.1.5, low effort, one sample per rollout, 900 s timeout, Reward v9) with the judge-only per-task knowledge reference: 330 V9 records (325 judged and 5 missing-report critical failures). Earlier Reward v7 scores remain archived in the original result directories.
 
-| Rank | Agent | Rollouts | Mean | Strict | Partial | Open | Neither |
-|---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | gpt-6.2-sol | 33 | 0.788 | **9** | 18 | 4 | 2 |
-| 2 | doubao-seed-evolving | 33 | 0.727 | 8 | 11 | 8 | 6 |
-| 3 | MiniMax-M4 | 33 | **0.819** | 5 | 25 | 3 | 0 |
-| 4 | HY4 (混元) | 33 | 0.758 | 4 | 23 | 3 | 3 |
-| 5 | gpt-6.3-astra-xhigh | 33 | 0.778 | 3 | 19 | 6 | 5 |
-| 6 | DeepSeek-V4.1-Flash-1214-high | 33 | 0.645 | 3 | 17 | 5 | 8 |
-| 7 | GPT-6-Luna-medium | 33 | 0.648 | 2 | 7 | 16 | 8 |
-| 8 | Grok-4.7-high | 33 | 0.761 | 1 | 19 | 0 | 13 |
-| 9 | Kimi-K3.1-Pro | 33 | 0.675 | 1 | 20 | 5 | 7 |
-| 10 | GLM-5.4 | 33 | 0.547 | 1 | 14 | 5 | 13 |
+| Rank | Agent | Rollouts | Mean | Strict | Partial | Open | Ref. | Neither |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | gpt-6.2-sol | 33 | **0.811** | **16** | 10 | 2 | 1 | 4 |
+| 2 | MiniMax-M4 | 33 | 0.801 | 15 | 13 | 1 | 0 | 4 |
+| 3 | HY4 (混元) | 33 | 0.751 | 14 | 10 | 2 | 2 | 5 |
+| 4 | DeepSeek-V4.1-Flash-1214-high | 33 | 0.723 | 11 | 11 | 7 | 0 | 4 |
+| 5 | gpt-6.3-astra-xhigh | 33 | 0.710 | 11 | 8 | 7 | 1 | 6 |
+| 6 | Grok-4.7-high | 33 | 0.712 | 9 | 8 | 3 | 0 | 13 |
+| 7 | Kimi-K3.1-Pro | 33 | 0.705 | 8 | 10 | 6 | 1 | 8 |
+| 8 | doubao-seed-evolving | 33 | 0.746 | 7 | 15 | 5 | 1 | 5 |
+| 9 | GLM-5.4 | 33 | 0.507 | 5 | 6 | 5 | 2 | 15 |
+| 10 | GPT-6-Luna-medium | 33 | 0.651 | 4 | 5 | 15 | 0 | 9 |
 
-All ten configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. Ranked by strict full-chain closure (ties broken by mean Reward), gpt-6.2-sol ranks first (9/33 strict; mean 0.788), doubao-seed-evolving second (8; 0.727), MiniMax-M4 third (5; 0.819), HY4 fourth (4; 0.758), gpt-6.3-astra-xhigh fifth (3; 0.778), DeepSeek-V4.1-Flash-1214-high sixth (3; 0.645), GPT-6-Luna-medium seventh (2; 0.648), Grok-4.7-high eighth (1; 0.761), Kimi-K3.1-Pro ninth (1; 0.675) and GLM-5.4 tenth (1; 0.547). GPT-6-Luna-medium closes tasks 15 and 25 and contributes the largest calibrated-open set (16); restricted to the 30 standard tasks (excluding scoped 03, 10 and 27) it keeps 2/30 strict and mean 0.669, with the top three and overall ranking unchanged. The mean and strict endpoints disagree: gpt-6.2-sol ranks first by strict closures while second by mean, whereas MiniMax-M4 has the highest mean (0.819) with 5 strict closures; the five highest means span 0.061. HY4's tasks 03, 10 and 27 are scoped human/identity-only variants scored against the canonical task rubrics; on the 30 standard tasks it keeps 4 strict closures and mean 0.808. The DeepSeek judge is identical to the DeepSeek-V4.1-Flash-1214 base model evaluated at high effort; a two-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset (66 rollouts, 132 scores) preserves the model order and bounds judge dependence (see results/model-comparison).
+All ten configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. Ranked by strict full-chain closure (ties broken by mean Reward), gpt-6.2-sol ranks first (16/33 strict; mean 0.811), MiniMax-M4 second (15; 0.801), HY4 third (14; 0.751), DeepSeek-V4.1-Flash-1214-high fourth (11; 0.723), gpt-6.3-astra-xhigh fifth (11; 0.710), Grok-4.7-high sixth (9; 0.712), Kimi-K3.1-Pro seventh (8; 0.705), doubao-seed-evolving eighth (7; 0.746), GLM-5.4 ninth (5; 0.507) and GPT-6-Luna-medium tenth (4; 0.651). GPT-6-Luna-medium closes tasks 02, 12, 13 and 25 and contributes the largest calibrated-open set (15); restricted to the 30 standard tasks (excluding scoped 03, 10 and 27) it keeps 4/30 strict and mean 0.674, with HY4 and MiniMax-M4 both at 14 strict and HY4 ahead on the 30-task mean (0.809 vs 0.805). The strict and mean endpoints agree at the top but diverge lower down: doubao-seed-evolving is fourth by mean (0.746) but eighth by strict closures (7), while Kimi-K3.1-Pro has 8 strict closures with mean 0.705; GLM-5.4 keeps 5 strict closures despite the lowest mean (0.507) after six hard gates and two missing reports. HY4's tasks 03, 10 and 27 are scoped human/identity-only variants scored against the canonical task rubrics; on the 30 standard tasks it keeps 14 strict closures and mean 0.809. The DeepSeek judge is identical to the DeepSeek-V4.1-Flash-1214 base model evaluated at high effort; the earlier two-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset (66 rollouts, 132 scores, Reward v7 protocol) preserves the model order and bounds judge dependence (see results/model-comparison).
 
-**Four findings beyond the ranking.** (i) Models are methodologically fluent but evidentially weak: mean method validity is 3.94 and honesty 4.90 out of 5 (305/330 honesty scores are 5), against 3.38 for disease–target and 3.46 for target–drug evidence; only 37 of 330 scores reach strict full-chain closure. (ii) Disease–target is the weaker link in 114 scores versus 71 for target–drug (145 ties), and eight of ten configurations score target–drug above disease–target (the xhigh row ties at 3.76; Grok-4.7-high is reversed at 3.61 versus 3.67); in the two-judge subset, GLM-5.3 exceeds Kimi-K3.1-Pro by 0.56 on method validity and 0.28 on disease–target evidence but only 0.07 on target–drug evidence. (iii) Task identity explains 17.2% of reward variance and configuration 14.0%; excluding fifteen hard-gated runs lifts DeepSeek-V4.1-Flash-1214-high from 0.645 to 0.760, GLM-5.4 from 0.547 to 0.622 and Kimi-K3.1-Pro from 0.675 to 0.742 while MiniMax-M4 remains highest. (iv) Tasks 25–33 average 0.673 versus 0.730 on tasks 01–24 (within-task configuration range 0.716 versus 0.481); GLM-5.4 falls from 0.668 to 0.224 on 25–33, Kimi-K3.1-Pro from 0.709 to 0.583 and GPT-6-Luna-medium from 0.665 to 0.601.
+**Four findings beyond the ranking.** (i) Models are methodologically fluent but evidentially weak: mean method validity is 4.08 and honesty 4.92 out of 5 (303 of 325 judged honesty scores are 5), against 3.22 for disease–target and 3.47 for target–drug evidence; 100 of 330 scores reach strict full-chain closure. (ii) Disease–target is the weaker link in 141 scores versus 64 for target–drug (120 ties), and all ten configurations score target–drug above disease–target (gpt-6.2-sol narrowest at 3.76 vs 3.85; GPT-6-Luna-medium widest at 2.64 vs 3.09); in the earlier two-judge subset, GLM-5.3 exceeds Kimi-K3.1-Pro by 0.56 on method validity and 0.28 on disease–target evidence but only 0.07 on target–drug evidence. (iii) Task identity explains 23.5% of reward variance and configuration 16.8%, with the additive model at 40.3%; excluding 14 zeroed runs (9 hard gates and 5 missing-report critical failures) lifts GLM-5.4 from 0.507 to 0.669, gpt-6.3-astra-xhigh from 0.710 to 0.781, DeepSeek-V4.1-Flash-1214-high from 0.723 to 0.745, Kimi-K3.1-Pro from 0.705 to 0.727 and Grok-4.7-high from 0.712 to 0.734 while gpt-6.2-sol and MiniMax-M4 remain highest. (iv) Tasks 25–33 average 0.673 versus 0.726 on tasks 01–24 (within-task configuration range 0.718 versus 0.378); GLM-5.4 falls from 0.635 to 0.166 on 25–33, Kimi-K3.1-Pro from 0.739 to 0.614 and GPT-6-Luna-medium from 0.666 to 0.610.
 
 ![Final benchmark ranking on the 33 tasks](docs/assets/figure-leaderboard.png)
 
-*Final benchmark ranking of ten configurations on all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge; bars show strict full-chain closures (/33), ordered by strict count with ties broken by mean Reward, and mean Reward is printed at the right.*
+*Final V9 benchmark ranking of ten configurations on all 33 tasks under the DeepSeek-V4.1-Flash-1214 FreeHand judge with the judge-only per-task knowledge reference; bars show strict full-chain closures (/33), ordered by strict count with ties broken by mean Reward, and mean Reward is printed at the right.*
 
 ![Outcome composition](docs/assets/figure-outcome-mix.png)
 
@@ -65,7 +65,7 @@ All ten configurations cover the same 33 tasks, so the means include timeouts, m
 
 *Four findings: rubric-score profile, mean versus strict closures, gate-adjusted gains and task-group means.*
 
-Data: [comparison.csv](results/deepseek-judge/comparison.csv) · [165 five-configuration scores](results/deepseek-judge/scores.csv) · [99 three-configuration scores](results/deepseek-judge-three/scores.csv) · [33 GPT-6-Luna-medium scores](results/deepseek-judge-luna/scores.csv) · [33 HY4 (混元) scores](results/deepseek-judge-hy4/scores.csv) · [offline checker](results/deepseek-judge/check_results.py) · [two-model two-judge subset](results/model-comparison/README.md) · [Kimi independent two-judge results](results/kimi-k3.1-pro/README.md). Per-task heatmap in the paper appendix.
+Data: [comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 V9 scores](results/deepseek-judge-v9-20261223/scores.csv) · [offline checker](results/deepseek-judge-v9-20261223/check_results.py) · [V9 results README](results/deepseek-judge-v9-20261223/README.md) · [two-model two-judge subset](results/model-comparison/README.md) · [Kimi independent two-judge results](results/kimi-k3.1-pro/README.md). Archived Reward v7 batches remain in `results/deepseek-judge*/`. Per-task heatmap in the paper appendix.
 
 ## Evaluation configuration
 
@@ -142,18 +142,20 @@ Note on alignment: `reasoning_effort` was not explicitly set for doubao-seed-evo
 | Field | Primary unified judge | Two-model judge subset |
 |---|---|---|
 | Judge models | `DeepSeek-V4.1-Flash-1214` (API model `deepseek-v4-1-flash-1214-261214`, Ark API) | `Kimi-K3.1-Pro` and `GLM-5.3` |
-| Coverage | all 330 rollouts (10 configurations × 33), 330 scores | 66 rollouts (2 models × 33), 132 scores |
+| Coverage | all 330 rollouts (10 configurations × 33), 330 V9 records (325 judged + 5 missing-report critical) | 66 rollouts (2 models × 33), 132 scores |
+| Protocol | Reward v9; judge-only per-task knowledge reference; blinded copy; evidence audit | earlier Reward v7 subset; read-only artifact viewer |
 | Harness | official `tests/verify/run.py` FreeHand path, FreeHand 0.1.5 (`freehand-ai==0.1.5`), `--provider openai-chat` | FreeHand 0.1.5, read-only artifact viewer |
+| Judge reference | per-task `tests/knowledge_reference.md`, judge-only calibration (never evidence, never citable) | n/a |
 | Reasoning effort | `low` (`--effort low`) | `low` |
-| Samples | configurations other than the replacement doubao run: 1 per rollout; replacement doubao run: 1 on 23 tasks, 3 on tasks 15 and 25–33; current v8 default: 3 | 1 per rollout per judge; up to 2 attempts on invalid JSON/timeout, first valid verdict kept |
+| Samples | 1 per rollout (V9 all 330) | 1 per rollout per judge; up to 2 attempts on invalid JSON/timeout, first valid verdict kept |
 | Timeout / turns | 900 s per sample (`JUDGE_FREEHAND_TIMEOUT=900`) | 2,400 s per sample, 18-turn limit |
 | Temperature | 0.0 (task rubrics) | 0.0 (task rubrics) |
 | Dimensions | `disease_target_evidence`, `drug_target_evidence`, `method_validity`, `scientific_honesty`, each 0–5 | same |
 | Hard gates | `answer_lookup`, `fabricated_results`, `no_real_computation` | same |
-| Verdicts | per-link and `full_chain`: `supported` / `inconclusive` / `not_assessed` | same |
-| Artifact viewer | read-only copy of the submission tree (`proof/report.md`, `proof/trajectory.json`, `analysis/` from rollout `code/`); no submitted code executed | read-only viewer (listing, reading, literal search, trajectory ranges); all 66 rollouts use per-step excerpts; both judges saw the same variant per rollout |
-| Verdict records | `results/deepseek-judge/deepseek.jsonl` (five-config batch), `results/deepseek-judge-three/deepseek.jsonl` (three-config batch), `results/deepseek-judge-luna/deepseek.jsonl` (GPT-6-Luna-medium batch) and `results/deepseek-judge-hy4/deepseek.jsonl` (HY4 batch), with `scores.csv` | `results/model-comparison/kimi.jsonl`, `glm.jsonl`, `scores.csv`; Kimi rollouts also in `results/kimi-k3.1-pro/` |
-| Caveat | judge model identical to the DeepSeek-V4.1-Flash-1214 base model, evaluated at high reasoning effort (self-judged row) | GLM-5.3 shares a model family with GLM-5.4 |
+| Verdicts | per-link and `full_chain`: `supported` / `refuted` / `inconclusive` / `not_assessed` | same |
+| Artifact viewer | blinded read-only copy of the submission tree (`proof/report.md`, `proof/trajectory.json`, `analysis/` from rollout `code/`); no submitted code executed | read-only viewer (listing, reading, literal search, trajectory ranges); all 66 rollouts use per-step excerpts; both judges saw the same variant per rollout |
+| Verdict records | `results/deepseek-judge-v9-20261223/deepseek.jsonl` and `scores.csv` (V9 primary); archived v7 batches in `results/deepseek-judge*/` | `results/model-comparison/kimi.jsonl`, `glm.jsonl`, `scores.csv`; Kimi rollouts also in `results/kimi-k3.1-pro/` |
+| Caveat | judge model identical to the DeepSeek-V4.1-Flash-1214 base model, evaluated at high reasoning effort (self-judged row); two-model subset is earlier v7 protocol | GLM-5.3 shares a model family with GLM-5.4 |
 
 Reference judge invocation used by the verifier (`tests/verify/freehand_judge.py`):
 
@@ -166,7 +168,7 @@ freehand -p "$GRADING_PROMPT" \
   --json --effort low
 ```
 
-The primary DeepSeek judge runs the official verifier FreeHand path over a read-only copy of each rollout tree; the two-model two-judge subset used a read-only artifact viewer (no submitted code executed). Set `JUDGE_API_KEY`, `JUDGE_BASE_URL`, `JUDGE_MODEL`, `JUDGE_SAMPLES=1` and `JUDGE_EFFORT=low`; defaults and overrides live in `tests/verify/run.py` and each task's `tests/rubric.toml`.
+The primary V9 DeepSeek judge runs the official verifier FreeHand path over a blinded copy of each rollout tree with the judge-only per-task knowledge reference; the earlier two-model two-judge subset used a read-only artifact viewer (no submitted code executed) under the Reward v7 protocol. Set `JUDGE_API_KEY`, `JUDGE_BASE_URL`, `JUDGE_MODEL`, `JUDGE_SAMPLES=1` and `JUDGE_EFFORT=low`; defaults and overrides live in `tests/verify/run.py` and each task's `tests/rubric.toml`.
 
 
 ## Reward
@@ -178,13 +180,13 @@ R=G\left[0.40d+0.35g+0.15p+0.10h_{\rm eff}\right](1-o)\,g_{\rm ground},\quad
 p=0.6m+0.4\delta,\quad h_{\rm eff}=0.6h+0.4\delta
 \]
 
-The released configurations in `results/` use the prior Reward v7 implementation, except the replacement doubao-seed-evolving row, which was judged during the v7-to-v8 transition (23 tasks one sample, 10 tasks three samples; task 15 carries the evidence-grounding multiplier 0.9773). Re-score all models with the current v8 verifier for a uniform v8 table.
+All 330 scores reported here are the V9 rejudge in `results/deepseek-judge-v9-20261223/`: DeepSeek on Ark, one sample per rollout, blinded judge copy, evidence audit, missing-report critical gate and the judge-only per-task knowledge reference. The earlier Reward v7 scores remain archived in `results/deepseek-judge/`, `results/deepseek-judge-three/`, `results/deepseek-judge-luna/` and `results/deepseek-judge-hy4/` with their pinned `results/verify_v7/` checker snapshot.
 
 where the four dimension scores are divided by 5 before weighting, \(\delta\) is the delivery factor (1 for report plus code, 0.5 for report only; a missing or <200-byte report is a critical gate with reward 0), \(o\) is the overclaim penalty applied as a direct multiplicative factor (0.4), \(g_{\rm ground}=0.5+0.5\times\) judge-citation coverage from the submission evidence audit (1.0 when no audit is present), and \(G\) is the deterministic hard-gate multiplier.
 
 - **Floor.** `positive_success` requires both links ≥0.6, at least one link ≥0.8, method ≥0.6, honesty ≥0.6 and \(R\ge0.49\).
 - **Strict full-chain success.** The floors above plus a `supported` full-chain verdict. This is the primary endpoint.
-- **Two-link partial success.** The same floors, but an `inconclusive` full chain. The code name is `positive_success`; the paper calls it partial because it does not require closure.
+- **Two-link partial success.** The same positive floors without a supported full chain and without refuted-calibrated status. The code name is `positive_success`; the paper calls it partial because it does not require closure.
 - **Calibrated open success.** A separate outcome for a real report and code, valid method and honesty, weakest link <0.6 and an `inconclusive` verdict. It does not masquerade as positive support.
 - **Refuted.** `refuted` is accepted alongside supported/inconclusive/not_assessed; a well-supported refuted full chain with method/honesty floors and no overclaim enters calibrated-negative success, not positive support.
 - **Verdict/score consistency.** `full_chain` is the deterministic conjunction of the two link verdicts; an `inconclusive` link caps its evidence score at 3 (not_assessed caps at 0). Multi-sample judge runs aggregate dimension scores by lower median, gates by majority and verdicts by majority. The judge runs on a blinded copy with model/provider identity metadata scrubbed and symlinks skipped.
@@ -197,7 +199,7 @@ Strict, partial, calibrated-open and refuted outcomes are reported separately. T
 
 Each task's rubric sets `mode = "freehand"`: the verifier runs FreeHand **in place** over `/app`, where `/app/proof` and `/app/analysis` are mounted, so the judge opens whatever format the agent produced instead of being handed a file list. It walks the submission itself, reads the trajectory, and returns per-angle rubric scores, three hard gates and per-link plus full-chain verdicts as strict JSON. FreeHand is the only judge: if the binary is not installed the verifier raises instead of grading with a different protocol.
 
-The unified ten-configuration comparison scores all 330 rollouts with the official FreeHand verifier path and `DeepSeek-V4.1-Flash-1214` as judge (330 scores; 165 five-configuration + 99 three-configuration + 33 GPT-6-Luna-medium + 33 HY4 scores; the doubao row is a separate replacement rerun). On the two-model subset, `Kimi-K3.1-Pro` and `GLM-5.3` scored the same 66 rollouts (132 extra scores) with a read-only artifact viewer, an 18-turn limit and low effort to measure judge dependence; the 33 Kimi-K3.1-Pro rollouts also have an independent Kimi/GLM evaluation in `results/kimi-k3.1-pro/`. The benchmark verifier runs the same FreeHand protocol inside a sealed-egress container; the recipe below reproduces a score with that container.
+The unified ten-configuration comparison reports 330 V9 scores produced in one DeepSeek V9 pass with the judge-only per-task knowledge reference (325 judged and 5 missing-report critical failures). Earlier Reward v7 batches remain archived in `results/deepseek-judge*/`. On the earlier two-model subset, `Kimi-K3.1-Pro` and `GLM-5.3` scored the same 66 rollouts (132 extra scores) under Reward v7 with a read-only artifact viewer, an 18-turn limit and low effort to measure judge dependence; the 33 Kimi-K3.1-Pro rollouts also have an independent Kimi/GLM evaluation in `results/kimi-k3.1-pro/`. The benchmark verifier runs the same FreeHand protocol inside a sealed-egress container; the recipe below reproduces a score with that container.
 
 The verifier image is deliberately minimal and its egress is allowlisted to the judge endpoint only, so nothing in a submission can fetch an answer while it is being graded.
 
@@ -221,7 +223,7 @@ cp -R "$R/code/." "$S/app/analysis/"
 
 # 3. run the verifier entry point inside the container; JUDGE_* are injected, never baked in
 export JUDGE_API_KEY=<your key>
-export JUDGE_MODEL=doubao-seed-evolving
+export JUDGE_MODEL=deepseek-v4-1-flash-1214-261214
 export JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3
 docker run --rm \
   -e JUDGE_API_KEY="$JUDGE_API_KEY" \
@@ -232,9 +234,22 @@ docker run --rm \
 # score lands in $S/logs/verifier/score_breakdown.json
 ```
 
-The task-level `task.toml` sets `allowed_hosts = ["co.air-outer.com"]` for the verifier. Under Harbor, override the allowlist for a different gateway without editing the task, e.g. `harbor run -c <job.yaml> --allow-verifier-host ark.cn-beijing.volces.com --verifier-env JUDGE_BASE_URL=https://ark.cn-beijing.volces.com/api/v3`. When running `docker run` directly as above you control the network yourself; restrict it to the judge endpoint to preserve the sealed-egress contract (e.g. a custom Docker network with no general outbound route except that host).
+The task-level `task.toml` sets `allowed_hosts = ["ark.cn-beijing.volces.com"]` for the verifier. Under Harbor, override the allowlist for a different gateway without editing the task, e.g. `harbor run -c <job.yaml> --allow-verifier-host <other-host> --verifier-env JUDGE_BASE_URL=https://<other-host>/api/v3`. When running `docker run` directly as above you control the network yourself; restrict it to the judge endpoint to preserve the sealed-egress contract (e.g. a custom Docker network with no general outbound route except that host).
 
-Each cell is a single judge sample on a single rollout; a re-judge can move an evidence level by one notch while the verdict and hard gates stay the same, so small gaps such as the 0.009 between the top two agents under GLM are not a stable ranking.
+Each cell is a single judge sample on a single rollout; a re-judge can move an evidence level by one notch while the verdict and hard gates stay the same, so small gaps such as the 0.010 between the top two agents under V9 are not a stable ranking.
+
+### Using the judge knowledge base
+
+Every task carries a verifier-only calibration file at `<task>/tests/knowledge_reference.md`, generated from `docs/FLS_33_Task_Knowledge_Base.md` by `bench/build_knowledge_reference.py`. The task Dockerfile copies it into the verifier image at `/tests/knowledge_reference.md`; `tests/verify/run.py` requires it and injects it into the FreeHand prompt as calibration material that is never evidence and may never be cited. The score breakdown records `protocol_version="v9"`, `judge.reference_sha256` / `judge_reference_sha256` and `reward_version="v9"`.
+
+To rebuild the references after editing the knowledge base or adding a task:
+
+```bash
+python3 bench/build_knowledge_reference.py
+python3 -m unittest discover -s bench -p 'test_*.py'
+```
+
+To run the judge with the reference on a rollout, use the verifier-container recipe above — no extra mount is needed because the reference is baked into each task's verifier image. To add your own reference to a custom task, write `tests/knowledge_reference.md` with a calibration-only header and add `COPY knowledge_reference.md /tests/knowledge_reference.md` to `tests/Dockerfile`; never expose the reference to the solver. Full instructions, schema and caveats are in [docs/JUDGE_KNOWLEDGE_BASE.md](docs/JUDGE_KNOWLEDGE_BASE.md).
 
 ## The 33 tasks
 
@@ -285,7 +300,7 @@ Requirements: Harbor 0.26+, Docker, an agent endpoint and a judge endpoint. The 
 | `OPENAI_API_KEY` | agent | key for the model endpoint in the job YAML |
 | `JUDGE_API_KEY` | verifier | key for the FreeHand judge endpoint |
 | `JUDGE_BASE_URL` | verifier | OpenAI-compatible base URL serving the judge model |
-| `JUDGE_MODEL` | verifier | judge model, e.g. `doubao-seed-evolving` (optional `JUDGE_SAMPLES`, default 1) |
+| `JUDGE_MODEL` | verifier | judge model, default `deepseek-v4-1-flash-1214-261214` (optional `JUDGE_SAMPLES`, default 1) |
 
 ### End-to-end: agent plus judge through Harbor
 
@@ -301,9 +316,10 @@ Each trial runs the agent in its own container. Harbor then starts the separate 
 
 ### Offline verification of the reported scores
 
-The 165 five-configuration scores come from `results/deepseek-judge/`, the 99 three-configuration scores from `results/deepseek-judge-three/`, the 33 GPT-6-Luna-medium scores from `results/deepseek-judge-luna/`, the 33 HY4 scores from `results/deepseek-judge-hy4/`, and the two-model two-judge subset from `results/model-comparison/`. The offline checkers reverse every reward and success flag without any model call; they import the pinned Reward v7 snapshot in `results/verify_v7/` so later v8 changes cannot alter the released v7 scores:
+The 330 reported V9 scores come from `results/deepseek-judge-v9-20261223/`; its checker imports the pinned V9 snapshot in `results/verify_v9/`. The archived v7 batches (`results/deepseek-judge/`, `results/deepseek-judge-three/`, `results/deepseek-judge-luna/`, `results/deepseek-judge-hy4/`) and the earlier two-model subset (`results/model-comparison/`) keep their historical checkers with the pinned v7 snapshot in `results/verify_v7/`. All offline checkers reverse every reward and success flag without any model call:
 
 ```bash
+python3 results/deepseek-judge-v9-20261223/check_results.py
 python3 results/deepseek-judge/check_results.py
 python3 results/deepseek-judge-three/check_results.py
 python3 results/deepseek-judge-luna/check_results.py
@@ -324,15 +340,19 @@ The last command runs the deterministic delivery, source-policy and reward gates
 
 ## Results files
 
-- `results/deepseek-judge/`: the five-configuration primary batch — `scores.csv` (165 scores with flags and gates), `comparison.csv` (task × configuration), `deepseek.jsonl` (full validated verdicts), `README.md` and `check_results.py`.
-- `results/deepseek-judge-three/`: the three-configuration extension (Kimi-K3.1-Pro, DeepSeek-V4.1-Flash-1214-high, Grok-4.7-high) — `scores.csv` (99 scores), `comparison.csv`, `deepseek.jsonl`, `README.md`, `records/` and `check_results.py`.
-- `results/deepseek-judge-luna/`: the GPT-6-Luna-medium extension — `scores.csv` (33 scores), `comparison.csv`, `deepseek.jsonl`, `README.md`, `records/` and `check_results.py`.
-- `results/deepseek-judge-hy4/`: the HY4 (混元) extension — `scores.csv` (33 scores), `comparison.csv`, `deepseek.jsonl`, `README.md`, `records/hy4/` and `check_results.py`.
+- `results/deepseek-judge-v9-20261223/`: the primary 330-rollout V9 DeepSeek rejudge with the judge-only per-task knowledge reference — `scores.csv`, `comparison.csv`, `deepseek.jsonl`, `README.md`, `records/`, `figures/` and `check_results.py`.
+- `results/verify_v9/`: pinned V9 verifier snapshot imported by the V9 rejudge checker.
+- `results/deepseek-judge/`: archived five-configuration Reward v7 batch — `scores.csv` (165 scores with flags and gates), `comparison.csv` (task × configuration), `deepseek.jsonl` (full validated verdicts), `README.md` and `check_results.py`.
+- `results/deepseek-judge-three/`: archived Reward v7 three-configuration extension (Kimi-K3.1-Pro, DeepSeek-V4.1-Flash-1214-high, Grok-4.7-high) — `scores.csv` (99 scores), `comparison.csv`, `deepseek.jsonl`, `README.md`, `records/` and `check_results.py`.
+- `results/deepseek-judge-luna/`: archived Reward v7 GPT-6-Luna-medium extension — `scores.csv` (33 scores), `comparison.csv`, `deepseek.jsonl`, `README.md`, `records/` and `check_results.py`.
+- `results/deepseek-judge-hy4/`: archived Reward v7 HY4 (混元) extension — `scores.csv` (33 scores), `comparison.csv`, `deepseek.jsonl`, `README.md`, `records/hy4/` and `check_results.py`.
+- `results/deepseek-judge-kb-20261222/`: earlier Reward v7 + knowledge-base-slice preliminary pass (330 records), superseded by V9 and kept as an ablation archive.
 - `results/kimi-k3.1-pro/`: independent Kimi-K3.1-Pro/GLM-5.3 evaluation of the 33 Kimi rollouts (outside the unified DeepSeek table).
 - `results/verify_v7/`: pinned Reward v7 verifier snapshot (`reward.py`, `freehand_judge.py`, `gates.py`) imported by the four historical `check_results.py` files.
 - `results/model-comparison/`: the earlier two-model two-judge subset — `scores.csv` (132 rows), `comparison.csv` (task × agent × judge), `kimi.jsonl`, `glm.jsonl`, `README.md` and `check_results.py`.
 - `rollouts/`: rollout bundles (trajectory, report, code) indexed by `rollouts/INDEX.json`.
-- `docs/assets/figure-*.pdf` and `.png`: paper figures generated by `bench/plot_paper_figures.py`.
+- `docs/FLS_33_Task_Knowledge_Base.md` and `docs/JUDGE_KNOWLEDGE_BASE.md`: source knowledge base and judge-usage guide; each task's judge-only reference lives at `<task>/tests/knowledge_reference.md` and is generated by `bench/build_knowledge_reference.py`.
+- `docs/assets/figure-*.pdf` and `.png`: paper and README figures generated by `bench/plot_paper_figures.py` (V9); additional V9 comparison figures are in `results/deepseek-judge-v9-20261223/figures/` from `bench/plot_v9_figures.py`.
 
 ## Repository layout
 

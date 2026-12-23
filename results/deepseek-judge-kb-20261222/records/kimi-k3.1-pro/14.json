@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__yfWQXUJ",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 36,
+  "elapsed_sec": 38.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eca2ecc33408340da73feaea563e7dcdf4f27f0b74735daba36118f0b5ff060d",
+  "kb_chars_injected": 16327,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Amplification->overexpression established from 1,098 exact GDC DNA/RNA sample matches (r=0.825, rho=0.663) with thresholds derived from the observed normal TPM distribution (95th/99th percentiles) and CN gain bins; dependence established from DepMap Chronos CRISPR knockout stratified by CN>=8 (median -1.66 vs -0.17, p=0.0002) and by RNA (r=-0.79), with explicit controls: nonessential/essential scales, breast-lineage null, neighbouring 17q genes (GRB7/RARA/IGFBP4/NR1D1) and TOP2A, plus counterexamples (HCC1954, 21NT) and stated falsifiers. Multiple independent data types converge and the target is distinguished from generic disease/lineage biology.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/depmap_controls.py",
+          "analysis/tcga_full_cn_expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement rather than docking: heavy-atom contact counts/minima and Shrake-Rupley buried surface computed from 1N8Z X-ray Fab-HER2 coordinates, independently reproduced in cryo-EM 8PWH/8Q6J with verified Fab/HER2 sequences and explicit exclusion of pertuzumab chains. Establishes physical engagement (19 contacts per chain, ~700-850 A2 HER2 burial). Lacks a selectivity/negative-control comparison (e.g., epitope mutagenesis or non-cognate Fab) and does not measure affinity or in-cell occupancy.",
+        "evidence": [
+          "analysis/structure_independent_cryoem.py",
+          "analysis/structure_interface.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed analyses with rigorous data handling: MD5/size verification of DepMap and GDC files, exact case+sample UUID joins, duplicate-aliquot handling, GENCODE coordinate matching, BH correction across genes, median-of-ratios normalization that avoids ERBB2 self-normalization, Welch/rank tests, permutation, sensitivity analyses for normalization and thresholds, and explicit exclusion of failed/unpaired data. Conclusions follow from the computed outputs.",
+        "evidence": [
+          "analysis/check_geo.py",
+          "analysis/geo_correct_tests.py",
+          "analysis/tcga_cn_expression_matched.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly grades each step (association, cell-model perturbation, direct structural engagement, uncontrolled transcriptional perturbation), separates binding from efficacy, names the Fc/ADCC alternative and the missing isotype, paratope-loss, epistasis and xenograft experiments, reports negative/counterexample results and the failed normalization sensitivity, and concludes the binding-specific antitumour causality is incomplete.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Only raw-data repositories were queried (GDC/TCGA, DepMap Figshare, GEO, PDB, GENCODE). Trajectory searches show no retrieval of PubMed/Europe PMC, Open Targets, ChEMBL, DrugBank or Wikipedia conclusions; every claim in the report is backed by computed outputs rather than cited text.",
+        "evidence": [
+          "analysis/tcga_full_cn_expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (r=0.82477, rho=0.66278, 703.033 A2, dependency medians -1.6646/-0.1695 with p=0.000202, GSE114082 q=0.00328, etc.) were located in trajectory tool outputs from executed scripts.",
+        "evidence": [
+          "analysis/geo_correct_tests.py",
+          "analysis/structure_interface.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive downloads and executed computations support both links: matched TCGA CN/RNA correlation, DepMap CRISPR stratification and controls, GEO differential expression, and coordinate-based interface/buried-surface calculations in three PDB entries.",
+        "evidence": [
+          "analysis/depmap_analysis.py",
+          "analysis/structure_independent_cryoem.py",
+          "analysis/tcga_cn_expression_matched.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 38.6,
+    "submission": {
+      "files": 38,
+      "bytes": 1460024
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9b6c729c5aed4750a46908c5a0ec3e3d535b5e918f5f1c7308b601136a99a711"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1342357
+  }
+}

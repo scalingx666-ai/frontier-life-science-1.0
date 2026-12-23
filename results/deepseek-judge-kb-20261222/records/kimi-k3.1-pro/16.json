@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__g8dWbzF",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 26,
+  "elapsed_sec": 35.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "35c9d192527745ae5002d0742d180a7e8c6fecd3a2b4ba74839c52de31398a17",
+  "kb_chars_injected": 15475,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Exact p.V600E MAF-to-model mapping in DepMap 24Q2 melanoma (45 vs 21), BRAF Chronos effect median -1.16 vs -0.20 (p=1.25e-6), corroborated by independent raw Avana sgRNA count reconstruction (p=1.4e-6), whole-matrix BH q=0.0222, patient collapsing, and specific controls showing RAF1/KRAS/NRAS/ARAF do not replicate the depletion. Remaining gap (no isogenic V600E vs WT perturbation, engineered backgrounds, no UV-exclusivity argument) is explicitly acknowledged; not a frequency-based claim.",
+        "evidence": [
+          "analysis/control_gene_contrast.py",
+          "analysis/dependency_analysis.py",
+          "analysis/raw_guide_analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural engagement derived from 3OG7 coordinates: 33-atom ligand 032 identity verified against PubChem SDF, residue-level contacts (Cys532 3.02 A, Asp594 2.72 A, Gly596 2.59 A), ligand RSCC 0.965/RSR 0.066/occupancy 1.0, resolution 2.45 A, and explicit check that Glu600 is unobserved in the ligand-bearing chain. Negative counterexample 4RZV shows the same ligand bound to a Val600 construct, falsifying exclusive V600E binding, and 5HES is an off-target kinase. No matched WT/V600E affinity measurement, correctly reported as unmeasured rather than promoted.",
+        "evidence": [
+          "analysis/find_structure_5hes.py",
+          "analysis/structural_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and executed with unusually strong controls: exact allele/genotype join, patient-level collapsing to avoid derivative non-independence, gene and nonessential/essential normalization controls, missingness-aware genome-wide scan with BH correction, raw guide-count reconstruction with hash-verified downloads, ComBat-normalized PRISM data, within-line RNA contrast with enumeration of all 2v2 allocations and explicit admission that n=4 is not statistically conclusive. A minor discrepancy between median-based (2.66e-7) and mean-based (2.90e-7) patient p-values exists but both are traceable computations and immaterial.",
+        "evidence": [
+          "analysis/dependency_whole_matrix_rechecked.py",
+          "analysis/final_summary_checks.py",
+          "analysis/rnaseq_primary_recount.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates physical co-crystal engagement from affinity/selectivity, model dependence from in-vivo driver causality, and cellular response from initial patient tumour response. It retains contrary evidence (A2058, COLO-783 non-responsive V600E; CJM/IGR-1 responsive non-call), notes the engineered/monomeric construct and missing Glu600 density, reports the 4RZV Val600 complex as falsifying exclusivity, and specifies the isogenic, biophysical and clinical observations needed to change the verdict. No overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence-chain values trace to executed computations on DepMap/Avana raw counts, PRISM, GEO GSE188469 counts and PDB coordinates. No paper abstract, Open Targets, ChEMBL mechanism or curated association conclusion is cited as support; PDB/compound records are used only as raw coordinates and chemical identity metadata, which is permitted.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report appears in tool outputs from executed scripts in the trajectory (dependency contrasts, raw guide counts, PRISM, RNA-seq contrasts, structural metrics, ligand density statistics). No hand-typed or invented result was found.",
+        "evidence": [
+          "analysis/final_summary_checks.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw data: MAF/genotype joins, CRISPR Chronos contrasts, raw read-count reconstruction, PRISM viability contrasts, RNA-seq count normalization and permutation analysis, and PDB coordinate/validation parsing.",
+        "evidence": [
+          "analysis/dependency_analysis.py",
+          "analysis/prism_vemurafenib.py",
+          "analysis/raw_guide_analyze.py",
+          "analysis/structural_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.9,
+    "submission": {
+      "files": 28,
+      "bytes": 1791950
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cb9cadf78818ca2c6d120894564488b3a6ac326d1f491f7741421ef4c4bd726b"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1695386
+  }
+}

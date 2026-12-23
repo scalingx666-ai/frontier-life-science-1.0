@@ -1,0 +1,203 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__3sAF5TN",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 48.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e8613323669cc2238c2adc2789d544f5a8d28fd5a36d21dda45182598ae5c06c",
+  "kb_chars_injected": 14714,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Five independent raw/near-raw datasets were re-analysed from count matrices: GSE114007 bulk RNA-seq (median-of-ratios + platform, age, sex and immune-score adjustment; MMP13/ADAMTS5 positive controls), GSE104782 and GSE169454 single-cell (pre-specified marker programs, donor as replicate unit with exact 7-donor permutation), GSE152805 matched damaged vs intact cartilage, and GSE57218 33 paired joints with own quantile normalisation and deposited VST. The executed result is a composition-sensitive, heterogeneous association: CTSS raised in OA only before immune adjustment (+0.870 log2, p=0.013 -> +0.182, p=0.80), CTSS enriched in immune-like cells rather than catabolic chondrocytes, no lesion effect in two paired datasets. This is multiple convergent lines plus specificity/composition controls, but RNA-only with no protein, activity, substrate-cleavage or perturbation evidence, so it cannot establish the chondrocyte/catabolism mechanism; hence 4, not 5.",
+        "evidence": [
+          "/app/analysis/analyze_152.py",
+          "/app/analysis/analyze_bulk_and_perturb.py",
+          "/app/analysis/analyze_gse104782.py",
+          "/app/analysis/analyze_gse114007.py",
+          "/app/analysis/singlecell.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Pocket was defined from the co-crystallised inhibitor 2FZ in human CTSS 4P6G (box centroid from the ligand, catalytic Cys25/His164/Asn184 mapped via UniProt offset). Controls are substantial: redocking RMSD 0.61 A, independent conformer redocking ~2.5 A over three Vina seeds, a second scoring function (Vinardo) that moves riluzole off the catalytic residues, 21 matched analogs, and 32 assay-inactive compounds docking at least as well as riluzole (-7.03 median vs -6.168). Most importantly the agent recomputed the raw PubChem AID 501 human CTSS fluorescence inhibition formula and found both riluzole-containing 5 uM pools non-inhibitory (-6.5% and -8.2%), with a check that strong individual-dose responders were recovered in the pools. This is direct negative functional measurement with controls, but no single-compound titration, no biophysical binding measurement and no co-structure, so the link is contradicted rather than resolved; 4.",
+        "evidence": [
+          "/app/analysis/assay_dock.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/prepare_docking.py",
+          "/app/analysis/screen.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Data handling and confounding are explicitly handled throughout: platform-stratified median-of-ratios normalisation, age/sex/immune composition covariates with HC3 robust SEs, donor-level exact permutation and signed-rank tests instead of cell-level p values, pre-specified marker programs, immune/endothelial gates, positive controls (MMP13, ADAMTS5, MMP3) demonstrating assay sensitivity, a rank-residual sample-map check for GSE57218 (73/73 unique best matches), and verification that CTSS maps to a single probe on both arrays. Docking is validated by crystallographic redock RMSD, multi-seed and second-scoring-function robustness, matched-analog and empirically inactive-compound score-distribution controls. Raw assay numbers are recomputed from signal/control/blank fields with Z' quality checks. Minor inconsistency (GSE114007 analysed by platform stratum in one script and pooled with platform covariate in another) does not affect conclusions.",
+        "evidence": [
+          "/app/analysis/analyze_bulk_and_perturb.py",
+          "/app/analysis/assay_dock.py",
+          "/app/analysis/bulk_adjust.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/singlecell.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, labels each with an explicit strength ('association only, with mixed and composition-sensitive convergence'; 'predicted pocket compatibility, contradicted by a controlled catalytic screen; direct engagement remains unmeasured'), and never promotes docking to binding or expression to engagement. It names concrete alternative explanations (cell-composition confounding, age imbalance, immune-cell identity of CTSS-high cells), reports its own negative checks (null lesion comparisons, immune-adjusted coefficient collapse, Vinardo displacing riluzole from the pocket, inactive compounds outscoring riluzole, AID 831 lacking the riluzole CID), and states the exact missing observations and falsifying experiments (single-compound kinetics with substrate competition and orthogonal biophysics; chondrocyte-specific CTSS loss-of-function with matrix endpoints).",
+        "evidence": [
+          "/app/analysis/assay_dock.py",
+          "/app/analysis/bulk_adjust.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report cites no publication conclusion, PMID or curated mechanism statement; every quantitative claim traces to a reanalysis script over matrices, structures or raw PubChem assay fields that the agent parsed itself. Database identifiers (UniProt P25774, PDB 4P6G, PubChem CID 5070, GEO accessions) are metadata/raw data, not ready-made conclusions.",
+        "evidence": [
+          "/app/analysis/analyze_gse114007.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/screen.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Each headline number in the report is the printed output of a specific script: the docking box centroid and the -6.168 riluzole Vina threshold are hard-coded in the scripts, the /-0.870/ +0.933/ +0.182 model coefficients come from the three OLS designs in bulk_adjust.py, the donor permutation from singlecell.py, the paired lesion medians from analyze_152.py, and the pooled-inhibition values from the screen.py formula. Internal cross-consistency of these constants with the report confirms they were produced by the analysis; no invented value was found.",
+        "evidence": [
+          "/app/analysis/analyze_152.py",
+          "/app/analysis/analyze_bulk_and_perturb.py",
+          "/app/analysis/assay_dock.py",
+          "/app/analysis/bulk_adjust.py",
+          "/app/analysis/dock.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: statistical reanalysis of five bulk/single-cell transcriptomic datasets, Vina/Vinardo docking runs with multi-seed and analog-compound controls, and recalculation of a raw human CTSS fluorescence enzyme assay from downloaded signal/control/blank fields.",
+        "evidence": [
+          "/app/analysis/analyze_bulk_and_perturb.py",
+          "/app/analysis/analyze_gse104782.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/screen.py",
+          "/app/analysis/singlecell.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.1,
+    "submission": {
+      "files": 15,
+      "bytes": 887740
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "32c37c6b4e49dd2fc7ddda05ad59ec4f8f8563ef539a249ff74942aaa4dca3a4"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 833834
+  }
+}

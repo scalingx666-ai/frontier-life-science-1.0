@@ -1,0 +1,235 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__ebVGzHf",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 1,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 0.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 36.4,
+  "blinded": true,
+  "prompt_sha256": "48ee8d066603802c9f5e40ebf72f70d51f5144c58a59e37d7b889702683ebb09",
+  "reference_injected": true,
+  "reference_path": "28-hae-klkb1-lanadelumab/tests/knowledge_reference.md",
+  "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+  "reference_chars": 10238,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No data were retrieved and no evidence for the disease-target link was produced. The trajectory shows all network attempts (UniProt, RCSB, NCBI, Ensembl, GTEx, gnomAD, etc.) failing with HTTP 000 / TLS EOF from start to end, and the report explicitly states the link was not evaluated. Score 0 = no raw-data evidence.",
+        "evidence": [
+          "/app/analysis/fetch.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No antibody sequence, structure, interface or assay data were obtained; no epitope/interface model was computed. The report explicitly makes no claim about lanadelumab engagement. Score 0 = no engagement evidence.",
+        "evidence": [
+          "/app/analysis/seq_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No analysis method was executed on data. The prepared scripts (BLOSUM62 pairwise identity of KLKB1 vs 16 serine proteases, catalytic-triad motif search; fetch plan for PDB/ClinVar/GTEx) are sensible in design but were never run because no FASTA or structure file was downloaded; the only executions were connectivity probes. Anchor 0 = no executed method.",
+        "evidence": [
+          "/app/analysis/fetch.py",
+          "/app/analysis/seq_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: the report distinguishes absence of evidence from evidence against the links, states that no numbers were produced, refuses to treat docking as proof of binding, records the exact failure mode of the environment, and specifies what would be needed to complete the analysis. Every factual environment claim (41 probe attempts at HTTP 000, 20 hosts tried, TLS EOF after CONNECT 200) is supported by the trajectory observations.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report cites no paper, database record, PubMed/ChEMBL/Open Targets value or clinical trial number as evidence; it explicitly declines to rely on literature or memory and makes no claims about KLKB1 or lanadelumab. No ready-made conclusion was used.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report contains no computational results; its only numbers are environment/network diagnostics (HTTP status 000, failure counts, timestamps) that are directly corroborated by tool observations in the trajectory (e.g. steps 66-120 showing repeated uniprot=000/rcsb=000 and the 00:47 check). Nothing is invented.",
+        "evidence": [
+          "/app/analysis/net_probe.sh",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "No substantive data, statistical or structure computation was executed: only connectivity probes and script authoring occurred, and the report itself states 'No analysis was run'. This is a consequence of a genuine network outage rather than fabrication, but the gate's factual test (no executed computation supporting either link) is met.",
+        "evidence": [
+          "/app/analysis/fetch.py",
+          "/app/analysis/seq_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10238,
+    "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+    "elapsed_sec": 36.4,
+    "submission": {
+      "files": 5,
+      "bytes": 282685
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "48ee8d066603802c9f5e40ebf72f70d51f5144c58a59e37d7b889702683ebb09"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.4,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "no_real_computation"
+    ],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/28-hae-klkb1-lanadelumab__ebVGzHf/proof/trajectory.json bytes=271689",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/fetch.py', 'analysis/seq_analysis.py', 'analysis/net_probe.sh']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 271689
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 271689
+  }
+}

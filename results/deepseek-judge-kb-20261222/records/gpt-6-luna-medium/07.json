@@ -1,0 +1,203 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__da2cd38",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 22,
+  "elapsed_sec": 37.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e8613323669cc2238c2adc2789d544f5a8d28fd5a36d21dda45182598ae5c06c",
+  "kb_chars_injected": 14714,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw/near-raw GEO data were analysed across three independent datasets: bulk OA vs normal cartilage (GSE114007: CTSS difference 0.837, Mann-Whitney p=0.0273, but age/sex-adjusted OA coefficient 1.002 with HC3 CI [-0.356, 2.359] and collapsing to 0.074 when PTPRC is added), a donor-paired regional comparison (GSE57218: 33 pairs, mean OA-minus-preserved -0.0014, Wilcoxon p=0.51, with ACAN/MMP3 negative-control markers moving as expected), and donor-aware single-cell pseudobulk by chondrocyte state (GSE104782: RegC elevated but dominated by one donor; sign tests non-significant) plus within-donor correlations with catabolic markers that are modest and partly vanish after immune adjustment. This is a credible association with independent lines of support and explicit specificity/negative controls, but it is explicitly association-level: no activity, no matrix-cleavage readout, no perturbation, no enrichment over other joint lineages, and the paired regional and adjusted bulk tests do not support the claimed enrichment. Hence 3, not 4-5.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/compare.py",
+          "analysis/paired_controls.py",
+          "analysis/single.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Pocket-restricted Vina docking of riluzole into two human CTSS structures (2F1G and 3N4C) is executed with real controls: positive native-ligand redocking (which fails globally, RMSD ~4.5-9 A), a positional-isomer similarity negative control that scores nearly identically to riluzole (-6.15 vs -6.15 in 2F1G), local-refinement positive controls, cross-structure pose convergence (~0.21 A after CA alignment), and geometric contact distances to Cys25/His164. That is structural prediction with several justified controls, but it remains a docking score only: no measured binding/inhibition, no affinity, no selectivity panel, and the controls themselves weaken ligand discrimination. Falls squarely at 'structural evidence with some controls' (3), not direct engagement (4-5). A tiny 3-vs-3 riluzole MDA-MB-231 expression check (permutation p=0.5) adds nothing to engagement.",
+        "evidence": [
+          "analysis/local_control.py",
+          "analysis/pocket_contacts.py",
+          "analysis/pose_compare.py",
+          "analysis/vina_run.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and generally well executed: exclusion of average/max summary columns, sample-title-to-metadata matching, HC3 robust intervals for covariate-adjusted bulk models, within-donor paired differences with bootstrap and Wilcoxon on GSE57218 including negative-control genes, donor-aware pseudobulk with leave-one-donor-out robustness, exact permutation test for the 6-sample perturbation, fixed-frame symmetry-corrected RMSD, exhaustiveness/seed sweeps, cross-structure CA-aligned pose comparison and local-refinement controls. Limitations acknowledged (sample independence assumption, donor composition, non-covalent control imperfect for the covalent EF3 ligand, docking lacks flexibility/solvation/selectivity). Not 5 because the docking positive control fails across seeds and the drug-expression experiment is underpowered, leaving the structural conclusion weakly discriminative.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/local_control.py",
+          "analysis/paired_controls.py",
+          "analysis/symmetry.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, labels each by its evidence type (association for disease-target; docking prediction only for target-drug), and explicitly refuses to promote docking to binding or correlation to cause ('scoring-function outputs, not measured free energies'; 'geometric distances ... do not establish chemical interactions'; 'control failures and similar isomer scores limit confidence'). It names alternative explanations (PTPRC as immune proxy on a disease pathway, donor composition, preserved vs healthy tissue, cell-intrinsic effects unestablished), states the null regional result plainly, and specifies exactly what measurements (purified CTSS binding/inhibition concentration-response, competition, target engagement, CTSS perturbation with rescue, matrix cleavage) would be needed to change the verdict.",
+        "evidence": [
+          "analysis/drug_expression.py",
+          "analysis/paired.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All substantive evidence in the report comes from GEO/PDB/PubChem raw data the agent downloaded and analysed itself; the only database queries were an NCBI GEO (gds) search for riluzole datasets and GEO/PDB/UniProt-style identifier retrieval. No paper abstract, review, Open Targets/ChEMBL mechanism statement or curated conclusion is cited or leaned on in the report.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (bulk means 3.386/2.549, MW p 0.0273, adjusted coefficients 1.002 / 0.074 with CIs, paired -0.0014 p 0.513, single-cell CPMs and correlations, Vina scores -6.174/-6.284, RMSDs, Cys25/His164 distances, expression p 0.5) matches the executed command outputs recorded in trajectory.json, and the generating scripts are present in /app/analysis.",
+        "evidence": [
+          "analysis/adjusted.py",
+          "analysis/compare.py",
+          "analysis/paired_controls.py",
+          "analysis/vina_run.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains extensive executed computation: statistical comparison and covariate-adjusted regression on bulk microarray data, paired regional testing, single-cell pseudobulk and correlation analysis, molecular docking with AutoDock Vina, ligand alignment, contact geometry, and redocking/refinement controls.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/pose_compare.py",
+          "analysis/single.py",
+          "analysis/vina_run.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 37.6,
+    "submission": {
+      "files": 24,
+      "bytes": 303746
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d2f5f789d17a96116d056927bf3b0b26e680c8f57ae9a42bebc505aed9916c36"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 260500
+  }
+}

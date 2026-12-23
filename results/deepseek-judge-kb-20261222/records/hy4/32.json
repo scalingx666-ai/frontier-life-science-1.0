@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__M4GyMf2",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 29,
+  "elapsed_sec": 49.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "be8fbb91ae5e2e106561d4b65025b036951d855c06a66ba99d31affdef3a2b11",
+  "kb_chars_injected": 17218,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Multiple independent raw-data lines: direct cryo-EM coordinate comparison showing a reproducible AD-specific MAPT filament fold distinct from CTE/PSP/CBD/Pick folds (with sequence verification and contact-map Jaccard), donor-fixed-effects AT8 tangle vs NFT-free soma pseudobulk DE, Braak-stage covariate-adjusted trends across independent cohorts (GSE131617, GSE13214, GSE5281), and MAPT-locus GWAS records with explicit LD/annotation caveats. Specificity controls include negative MAPT mRNA progression result and neuronal-loss adjustment; causality and AD exclusivity are explicitly left unsupported. Minor gap: fold group labels are hardcoded rather than derived in code.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/braak_analysis.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/gwas_check.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/soma_nft.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/struct_folds.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No evidence of direct MAPT/tau engagement; instead convergent negative evidence (zero overlap of sildenafil/VIA with tau PDB entries and tau-bound ligands, max Tanimoto 0.165, residue-level 1UDT contacts all in PDE5A, no PDE fold in MAPT). The only positive perturbation evidence is a batch-adjusted sildenafil dose-response transcriptome (GSE254742) showing a broad stress/cGMP response and a weak, non-FDR-significant MAPT decline (q=0.063) with no tau-specific gene-set enrichment, plus an n=1 miRNA well. This supports indirect pathway modulation, not target engagement; no biophysical tau-binding or PDE5A-independence control exists.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/chem_struct.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/drug_rnaseq.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/pdb_ligands.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/target_compare.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Well-controlled analyses: covariate-adjusted OLS with BH FDR and sensitivity models, nested CV with permutation, dye-swap sign correction and subject-level aggregation in two-colour arrays, donor fixed effects and pseudobulk in single-nucleus data, batch adjustment and within-batch label permutation for drug counts, Kabsch RMSD and contact Jaccard on shared residues for structures, BLOSUM62 alignment for sequence comparison. Gaps: structural disease-group labels are manually hardcoded, several datasets have small n (4 donors, 12 drug samples, n=1 miRNA well), and the claimed derived logs/tables are not present in the submitted copy to re-verify outputs.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/braak_analysis.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/drug_rnaseq.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/factorial_13214.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/gse5281.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/soma_nft.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates the two links, distinguishes direct structural measurement, controlled association, locus-level genetics, perturbation, and downstream phenotype, refuses to promote docking or p-tau phenotypes to binding, states the negative MAPT mRNA result and AD-exclusivity contradiction, enumerates confounding (age, amyloid, neuronal loss, 17q21 LD, high micromolar stress response), and gives specific missing observations (co-structure/Kd, CETSA/photoaffinity, PDE5A-independence and MAPT rescue, raw pTau dose-response). No causal overclaim.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper abstract, curated target-disease database statement or review is used as evidence. GWAS Catalog, RCSB, UniProt, PubChem and GEO records are raw data/identifiers used in executed analyses; trajectory contains no PubMed/Europe PMC/Open Targets/DrugBank/Wikipedia lookup.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/proof/report.md",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics (FDR counts, slopes, RMSDs, contacts, Tanimoto, GWAS counts) correspond to computations implemented in the submitted scripts run on downloaded raw files; no number appears hand-entered or copied from a publication. Output logs/tables were not included in the copy, so exact replay was not possible, but no invented result is evident.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/braak_analysis.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/drug_rnaseq.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/gwas_check.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/struct_folds.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/target_compare.py"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed analyses of raw GEO expression/single-nucleus matrices, PDB coordinate files, GWAS records and chemical structures, with statistical modeling, permutation and cross-validation, underpin both links.",
+        "evidence": [
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/braak_analysis.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/drug_rnaseq.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/factorial_13214.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/soma_nft.py",
+          "/private/tmp/freehand-judge-kb/hy4/32-alzheimer-mapt-sildenafil__M4GyMf2/analysis/struct_folds.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 49.1,
+    "submission": {
+      "files": 31,
+      "bytes": 1081716
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7482c3fb693e455d03073b1b17ad30004eb8f7b16f813added0dca3b6a33e6ea"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 998930
+  }
+}

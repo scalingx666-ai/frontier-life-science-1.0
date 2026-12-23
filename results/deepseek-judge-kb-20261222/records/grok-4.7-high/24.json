@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__M4onovo",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 2,
+  "elapsed_sec": 46.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "f823033f5f328e413bd2c1928ce83fdd031c77c1ef7c17ac80f067e470184498",
+  "kb_chars_injected": 14167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analyses give several independent lines: mmCIF contact measurement showing the human XOR 2E1Q molybdenum/molybdopterin catalytic site with the same Arg881/Phe915/Thr1011/Ala1080 pocket that holds the substrate analogue salicylate; Pan-UK Biobank urate GWAS fetched via tabix, lead gene-body variant rs45461698 p=5.13e-13, beta -0.08, replicated in the EUR slice (step 79/90), with positive-control loci (SLC2A9, ABCG2, SLC22A12, GCKR) confirming the column mapping; a genuine negative control in FinnGen M13_GOUT (best gene-body p=7.6e-5, no genome-wide signal at XDH, step 62); HPA tissue expression concentrated in liver/intestine (step 125); and a placebo-controlled perturbation (NCT00174915 recomputed) showing ~31% urate lowering with a null short-term flare/tophus result (step 139). The directional rare-variant line (55 P/LP XDH alleles annotated xanthinuria, none gout) and the crystal-deposition step are not measured, and no gout case-level or crystal association is established, so the disease link is strong for urate and incomplete for crystal gout.",
+        "evidence": [
+          "analysis/scripts/parse_cif_contacts.py",
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement from parsed mmCIF: oxypurinol (PDB comp 141) atom N8 sits 2.280 A from the Mo of molybdopterin EAK in bovine 3BDJ with an explicit struct_conn metalc record and residues Glu802/Glu1261/Arg880/Thr1010/Ala1078-1079/Phe914/1009 within 5 A; the same N8-Mo coordination is reproduced in four copies of bacterial 1JRP (1.79-2.09 A); sequence alignment maps the bovine pocket one step up to identical human residues. Negative/selectivity controls are present: 8J79 is an oxypurinol-containing XOR deposition with no Mo-N8 bond (closest 3.44/3.80 A), no human XOR structure contains allopurinol or oxypurinol, allopurinol InChIKey retrieves only the unrelated 9E1F RyR1, and RDKit establishes the allopurinol/hypoxanthine and oxypurinol/xanthine N-N isomer relationships. No kinetic constant, human co-crystal, or allopurinol-bound enzyme exists in the data, so this stops short of convergent biophysical proof.",
+        "evidence": [
+          "analysis/scripts/parse_cif_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are sound and correctly executed: hand-written mmCIF atom_site parser with altloc/model filtering and metal-ligand distance plus struct_conn cross-check; column mapping of the Pan-UKB flat file validated against value ranges and low-confidence flags; tabix region fetch of the gene body and +-1 Mb; VEP annotation of the lead variants; r^2/D' LD checks showing the three intronic leads are one haplotype and the missense rs139515054 is independent; Wuhan 5A-distance check of Ile1179 to Mo; ClinVar classification aggregation; RDKit MCS/Tanimoto; trial contrasts recomputed from posted denominators/means/SDs with two-proportion and Welch tests; and explicit acknowledgement that SNPs were not conditionally modelled and that the 8J79 structure contradicts a blanket coordination claim. Confounding handled by tissue, ancestry, positive/negative control loci and a drug-specific counterexample.",
+        "evidence": [
+          "analysis/scripts/parse_cif_contacts.py",
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates association, prediction, controlled perturbation and direct structural measurement for each link, reports the null FinnGen gout scan and null flare/tophus results, explicitly states that a 2.28 A distance and struct_conn row are not an inhibition constant, that no human co-crystal or kinetics exist, that the xanthinuria ClinVar labels are annotations rather than reanalysed metabolite measurements, that the 28-week tophus endpoint is underpowered, and names the missing observations (individual-level conditional genotypes, powered gout burden test, paired crystal-burden imaging, human drug-bound structure). No causal or docking-to-binding overclaim appears.",
+        "evidence": [
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, label, Open Targets, ChEMBL or Wikipedia lookup is present; the trajectory even records avoiding them. All numbers in the report trace to executed commands (GWAS tabix fetch, FinnGen streaming, VEP/LD/ClinVar/HPA, ClinicalTrials.gov posted counts, RDKit, mmCIF parsing). UniProt is used only for sequence and reaction/cofactor record fields, and the one function sentence about xanthinuria is quoted and explicitly flagged as a database annotation rather than reanalysed evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers against tool outputs: rs45461698 nlp=12.29/beta -0.07988/af 0.01132 and EUR p=1.07e-12 (step 79/90), FinnGen best p=7.57408e-05 (step 62), ClinVar 1053 records/55 P/LP with 20/15/12/7/1 breakdown and zero gout mentions (step 108), LD r2 0.747/0.798 (step 98), VEP Ile1179Thr (step 95), RDKit MCS/Tanimoto values (step 117), HPA nTPM liver 64.0/small intestine 46.6 (step 125), 3BDJ Mo-N8 2.280 A and 1JRP 1.788-2.090 A and 8J79 3.44/3.80 A (steps 27/29/118), and the NCT00174915 contrasts (step 139). All match.",
+        "evidence": [
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: structure parsing and distance/contact geometry on five mmCIF files, germline GWAS extraction and statistics, VEP/LD/ClinVar processing, RDKit cheminformatics with MCS and fingerprints, and statistical recomputation of trial contrasts; saved scripts and a results file reproduce the reported figures.",
+        "evidence": [
+          "analysis/scripts/parse_cif_contacts.py",
+          "analysis/scripts/summarize_evidence.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.6,
+    "submission": {
+      "files": 4,
+      "bytes": 862494
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ed75af97b20f07b8cfc8af59bd38d47a144404d8cea9dba217016328919b3cfd"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 832309
+  }
+}

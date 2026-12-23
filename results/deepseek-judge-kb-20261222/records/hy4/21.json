@@ -1,0 +1,200 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__svzgWsT",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 40.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "75d94a460797dd33d5f3a3d970e94fce3819d2b8e35f050f721be291ae2c3416",
+  "kb_chars_injected": 16141,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent re-derived from raw EBI BioStudies GEO sample tables: LPS-induced hypothalamic Ptgs2 up-regulation (+1.552 log2 WT, q=0.0099; pooled +1.450, q=4e-6) with vehicle, IL-6-KO genotype, housekeeping/positive/negative gene controls and BH FDR; EP receptor expression in sorted nociceptors; and a negative CFA DRG dataset. This is a controlled perturbation at mRNA level plus association, not causal evidence for PGE2-driven sensitisation or febrile set-point shift; the report explicitly names the missing PGE2/physiology/rescue experiments, so score 3 rather than 4-5.",
+        "evidence": [
+          "analysis/de_analysis.py",
+          "analysis/de_cfa.py",
+          "analysis/expr_build.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement of (S)-ibuprofen in the COX channel of both PTGS1 and PTGS2 from four cocrystals (1EQG, 4PH9, 4RS0, 8ET0; 7 independent ligand copies): residue-level 16-residue contact shell, conserved Arg120/Tyr355 carboxylate anchor at 2.4-3.5 A, stereochemistry verified, and independent superposition onto arachidonate complexes showing 13/15 ligand atoms within 2 A of substrate. Isoform comparison finds 15/16 identical contacts (Ile523/Val523) and no side-pocket occupancy. Controls include negative Cox-1/Cox-2 vdW comparison and resolution-confound check. No kinetics/affinity or human-enzyme biophysics, so 4 not 5.",
+        "evidence": [
+          "analysis/chirality.py",
+          "analysis/contact_energy.py",
+          "analysis/struct_analysis.py",
+          "analysis/struct_superpose.py",
+          "analysis/substrate_overlap.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed, reproducible computations: mmCIF parsing and Kabsch superposition, BLOSUM62 sequence mapping to human numbering, Welch t-tests with BH FDR, OLS interaction term, SDRF-derived groups, probe-to-gene mapping validated against NCBI Gene, housekeeping/positive/negative controls, array-design verification, and explicit exclusion of curated ChEMBL/BindingDB activity values and docking. Checks resolution confound and small n for the vdW score. Limitations: processed per-sample matrices rather than raw CEL, and structural score underpowered (n=2 vs 5) and acknowledged as such.",
+        "evidence": [
+          "analysis/chirality.py",
+          "analysis/de_analysis.py",
+          "analysis/de_cfa.py",
+          "analysis/provenance_all.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calibrated, link-separated verdict: labels disease-target as association/prediction plus transcript-level perturbation, explicitly NOT causal and enumerates the exact missing observations (PGE2 measurement, telemetered temperature, nociceptor physiology, COX perturbation plus rescue, human MR/colocalization). Does not promote docking or vdW scores to binding/affinity, reports negative results (CFA DRG, chronic ibuprofen), states the structural prediction nature of competitive inhibition and selectivity, and notes species/enantiomer/processed-data caveats.",
+        "evidence": [
+          "analysis/provenance_all.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims are derived from downloaded raw PDB/mmCIF coordinates, PubChem property/assay metadata, UniProt FASTA and GEO/ArrayExpress sample tables analysed by the agent's own scripts. Curated ChEMBL/BindingDB activity records were explicitly detected and excluded; no PubMed/Open Targets/Wikipedia conclusions are used for either link. Database records used only as identifiers/metadata.",
+        "evidence": [
+          "analysis/provenance_all.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key reported values (Ptgs2 +1.552/q=0.00991, pooled +1.450/q=4.01e-6, ligand RMSD 1.49 A, COX1 vs COX2 vdW score margin 4.03 with Welch p=0.183, chiral determinant -2.67, 7 ligand copies) against trajectory tool outputs; each traces to executed script output.",
+        "evidence": [
+          "analysis/de_analysis.py",
+          "analysis/struct_superpose.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation on raw/near-raw data for both links: structure parsing, superposition, contact geometry, chirality, expression-matrix construction and differential expression statistics.",
+        "evidence": [
+          "analysis/de_analysis.py",
+          "analysis/expr_build.py",
+          "analysis/struct_analysis.py",
+          "analysis/substrate_overlap.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 40.1,
+    "submission": {
+      "files": 19,
+      "bytes": 884305
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3d48a600c6de223562ca30a5c4e71369416c1510af412911ca022532f32c9484"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 817963
+  }
+}

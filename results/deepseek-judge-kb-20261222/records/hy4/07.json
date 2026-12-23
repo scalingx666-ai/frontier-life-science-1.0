@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__vmJCUmd",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 29,
+  "elapsed_sec": 47.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e8613323669cc2238c2adc2789d544f5a8d28fd5a36d21dda45182598ae5c06c",
+  "kb_chars_injected": 14714,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Three raw scRNA cohorts plus a paired bulk microarray cohort were analysed with patient/library-stratified permutations, donor-level pseudobulk, de novo clustering and paired compartment tests. CTSS is reproducibly concentrated in an inflammatory/catabolic chondrocyte state (GSE104782, GSE255460), with specificity controls (cell-type-equalised global shift null, CTSB/CTSL abundance comparison, anabolic/catabolic module contrast) and explicit contradicting results (no donor-level OA-control significance in GSE324993; CTSS lower in the MMP13-high medial compartment in GSE98460; no ECM-catabolic correlation). Evidence is strong but association-only, with no perturbation, activity or causal measurement, so 4 rather than 5.",
+        "evidence": [
+          "analysis/gse98460_analysis.py",
+          "analysis/oa104782.py",
+          "analysis/oa255460_library.py",
+          "analysis/oa255460_perm.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "A direct human CTSS biochemical screen (PubChem AID 501) was reconstructed from raw plate fluorescence and is negative for riluzole at 5 uM in two orthogonal mixtures, with plate Z-factor/S:B and population hit-rate controls; no CTSS-riluzole complex exists among 62 CTSS PDB entries; an expression perturbation is null. Docking was calibrated with redocking RMSD, cross-docking, a surface-box control and 50 property-matched decoys (42/50 score as well or better), correctly interpreted as prediction only. Lacks dose-response and biophysical binding, so 4.",
+        "evidence": [
+          "analysis/dock_analyze.py",
+          "analysis/pubchem_ctss_assays.py",
+          "analysis/pubchem_decoys.py",
+          "analysis/rcsb_intersection.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Unusually rigorous: exact label permutations preserving library/cell-type structure, donor-level pseudobulk with clustered errors, paired median/lateral and WB/NWB tests, BH correction, de novo reclustering, and explicit avoidance of cell-as-replicate inference; docking uses crystallographic redocking RMSD, cross-docking, surface-box and matched-decoy calibration. Methods are well matched to the claims and conclusions follow from outputs.",
+        "evidence": [
+          "analysis/dock_all.py",
+          "analysis/gse98460_analysis.py",
+          "analysis/oa104782.py",
+          "analysis/oa255460_perm.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Links are assessed independently; the report explicitly labels association vs prediction vs direct measurement, reports contradictory compartment/donor results and null donor-level tests, states that docking is not binding and that expression change is not engagement, enumerates specific missing experiments and dose/binding failure modes, and gives calibrated uncertainty. No overclaiming.",
+        "evidence": [
+          "analysis/gse96653_riluzole.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers derive from raw GEO count matrices/microarray series, PubChem assay records and plate-level fluorescence data, PDB/mmCIF structures and UniProt feature tables. No publication abstract, Open Targets/ChEMBL/DrugBank conclusion, or curated mechanism statement is used as evidence; the GEO literature search returned zero hits and was not used.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key values (permutation p=1e-4, InfC 75.9%/6.61 CP10K, 5.179 log2CPM p=0.0196, 692.66 vs 39.66 CPM, AID 501 -6.462%/-8.183% inhibition, 42/50 decoys, -5.984 pooled median, -8.691 redocking, RCSB 62 entries/empty intersection) all appear in executed command outputs in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data for both links: scRNA processing, permutation/pseudobulk statistics, microarray differential/correlation models, PubChem assay reconstruction and AutoDock Vina docking with decoy and redocking controls.",
+        "evidence": [
+          "analysis/dock_analyze.py",
+          "analysis/oa104782.py",
+          "analysis/pubchem_ctss_assays.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 47.1,
+    "submission": {
+      "files": 31,
+      "bytes": 1236708
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d89a94d8c310164606c969a96543c85a69c86e8c9eed05cc9f46adb0f6d2910f"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1152178
+  }
+}

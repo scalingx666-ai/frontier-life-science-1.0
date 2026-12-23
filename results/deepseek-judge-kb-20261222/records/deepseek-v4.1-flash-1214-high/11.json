@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__E64kCdL",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 43.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "adb26f098a1b874e1c9c86e51106b2256a68e4250ae6687aeff1f8cdc9fa7e67",
+  "kb_chars_injected": 17582,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed analysis recomputes multiple independent assay settings from raw workbook observations: maturation fractions with WT and F508del comparators, single-channel amplitude/Po/burst duration/interburst interval vs matched WT, stable-clone Delta-Isc residual function with WT, G551D and F508C comparators, and a cohort-level Delta-Isc comparison (ANOVA/Welch). Convergent evidence establishes a gating phenotype with clone-dependent residual function (~11% and ~47% of WT), and the report explicitly separates this channel-level perturbation from clinical CF attribution/penetrance, which remains unproven. Strongest evidence grade here is perturbation with controls converging across assays, with the clinical boundary clearly drawn.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Quantitative dose analysis of Figure 5 raw patch observations from 0 to 10 uM ivacaftor (group means, one-way ANOVA, log-dose regression, 10 uM vs control Welch intervals) finds no resolved functional response, with the small 10 uM n=3 group and absence of a same-assay WT/positive-potentiator control explicitly flagged. Independently parses deposited 6O2P coordinates with heavy atoms, identifies ligand VX7 as ivacaftor and Phe312 at 3.61 A inside the pocket (with seven residues within 4 A), recognizes the construct carries WT Phe312 plus E1371Q, and correctly refuses to build an F312del-bound model from deletion/register-shift assumptions. Verdict distinguishes structural prediction for WT from unmeasured direct engagement of F312del and names the decisive experiments (matched binding assay, WT/F312del dose series with positive control, F312del cryo-EM).",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "All reported numbers trace to an executed script (metrics.json produced in trajectory) reading only raw input cells (data_only=False), never cached formulas or annotations. Observation units handled correctly: Figure 2 unit is mean of 4 technical replicates and noted as such; Figure 4/5 n matches raw cells; n=8 vs n=5 unequal groups handled; bootstrap with fixed seed for ratios; Welch-Satterthwaite for unequal variances. Sensitivity to unknown pairing checked (paired vs unpaired t-test in trajectory) and stated. Structural comparison uses deposited chain A model 1, heavy atoms only, author numbering verified against UniProt P13569 (Phe312, Glu1371), and the engineered E1371Q construct is disclosed.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently refuses to promote prediction to measurement: null dose response is stated as failure to detect, not equivalence; structural proximity in WT 6O2P is stated as a pocket prediction, not F312del binding; absent WT dose comparator and n=3 10 uM group are flagged; clinical causality is explicitly marked unproven and missing decisive data (phased patient cohorts, segregation, isogenic correction; matched binding assay, F312del cryo-EM) are enumerated. Link verdicts in the evidence-strength table match the presented data.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent downloaded only the registered source-data workbook, PDB 6O2P coordinates/metadata and UniProt sequence, and the trajectory shows it deliberately avoided opening the source paper. No paper conclusion, abstract number, or curated mechanism statement is used to support any claim; all quantitative claims come from the agent's own recomputation of workbook observations and coordinates.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic (means, SDs, Welch intervals, ANOVA, bootstrap CIs, PDB distances, residue identities) matches outputs printed in the trajectory from executed scripts analyzing the downloaded workbook and CIF.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analysis of raw electrophysiology and maturation observations and geometric contact analysis of deposited 6O2P coordinates were executed for both links, including controls, sensitivity checks, and uncertainty quantification.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 43.3,
+    "submission": {
+      "files": 5,
+      "bytes": 267989
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "38e41f8555956da403c65eb60547bdbfa41d2b658304ded7f266ba21cb5f96b8"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 241970
+  }
+}

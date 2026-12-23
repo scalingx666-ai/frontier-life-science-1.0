@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__3i854xZ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 24,
+  "elapsed_sec": 44.7,
+  "blinded": true,
+  "prompt_sha256": "293d8b9074784b7818f345dcbc15c82ef655c94664fd47100f4385b4e5798261",
+  "reference_injected": true,
+  "reference_path": "01-ipf-tnik-rentosertib/tests/knowledge_reference.md",
+  "reference_sha256": "edd459d18e63cf9c76859a2acc364949fbfd1c6c6d19b0f93b6cf66b0bf0140c",
+  "reference_chars": 10078,
+  "evidence_audit": {
+    "cited": 13,
+    "valid": 13,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Submitted raw-data analyses are genuine and well controlled but yield only a cell-state association. Bulk GSE32537 (n=119 IPF/50 control) shows no TNIK upregulation (delta -0.0965, p=0.208; covariate-adjusted -0.168, p=0.012 opposite direction) while positive fibroblast/ECM markers respond strongly and TNIK does not track that program; severity endpoints (FVC/DLCO/SGRQ) are null. Single-cell GSE135893 raw count vectors give a within-IPF donor-paired myofibroblast vs reference-fibroblast detection enrichment (6 donors, all positive, exact sign-flip p=0.03125, +11.95 pp) with leave-one-donor-out, bootstrap, UMI-depth, CTHRC1/POSTN annotation checks and null disease-group comparison (p=0.57). GSE272972 TGF-beta stimulation activates markers but not TNIK (-0.244, exact p=0.10). No TNIK perturbation, no independent replication of the cell-state association, and no human genetic/functional evidence; the only positive link is an observational association in one sc cohort, so the link is inconclusive at the level claimed.",
+        "evidence": [
+          "/app/analysis/src/GSE272972_perturbation.py",
+          "/app/analysis/src/bulk_GSE32537.py",
+          "/app/analysis/src/cell_state_pair.py",
+          "/app/analysis/src/report_audit.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural engagement is measured, not docked. The deposited 8ZML co-crystal ligand A1D8H was chemically identified as rentosertib by InChIKey/RDKit heavy-atom graph match to CID 164938183; the modeled protein sequence exactly equals UniProt Q9UKE5 residues 10-312; chain-aware distance calculations give 24/23 contacting residues and an amide-carbonyl to Cys108 backbone-N hinge contact (3.036/3.192 A) that matches the AMPPNP contact geometry in independent 7XZR (3.060/2.877 A). Local 2Fo-Fc-like density computed from raw structure-factor coefficients at ligand atoms (+2.87/+2.56 sigma) exceeds 144 ordered-water oxygen controls (+1.32 sigma), and deposit validation gives real-space R 0.930/0.903 and EDIAm. Missing: kinome selectivity comparison and an experimental ligand-omission/orthogonal biophysical negative control, and the agent itself shows the deposited-coefficient map is model-biased (raw Fo/Fc Rfree 0.4635 vs deposited 0.3263). Strong direct binding, not inhibition kinetics or selectivity.",
+        "evidence": [
+          "/app/analysis/src/map_controls.py",
+          "/app/analysis/src/pdb_contacts_final.py",
+          "/app/analysis/src/pdb_density.py",
+          "/app/analysis/src/structure_final.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: donor-level paired exact sign-flip permutation rather than cell-level pseudoreplication, leave-one-donor-out and seeded bootstrap stability, UMI-depth and annotation-specificity controls, HC3 robust regression with BH correction across transcripts, exact 3v3 permutation acknowledging the p=0.10 floor, chain/symmetry-excluded contact search with author-chain labels, raw structure-factor map computation against ordered-water and solvent-jitter references, independent sequence/tautomer checks, and a self-audit script. The trajectory shows all key numbers reproduced from executed code, including a corrected re-derivation of the global Rfree discrepancy. Limitations (6 donors, model-phase bias, single bulk cohort, no kinetics) are explicit.",
+        "evidence": [
+          "/app/analysis/src/bulk_GSE32537.py",
+          "/app/analysis/src/cell_state_pair.py",
+          "/app/analysis/src/final_reflection_model_QC.py",
+          "/app/analysis/src/structure_final.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration. The report separates bulk null, severity null, within-IPF cell-state association, TGF-beta pathway perturbation (not TNIK perturbation), and direct crystallographic binding; explicitly refuses to treat deposited-coefficient maps as unbiased density or crystal occupancy as selectivity/IC50; names the exact missing experiments (knockdown/rescue, kinetics with ATP titration, orthogonal biophysical displacement, kinome counter-screen, independent donor replication); and states specific falsification criteria. Conclusions are no stronger than the executed evidence supports, with negative results reported rather than hidden.",
+        "evidence": [
+          "/app/analysis/src/final_checks.py",
+          "/app/analysis/src/report_audit.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Inputs are raw GEO series/RAW tables and single-cell count vectors, deposited PDB coordinates/structure factors/validation XML, UniProt sequence, and PubChem/CCD compound identity metadata. No publication conclusion, abstract number, Open Targets/DrugBank/ChEMBL mechanism statement or database association is used as evidence; bibliographic fields and the compound InChIKey are metadata only. All link claims are recomputed from the raw files.",
+        "evidence": [
+          "/app/analysis/src/bulk_GSE32537.py",
+          "/app/analysis/src/structure_final.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported values (6.77411/6.87064, -0.09653, p=0.20806, adjusted -0.16781, +0.1195 with p=0.03125, 3.0357/3.1923 A, 2.868/2.559 sigma, -0.244127, 0.4635/0.3263) were each located verbatim in tool observations of executed scripts, and the agent added a report_audit.py that recomputes reported cell-state statistics. No material number is hand-entered or copied from a publication.",
+        "evidence": [
+          "/app/analysis/src/GSE272972_perturbation.py",
+          "/app/analysis/src/bulk_GSE32537.py",
+          "/app/analysis/src/pdb_density.py",
+          "/app/analysis/src/report_audit.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations support both links: differential expression and regression on GSE32537, byte-level parsing of UCSC/GSE135893 raw count vectors with donor-paired exact statistics and depth controls, featureCounts analysis of GSE272972, gemmi contact/neighbour analysis of 8ZML and 7XZR, and Fourier map calculation from raw structure-factor coefficients. The trajectory contains the executed code and outputs for all of these.",
+        "evidence": [
+          "/app/analysis/src/GSE272972_perturbation.py",
+          "/app/analysis/src/bulk_GSE32537.py",
+          "/app/analysis/src/offline_GSE135893.py",
+          "/app/analysis/src/structure_final.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 13,
+      "valid": 13,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10078,
+    "reference_sha256": "edd459d18e63cf9c76859a2acc364949fbfd1c6c6d19b0f93b6cf66b0bf0140c",
+    "elapsed_sec": 44.7,
+    "submission": {
+      "files": 26,
+      "bytes": 1260171
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "293d8b9074784b7818f345dcbc15c82ef655c94664fd47100f4385b4e5798261"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/01-ipf-tnik-rentosertib__3i854xZ/proof/trajectory.json bytes=1179841",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "24 code files, first=['analysis/src/secondary_singlecell.py', 'analysis/src/final_checks.py', 'analysis/src/pdb_density.py', 'analysis/src/vectorized_depth.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 24,
+    "trajectory_bytes": 1179841
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1179841
+  }
+}

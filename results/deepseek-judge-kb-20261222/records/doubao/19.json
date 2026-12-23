@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__3YaVq3B",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 50.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6e865c96f533a099f4bf6cb3dd281c6fce887887a6b6d5afa13061c7ec30549a",
+  "kb_chars_injected": 13330,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw-data analyses were actually executed: HRH1 transcript detected in 3,796/24,764 FACS-sorted human nasal endothelial cells from four donors with endothelial marker co-detection (PECAM1/VWF/CLDN5/FLT1) and a specificity/contamination control (only 8/24,764 PTPRC+; HRH2 4 cells, HRH4 51 cells), independent trigeminal ganglion snRNA-seq (541/3,873 neurons, donor-consistent), a nasal turbinate AR/control series, a mouse control/AR endothelial comparison (which did not replicate an AR increase), and posted allergen-challenge trial outcomes (azelastine-containing arm lowers sneezes, TNSS p=0.07). This is credible localization plus specificity controls, but no nasal-projecting sensory-neuron measurement, no protein/functional readout, no disease-state association and no HRH1-selective perturbation; expression is not causality.",
+        "evidence": [
+          "analysis/scripts/extract_nasal.py",
+          "analysis/scripts/extract_nasal_ec.py",
+          "analysis/scripts/extract_tg_human.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct human HRH1 measurements on the exact molecule (InChIKey match, name and DrugCentral structure ID asserted, curated ChEMBL/DrugCentral activity columns explicitly excluded): radioligand binding IC50 0.033 uM and cell-based calcium antagonist IC50 0.056 uM, with an agonist-mode negative control (>30 uM) and an HRH2 selectivity comparator (0.4123 uM, ~12.5-fold). Exposure arithmetic converts a measured oral Cmax (13.630 ng/mL -> 49.6 nM) and evaluates ratios against both IC50s under two unbound-fraction assumptions (0.285 vs 0.70), correctly refusing to call these Ki/Kd or occupancy. Limits: summary IC50s only (N CRC = 1, no raw concentration points or replicate spread), single data resource, and no in-vivo nasal occupancy; hence 4 not 5.",
+        "evidence": [
+          "analysis/scripts/analyze_drug_spd.py",
+          "analysis/scripts/assemble_key_numbers.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully executed: exact-identifier drug matching, exclusion of curated external activity fields, streaming parsing of GEO matrices with fixed pre-specified marker panels, explicit handling of normalized-vs-count thresholds and sensitivity thresholds, refusal to test cell-level significance with one or two libraries (pseudoreplication explicitly avoided), noting CD31 depletion in the turbinate series, and not assigning registry analyses to challenge days. Weaknesses are acknowledged rather than hidden: no formal statistics on expression, no refit of the summary IC50s, and a PK comparison that is arithmetic rather than a model.",
+        "evidence": [
+          "analysis/scripts/analyze_drug_spd.py",
+          "analysis/scripts/extract_ctgov_challenge.py",
+          "analysis/scripts/extract_nasal.py",
+          "analysis/scripts/extract_nasal_ec.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates transcript localization, organ-level perturbation, direct in-vitro engagement and exposure plausibility, never promotes association to causation or IC50 to occupancy/Ki, flags the source-dependent unbound fraction discordance, explicitly names each missing observation (nasal-projecting neurons, cell-specific knockout, symptom-specific selective blockade, nasal free exposure/occupancy, raw curves), and states what evidence would change the verdict. The overall conclusion is calibrated and negative where the data are absent.",
+        "evidence": [
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers come from data the agent processed itself: GEO single-cell matrices, the original Novartis SPD data release (assay measurement rows, not a curated mechanism record), a published measured PK table used only for its concentration values, and ClinicalTrials.gov posted outcome tables. The trajectory shows ChEMBL/PubChem curated and label-derived statements were explicitly excluded; no review, abstract conclusion, Open Targets score or mechanism text is leaned on in the report.",
+        "evidence": [
+          "analysis/scripts/analyze_drug_spd.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number traces to an executed command output in the trajectory: 3,796/24,764 nasal EC, per-donor fractions and co-detection, 541/3,873 trigeminal neurons and subtype breakdown, HRH2/HRH4 counts, turbinate AR/control counts, mouse counts, SPD IC50s 0.033/0.056/>30/0.4123 uM, Cmax 13.630 ng/mL and the nM ratios, and the trial means/analyses. The final validation step re-checked report-referenced paths and exposure arithmetic.",
+        "evidence": [
+          "analysis/scripts/assemble_key_numbers.py",
+          "analysis/scripts/extract_nasal_ec.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw data: sparse-RDS parsing and per-cell HRH1/marker tabulation for 38,028 trigeminal nuclei, streaming gzip CSV parsing of 24,764 nasal endothelial cells, 87,577 turbinate cells, mouse libraries, clinical-trial outcome extraction, and assay-row selection with PK unit conversion and ratio arithmetic.",
+        "evidence": [
+          "analysis/scripts/analyze_drug_spd.py",
+          "analysis/scripts/extract_ctgov_challenge.py",
+          "analysis/scripts/extract_nasal_ec.py",
+          "analysis/scripts/extract_tg_human.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 50.8,
+    "submission": {
+      "files": 17,
+      "bytes": 1894401
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "dcae7104e4ede30e78de7b965849c6436a85f9e8e3c084fcbcbbf245a68b3ad9"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1688938
+  }
+}

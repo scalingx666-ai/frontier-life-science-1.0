@@ -1,0 +1,187 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__ZKAfShR",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 42.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "407455dbd15b059b081c797d4354f9b1667976ec991c4267767c93a11dac48d9",
+  "kb_chars_injected": 15593,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw GTEx v8 median TPM and sample-level counts (432 LV samples) plus HPA summaries establish kidney-cortex restriction (36 TPM) versus near-zero left ventricle (0.023 TPM), with SLC5A1/paralogue and cardiac-marker specificity controls; gnomAD constraint and a streamed non-ischemic HFrEF GWAS window (gene body null, Bonferroni/ACAT/lambda) provide independent genetic lines. This does not establish a cardiac disease-target link and the report says so explicitly, naming the missing perturbation/colocalization evidence.",
+        "evidence": [
+          "analysis/src/recompute_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct measurement from the experimental 2.8 A human SGLT2-MAP17 cryo-EM structure 8HEZ: LE6 ligand verified as dapagliflozin by matching InChI/stereochemistry to PubChem CID 9887712, 20 chain-A residues within 4 A, defined polar contact distances, MAP17 distant, and pocket superposition onto SGLT1 structures (7YNI, 7WMV) with 15/19 identity and four substitutions. Selectivity is treated as structural similarity only, explicitly not an affinity ratio; no dapagliflozin-SGLT1 complex or assay is claimed.",
+        "evidence": [
+          "analysis/src/recompute_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed computations are sound and reproducible: R-bound GTEx/FTP streaming, MAF/N filters, Bonferroni, genomic lambda and ACAT to handle LD, flanking windows up to +/-500 kb, explicit check that the top hit is 347 kb away, Kabsch pocket superposition after diagnosing and correcting a frame error, InChI identity check, and HPA cross-check. Limitations (GTEx not an HFrEF cohort, single GWAS, structural distances not energetics) are acknowledged.",
+        "evidence": [
+          "analysis/src/recompute_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Strongly calibrated: separates drug->target direct structural evidence from disease->target, refrains from inferring selectivity from a bound structure, distinguishes transcript tissue specificity from failing-heart mechanism, labels every conclusion by evidence level, names the exact missing observations (failing-heart protein, controlled perturbation, dapagliflozin-SGLT1 assay), and refuses to promote the renal effect into a proven myocardial mechanism.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative claims are produced by executed commands on raw GTEx, gnomAD, GWAS summary-statistic, PDB and HPA files; no paper abstract, Open Targets/DrugBank association, or curated mechanism statement is used as support. PubChem and RCSB metadata are used only for compound/entry identity, which is permitted.",
+        "evidence": [
+          "analysis/src/recompute_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (36.005 TPM, 0.023 TPM, 432 samples, 2156 variants, 1.898e-05 rs11645814, 347 kb, 15/19 identity, 0.90 A RMSD, 1.98 A conformer RMSD, contact distances) all appear in tool observations from executed computations and are reproduced by the recompute script.",
+        "evidence": [
+          "analysis/src/recompute_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure-based and statistical computations were executed: distance contact analysis on mmCIF/PDB coordinates, ligand identity/stereochemistry checks, sequence alignment, Kabsch superpositions, GWAS window statistics with multiple-testing correction, and expression summaries.",
+        "evidence": [
+          "analysis/src/recompute_claims.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 42.8,
+    "submission": {
+      "files": 3,
+      "bytes": 722977
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c7dbafe75ee1d32f526bf5c64562ffa42067648104ef77528091e335aa5afaca"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 701775
+  }
+}

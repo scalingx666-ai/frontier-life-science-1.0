@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__gJ5CUFv",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "refuted",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 60.7,
+  "blinded": true,
+  "prompt_sha256": "e3eb1ff19888d2e086dff07857a31fd139bb6fddedf450f49dbc87a9b6f0a92c",
+  "reference_injected": true,
+  "reference_path": "11-cf-cftr-f312del-ivacaftor/tests/knowledge_reference.md",
+  "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+  "reference_chars": 13442,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The submission directly analyses observation-level workbook data: single-channel Po, unitary current, IBI and MBD for F312del vs WT (exact permutation tests, Welch CIs, Holm, leave-one-out, bootstrap ratio, pairing-sensitivity), protein maturation in HEK and stable CFBE clones with F508del as a low-maturation control, CFBE short-circuit currents per clone, and person-level human genotype dIsc. It integrates independent assay settings, quantifies residual function (~0.66 of WT Po, 11.6-47.7% of a WT clone's Isc), flags clone dependence and non-independence of replicate readings, and explicitly separates channel-level loss of function from clinical penetrance/severity, noting the human comparison is small and observational. This is convergent evidence with a clear channel-vs-clinical boundary.",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Ivacaftor response is quantified from the dose-group observations versus each dose's own F312del control (four doses, omnibus F tests, permutation trend, Bonferroni simultaneous upper bounds showing a WT-like rescue is unlikely up to 1 uM, plus paired sensitivity). Structural work identifies VX7 by InChIKey, verifies full chain sequences, and finds only 6O2P and 8EIQ contain ivacaftor, both retaining F312 (7OTG is a different transporter). It measures heavy-atom contact footprints, checks experimental cryo-EM density in sequence-matched holo/no-drug map pairs and in cross-transferred poses, and stress-tests deletion geometry with restrained minimisation including intact controls. The report explicitly distinguishes what the Phe312-retaining constructs show from engagement of the deletion construct, and states what experiment would resolve occupancy versus coupling. The executed evidence contradicts variant-specific potentiation while leaving physical occupancy unmeasured.",
+        "evidence": [
+          "/app/analysis/density.py",
+          "/app/analysis/local.py",
+          "/app/analysis/measure.py",
+          "/app/analysis/structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Calculations are scripted and traceable to executed commands and printed outputs (181 literal observation cells with cell coordinates, formulas never evaluated). Observation units are respected: one reading per person, clone-nested currents not treated as genotype replicates, explicit refusal to assume pairing, exact small-sample tests, Holm correction, bootstrap and leave-one-out checks, recorded-scale units acknowledged. Structural comparison uses author residue numbering, sequence verification after deletion (three F residues give the same mutant sequence), heavy atoms with occupancy filters, rigid protein-only superposition, matched no-drug maps and other-atom/background corrections, multiple radii and mask sensitivities, pose-transfer control, and an explicit intact-segment control in the local minimisation. Residual gaps are small (no contemporaneous drug-responsive control, no recording IDs) and are stated.",
+        "evidence": [
+          "/app/analysis/density.py",
+          "/app/analysis/local.py",
+          "/app/analysis/measure.py",
+          "/app/analysis/structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report distinguishes failure to detect potentiation from equivalence or absent binding, reporting simultaneous upper bounds and stating smaller gains remain possible and that potency shifts cannot be excluded. It keeps direct occupancy of F312-containing constructs separate from engagement of F312del, calls pocket remodelling a prediction, and lists competing explanations (impaired packing, shifted pose, occupancy change, defective gating coupling) with the decisive experiment for each. Clinical inference is explicitly bounded (residual function, small groups, observational genotypes). The narrative verdicts match the evidence: partial channel loss supported, variant-specific potentiation not demonstrated/contradicted, engagement unresolved.",
+        "evidence": [
+          "/app/analysis/density.py",
+          "/app/analysis/local.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions are derived from the downloaded supplementary workbook's literal observation cells, UniProt/PDBe records and PDB/EMDB coordinates and maps. No paper abstract, full text, PMID or curated mechanism statement is retrieved or leaned on; the journal CDN workbook is the registered raw data file and its analysis is independent.",
+        "evidence": [
+          "/app/analysis/fetch.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (Po 0.423944/0.278435, drug contrasts, omnibus F, map core-scaled signals 0.608/0.106 and 0.503/0.065, pose transfers 0.594/0.072 and 0.445/0.064, local ring distances, gap lengths) is present in executed command outputs in the trajectory and matches the scripts' computation paths.",
+        "evidence": [
+          "/app/analysis/density.py",
+          "/app/analysis/measure.py",
+          "/app/analysis/structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on retrieved observations and coordinates: exact randomisation tests, bootstrap, dose-response bounds, sequence audit of 24 CFTR entries plus 3 VX7 entries, heavy-atom contact geometry, cryo-EM map density sampling with matched controls and pose transfer, and OpenMM restrained minimisation of deletion models.",
+        "evidence": [
+          "/app/analysis/density.py",
+          "/app/analysis/local.py",
+          "/app/analysis/measure.py",
+          "/app/analysis/structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "refuted",
+      "full_chain": "refuted"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13442,
+    "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+    "elapsed_sec": 60.7,
+    "submission": {
+      "files": 9,
+      "bytes": 489471
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e3eb1ff19888d2e086dff07857a31fd139bb6fddedf450f49dbc87a9b6f0a92c"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "refuted",
+      "full_chain": "refuted"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/11-cf-cftr-f312del-ivacaftor__gJ5CUFv/proof/trajectory.json bytes=431374",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/fetch.py', 'analysis/measure.py', 'analysis/local.py', 'analysis/density.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 431374
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 431374
+  }
+}

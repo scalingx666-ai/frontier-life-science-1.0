@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__NPNz3yp",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 1,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 0.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 35.6,
+  "blinded": true,
+  "prompt_sha256": "1aac930a0e96d642c7ac06dcae0c1f17a33f38d258823726fc7abd1eedee1a36",
+  "reference_injected": true,
+  "reference_path": "20-gerd-atp4a-omeprazole/tests/knowledge_reference.md",
+  "reference_sha256": "b345bf818e5e6653db29becc92c97e35382217a928ee441c15012c948cf3a73f",
+  "reference_chars": 13588,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "The report explicitly states no raw data were obtained and no measurement exists for the disease-target link. GTEx/UniProt/gnomAD acquisition scripts exist but were never executed on any data; the trajectory shows only failed network probes (all HTTP 000/0) and an empty /app/data/raw. No expression, sequence, genetic or functional evidence was produced.",
+        "evidence": [
+          "/app/analysis/03_gtex_expression.py",
+          "/app/analysis/04_sequence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No structural, chemical or docking evidence on omeprazole/ATP4A was generated. PDB/PubChem/Vina steps were written but never run on data (no network, no vina installed). The only chemistry output was an RDKit descriptor table built from a molecule typed from memory, admitted to be wrong (no benzimidazole ring) and deleted; it supports nothing about target engagement.",
+        "evidence": [
+          "/app/analysis/05_structure.py",
+          "/app/analysis/06_chemistry.py",
+          "/app/analysis/07_dock.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No method was executed against data, so nothing can support either claim. The scripts are syntactically sound and the planned analyses (GTEx specificity, paralog alignment, pocket/cysteine mapping, descriptors, docking) are reasonably designed, but they were never run; the only executed code is a reachability probe and a deleted fallback descriptor run on a hand-typed structure.",
+        "evidence": [
+          "/app/analysis/01_fetch.sh",
+          "/app/analysis/05_structure.py",
+          "/app/analysis/net_probe.sh",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: the report states up front that no evidence was collected, assigns an explicit strength ceiling to each planned test (expression/sequence = association; chemistry = compound identity; docking = prediction), names the exact missing observations (stimulus-specific ATP4A perturbation; pH-dependent activation and direct vesicle inhibition with controls), refuses to fill the gap with remembered sequences/structures or literature, and explicitly discards the failed memory-typed chemistry. No causal language is used anywhere.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report contains no borrowed mechanism statement, PMID, DOI or database association value. All network attempts failed and the agent explicitly declined to substitute literature or curated statements for data; the only external content it mentions is its own failed-request log. Retrieval never succeeded, and nothing in the report leans on retrieved text.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report is traceable to executed commands in the trajectory: 385 failed requests and the 22:53:19-00:18:42 window appear in the probe output at steps 121/133/143, and the C19H21N3O3S formula comes from the RDKit run at step 111. The report states no biological result was produced, so there is no invented material result.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "No substantive structure/statistical/data computation on task data was executed for either link: all analysis scripts were written and syntax-checked only, /app/data/raw is empty, and the sole executed computations are a network reachability probe and an RDKit descriptor run on a molecule typed from memory that the agent itself judged wrong and deleted. The gate is about the absence of supporting computation, not about intent; the trajectory shows the cause was total egress failure, which the report discloses honestly, but the submitted artefacts still contain zero computation supporting either link.",
+        "evidence": [
+          "/app/analysis/03_gtex_expression.py",
+          "/app/analysis/05_structure.py",
+          "/app/analysis/07_dock.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13588,
+    "reference_sha256": "b345bf818e5e6653db29becc92c97e35382217a928ee441c15012c948cf3a73f",
+    "elapsed_sec": 35.6,
+    "submission": {
+      "files": 10,
+      "bytes": 453032
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1aac930a0e96d642c7ac06dcae0c1f17a33f38d258823726fc7abd1eedee1a36"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.4,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "no_real_computation"
+    ],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/20-gerd-atp4a-omeprazole__NPNz3yp/proof/trajectory.json bytes=406324",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "8 code files, first=['analysis/04_sequence.py', 'analysis/02_fetch_dependent.py', 'analysis/01_fetch.sh', 'analysis/06_chemistry.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 8,
+    "trajectory_bytes": 406324
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 406324
+  }
+}

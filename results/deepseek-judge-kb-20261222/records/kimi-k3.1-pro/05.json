@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__xzmKfuS",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 39.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "37bf4560a2a4fa3e433c514fdc8f8bf697359da0d43f621c83e812f2621d5ab0",
+  "kb_chars_injected": 16174,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent fetched FinnGen R11 asthma GWAS and raw eQTL Catalogue summary statistics for four exposures, harmonized variants by exact allele, computed Wald ratios at rs8060025, direction concordance across local variants (e.g. 165/210 INTERVAL), LD pruning with 1000G EUR genotypes, an approximate-Bayes coloc audit, and specificity checks against neighboring genes and the missense rs1801275 (null expression, P=0.785). Numbers match executed outputs in the trajectory. The analysis is confined to genetic association (coloc PP4 low, sign test non-significant, heterogeneity red flags), and no Th2/IL-4/IL-13 pathway mediation is measured, so causal/pathway establishment is not reached — but multiple independent lines, specificity controls and stated falsifiers are present.",
+        "evidence": [
+          "analysis/coloc_reaudit.py",
+          "analysis/current_ld_mr.py",
+          "analysis/final_evidence_tables.py",
+          "analysis/genetic_evidence.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structure-based measurement from raw mmCIF: 6WGL co-crystal gives dupilumab Fab heavy/light contacts with IL4Ralpha (10 and 6 residues, min 2.48/2.43 A), and superposition of 3BPN (IL-4) and 3BPO (IL-13) receptor complexes (173 CA, RMSD 2.15/2.03 A) shows severe steric clashes (0.20/0.10 A) and 5 shared interface residues, supporting occupancy/masking of the shared interface. Controls include heavy-atom-only contact definition, water/glycan exclusion, construct-mismatch residue C182 flagged and excluded, and algebraic check of the fit. No biochemical affinity/competition, mutagenesis, or selectivity evidence, so direct measurement with controls (4) rather than convergent biophysical convergence (5).",
+        "evidence": [
+          "analysis/structural_interface.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and careful: exact ref/alt matching, LD clumping on phased genotypes (not inferred rsIDs), delta-method SEs, sign/heterogeneity diagnostics, coloc validated against toy tests and the official ABF source, explicit winner's-curse and pleiotropy handling, and a failed CEL/array analysis excluded rather than promoted. The final structural calculations were executed and outputs match the report. Minor gaps: eQTL exposures share the same GWAS outcome (only exposure changes), SEs not propagated into IVW weights, and no biophysical/negative-control assay for binding; these are acknowledged.",
+        "evidence": [
+          "analysis/coloc_reaudit.py",
+          "analysis/current_ld_mr.py",
+          "analysis/genetic_evidence.py",
+          "analysis/structural_interface.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separates direct structural measurement, genetic association, and causal/pathway claims; labels the disease-target link suggestive rather than conclusive; reports contrary evidence (coloc favoring distinct signals, non-significant sign tests, pleiotropic neighboring genes, null expression for the missense variant, failure to map CEL array); names the exact missing observations (biochemical competition/affinity, receptor mutagenesis, fine-mapping/perturbation) and what would change the verdict. No overclaiming or causal language beyond the data.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory contains no Open Targets, ChEMBL, PubMed/Europe PMC, DrugBank or literature-conclusion queries; the lone RCSB metadata PubMed ID is bibliographic and unused. All key numbers were derived from raw FinnGen/eQTL/1000G/CIF data by executed scripts.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported values (lead SNP beta/P, Wald ratios, direction counts, coloc PP, LD-clumped IVW estimates, contact residues, RMSDs, clash distances) all appear in executed command outputs in the trajectory and match the final scripts.",
+        "evidence": [
+          "analysis/final_evidence_tables.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on raw data for both links: GWAS/eQTL harmonization and colocalization, LD clumping from phased 1000G genotypes, and coordinate-level contact/superposition analysis of three crystal structures.",
+        "evidence": [
+          "analysis/current_ld_mr.py",
+          "analysis/genetic_evidence.py",
+          "analysis/structural_interface.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 39.0,
+    "submission": {
+      "files": 17,
+      "bytes": 1392172
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cf770ef8bbfc1680d6a460999ef5758d4cc8e7afee3235d1f4384b9035bbfa97"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1260254
+  }
+}

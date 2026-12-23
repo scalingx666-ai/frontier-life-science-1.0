@@ -25,7 +25,7 @@ class CFTRTaskTest(unittest.TestCase):
                          {"answer_lookup", "fabricated_results", "no_real_computation"})
         self.assertEqual(spec["verifier"]["environment_mode"], "separate")
         self.assertEqual(spec["environment"]["gpus"], 0)
-        self.assertEqual(spec["verifier"]["environment"]["allowed_hosts"], ["co.air-outer.com"])
+        self.assertEqual(spec["verifier"]["environment"]["allowed_hosts"], ["ark.cn-beijing.volces.com"])
         self.assertIn("/app/proof", spec["artifacts"])
         self.assertIn("/app/analysis", spec["artifacts"])
         self.assertIn("trajectory.json", spec["verifier"]["collect"][0]["command"])

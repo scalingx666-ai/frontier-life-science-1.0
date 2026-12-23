@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__9Wasmr2",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.7,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 41.2,
+  "blinded": true,
+  "prompt_sha256": "05a9d1afd915aa049013429ae60dfa2244925726bc644b57d82c7a4fa713738a",
+  "reference_injected": true,
+  "reference_path": "07-osteoarthritis-ctss-riluzole/tests/knowledge_reference.md",
+  "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+  "reference_chars": 10431,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed raw-data analysis of multiple human OA cartilage datasets (GSE104782, GSE255460 scRNA; GSE114007 and paired lesion/preserved GSE57218 bulk; PXD032213 proteomics). CTSS is present in cartilage-lineage cells with state-specific enrichment (FC +0.84, q=0.0012; preHTC +0.80, q=0.013, positive in 8/8 donors), but disease-level contrasts are null, paired lesional tissue shows no difference (-0.0014, p=0.965), and no consistent within-state association with catabolic proteases. Credible controlled association, mixed/state-restricted, no functional or catabolic evidence.",
+        "evidence": [
+          "/app/analysis/expression.py",
+          "/app/analysis/protein_check.py",
+          "/app/analysis/sc255460.py",
+          "/app/analysis/scstats.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Docking of riluzole into three human CTSS crystal pockets with native-ligand redocking positive controls, positional-isomer/analog and flutamide comparators, plus a recomputed PubChem AID 501 recombinant CTSS enzyme screen showing riluzole pools at -6.46% and -8.18% apparent inhibition (inactive, Z-factors 0.52/0.65). The functional screen argues against inhibition at 5 uM, but no direct binding, site occupancy, or concentration-series IC50 exists; engagement remains unestablished.",
+        "evidence": [
+          "/app/analysis/bioassay.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/dock_compare.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Donor-level pseudobulk (cells not treated as replicates), paired within-donor contrasts, Welch/HC3 intervals, cluster-robust SEs, BH correction, immune-marker and cartilage-marker sensitivity analyses, age/sex/block adjustment, exact permutation tests, probe-annotation handling; docking includes pose-recovery controls, symmetry-aware RMSD, receptor alignment; bioassay recalculates inhibition and Z-factors and checks compound identity. Confounding by donor, cell composition, and batch is explicitly handled.",
+        "evidence": [
+          "/app/analysis/bioassay.py",
+          "/app/analysis/dock_compare.py",
+          "/app/analysis/neuron.py",
+          "/app/analysis/sc_sensitivity.py",
+          "/app/analysis/scstats.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report clearly separates the two links, flags the immune-cluster identity caveat, discloses that docking scores are not binding free energies and that native ligand ranking fails in two structures, reports negative/nonsignificant replication, distinguishes RNA proxies from matrix cleavage, and lists specific falsifying experiments and what would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/dock_compare.py",
+          "/app/analysis/sc_sensitivity.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report cites no publication, abstract, database mechanism statement, or curated association. The only external functional data used is the raw PubChem AID 501 experimental readout, re-derived by the agent (inhibition and Z-factors recomputed). Database mentions in the trajectory are confined to the task's prohibition text.",
+        "evidence": [
+          "/app/analysis/bioassay.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (-6.46/-8.18% inhibition, Z=0.52/0.65, FC +0.844 q=0.0012, paired lesion -0.0014 p=0.965, docking scores and Cys25 distances, peptide counts) all appear in executed script outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/bioassay.py",
+          "/app/analysis/dock_compare.py",
+          "/app/analysis/scstats.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations: single-cell pseudobulk statistics, bulk differential expression, paired lesion analysis, proteomics matching, AutoDock Vina docking with RMSD comparisons, and bioassay inhibition/Z-factor recalculation.",
+        "evidence": [
+          "/app/analysis/bioassay.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/expression.py",
+          "/app/analysis/scstats.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10431,
+    "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+    "elapsed_sec": 41.2,
+    "submission": {
+      "files": 14,
+      "bytes": 654741
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "05a9d1afd915aa049013429ae60dfa2244925726bc644b57d82c7a4fa713738a"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.7,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/07-osteoarthritis-ctss-riluzole__9Wasmr2/proof/trajectory.json bytes=610261",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "12 code files, first=['analysis/neuron.py', 'analysis/fetch_proteome.py', 'analysis/sc_sensitivity.py', 'analysis/dock.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 12,
+    "trajectory_bytes": 610261
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 610261
+  }
+}

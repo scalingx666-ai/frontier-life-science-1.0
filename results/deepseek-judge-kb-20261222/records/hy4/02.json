@@ -1,0 +1,202 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__EH5y35j",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 37.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eb46b14c82cd732a666c41250d1c7b51bb88bb921a71920ae5d22fe240a0c3ad",
+  "kb_chars_injected": 15934,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent streamed the full psoriasis GWAS summary statistics (10.1M SNPs) from the raw file, extracted the TYK2 locus, and computed ORs/CIs for an allelic series of four missense variants (P1104A, I684S, V362F, A928V), replicated one in an independent UKB exome dataset, and performed a signed-LD approximate conditional test (rs34536443 conditional z=7.05). VEP consequences and LD controls were computed from Ensembl records. This is multiple independent lines (two cohorts, coding alleles, conditional analysis) with specificity to TYK2 missense alleles. The GEO GSE216458 genotype-by-cytokine RNA-seq perturbation analysis supplies a directional functional line with a TYK2-null positive control and donor-label permutations, but was honestly reported as underpowered/non-significant. Not 5 because the functional/mechanistic validation is inconclusive and no gene-level negative control (e.g. burden test vs other genes) was done.",
+        "evidence": [
+          "analysis/genetic_effects.py",
+          "analysis/geo_anchored_crossfit.py",
+          "analysis/geo_topk_perm.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent parsed the 6NZP co-crystal coordinates directly, verified the construct is exactly TYK2 residues 575-869 (JH2), and computed 19 contact residues and 10 polar N/O pairs <3.5 A per chain for the LB7 ligand, plus B-factor sanity and identity comparison confirming LB7 is the non-deuterated parent of deucravacitinib. Direct biochemical engagement (JH2 IC50 0.2 nM, Ki 0.02 nM, Kd 0.008 nM), a full JAK1/2/3 JH1 (>10 uM) and cellular/JAK-family selectivity panel, and an independently fitted 4-parameter Hill curve to the raw AID 1645849 dose-response points (IC50 0.0664 uM, R2 0.976) were assembled from PubChem BioAssay result rows. Selectivity comparison with negative controls (JAK1 JH2 cross-binding 5-29x, BMPR2 193 nM) and structural pocket divergence from BLOSUM62 alignment are present. Not 5 because the affinity/selectivity values are deposited literature-derived assay rows rather than new biophysical measurement, and no binding-site mutant or patient target-engagement measurement exists.",
+        "evidence": [
+          "analysis/chemical_identity.py",
+          "analysis/dose_response_fit.py",
+          "analysis/jak_pocket_alignment.py",
+          "analysis/pdb_contacts.py",
+          "analysis/pubchem_selectivity.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods were executed on raw/near-raw data and outputs match the report numbers: GWAS row count 10,108,890 and P=1.641e-56, OR 0.6625, conditional z 7.05; GEO donor-paired contrasts with cross-fitting and exact 55-permutation donor-label tests; curve fit 33 points, slope 0.592, CI propagated from covariance; contact-distance geometry computed from mmCIF with heavy atoms only. The conditional analysis sign inference and the reliance on deposited PubChem assay values are approximations, and permutation power is limited by 2 P1104A donors, both explicitly acknowledged. Execution errors (hydrogen atoms initially included, wrong effect-allele flip) were caught and corrected in trajectory.",
+        "evidence": [
+          "analysis/dose_response_fit.py",
+          "analysis/genetic_effects.py",
+          "analysis/geo_anchored_crossfit.py",
+          "analysis/pdb_contacts.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report separates association, prediction, perturbation, and direct measurement for each link and explicitly states the strength reached. It reports the GEO perturbation as non-significant (p=0.309/0.455/0.691), notes anomalous IL-1beta control behavior, flags the deuterated-vs-parent structural caveat, admits modest JAK1 JH2 selectivity (5-29x) despite strong functional selectivity, and enumerates exactly what observations are missing (isogenic P1104A, in-sample fine-mapping, binding-site mutant rescue, patient occupancy). No correlation-to-cause or docking-to-binding promotion.",
+        "evidence": [
+          "analysis/genetic_effects.py",
+          "analysis/geo_topk_perm.py",
+          "analysis/pubchem_selectivity.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's evidence chain is built from raw GWAS/exome summary statistics, GEO count matrices, PDB coordinates, and PubChem BioAssay numeric result rows, all reanalyzed by the agent's own scripts. No Open Targets/ChEMBL mechanism/PubMed/paper text is relied on; PubChem IC50/Kd values are experimental measurements reanalyzed into ratios and a Hill fit, not curated conclusion statements. The GWAS Catalog was used only to locate summary-statistics files.",
+        "evidence": [
+          "analysis/genetic_effects.py",
+          "analysis/pubchem_selectivity.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report trace to executed commands and outputs visible in the trajectory (GWAS extraction, genetic_effects.py, GEO permutation scripts, pdb_contacts.py, dose_response_fit.py, pubchem_selectivity.py, jak_pocket_alignment.py). No invented or unsupported numbers were found.",
+        "evidence": [
+          "analysis/dose_response_fit.py",
+          "analysis/genetic_effects.py",
+          "analysis/geo_anchored_crossfit.py",
+          "analysis/pdb_contacts.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, genomic, transcriptomic, structural, and dose-response computations were actually run on downloaded raw data; the scripts and their outputs are in the trajectory.",
+        "evidence": [
+          "analysis/dose_response_fit.py",
+          "analysis/genetic_effects.py",
+          "analysis/geo_anchored_crossfit.py",
+          "analysis/pdb_contacts.py",
+          "analysis/pubchem_selectivity.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 37.4,
+    "submission": {
+      "files": 12,
+      "bytes": 991339
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "941406b92966e5e132b49e644152264f04c2403f020ac0829132b7c29968668b"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 950236
+  }
+}

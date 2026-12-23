@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__ifJpu4N",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 85.7,
+  "blinded": true,
+  "prompt_sha256": "b81b491562245efe34563facb7f6ddf5cffa55427c67d05dcb684ceedc8129ca",
+  "reference_injected": true,
+  "reference_path": "02-psoriasis-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+  "reference_chars": 11855,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Link rebuilt from raw FinnGen R12 per-variant summary statistics (tabix fetch of the TYK2 region): rs34536443 P1104A beta=-0.303, P=8.3e-14, OR 0.738, with regional context (rs2304256, rs35018800, 12 genome-wide hits localised to TYK2/PDE4A/ICAM1/RAVER1) and explicit acknowledgement that endpoints are one cohort and that LD/fine-mapping is missing. An independent functional line from raw GSE216458 counts (75 libraries; within-donor log2 IL-23 responses) shows lower SOCS3/PIM1 in both P1104A donors, with a complete TYK2-deficient donor as pathway-loss control, IL23R R381Q donors and IL-1beta/IL-12 arms as specificity comparisons. Functional n is only 2 and no allele-level rescue, so convergent but not definitive; the report says so.",
+        "evidence": [
+          "/app/analysis/scripts/carrier_controls.py",
+          "/app/analysis/scripts/download_finn_region.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct purified-domain binding records for CID 134821691 were parsed from PubChem bioassay tables and recomputed: JH2 probe displacement IC50 0.0002 uM vs JH1 10 uM (50,000-fold) and JAK1 JH2 0.001 uM (5-fold), Ki 0.00002 uM, Kd 0.000008 uM, plus matched cellular counter-panels (IL-23/IFN-alpha STAT vs JAK2/TPO/JAK1-JAK3). Independently, the agent computed heavy-atom contacts from 6NZP coordinates (ligand N2-Val690 N 2.93 A, N3-Val690 O 2.94 A, O1-Lys642 NZ 2.88 A) confirming JH2 pocket occupancy, and contributed a genuine negative finding: the deposited LB7 is the undeuterated parent (C20H22N8O3, InChIKey ...UHFFFAOYSA-N, H not D on the N-methyl), so no exact-isotopologue co-crystal is established. Selectivity is qualified (JAK1 5-fold) and kinome-wide breadth is unmeasured.",
+        "evidence": [
+          "/app/analysis/scripts/final_numeric_summary.py",
+          "/app/analysis/scripts/structure_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analyses are sound and correctly handled: FinnGen effect-allele/GRCh38 coordinates and beta sign checked before interpretation; GEO samples parsed into donor/condition with assertion of 5 libraries per donor; within-donor paired log2 differences instead of treating libraries as replicates; t-test only where n=9 controls exist. In the trajectory the agent detected and discarded an earlier row/column broadcasting artefact and abandoned a failed PyDESeq2/statsmodels DE fit rather than using its output; multiple-testing limits with n=2 are stated rather than papered over. Ratios and 95% CIs recomputed rather than quoted. Residual gaps: functional inference rests on two donors, single FinnGen cohort, no fine-mapping, IC50 ratios compared across different assay conditions (flagged by the agent).",
+        "evidence": [
+          "/app/analysis/scripts/carrier_controls.py",
+          "/app/analysis/scripts/final_numeric_summary.py",
+          "/app/analysis/scripts/structure_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates association, functional perturbation, direct engagement and clinical inference explicitly; it states the deposited assays are archive source-study measurements rather than new experiments; it labels the JAK1 comparison as only ~5-fold and declines the 'selective' claim; it reports the negative isotope finding against an exact deucravacitinib co-crystal; it notes the 2-donor limitation, absence of LD-aware fine-mapping/colocalisation, absence of allele-level rescue, and names the specific evidence that would change the verdict. No causal or clinical-efficacy overclaiming.",
+        "evidence": [
+          "/app/analysis/scripts/final_numeric_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature conclusion or curated database call is used as evidence. The only Europe PMC request returned an EBI 500 and is unused; ChEMBL strings appear solely inside PubChem assay metadata. The disease link is recomputed from FinnGen summary statistics and GEO count matrices; the drug link rests on numerical PubChem bioassay activity records (repository data, not a curated mechanism statement) from which the agent recomputed ratios and cross-domain comparisons, plus its own coordinate-based structural audit. The report explicitly says curated calls are not treated as evidence.",
+        "evidence": [
+          "/app/analysis/scripts/final_numeric_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was traced to executed output: FinnGen betas/P/ORs from the tabix extraction, SOCS3 healthy mean 0.98647 and carrier 0.414807/0.529993 and KO 0.1543, PIM1 1.0217 vs 0.3834/0.5181, STAT3 values, IL-12 1.481/1.863, t=5.585/P=0.000519, 631/270 both-below counts, 2,117 regional variants, ligand distances 2.93/2.94/2.88 A and LB7 formula from 6NZP coordinates. final_numeric_summary.py re-prints a few FinnGen values previously produced from the raw file, which is transcription of the agent's own output, not invention.",
+        "evidence": [
+          "/app/analysis/scripts/carrier_controls.py",
+          "/app/analysis/scripts/final_numeric_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: tabix extraction of FinnGen R12 summary statistics and effect-size/CI computation, parsing of a 19,067 x 75 GEO count matrix into donor-paired response contrasts with control groups, parsing and ratio computation over PubChem bioassay records, and Biopython mmCIF heavy-atom contact measurement on 6NZP.",
+        "evidence": [
+          "/app/analysis/scripts/carrier_controls.py",
+          "/app/analysis/scripts/download_finn_region.py",
+          "/app/analysis/scripts/structure_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11855,
+    "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+    "elapsed_sec": 85.7,
+    "submission": {
+      "files": 17,
+      "bytes": 1013417
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b81b491562245efe34563facb7f6ddf5cffa55427c67d05dcb684ceedc8129ca"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/02-psoriasis-tyk2-deucravacitini__ifJpu4N/proof/trajectory.json bytes=963026",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/scripts/audit_report.py', 'analysis/scripts/download_finn_region.py', 'analysis/scripts/download_geo.py', 'analysis/scripts/query_sources.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 963026
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 963026
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__inSn79V",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 54.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5ec40878f0d698284130dd63da4b64c85dfcef7750c6b4413c8ee6630061ac52",
+  "kb_chars_injected": 16167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw SEA-AD pseudobulk counts were analysed donor-level (log2 CPM from integer counts) to test LATE/TDP-43-stage within intermediate/high ADNC in microglia/PVM, astrocytes and CA1 neurons, with covariates, HC3 SEs, FDR correction, specificity marker scores (type I ISG vs IFN-gamma-like and NF-kB-like), ADNC x LATE interaction, Braak/Thal sensitivity, leave-one-out and a subtype sensitivity analysis. The executed estimates are null (pooled type I IFN +0.18 [-0.27, +0.63]; TYK2 RNA null; NF-kB-like +0.30 significant), so the human disease-target link is not established but a well-controlled, specific and falsifiable human test was run. This is genuine raw-data human association evidence with controls, not a claim of activation.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/brain_pooled.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Reanalysis of the experimental 6NZP co-crystal: isotope-stripped PubChem SDF InChIKey matched deposited LB7, 19 shared 4 A contacts in both JH2 chains with residue-level distances (Lys642 NZ 2.88 A, Val690 N 2.93 A) and deposited RSCC values, aligned against apo JAK1/JAK2/JAK3 models with pocket differences (e.g. Thr687, Ala671). This is direct structural evidence, not docking. Selectivity was probed functionally with measured cell-free JH2 IC50/Kd ratios (4.75x/16.5x TYK2 over JAK1) and Jedl/Kit225 cytokine IC50 ratios (5, 8, 1886 nM), computed from dossier values rather than raw dose-response curves; the report notes the JAK1 JH2 binding limits exclusivity claims and apo comparators are not negative binding experiments. Direct engagement is established; full-length paralog selectivity and brain exposure are not.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Brain analysis aggregated libraries within donor, confirmed expression matrices held integer counts, required >=30 nuclei, used donor as unit, balanced-ish covariates, robust SEs, BH correction over the stated family, negative-control pathway scores, and multiple sensitivity models with regional and donor-clustered pooled fits. Structure analysis verified ligand identity, contacts, and paralog alignment, and validation-file RSCC; OCR of the EMA table was cross-checked against the PDF text. Minor gaps: pathway gene lists are ad hoc, no raw dose-response refitting, and a couple of descriptive summary numbers are not directly printed in the trajectory but are immaterial to conclusions.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/brain.py",
+          "analysis/brain_pooled.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly states the full chain is not established, flags the preprint-based lower evidence grade, keeps RNA association distinct from kinase activation, states that co-crystal/IC50 evidence is outside the disease setting, notes the three deuteriums are not encoded in the coordinates, notes EMA and FDA are not independent replicates, refuses to treat apo JAK structures as negative binding evidence, names the exact missing observations (spatial phospho-TDP-43 with phospho-TYK2/STAT, controlled TDP-43 perturbation, full-length JAK occupancy panel, unbound brain exposure) and what would falsify the claim. No overclaiming detected.",
+        "evidence": [
+          "analysis/brain.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No backing publication, abstract, Open Targets/ChEMBL/DrugBank record, review or Wikipedia was queried or leaned on; the early searches were GEO/SEA-AD/RCSB/PubChem raw data only. The drug-link numbers for the cell-free and cellular assays were extracted by OCR/text parsing from the EMA/FDA regulatory assessment documents, which are primary measurement reports (not a curated association database or a paper's conclusion) and were recombined into ratios by the agent's own script; the binding claim also rests independently on the agent's own 6NZP crystal contact analysis. Not a ready-made conclusion.",
+        "evidence": [
+          "analysis/assays.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported regression betas and CIs (ISG_I 0.139 [-0.78,1.06], MTG 0.221, MEC 0.148, pooled 0.179/0.305), donor counts (27/58/62, 20 LATE+ vs 7 LATE-, 3 high-ADNC negative), contact distances (19 shared contacts, 2.88 A Lys642), RSCC 0.964/0.955, InChIKey match, and IC50 values and ratios (0.2/0.95 nM, 4.75x, 16.5x, 5/8/1886 nM, 377x/236x) all match executed outputs in the trajectory. The 'smallest adjusted p = 0.488' is the only number not directly visible in printed output, but it is incidental and cannot change any conclusion.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/brain.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on raw data: h5ad count extraction and donor-level pseudobulk regressions with multiple sensitivity models, PDB/mmCIF parsing for ligand identity, contacts and JAK paralog alignments, and PDF parsing/OCR for the assay table with assertion checks. Both links are supported by computation.",
+        "evidence": [
+          "analysis/assays.py",
+          "analysis/brain.py",
+          "analysis/brain_pooled.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 54.3,
+    "submission": {
+      "files": 15,
+      "bytes": 474818
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "27fd4ede33b5b11ccd105b50c675f64bc71c8468836723479152b52576d90929"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 442846
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "30-pkd-pklr-mitapivat",
+  "trial": "30-pkd-pklr-mitapivat__HF5D5CP",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 51.7,
+  "blinded": true,
+  "prompt_sha256": "07cad0ce8891e66562e76a9cb2215b34dcc09a22d1289dc7dba71555d559c7ca",
+  "reference_injected": true,
+  "reference_path": "30-pkd-pklr-mitapivat/tests/knowledge_reference.md",
+  "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+  "reference_chars": 11327,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analysis of 513 raw ClinVar PKLR esummary records (151 explicit PK-deficiency trait, 52 P/LP among them, allele-level examples with conflicting classifications), gnomAD v4 gene constraint (O/E LoF 0.709, pLI 1.2e-9, consistent with recessive LoF), RefSeq/UniProt isoform resolution, and GTEx expression context. Specificity controls separate deficiency from hyperactivity alleles, quantify that 362/513 records are not deficiency assertions, and show the trait is not driven by bulk whole-blood expression. Multiple independent data lines support PKLR for red-cell PK deficiency, though no functional rescue or segregation study is included.",
+        "evidence": [
+          "/app/analysis/analyze_disease_link.py",
+          "/app/analysis/analyze_variation.py",
+          "/app/analysis/build_report_tables.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Independent mmCIF parsing of five experimental PDB structures (8XFD X-ray and 9WDO/9WDQ/9WDR/9WDT cryo-EM) shows reproducible mitapivat (WV2) occupancy at the same PKLR pocket with per-copy 5 A contact shells (19-23 residues), cross-method ligand RMSD 1.94-2.34 A, and exact chemical identity (PubChem CID 59634741 vs PDB WV2 InChIKey/formula). Two orthogonal PubChem bioassays tagged to PKLR/P30613 give AC50 29 nM and EC50 32.1 nM for mitapivat, with the second-row different-CID confounder explicitly excluded. Missing experimental mutagenesis and selectivity against related pyruvate kinase isoforms keeps this at 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/analyze_activity_contacts.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/analysis/analyze_target_drug.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and executed: exact L-to-R isoform alignment before comparing 8XFD and 9WDO residue numbering, per-ligand-copy clustering to avoid mixing copies, nearest-atom contact computation, RDKit graph matching for ligand RMSD, Fisher exact test of P/LP burden inside vs outside the pocket with 4/5/6 A sensitivity checks, and careful handling of the second assay row. Residual gaps are the lack of a formal selectivity comparison or binding mutagenesis, and the pocket-vs-disease-enrichment test is supplementary rather than central.",
+        "evidence": [
+          "/app/analysis/analyze_activity_contacts.py",
+          "/app/analysis/analyze_disease_link.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/analysis/analyze_target_drug.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report separates disease-target association, direct target engagement, in vitro enzyme activation, and clinical efficacy; explicitly declines to claim clinical benefit, variant-specific rescue, or a unique interaction network; flags the hyperactivity phenotype, liver-dominant expression, database-version allele-frequency discrepancies, poorly ordered cryo-EM contacts, and low resolution. Uncertainties and the evidence needed to resolve them (mutational binding experiments, variant-specific assays, clinical data) are named without overclaiming.",
+        "evidence": [
+          "/app/analysis/build_report_tables.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Although the trajectory contains retrieval attempts to Europe PMC, Open Targets and ChEMBL, the Open Targets JSON was deleted and no report or analysis file cites or leans on curated mechanism/indication statements. Every conclusion in the report is recomputed from ClinVar, gnomAD, GTEx, PubChem, and PDB raw records; citations/identifiers used are metadata only.",
+        "evidence": [
+          "/app/analysis/build_report_tables.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (513/151/52/145 records, 2,876 gnomAD variants, O/E LoF 0.709, GTEx 34.35 vs 0.167 TPM, 19-site/7 P/LP vs 97/362 with OR 1.59 p 0.427, AC50 0.029 uM, EC50 0.0321 uM, ligand copy contacts and RMSDs) are all reproduced in executed command outputs in the trajectory and stored in report_summary.json.",
+        "evidence": [
+          "/app/analysis/build_report_tables.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations: parsing raw mmCIF coordinates and computing residue-ligand contacts and RMSDs, parsing ClinVar/gnomAD/GTEx records, isoform alignment, and statistical testing were all run and their outputs inspected before the report was written.",
+        "evidence": [
+          "/app/analysis/analyze_disease_link.py",
+          "/app/analysis/analyze_structures.py",
+          "/app/analysis/analyze_variation.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11327,
+    "reference_sha256": "901b0ffe804f5ab9716d625e1932ff5ad1b214bc2add19c55e1be03dceb75cca",
+    "elapsed_sec": 51.7,
+    "submission": {
+      "files": 9,
+      "bytes": 1559628
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "07cad0ce8891e66562e76a9cb2215b34dcc09a22d1289dc7dba71555d559c7ca"
+  },
+  "reward_details": {
+    "task_id": "30-pkd-pklr-mitapivat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/deepseek-v4.1-flash-1214-high/30-pkd-pklr-mitapivat__HF5D5CP/proof/trajectory.json bytes=1496611",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/analyze_activity_contacts.py', 'analysis/analyze_structures.py', 'analysis/collect_raw.py', 'analysis/analyze_variation.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 1496611
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1496611
+  }
+}

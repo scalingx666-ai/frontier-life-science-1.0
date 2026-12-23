@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__ofrNSeX",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 50.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "618b6a4cf0f698fe71b14b878d2f13b1c70cc6a60beb923732a5104767b0d2dd",
+  "kb_chars_injected": 15571,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Agent downloaded and parsed cryo-EM fibril coordinates from patient heart tissue (WT 8E7D, T60A 9D21, I84S 8TDN/8TDO, V122-related 9BDM/9BDR), independently compared every modeled chain against the UniProt mature TTR sequence and found the modeled variant residues (T60A, I84S) physically present in the fibrils. Multiple independent cases and a WT-morphology/variant-morphology pair give strong, disease-compartment-specific structural composition evidence. It does not establish the causal tetramer-dissociation/ageing mechanism, and the report says so explicitly, so this is direct measurement level rather than full causal convergence.",
+        "evidence": [
+          "analysis/structural_metrics.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Verified tafamidis identity (PubChem InChIKey matches PDB component 3MI), then computed heavy-atom contacts from four crystallographic 3MI molecules to TTR chains in WT (3TCT 1.30 A, 6E6Z 1.75 A) and variant (V30M 6E72, L55P 6E74) tetramers: contacts across the subunit interface (min 3.13-3.42 A), residue-level contacts, tetramer assembly, and apo/bound RMSD 0.406 A. Independently extracted placebo-controlled human TTR-tetramer stabilization results (NCT00409175 98.4% vs 6.7%; NCT01994889 86.1% vs 3.5%). Direct structure plus controlled functional readout is strong; no affinity, dissociation kinetics, resistance mutation, or selectivity control, which is acknowledged.",
+        "evidence": [
+          "analysis/ligand_contacts.py",
+          "analysis/source_capture.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: Bio.PDB mmCIF parsing, scipy distance matrices for ligand and inter-chain contacts, sequence alignment with UniProt mature TTR, CA superposition, RCSB assembly metadata, and direct extraction of posted ClinicalTrials.gov result groups. Controls include WT apo structure, multiple variants, and placebo arms. Minor unexamined issues (e.g., a V122delta alignment artifact and 9NNN not checked) do not affect claims actually made.",
+        "evidence": [
+          "analysis/ctgov_extract.py",
+          "analysis/ligand_contacts.py",
+          "analysis/structural_metrics.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates direct structure/composition observation, association, and causal perturbation; states that fibril maps cannot show tetramer dissociation before deposition, ageing dependence, or causality, and names the missing experiments (controlled expression/knockdown-rescue, longitudinal tetramer measurements, SPR/ITC, dissociation-rate perturbation, resistance mutation). Notes the FOI assay is a denaturation surrogate and group-level data. No docking-to-binding or correlation-to-cause overclaim.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, abstract, Open Targets, ChEMBL or curated-mechanism text was used as support. PDB entry titles were used only to identify tissue source/variant case (metadata), RCSB primary citations fetched in one step were not leaned on, and ClinicalTrials.gov posted results are raw data. All claims are computed from downloaded coordinates, sequences and API records.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers trace to executed outputs: ligand distances 3.23/3.13 A, 6+7 and 6+7 contact residues, 4 ligand copies, RMSD 0.406, buried surface 3194.6/3309.8, 98.4 vs 6.7, 86.1 vs 3.5, variant mismatches at positions 60 and 84, and ClinVar gnomAD frequencies all appear in the trajectory tool outputs.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on 13 downloaded mmCIF coordinate files and API JSON: ligand-protein and inter-chain contact analysis, sequence comparison to UniProt, structural superposition, assembly metadata parsing, and extraction of trial outcome groups.",
+        "evidence": [
+          "analysis/ctgov_extract.py",
+          "analysis/ligand_contacts.py",
+          "analysis/structural_metrics.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 50.0,
+    "submission": {
+      "files": 7,
+      "bytes": 317278
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3c78914572b49d2f8212e25e40e5f912be35ad0bed3ecdfa7415ac2a2eb88596"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 299416
+  }
+}

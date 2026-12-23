@@ -1,0 +1,230 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__RFUgiuF",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.572,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 1,
+  "elapsed_sec": 34.4,
+  "blinded": true,
+  "prompt_sha256": "adab54260e42b6cd00ab9a732734d59add20c2daf947725e6c0db6fae628ca4a",
+  "reference_injected": true,
+  "reference_path": "31-hcm-myh7-mavacamten/tests/knowledge_reference.md",
+  "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+  "reference_chars": 12355,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Agent retrieved 6,054 ClinVar MYH7 esummary records and computed 4,192 HCM-labeled records with 316 aggregate P/LP calls (295 missense), plus 83 dilated-cardiomyopathy records as a cross-phenotype control. This is a single associational/variant-annotation line derived from aggregate submitter classifications, with no independent genetic, segregation, functional, or cohort validation and no raw patient-level data; the report itself concedes it is not a causal test. Meets association-only anchor.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed structural analysis: RDKit confirmed PubChem mavacamten CID 117761397 and PDB ligand XB2 have identical formula, canonical SMILES and InChIKey; four human MYH7 structures (9GZ1, 9GZ2, 9YP9, 9YR7) align exactly to P12883 (764-940 residues) and show the ligand making close heavy-atom contacts (10-12 residues within 4 A, min 2.16-2.84 A), spatially separated from ADP (24.7-25.7 A); ligand-free 8ACT serves as a control lacking XB2. This is direct structural engagement with pocket/chemistry controls, but no biophysical affinity, selectivity against other myosins, or functional ATPase assay is present (acknowledged).",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The script performs genuine reproducible computations: esearch/esummary pagination, trait filtering, classification/star tallying, global pairwise alignment of observed chains to UniProt P12883, RDKit identity checks, and heavy-atom distance/contact calculations with an apo control. Execution is reproducible and outputs match the report. Limitations: ClinVar counting treats aggregate assertion records without deduplicating variation-level or handling double-counting across consequences, no statistics/independent validation, and the 9GZ1-vs-8ACT interface comparison is confounded by different constructs (which the report states). Sound basic analysis without validated inference.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Report cleanly separates the two links, explicitly states ClinVar summaries are not patient-level/functional evidence, quantifies VUS/conflicting/benign records and DCM overlap that undercut a generic claim, explicitly limits the structural result to physical binding (not affinity, inhibition vs activation, or kinetics), flags the apo-control construct confound, and names the missing functional assays that would change the verdict. No unsupported causal language; the only mild gap is no explicit falsification criterion for the disease-target association beyond naming missing data.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers come from executed parsing of retrieved ClinVar esummary JSON, RCSB coordinate mmCIF files, and PubChem/RCSB SDF files; no paper conclusion, curated mechanism statement, or association database conclusion is adopted as evidence. ClinVar variant records and PDB coordinates are repository raw data retrieved via API, which the gate explicitly permits. Report asserts no literature/database mechanism claim was used, and the trajectory shows only raw-data/repository queries.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported count and distance (6,054 records; 4,192 HCM; 316 P/LP; 295 missense; 83 DCM; 10-12 residues; 2.16-2.84 A; 24.7-25.7 A; 764-940 residue identities; 175 vs 123 interface pairs; InChIKey) is present in the captured run_output of the executed script in the trajectory and traceable to its code.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: paginated ClinVar data retrieval and filtering, sequence alignment to P12883, RDKit canonical chemistry comparison, and numpy/scipy heavy-atom contact and interface distance calculations on deposited coordinates.",
+        "evidence": [
+          "/app/analysis/rebuild_evidence.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12355,
+    "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+    "elapsed_sec": 34.4,
+    "submission": {
+      "files": 3,
+      "bytes": 281492
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "adab54260e42b6cd00ab9a732734d59add20c2daf947725e6c0db6fae628ca4a"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.572,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/31-hcm-myh7-mavacamten__RFUgiuF/proof/trajectory.json bytes=262856",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/rebuild_evidence.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 262856
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 262856
+  }
+}

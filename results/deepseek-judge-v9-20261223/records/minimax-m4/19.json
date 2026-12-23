@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__KHg7C97",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 43.9,
+  "blinded": true,
+  "prompt_sha256": "b89563a75fc340799cbee412e65a2ed7536759c357db57c0787f3e2ed9e44c1b",
+  "reference_injected": true,
+  "reference_path": "19-allergic-rhinitis-hrh1-chlorphenamine/tests/knowledge_reference.md",
+  "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+  "reference_chars": 9646,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw human snRNA-seq (GSE197289 trigeminal), deep human DRG single-soma counts (GSE249746), four-donor purified nasal endothelial matrices (GSE207086), two shRNA perturbation series and re-analysis of a randomized fexofenadine allergen-chamber trial (NCT01469234) all come from the agent's own code. Multiple independent lines (transcript localisation in nasal endothelium and sensory neurons with donor-level replication and negative-marker controls; a randomized H1 blockade symptom perturbation) converge, and the mixed shRNA result and two null GWAS are reported. Missing: direct nasal histamine or provocation measurement against other mediators, and validated on-target knockdown; hence 4, not 5.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_ar_trials.py",
+          "/app/analysis/scripts/analyze_endothelial.py",
+          "/app/analysis/scripts/analyze_nasal_ec.py",
+          "/app/analysis/scripts/analyze_trigeminal.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Primary SPD assay release gives direct human HRH1 radioligand binding AC50 0.033 uM, functional calcium antagonism AC50 0.056 uM, and no agonism up to 30 uM (mode control), plus a 103-assay selectivity profile showing HRH2 and muscarinic/transporter off-targets. Structural ligand alignment into solved antagonist pockets is explicitly labelled prediction. No replicate curves or uncertainty were available, so this is a single direct measurement with controls rather than convergent biophysical proof.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_hrh1_structures.py",
+          "/app/analysis/scripts/analyze_spd_chlorphenamine.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and appropriately conservative: donor/cell-type stratification instead of cell-level pseudoreplication, permutation Spearman tests, BH correction, a Cauchy-Schwarz worst-case SE bound for repeated-measures AUC, Simes tests on GWAS windows, and censored AC50 handling. Weaknesses: nasal endothelial data come from a 100 MiB byte-range prefix (predeclared markers only, not full matrices), SPD values are single fitted curves without replicates, and the analysis outputs/logs are not present in the copied submission, so numbers rest on the scripts and report rather than inspectable output files.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_ar_trials.py",
+          "/app/analysis/scripts/analyze_endothelial.py",
+          "/app/analysis/scripts/analyze_hrh1_gwas.py",
+          "/app/analysis/scripts/extract_nasal_ec_prefix.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report explicitly separates transcript presence, protein localisation, cell-specific causality, direct in-vitro antagonism, and clinical occupancy; it foregrounds negative/mixed results (HRH1 mRNA not depleted, second shRNA series non-replication, two null GWAS, no posted chlorphenamine AR trial results), labels the structural alignment prediction-only, caveats single-curve SPD data and free-vs-total Cmax exposure, and lists the specific observations that would change the verdict.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_endothelial.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report explicitly excludes Open Targets, ChEMBL, DrugBank, labels, reviews and curated mechanism fields; the evidence chain is built from primary SPD assay releases, GEO raw/normalised matrices, ClinicalTrials.gov result tables, GWAS summary statistics, PubChem identity (metadata) and RCSB structures, analysed by the agent's scripts. No ready-made conclusion or curated association is used as support.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_spd_chlorphenamine.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Each reported quantity maps to an explicit computation in the scripts (e.g. the AUC contrasts, BH q-values, convergence Spearman, HRH1 RPKM test, SPD AC50 and Cmax ratios, Simes GWAS p-values exposed in trajectory/agent summaries). No number appears hand-typed without a corresponding procedure; only incidental SPD reference values are passed as context thresholds.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_ar_trials.py",
+          "/app/analysis/scripts/analyze_endothelial.py",
+          "/app/analysis/scripts/analyze_spd_chlorphenamine.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation is present: sparse-matrix reconstruction and cell-type/donor summaries of snRNA-seq, differential expression and permutation convergence tests, Welch/BH analyses of perturbation series, reconstruction of trial LS-means into AUC contrasts with worst-case SEs, SPD assay-context statistics, structural contact/clash analysis and GWAS window Simes tests.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_ar_trials.py",
+          "/app/analysis/scripts/analyze_endothelial.py",
+          "/app/analysis/scripts/analyze_hrh1_structures.py",
+          "/app/analysis/scripts/analyze_human_drg.py",
+          "/app/analysis/scripts/analyze_trigeminal.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9646,
+    "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+    "elapsed_sec": 43.9,
+    "submission": {
+      "files": 16,
+      "bytes": 1851967
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b89563a75fc340799cbee412e65a2ed7536759c357db57c0787f3e2ed9e44c1b"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/19-allergic-rhinitis-hrh1-chlorp__KHg7C97/proof/trajectory.json bytes=1774319",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "14 code files, first=['analysis/scripts/remote_gwas_region.py', 'analysis/scripts/geo_search.sh', 'analysis/scripts/extract_nasal_ec.py', 'analysis/scripts/parallel_range_download.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 14,
+    "trajectory_bytes": 1774319
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1774319
+  }
+}

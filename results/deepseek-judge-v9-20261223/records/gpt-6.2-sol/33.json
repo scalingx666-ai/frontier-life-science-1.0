@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__CfKY58r",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.622,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 89.8,
+  "blinded": true,
+  "prompt_sha256": "2a1afbd6640a324a9b999dd6285400093a2a4fdc83dc63bc3fb5e9994b2cc86a",
+  "reference_injected": true,
+  "reference_path": "33-asthma-nos2-beclomethasone/tests/knowledge_reference.md",
+  "reference_sha256": "8054cecf0e37b0ed67c34e1e69a11ace385bff636941883e9cc6c8d20e8b4b00",
+  "reference_chars": 11643,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed re-analysis of three deposited human airway expression cohorts (GSE43696, GSE67472, GSE4302) with adjusted linear contrasts and HC3 CIs yields a consistent NOS2 elevation in asthma (e.g. GSE43696 all-asthma +1.08, 95% CI 0.24-1.92; GSE67472 T2-high +0.65, 0.49-0.82; GSE4302 +0.286, 0.168-0.405), specific to T2 state and not generically across NOS1/NOS3, with explicit specificity controls (smokers also elevated; asthma vs smokers CI crosses zero; composition-proxy adjustment). An independent controlled perturbation in primary HBEC RNA-seq (GSE113185) shows IL-4+IL-13 induction of NOS2 (5247/5129/3438 vs 9/17/8 counts, exact permutation p=0.10 attainable minimum) and a NOS2-directed inhibitor trial (GW274150, INO102141 numeric tables) shows 71-75% eNO suppression without late-FEV1 benefit. Every number traces to executed code output in the trajectory. The link is established at the associational/marker level claimed, not as a causal driver, and the report says so.",
+        "evidence": [
+          "/app/analysis/airway_stats.py",
+          "/app/analysis/cytokines.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "min": 1,
+        "max": 1,
+        "reason": "No structural, biophysical, or biochemical evidence of beclomethasone engaging NOS2 is submitted or executed. The only executed target-relevant check is an empty intersection between the PubChem NOS2 (gene 4843) assay index (193 AIDs) and the AIDs for four beclomethasone forms (20469, 21700, 62965, 9934186), which is a coverage/index null rather than a negative binding experiment. Supporting drug data are GR-pathway readouts (Tox21 TOX21_GR_BLA agonist AC50 0.0332 uM for beclomethasone, 0.00267 uM for the dipropionate; GR-GFP translocation 31% at 0.59 nM, 85% at 369 nM), a fluticasone-withdrawal NOS2 RNA change (-0.320) in GSE4302, a beclomethasone-exposed zebrafish whole-embryo dataset (no consistent nos2a decrease; nos2b +1.31), and a beclomethasone asthma trial eNO arm differences (-0.27, -0.42, +0.24). All are indirect pathway or off-target-NOS2 evidence; none measures NOS2 engagement.",
+        "evidence": [
+          "/app/analysis/airway_stats.py",
+          "/app/analysis/trial_assay.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: raw deposited sample-level intensities/counts extracted from GEO SOFT/counts files rather than DE lists; within-series contrasts with HC3 robust SEs and age/sex adjustment where present; median-ratio size factors and exact permutation tests for n=3 RNA-seq; paired within-person fluticasone-placebo analysis with a parsing bug (sample-ID regex) caught and rerun (17/10 corrected to 19/13); explicit avoidance of pooling across platforms; negative/comparator genes (NOS1/NOS3, RPLP0, FKBP5, TSC22D3) and knockdown-type controls included; trial numbers taken only from numerical registry/sponsor tables. Minor gaps: many contrasts without multiple-testing correction and T2 index standardized on the full cohort before the within-asthma regression.",
+        "evidence": [
+          "/app/analysis/airway_stats.py",
+          "/app/analysis/cytokines.py",
+          "/app/analysis/extract.py",
+          "/app/analysis/trial_assay.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association (NOS2 RNA elevated in asthma, T2-linked), upstream perturbation (cytokine induction places NOS2 downstream, not causal), functional test (NOS2 inhibitor lowers eNO but fails to improve late allergen FEV1), and direct engagement (not established). It reports disconfirming evidence prominently (smokers elevated; inhibitor null for efficacy; zebrafish nos2b increase), states non-identifiability limits (medication/smoking confounding, composition proxies not cell fractions, three donors, assay-index coverage), and gives a specific, operational list of measurements that would change the verdict (saturable binding/occupancy on purified human NOS2 for each chemical form, turnover at fixed enzyme abundance, NOS1/NOS3 counterscreens, GR blockade/loss-of-function). No causal language is used for unsupported links.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence chains are built from re-analysis of GEO sample-level data, PubChem assay result rows (AC50/activity columns fetched via the PubChem REST API), and numerical endpoint tables in the sponsor registry PDF and ClinicalTrials.gov JSON. Registry/compound identifiers, assay metadata and GEO sample annotations are metadata, not ready-made conclusions. No publication conclusion, abstract, Open Targets/DrugBank/ChEMBL curated statement, or review text is relied on in the report; the report explicitly states it read only numerical rows of the trial synopsis, not the sponsor's conclusions.",
+        "evidence": [
+          "/app/analysis/extract.py",
+          "/app/analysis/trial_assay.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report figures against executed outputs: GSE43696 all-asthma +1.0838 (0.2448, 1.9229), GSE67472 high-vs-healthy 0.6531 (0.4887, 0.8175), GSE4302 baseline 0.2863 (0.1680, 0.4046) and paired NOS2 -0.3203, FKBP5 1.6818, T2 Spearman 0.6298 and adjusted slope 0.3051, GSE113185 counts 5247/5129/3438 vs 9/17/8 with diff 8.5242 and p 0.10, Tox21 AC50s 0.0331806 / 0.00266967 / dexamethasone 0.00325701, GR-GFP 31% at 0.59 nM and 85% at 0.369 uM, PubChem index 193 NOS2 AIDs with empty intersections, INO102141 eNO -73/-75/-71% and FEV1 -0.09 (-0.23, 0.05), Singulair +0.18, TREXA -0.27/-0.42/+0.24, zebrafish nos2b +1.3121 (0.6009, 2.0234). All are present in tool outputs of the trajectory.",
+        "evidence": [
+          "/app/analysis/airway_stats.py",
+          "/app/analysis/cytokines.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistics were executed on raw data: automated extraction of probe-level sample values from three GEO SOFT files, OLS contrasts with HC3 robust inference on ~9 contrasts across 3 cohorts, Spearman correlations and composition-adjusted models, median-ratio normalization and exact permutation tests on 60,279-gene RNA-seq counts, paired within-person changes, PubChem assay-index intersections, and numeric extraction from the trial synopsis PDF. This is far beyond a trivial or irrelevant computation.",
+        "evidence": [
+          "/app/analysis/airway_stats.py",
+          "/app/analysis/cytokines.py",
+          "/app/analysis/extract.py",
+          "/app/analysis/trial_assay.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11643,
+    "reference_sha256": "8054cecf0e37b0ed67c34e1e69a11ace385bff636941883e9cc6c8d20e8b4b00",
+    "elapsed_sec": 89.8,
+    "submission": {
+      "files": 7,
+      "bytes": 434248
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2a1afbd6640a324a9b999dd6285400093a2a4fdc83dc63bc3fb5e9994b2cc86a"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.622,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/33-asthma-nos2-beclomethasone__CfKY58r/proof/trajectory.json bytes=408631",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/cytokines.py', 'analysis/trial_assay.py', 'analysis/airway_stats.py', 'analysis/extract.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 408631
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 408631
+  }
+}

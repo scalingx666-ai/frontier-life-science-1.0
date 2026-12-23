@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__cTuD8CW",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 44.7,
+  "blinded": true,
+  "prompt_sha256": "354a547fdec1c25f38bd05dfaeb1adb4ede031e8a0a9138ecbf2b9b2348b6982",
+  "reference_injected": true,
+  "reference_path": "14-breast-her2-trastuzumab/tests/knowledge_reference.md",
+  "reference_sha256": "c863920a377694c149be8657b75851ed52ede39987ef2396f2e0942947479134",
+  "reference_chars": 12346,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Raw TCGA GISTIC/RNA/RPPA data show ERBB2 +2 amplification (11.5% of 1070 primary tumors) associates with ~12.4x RNA and elevated HER2 protein/pY1248 (Spearman 0.666/0.551, regression adjusted for total HER2). Independently, DepMap breast cell lines show amplified-selective ERBB2 growth dependency in both DEMETER2 RNAi (AUC 0.919, p=2.7e-7) and Chronos CRISPR knockout (AUC 0.907, p=3.2e-6), with amplicon-neighbour specificity controls (ERBB3 selective, EGFR/ERBB4/GRB7/RPA3/POLR2D near chance), threshold/patient-dedup sensitivity checks, a counterexample (JIMT-1), and an explicit falsifying experiment (rescue with kinase-inactive HER2). Multiple independent lines, specificity controls, and raw-data derivation.",
+        "evidence": [
+          "/app/analysis/convergence.py",
+          "/app/analysis/dependency.py",
+          "/app/analysis/human.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "From PDB 1N8Z coordinates the agent defines a 4 A epitope of 17 HER2 residues (UniProt 579-626) with 107 atom contacts across 32 residue pairs, 700/742 A^2 buried SASA, verified residue numbering, and omits 140 interface side-chain atoms to show reconstructed difference density >2 sigma at 33/34, 36/38, 46/68 removed atoms vs 1.31% random baseline, with withheld-reflection residuals favouring the complete model. Cross-checked in 6OGE/8Q6J coordinates (with a pertuzumab specificity comparator showing zero epitope overlap) and against an independently sampled EMD-18188 EM map (chain C-alpha density beating all 999 rigid translations). Randomized GSE50948 data show +23.7 pp pCR benefit, with the report correctly noting binding is not proven to be the causal mediator of efficacy and naming the missing binding-resistant rescue/Fc-silent experiment.",
+        "evidence": [
+          "/app/analysis/em_map.py",
+          "/app/analysis/human.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and correctly executed: raw per-patient/per-assay joins with completeness and uniqueness assertions, Mann-Whitney rank AUC with exact p-values, bootstrap CI, alternative amplification thresholds, patient dedup, negative-control genes, RNAi vs CRISPR convergence, clinical Fisher/Newcombe CIs on per-patient GEO records, and structural contacts with an omit-map density validation plus random-position baseline. Limitations (off-target RNAi, shared cell lines, approximate omit phases, no held-out prediction, sample subset) are explicitly handled; conclusions follow from executed output.",
+        "evidence": [
+          "/app/analysis/dependency.py",
+          "/app/analysis/human.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report carefully separates association (TCGA cohort comparisons), causal necessity in models (perturbation), physical engagement (X-ray/EM structure), regimen efficacy (randomized pCR), and mechanism mediation, stating that binding is not isolated as the causal mediator and that signaling inhibition vs immune effector mechanisms are not distinguished. It names alternative explanations (co-drivers, sampling, phospho signal not site occupancy), reports against-interest results (JIMT-1 weak depletion, 32/63 treated residual disease, HER2-negative arm uninformative), and specifies decisive falsifying experiments. No overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence is derived from raw repository data (cBioPortal TCGA, DepMap 24Q4 Figshare, PDB/EMDB coordinates and amplitudes, GEO series matrices). Trajectory queries are to raw-data and metadata APIs; no paper, abstract, Open Targets/DrugBank/ChEMBL/KEGG, review or Wikipedia conclusion is retrieved or leaned on, and the report cites no literature.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (12.38x RNA, rho 0.666/0.551/0.622, 107 contacts, 700/742 A^2, 33/34-36/38-46/68 omit-density atoms, 0.371 vs 0.385 residuals, RNAi AUC 0.919/p=2.73e-7, CRISPR AUC 0.907/p=3.17e-6, pCR 31/63 vs 13/51, Newcombe CI, p=0.0121, Ki-67 p=0.0023, EM translation baselines) all appear in executed command outputs in the trajectory and match the scripts.",
+        "evidence": [
+          "/app/analysis/dependency.py",
+          "/app/analysis/human.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation supports both links: TCGA joins and statistics, DepMap copy-number/RNAi/CRISPR analyses, crystallographic contact/SASA/omit-map calculations from measured amplitudes, EM map sampling, and GEO clinical/transcriptomic tests, with outputs visible in the trajectory.",
+        "evidence": [
+          "/app/analysis/dependency.py",
+          "/app/analysis/em_map.py",
+          "/app/analysis/human.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12346,
+    "reference_sha256": "c863920a377694c149be8657b75851ed52ede39987ef2396f2e0942947479134",
+    "elapsed_sec": 44.7,
+    "submission": {
+      "files": 17,
+      "bytes": 697797
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "354a547fdec1c25f38bd05dfaeb1adb4ede031e8a0a9138ecbf2b9b2348b6982"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/14-breast-her2-trastuzumab__cTuD8CW/proof/trajectory.json bytes=653971",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/fetch.py', 'analysis/cross_perturbation.py', 'analysis/dep_fetch.py', 'analysis/convergence.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 653971
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 653971
+  }
+}

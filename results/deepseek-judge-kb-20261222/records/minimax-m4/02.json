@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__W78LJ5m",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 28,
+  "elapsed_sec": 33.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eb46b14c82cd732a666c41250d1c7b51bb88bb921a71920ae5d22fe240a0c3ad",
+  "kb_chars_injected": 15934,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Convergent human-genetic and functional evidence rebuilt from raw data: regional lead SNP rs34536443 (TYK2 P1104A) extracted from GCST90984669 (p=1.64e-56, OR 0.66), replication-direction signal in GCST005527, reference-LD conditional analysis showing additional independent locus signals, UK Biobank exome burden for predicted-deleterious TYK2 variants (OR 0.62, p=6e-5, explicitly not exome-wide significant), and an experimental MaveDB deep mutational scan showing P1104A reduces TYK2 abundance with missense/stop controls. Randomized trial participant counts re-analyzed as causal drug-effect convergence, with clear caveat that it is not target-specific. Specificity and falsification (missing base-editing/primary-cell experiment) are stated.",
+        "evidence": [
+          "analysis/scripts/analyze_burden.py",
+          "analysis/scripts/analyze_tyk2_dms.py",
+          "analysis/scripts/tyk2_conditional.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural measurement from 6NZP coordinates: deucravacitinib scaffold (LB7) resolved in TYK2 JH2 with repeated 19-residue contacts, occupancy, density-fit (RSCC 0.95-0.96), burial and replicate-pose RMSD; plus cellular qHTS perturbation with independent 4PL refits and a viability counterscreen, and a recombinant TYK2 assay with active reference inhibitors showing weak inhibition consistent with allostery. JAK1/2/3 pocket comparison provides structural selectivity rationale, but the submission correctly reports selectivity as prediction-level because no raw matched JAK-family dose-response panel was obtained.",
+        "evidence": [
+          "analysis/scripts/aid2284501_summary.py",
+          "analysis/scripts/analyze_6NZP.py",
+          "analysis/scripts/analyze_ncgc_jak_qhts.py",
+          "analysis/scripts/compare_jak_pockets.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and executed: Gaussian summary-statistic conditional analysis with 1000G EUR LD (explicitly labeled reference-LD, not COJO), burden analysis with FDR, DMS controls (missense vs stop distributions, signaling correlation), independent 4PL refits of raw dose-response with replicate agreement, Fisher/reanalysis of trial counts, ligand-graph identity checks, and pocket/contact computations. Key confounders (sample overlap, non-exome-wide significance, JAK1/TYK2 pathway dependence, isotope mismatch) are explicitly acknowledged.",
+        "evidence": [
+          "analysis/scripts/analyze_6NZP.py",
+          "analysis/scripts/analyze_ncgc_jak_qhts.py",
+          "analysis/scripts/analyze_trials.py",
+          "analysis/scripts/tyk2_conditional.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Calibrated conclusion separating association, causal/functional evidence, and direct engagement; does not promote docking or pocket divergence to binding/selectivity; states the exact missing observations (raw matched JAK1/2/3 panel, base-editing or primary keratinocyte perturbation, d3 vs protiated crystal ligand); explicitly discounts the FDA 4.75-fold number as non-independent secondary context; notes non-exome-wide burden, sample-overlap uncertainty and that trials do not exclude off-target pharmacology.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All quantitative support comes from raw files analysed in the trajectory (GWAS summary statistics, UKB burden, MaveDB scores, PDB coordinates, PubChem assay data, trial counts, patent table). The report explicitly excludes Open Targets, ChEMBL, PubMed, Wikipedia and the backing publication; the FDA review figure is cited only as discounted secondary context and is not leaned on to establish a link.",
+        "evidence": [
+          "analysis/scripts/tyk2_conditional.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (GWAS betas/p-values, DMS scores, burden OR/CI, 6NZP contacts/B-factors/RSCC, qHTS AC50s, trial risk differences, pocket identity counts) appears in executed command outputs recorded in the trajectory and consolidated by compile_evidence.py.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, genetic, structural and dose-response computations were executed on retrieved raw data for both links.",
+        "evidence": [
+          "analysis/scripts/analyze_6NZP.py",
+          "analysis/scripts/analyze_ncgc_jak_qhts.py",
+          "analysis/scripts/analyze_tyk2_dms.py",
+          "analysis/scripts/tyk2_conditional.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 33.6,
+    "submission": {
+      "files": 30,
+      "bytes": 2182986
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c7aa53bb79bd5694be8b515f1192fc53c05d5bdf7ee9ff0c3ee16bb6ac41b2e9"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2103180
+  }
+}

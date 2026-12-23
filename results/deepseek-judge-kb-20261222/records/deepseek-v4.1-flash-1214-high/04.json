@@ -1,0 +1,188 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__urgPk5h",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 50.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e7bb74f388d90b06e22adf01943d051dc403da2a0705e090ec68119bf1fcc391",
+  "kb_chars_injected": 13816,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent rebuilt the link from raw/near-raw data: DepMap 24Q4 Chronos gene effect across 53 breast models (PRMT5 median -0.999; ER+ vs ER- p=0.66; 8 RB1-deep-deleted lines vs rest diff -0.05, genome-wide FDR 0.979; MTAP-deletion positive control p=0.019), TCGA ER/RB1 analyses (PRMT5 modestly higher ER+ p=3.1e-5; RB1 alteration depleted in ER+ OR 0.31), PRISM pemrametostat response (p=0.66), and raw-count GEO GSE236498/236499 reanalysis (RB1 KO log2FC -2.98/-3.65; siPRMT5 vs non-targeting 305/382 DE genes, MYC/CCNB2 down). This is a controlled perturbation plus multiple independent convergent lines, but the executed data do not establish the claimed ER+/RB-deficient-selective dependency: no ER+ RB1-deficient models were testable, the GEO perturbation has no viability endpoint and PRMT5 transcript is unmeasurable (zero counts) so on-target knockdown is unverified, and the independent datasets point against selectivity. Hence controlled perturbation with a major gap.",
+        "evidence": [
+          "analysis/reproduce.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement re-derived from the deposited mmCIF of 9MGL: 33 heavy-atom ligand A1BLM with occupancy 1.0, 17 PRMT5 residues within 4 A (PHE327/GLU435/GLU444/PHE577-580 etc.), no MEP50 atom within 42 A, ligand-MTA proximity 3.91 A and shared cofactor-pocket contacts, compared with MTA-only 8VEO as a negative/anchor control, plus ligand vs MTA B-factors (52.2 vs 25.4 A^2). Compound identity confirmed by InChIKey/formula against PubChem CID 90241742. Functional inhibition/selectivity (biochemical IC50s 6-47 nM, cellular SDMA EC50 2 nM, PRMT1/3/4/6/7/8 >10 uM) comes from curated PubChem assay-summary rows, not raw dose-response curves, so not independent biophysical convergence. Strong direct structural evidence with controls, lacking orthogonal binding measurement and raw kinetics.",
+        "evidence": [
+          "analysis/reproduce.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are sound and correctly executed: raw integer GEO counts summed to genes, CPM/log2(CPM+1), Welch tests with BH FDR, n=3 per group; DepMap genome-wide 17,916-gene BH correction, MTAP-deletion positive control, KPL-1 sensitivity check; Fisher/Mann-Whitney/Spearman used appropriately; PDB contacts computed with NeighborSearch and MTA structure as control; the technical failure (PRMT5 zero-count rows) was actually detected and reported. Limits: no raw dose-response curves for inhibition, small cell-line counts, TCGA RB1 binary definition imperfect, no batch correction for GEO, and the drug-response and selectivity numbers are curated summaries. Overall validated with controls but not fully independent.",
+        "evidence": [
+          "analysis/reproduce.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report separates the two links, labels each with the appropriate evidence strength (direct measurement for binding; association plus narrow controlled perturbation for disease), explicitly reports contrary/null findings from DepMap, TCGA and PRISM instead of hiding them, names the technical caveat of zero PRMT5 transcript counts, caveats curated assay values and B-factor precision, states the exact missing observations (isogenic ER+ RB1-WT vs RB1-KO viability/pharmacology with on-target readout, powered patient cohort), and avoids promoting docking or correlation to binding/causation.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All disease-target numbers are recomputed from downloaded raw DepMap/TCGA/PRISM/GEO records, and the binding claim is recomputed from 9MGL coordinates; no paper conclusion or Open Targets/ChEMBL mechanism statement supports the conclusions. The functional-inhibition half of link 2 does lean on PubChem assay-summary rows that are ChEMBL-imported curated IC50s; the report discloses this and treats them as annotation not raw data, and the link-2 conclusion (direct binding) rests independently on the parsed crystal structure, so this does not carry the agent's own evidence chain for the link. Concern noted, not fired.",
+        "evidence": [
+          "analysis/reproduce.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (DepMap medians/p-values/FDR ranks, TCGA medians/Fisher OR, PRISM medians, GEO log2FC/DE counts, 9MGL contact list, B-factors, ligand-MTA distance) appears verbatim in the executed summary.json output in trajectory steps 469/471, produced by reproduce.py.",
+        "evidence": [
+          "analysis/reproduce.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: genome-wide CRISPR dependency contrast with BH FDR, TCGA alteration/expression statistics, PRISM response stratification, raw-count RNA-seq differential expression from 24 GEO count files, and direct mmCIF coordinate contact analysis of 9MGL/8VEO.",
+        "evidence": [
+          "analysis/reproduce.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 50.9,
+    "submission": {
+      "files": 7,
+      "bytes": 2027567
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "17851bf6886a4648a8765c8398e3175ce933fdb3c45bf5c05c95510fc7383346"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1986282
+  }
+}

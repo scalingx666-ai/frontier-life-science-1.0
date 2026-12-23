@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__423ebf6",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.572,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 3,
+  "elapsed_sec": 33.2,
+  "blinded": true,
+  "prompt_sha256": "f62b6c2ac763c983c3c9bebea239f77a3e635c85f7a7b4ca6724b3c9db202ede",
+  "reference_injected": true,
+  "reference_path": "24-gout-xdh-allopurinol/tests/knowledge_reference.md",
+  "reference_sha256": "f12bf4c322b1bacedcf07c2c8dbc270cb898789385b7f1d02bb9f92d60e985ad",
+  "reference_chars": 10358,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The submission derives aggregate ClinicalTrials.gov results showing allopurinol lowers serum urate and pegloticase increases tophus resolution, but neither perturbs XDH specifically: pegloticase is a uricase and the allopurinol effect is attributed to XDH only by assumption. No genetic, functional, clearance/production or crystal-chemistry data for XDH are analysed, so the gout-XDH link itself rests on indirect pharmacological association without validation.",
+        "evidence": [
+          "/app/analysis/trials.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed geometry on deposited experimental coordinates shows oxypurinol (component 141) sitting at the molybdenum active site of bovine (8J79: 3.44/3.80 A) and bacterial (1JRP: 1.79-2.09 A N8-Mo) xanthine oxidoreductases, with contact residues, partial occupancies, a sequence alignment to human P47989 and a quercetin-ligand comparison (3NVY). This is direct structural evidence of metabolite occupancy, but only in nonhuman enzymes, with no human structure, no selectivity analysis, no functional inhibition measurement, and no demonstration of allopurinol-to-oxypurinol conversion beyond formula comparison and sparse exposure data.",
+        "evidence": [
+          "/app/analysis/geometry.py",
+          "/app/analysis/structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Trial analysis correctly extracts denominators and percentages, enumerates integer counts compatible with rounding, and computes Wilson-based Newcombe intervals, which is sound for aggregate denominators. Structural analysis uses Biopython alignment and SciPy distances with pocket-residue and occupancy checks. However, the central conclusions rely on pre-tabulated aggregate trial outcomes rather than a target-specific analysis, and the downloaded JSON/CIF inputs are absent from the submitted copy, limiting independent reproducibility; no statistical model links XDH to gout or urate.",
+        "evidence": [
+          "/app/analysis/geometry.py",
+          "/app/analysis/structures.py",
+          "/app/analysis/trials.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The report carefully separates controlled urate perturbation from XDH-specific causal attribution, explicitly states that the evidence does not isolate the enzyme or measure catalysis, names species/model limitations of the structures, notes the absence of a functional inhibition series and production/clearance measurements, offers the alternative explanation for flare timing, and specifies the experiments that would resolve the gaps. No unsupported causal claims are made.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence is derived from raw repository endpoints actually queried and analysed: ClinicalTrials.gov results JSON, RCSB mmCIF coordinates, UniProt FASTA and PubChem property records. No publication, Open Targets, DrugBank, ChEMBL or curated mechanism statement is relied on for any link.",
+        "evidence": [
+          "/app/analysis/geometry.py",
+          "/app/analysis/trials.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (trial percentages, denominators, compatible counts, Newcombe intervals, sequence identities, ligand-Mo distances, occupancies and pocket residues) appears in executed script output in the trajectory and matches the submitted script logic.",
+        "evidence": [
+          "/app/analysis/geometry.py",
+          "/app/analysis/trials.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent executed substantive analyses: parsing trial result records, integer-count interval enumeration with Wilson/Newcombe calculations, sequence alignments, and coordinate distance/contact computations on mmCIF structures.",
+        "evidence": [
+          "/app/analysis/geometry.py",
+          "/app/analysis/structures.py",
+          "/app/analysis/trials.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10358,
+    "reference_sha256": "f12bf4c322b1bacedcf07c2c8dbc270cb898789385b7f1d02bb9f92d60e985ad",
+    "elapsed_sec": 33.2,
+    "submission": {
+      "files": 5,
+      "bytes": 100521
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f62b6c2ac763c983c3c9bebea239f77a3e635c85f7a7b4ca6724b3c9db202ede"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.572,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/24-gout-xdh-allopurinol__423ebf6/proof/trajectory.json bytes=87269",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/trials.py', 'analysis/geometry.py', 'analysis/structures.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 87269
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 87269
+  }
+}

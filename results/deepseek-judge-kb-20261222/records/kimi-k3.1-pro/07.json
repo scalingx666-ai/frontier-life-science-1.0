@@ -1,0 +1,188 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__f8UZDzL",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 21,
+  "elapsed_sec": 60.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e8613323669cc2238c2adc2789d544f5a8d28fd5a36d21dda45182598ae5c06c",
+  "kb_chars_injected": 14714,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Three independent raw/near-raw datasets were analysed: GSE114007 raw RNA-seq counts with TMM/limma-voom (unadjusted CTSS logFC +0.806, P=0.0105, BH=0.041; age/sex-adjusted P=0.186, BH=0.449), GSE98460 donor-level microarray (regional logFC -0.848, P=0.020; BMI rho -0.10, P=0.65) and GSE255460 per-sample single-cell count matrices (135,896 cells, 19 libraries, 11 donors) summarised at donor/donor-zone level with exact rank tests. Specificity controls are strong: catabolic FC cells are confirmed MMP13/ADAMTS4/ADAMTS5-high by the same tests yet CTSS is not enriched there (mean deltas -0.055/-0.001, BH 0.66/0.44), while the CTSS-high signal sits in the minor InfC population (78.8% detection) that is 79% supplied by one donor. All numbers in the report are traceable to executed trajectory outputs (e.g. steps 108, 301, 347-349). The evidence establishes a weak, confounder-sensitive association that partly contradicts the proposed chondrocyte/catabolic enrichment, not a validated OA-specific mechanism; protein/activity and perturbation evidence are absent. This is multi-line raw-data support with specificity controls, hence 4 rather than higher.",
+        "evidence": [
+          "analysis/bulk_ctss_controls.py",
+          "analysis/bulk_limma.R",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Only docking was executed. It is well controlled for a docking study: crystal ligand 2FC was redocked to the 4P6E pocket at 0.70-1.09 A top-pose RMSD across three seeds (pocket recovery control), riluzole was docked with three seeds (top scores -6.052/-6.082/-6.084 kcal/mol, spread 0.032), and a size-stripped 2-aminobenzothiazole comparator was scored (-5.027). Pose metrics show no riluzole heavy atom within 5 A of Cys25 SG (best top-pose 6.05 A) or His164 NE2 (9.3 A), so the docking actually provides no evidence of catalytic-pocket engagement. No binding, inhibition, competition, selectivity counter-screen or measured affinity exists; the comparator is not a validated non-binder and Vina scores are not affinities (explicitly acknowledged). Structural/pocket evidence with some controls = 3.",
+        "evidence": [
+          "analysis/dock_ctss.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly rigorously executed: filterByExpr + TMM + voom/limma with robust eBayes and explicit age/sex-adjusted model (the confounding age difference 36.6 vs 66.2 years was recognised and reported); donor rather than cell as the independent unit (avoiding pseudo-replication) with exact Wilcoxon/Mann-Whitney tests, BH correction per test family, depth-residualised sensitivity analyses and within-donor centring; matrix gzip/SHA256 validation and barcode-exact joins verified before analysis; docking used a defined 4P6E pocket, a redocked crystal-ligand control, three independent seeds and explicit distance metrics. Limitations: the report cites several results tables and one final inference script (analysis/results/*, analysis/docking/*, analysis/inference_donor.py) that are not present in the submitted /app copy, so only the trajectory logs verify those numbers; some intermediate analyses were superseded after bugs (documented in trajectory). Sound, validated analysis with controls = 4.",
+        "evidence": [
+          "analysis/bulk_limma.R",
+          "analysis/dock_ctss.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration. The two links are scored separately; the bulk association is explicitly demoted to covariate-sensitive and the single-cell result is reported as contradicting catabolic-cell CTSS enrichment. Docking is labelled 'a predicted pose is not a binding assay', with the 6.05 A Cys25 distance reported rather than hidden, Vina scores declared non-affinities, and the comparator declared not a validated nonbinder. The report states alternative explanations (age/sex confounding, InfC donor imbalance, scRNA dropout, annotation labels), lists the exact missing observations (purified-CTSS proteolysis dose-response, SPR/ITC, active-site mutant, co-crystal, chondrocyte CTSS-loss-of-function with matrix-degradation endpoints), notes the GEO perturbation search is a negative search not proof of absence, and warns that even an observed riluzole phenotype would need target-engagement evidence to be attributed to CTSS. No unsupported causal or engagement language remains.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report explicitly states study summaries were not used and no curated target-disease/target-drug conclusions were taken; it does not cite the 2024/2026 repurposing paper or any database mechanism statement. Trajectory retrieval is limited to GEO series metadata (accessions, design, PubMed IDs attached to records), UniProt sequence/feature numbering (residue positions for structural mapping) and PubChem compound identity - metadata or documentation, not conclusions. All evidence claims are recomputed from raw counts, matrices and coordinates in executed commands.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against executed outputs in the trajectory: bulk limma logFC 0.80634/P=0.01052/BH=0.04087 and adjusted 0.70433/P=0.18622/BH=0.44910 (steps 108, 301); docking scores -6.052/-6.082/-6.084, 2FC redock RMSD 1.086/0.922/0.699 and riluzole Cys25 distances 6.051/6.081/6.080 A (steps 288, 296); donor-level enrichment deltas/P/BH values (steps 347-349); cell description 78.796% CTSS detection and 6.9097 CP10K in OA InfC, 0.10885 CTSS vs 1.13623 MMP13 in FC (steps 310, 322, 345). All traceable to computations.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: limma-voom differential expression on raw GSE114007 counts, donor-level exact rank tests on 135,896 single cells from raw MatrixMarket matrices, microarray region/BMI models, and Vina docking with redocking RMSD and active-site distance metrics on 4P6E coordinates. Executed outputs are present throughout the trajectory.",
+        "evidence": [
+          "analysis/bulk_limma.R",
+          "analysis/dock_ctss.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 60.5,
+    "submission": {
+      "files": 23,
+      "bytes": 1611239
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f2ccb73552af86ce54e18414b28346a7077ba221cf19ae19a1887b0abf737f15"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1540927
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__6188ae0",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.664,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 31.0,
+  "blinded": true,
+  "prompt_sha256": "2eeea8d3e8f8e643d8b66c3b2646eba49de29c01ae748fb9b30a66c599c8ebff",
+  "reference_injected": true,
+  "reference_path": "21-pain-fever-ptgs-ibuprofen/tests/knowledge_reference.md",
+  "reference_sha256": "a55afef6d907c59a4f2e6a51687c3fe9d0ecb1145dcd5a2eab47ce162e4b4ed2",
+  "reference_chars": 12251,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Two raw RNA-seq analyses: a PGE2-exposure DRG experiment (GSE268606) and an LPS vs saline brain-endothelial TRAP experiment (GSE253438). The LPS perturbation is a controlled comparison showing selective Ptgs2 induction (~11.6x) over Ptgs1 (~0.77x) with a Socs3 positive control, supporting induction of synthesis machinery; the DRG arm is a null/noisy test (permutation 11/35, 17/35) and PGE2 bypasses COX. No prostaglandin flux, neuronal excitability, temperature/set-point or hypothalamic localisation was measured, so causality for pain/fever is not established.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/extra.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed coordinate analysis of deposited co-crystal structures 1EQG (ovine COX-1, 2.61 A) and 4PH9 (mouse COX-2, 1.81 A) finds ibuprofen in the substrate channel of both isoforms with conserved contacts to Arg120/Tyr355 (COX-1) and Arg121/Tyr356 (COX-2) at 2.4-3.0 A in both chains, plus O-to-N/O hydrogen-bond distances. This is direct structural evidence of occupancy in both orthologs, but there is no human structure, no inhibition/biophysical assay, and no selectivity comparison or negative control; the report explicitly limits the claim to structural engagement.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/extra.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Simple, correctly executed methods: NeighborSearch contact distances from PDB coordinates, CPM normalisation by deposited gene-count totals, Welch tests on log2(CPM+0.1), and exact label permutation tests. Limitations are acknowledged (unadjusted multiple comparisons, n=3/4, crystallographic chains not independent, orthologs not human, transcript abundance not activity). No independent validation or broader specificity controls, so sound basic analysis rather than validated design.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/extra.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report consistently separates association, perturbation, structural occupancy, catalytic inhibition and physiological causality; it explicitly reports non-significant permutation results, notes that PGE2 bypasses COX, that LPS is a broad perturbation, that whole-brain endothelium is not hypothalamus, and that coordinates cannot measure affinity or isoform selectivity. It names the specific missing observations (matched isoform perturbations with product measurement, nociceptor firing, hypothalamic PGE2/temperature with rescue) and makes no unsupported causal claims.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence comes from downloaded RCSB coordinate files and GEO expression/annotation files that were computed on. RCSB full-text search was used only to locate raw structure entries (repository API), and no paper, database mechanism statement, label or curated association was used as support.",
+        "evidence": [
+          "/app/analysis/fetch.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported distances, means, fold ratios, p-values and permutation counts match the executed outputs in the trajectory (analyze.py and extra.py runs).",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/extra.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw PDB coordinates and GEO count/FPKM matrices: distance/contact calculations, CPM normalisation, Welch t-tests and exact permutation tests.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/extra.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12251,
+    "reference_sha256": "a55afef6d907c59a4f2e6a51687c3fe9d0ecb1145dcd5a2eab47ce162e4b4ed2",
+    "elapsed_sec": 31.0,
+    "submission": {
+      "files": 5,
+      "bytes": 76913
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2eeea8d3e8f8e643d8b66c3b2646eba49de29c01ae748fb9b30a66c599c8ebff"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.664,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/21-pain-fever-ptgs-ibuprofen__6188ae0/proof/trajectory.json bytes=66960",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "3 code files, first=['analysis/fetch.py', 'analysis/extra.py', 'analysis/analyze.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 3,
+    "trajectory_bytes": 66960
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 66960
+  }
+}

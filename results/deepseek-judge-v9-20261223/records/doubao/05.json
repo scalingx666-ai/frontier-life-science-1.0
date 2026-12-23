@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__e4UXjVV",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 27,
+  "elapsed_sec": 84.5,
+  "blinded": true,
+  "prompt_sha256": "4dc26d6bcf8aabe6b7184a381e8ee8d5835254730018607b351c9939188b7e82",
+  "reference_injected": true,
+  "reference_path": "05-asthma-il4r-dupilumab/tests/knowledge_reference.md",
+  "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+  "reference_chars": 12177,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed genetic analysis from raw summary statistics: GCST90399686 asthma GWAS (121,940 cases) and FinnGen R12 J10_ASTHMA_EXMORE extracted at the IL4R region, cis-eQTL instruments harmonized on position/ref/alt from eQTL Catalogue r8 datasets, Wald MR with delta-method SE (GTEx blood theta=-0.165, F=123; OneK1K Tcm theta=-0.170, F=38), approximate-Bayes colocalization replicated across ~18 cell/tissue contexts with 27 prior combinations, 1000G GRCh38 LD-informed conditional analysis, and IL21R as a neighbouring-gene negative control. This is genuine genetic causal-inference evidence, but it remains associational/MR-level: the locus is multi-signal, PP.H4 swings from 0.954 (25 kb blood isoform window) to 1.1e-7 (broad window), the same signal colocalizes in Th17/CD4/effector cells as much as Th2, and there is no functional or perturbation evidence in a disease-relevant cell state (no ligand-stimulated eQTL, pSTAT6, or allele editing). The reported 'suggestive-to-moderate causal support' is the ceiling the data reach.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gcst_replication.py",
+          "/app/analysis/scripts/coloc_prior_sensitivity_gcst.py",
+          "/app/analysis/scripts/ld_conditional.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement rather than docking: raw coordinates of PDB 6WGL (dupilumab Fab chains A/B bound to IL-4Ralpha chain C, 2.82 A) were downloaded and analysed with DBREF-mapped UniProt numbering, KD-tree heavy-atom contacts at 4.5 A (15 receptor residues, 953.96 A^2 Shrake-Rupley receptor BSA) against cytokine-bound comparators 1IAR (IL-4, 17 residues, 754.97 A^2) and 3BPO (IL-13, 14 residues, 651.01 A^2). Dupilumab masks 9/17 IL-4 and 6/14 IL-13 receptor contacts and 6 of the 12 residues shared by both cytokines; cutoff sensitivity 3.5-5.0 A (3/5/6/7 shared residues) and a D1-superposition steric occlusion model with C-alpha RMSDs 0.65/0.77 A were run, and two implementation bugs (rotation right-multiplication, third-chain BSA contamination) were found and fixed. Missing: no affinity/neutralisation or competition assay, no experimental ternary complex, and no selectivity control against unrelated receptors, so binding is established but direct biophysical engagement kinetics are not.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_structure_interfaces.py",
+          "/app/analysis/scripts/validate_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and validated: exact position/ref/alt harmonization instead of rsID matching, positive-SE filtering, delta-method MR SEs, F statistics, multi-window ABF colocalization with synthetic positive/negative controls (same-signal H4~1, distinct H3~1) and 27-prior sensitivity, 1000G high-coverage GRCh38 LD after catching a GRCh37 build mismatch, forward-selection conditional GWAS, and explicit assumptions (one shared causal variant, unknown GWAS/eQTL sample overlap, no audit of FinnGen overlap or Th2-meta overlap). Residual gaps: single-instrument MR leaves pleiotropy untested, several contexts are underpowered, and the Th2 'meta-analysis' aggregates datasets with unaudited overlap; the report flags these rather than hiding them.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_all_il4r_eqtl_gcst.py",
+          "/app/analysis/scripts/coloc_analysis.py",
+          "/app/analysis/scripts/fetch_1000g_ld.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Clear separation of association, causal inference, and direct engagement: the report refuses to call the blood-eQTL MR definitive, explicitly declines to use the strongly positive splicing Wald ratio (theta=+0.061) because colocalization favours distinct signals (PP.H3~1), notes that Th17/BLUEPRINT CD4 colocalize as strongly as Th2 so mediation is not Th2-specific, labels the superposition as a rigid-body model rather than an observed ternary complex, and states the exact missing observations (isogenic allele editing/CRISPRi with rescue, ligand-specific IL-4/IL-13 challenges with pSTAT6 readout; SPR/BLI/ITC, neutralization IC50, competition assay or ternary structure). No overclaiming; residual uncertainty is stated numerically.",
+        "evidence": [
+          "/app/analysis/scripts/validate_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report cites no publication, abstract, DOI, Open Targets/DrugBank/ChEMBL record or other curated statement. All numbers trace to executed code on raw summary statistics and PDB coordinates; database use was limited to locating and downloading raw files (GWAS Catalog file index, FinnGen, eQTL Catalogue, RCSB) and to metadata fields such as sample size, dataset labels and pmid, which are not conclusions.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked headline values against tool outputs in the trajectory: MR theta=-0.1653 (F=123.35), theta=-0.1703, Th2 meta theta=-0.1809/F=13.40, Q=2.465/I2=18.9%, coloc PP.H4 0.954 / 0.758 / 1.14e-7 / 0.787 / 0.691 / 0.372 / 0.043 / 0.344 / 0.011 / 0.959 / 0.939 / 0.359, splicing PP.H3=0.999995 and PP.H4=1.36e-5, BSA 953.96/754.97/651.01 A^2, overlap 9/6/12 residues, occlusion 12/17 and 6/15 with RMSD 0.652/0.768, rs2074572 p=4.77e-41 all appear verbatim in executed outputs. No material number is unsupported.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_structure_interfaces.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed end to end: GWAS/eQTL merging and MR, ABF colocalization with synthetic controls and prior sensitivity, 1000G LD and conditional association, credible-set extraction, and structure contact/BSA/superposition geometry on raw PDB coordinates, with results printed and saved throughout the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gcst_replication.py",
+          "/app/analysis/scripts/coloc_analysis.py",
+          "/app/analysis/scripts/validate_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12177,
+    "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+    "elapsed_sec": 84.5,
+    "submission": {
+      "files": 29,
+      "bytes": 1407018
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4dc26d6bcf8aabe6b7184a381e8ee8d5835254730018607b351c9939188b7e82"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/05-asthma-il4r-dupilumab__e4UXjVV/proof/trajectory.json bytes=1319678",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "27 code files, first=['analysis/scripts/ld_conditional.py', 'analysis/scripts/query_il21r_eqtl.py', 'analysis/scripts/coloc_prior_sensitivity_gcst.py', 'analysis/scripts/query_eqtl_parquet.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 27,
+    "trajectory_bytes": 1319678
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1319678
+  }
+}

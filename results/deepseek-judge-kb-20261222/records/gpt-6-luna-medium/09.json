@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__21cb417",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 49.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "db646bb70d814dff6db05ed6f1f3c4d8358982db9a459816084891386461eafe",
+  "kb_chars_injected": 13476,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent re-analyzed the Achilles CERES gene-effect matrix (563 lines, 7 MPM) and found all seven MPM lines have negative BUB1 scores (median -0.808) but no significant difference from 553 other lines (MW p=0.29, bootstrap CI crossing zero) even after core-fitness adjustment and leave-one-out; TCGA co-expression with BUB1B/MAD2L1/TTK retained partial correlations after MKI67/CNA control (~0.55-0.61), while aneuploidy proxies collapsed to ~0 after proliferation adjustment; GEO normal-mesothelial comparisons were null or confounded. This is a real perturbation + expression analysis supporting a fitness dependency in MPM lines, but with no normal-mesothelial perturbation control, no independent screen replication, and no mechanistic (checkpoint/segregation) validation. Controlled perturbation with a major gap.",
+        "evidence": [
+          "analysis/arms.py",
+          "analysis/dependency.py",
+          "analysis/dependency_controls.py",
+          "analysis/tcga_analyze.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Agent parsed the deposited 6F7B mmCIF: ligand CVQ identity independently reproduced (RDKit InChIKey match to PubChem CID 118958833), 39 heavy atoms at full occupancy and lower B-factors than protein, close contacts of 2.55-3.10 A to kinase-pocket residues (Lys821, Asp946, Glu830, Tyr869, Met850), and superposition onto 4R8Q showing 15 CVQ atoms sterically overlapping ADP (min 0.447 A), implying ATP-competitive occupancy. This is direct structural engagement from real coordinates, not docking, with pocket checks; but there is no biochemical inhibition measurement, no affinity, no selectivity panel against related kinases, and no negative/decoys controls. The agent reports inhibition only as prediction and infers no IC50/Ki.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/identity.py",
+          "analysis/overlap.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully executed: bootstrap percentile CIs, Mann-Whitney tests, partial rank correlations with MKI67, PCNA and log2 CNA, regression on core essential-gene fitness with leave-one-out and sensitivity, arm-level and segment-burden CNA proxies at multiple thresholds, blob SHA-1 verification of the downloaded data, residue-matched C-alpha superposition, RDKit identity check. Confounders (proliferation, tissue composition) explicitly handled; interpretation does not exceed output. Minor gaps: processed (not raw) Achilles matrix from a third-party repo, unmatched model annotation source, no multiple-testing correction across many reported correlations.",
+        "evidence": [
+          "analysis/dependency.py",
+          "analysis/dependency_controls.py",
+          "analysis/sensitivity.py",
+          "analysis/tcga_analyze.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report opens by stating BAY-1816032 is preclinical, keeps the two links separate, explicitly denies selectivity relative to normal mesothelial cells, denies causal checkpoint/aneuploidy linkage after adjustment, states that structural contacts are geometric proximity and that steric overlap only predicts ATP-competitive inhibition, names the missing observations (matched normal-mesothelial perturbations, rescue, segregation assays, IC50/Ki with nucleotide concentrations), and enumerates alternative explanations (proliferation, tissue composition, scaffolding vs kinase activity). No overclaiming.",
+        "evidence": [
+          "analysis/overlap.py",
+          "analysis/sensitivity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report cites no papers, PMIDs or database mechanism statements; the only literature interaction was a PubMed esearch returning GSE ids, and its results are not leaned on. All conclusions come from Data retrieved as raw/near-raw matrices (Achilles gene effect, TCGA via cBioPortal API, GEO sample tables, PDB mmCIF, PubChem compound metadata).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline number checked (-0.808, 0.2915, -0.067, [-0.162,0.082], rho 0.888/0.845/0.905, partial 0.590/0.550/0.609, 0.279->0.092, contacts 2.55/2.94/3.10, RMSD 0.848, 0.447, B median 25.98, GEO medians 9.911/11.428 and 6.170/2.882, p=0.7) appears in executed command output in the trajectory.",
+        "evidence": [
+          "analysis/contacts.py",
+          "analysis/dependency.py",
+          "analysis/tcga_analyze.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed: decompression and parsing of a 69 MB Achilles matrix with statistics and bootstrapping, cBioPortal API retrieval and analysis of expression/segments/cytobands for 87 TCGA samples, GEO parsing, mmCIF structural contact and superposition analysis.",
+        "evidence": [
+          "analysis/dependency.py",
+          "analysis/structures.py",
+          "analysis/tcga.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 49.1,
+    "submission": {
+      "files": 17,
+      "bytes": 248902
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6887b62b50258469cb52c03113a7ccb7cd345865f5be70f2e9bd41ba643a02a6"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 220621
+  }
+}

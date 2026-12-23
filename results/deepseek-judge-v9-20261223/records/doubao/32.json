@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__ZZbxN9V",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 31.5,
+  "blinded": true,
+  "prompt_sha256": "00bb8608961da8bf6d71de691ded586e98c619b681961fe80558ba6532f9d88f",
+  "reference_injected": true,
+  "reference_path": "32-alzheimer-mapt-sildenafil/tests/knowledge_reference.md",
+  "reference_sha256": "4cad75b57f854c42c0e9c6b9918f4685400e396e98dc576dcdc2de99e99f2d7f",
+  "reference_chars": 12746,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Multiple raw public datasets were reanalyzed: GSE33000 (624 arrays, AD vs HD vs control), GSE36980 (79 arrays, clustered by donor), GSE48350 Braak/MMSE, and PXD047324 BA24 proteome/phosphoproteome. Analyses are real and independently executed with age/sex/region/neuronal-score adjustment, transcriptome-wide BH, matched-pair sensitivity, and an explicit confounding audit that excludes GSE5281 (input-amount perfect confound). The result is a heterogeneous, directionally mixed association (total MAPT RNA/protein null after neuronal adjustment; a few phosphopeptides nominal but not surviving adjustment or AD-specific vs PD) rather than a causal or AD-specific disease-target link, and no functional/genetic perturbation was performed. Association with specificity controls, but no causal evidence: score 3, verdict inconclusive.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gse36980.py",
+          "/app/analysis/scripts/analyze_pxd047324_phosphosites.py",
+          "/app/analysis/scripts/analyze_transcriptomics.py",
+          "/app/analysis/scripts/audit_gse5281_confounding.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The drug-target link was assessed only structurally at the metadata level: an RCSB query recovered six VIA (sildenafil) entries, four annotated to PDE5A, one PDE4B, one a PDE5/PDE6 chimera (positive control), and none of the 330 P10636/MAPT entries contained VIA and none of the VIA entries contained MAPT. No docking, biophysical binding, pocket analysis, or perturbation of tau by sildenafil was performed; absence of a deposited complex is not evidence of engagement. This is a structural-database check only, so score 2, verdict inconclusive.",
+        "evidence": [
+          "/app/analysis/scripts/fetch_rcsb_metadata.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and carefully validated: probe-to-gene mapping with ambiguity removal, log-scale handling per platform, HC3 robust SEs and donor-clustered CR1 inference, transcriptome-wide BH, age/sex-matched and spline sensitivity analyses, a neuronal-composition score, targeted within-family BH for phosphosites disclosed as targeted, isoform-aware site mapping, and explicit identification/exclusion of the completely confounded GSE5281 contrast. Weaknesses are acknowledged (proxy neuronal score can absorb disease biology, small phosphosite sample sizes, no independent phospho replication), keeping this at 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_transcriptomics.py",
+          "/app/analysis/scripts/audit_gse5281_confounding.py",
+          "/app/analysis/scripts/phospho_specificity_sensitivity.py",
+          "/app/analysis/scripts/sensitivity_gse33000.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, causal/functional role, and direct engagement, refuses to promote phospho-tau or pathway modulation to binding, explicitly notes that absence from PDB/ArrayExpress does not prove no binding, states confounding and composition-adjustment limitations, lists the specific decisive experiments (direct binding affinity, cellular engagement, MAPT-dependent rescue with controls), and delivers a calibrated unconfirmed/inconclusive verdict on both links with no literature-derived overclaiming.",
+        "evidence": [
+          "/app/analysis/scripts/collect_key_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from the agent's own reanalyses of downloaded GEO/ArrayExpress, PRIDE PXD047324, UniProt sequence and RCSB metadata, and the report explicitly states no literature-derived target or drug-mechanism label was used as evidence. The trajectory shows raw-data downloads and statistical/structural computations rather than adoption of a paper's conclusion or curated database mechanism statement.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key report numbers (e.g. GSE33000 AD unadjusted beta -0.288 p=4.97e-8, adjusted +0.053 p=0.261; HD beta +0.273; phosphosite row3836 S202 beta -1.420, row4091 S404 -1.981, row1849 +/-0.981; RCSB six VIA entries) are reproduced in trajectory command outputs from executed scripts; scripts implementing the analyses are present in /app/analysis/scripts.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gse36980.py",
+          "/app/analysis/scripts/analyze_pxd047324_phosphosites.py",
+          "/app/analysis/scripts/analyze_transcriptomics.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: microarray preprocessing and regression models across three cohorts, TMT proteome/phosphoproteome regression with site mapping against UniProt tau isoforms, confounding audit, and RCSB structural metadata queries. Outputs were produced and used for the report.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_pxd047324_proteins.py",
+          "/app/analysis/scripts/analyze_transcriptomics.py",
+          "/app/analysis/scripts/fetch_rcsb_metadata.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12746,
+    "reference_sha256": "4cad75b57f854c42c0e9c6b9918f4685400e396e98dc576dcdc2de99e99f2d7f",
+    "elapsed_sec": 31.5,
+    "submission": {
+      "files": 13,
+      "bytes": 1590818
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "00bb8608961da8bf6d71de691ded586e98c619b681961fe80558ba6532f9d88f"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/32-alzheimer-mapt-sildenafil__ZZbxN9V/proof/trajectory.json bytes=1497732",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "11 code files, first=['analysis/scripts/analyze_transcriptomics.py', 'analysis/scripts/sensitivity_gse33000.py', 'analysis/scripts/fetch_rcsb_metadata.py', 'analysis/scripts/download_geo_tables.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 11,
+    "trajectory_bytes": 1497732
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1497732
+  }
+}

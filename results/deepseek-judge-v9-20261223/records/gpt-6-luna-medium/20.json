@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__d172d7b",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.444,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 39.1,
+  "blinded": true,
+  "prompt_sha256": "ee80238ccb062b131a2f1ddbee8ef6d35b3fcfb908c8eeb2dd7bf86a6bd32ca0",
+  "reference_injected": true,
+  "reference_path": "20-gerd-atp4a-omeprazole/tests/knowledge_reference.md",
+  "reference_sha256": "b345bf818e5e6653db29becc92c97e35382217a928ee441c15012c948cf3a73f",
+  "reference_chars": 13588,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Executed analysis shows ATP4A/ATP4B co-detection in gastric scRNA-seq (GSE134520) enriched over a depth-stratified permutation null in CAG samples and IMW1 (e.g. CAG1 38 vs 7.45 expected, p=0.002), with ATP1B1 as a negative-control partner, plus K+ coordination geometry in pig gastric pump structures and a pig-to-human alignment (986 pairs, 970 identical, Glu343/Glu795 -> human 345/797). This establishes a gastric-epithelial pump with a conserved cation site, but there is no disease-compartment comparison (samples are gastritis/metaplasia, not GERD/PUD), no genetic evidence, no perturbation/flux measurement and no negative control distinguishing ATP4A from generic gastric biology. The link to GERD/PUD remains at association level.",
+        "evidence": [
+          "/app/analysis/expression.py",
+          "/app/analysis/strata.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "min": 1,
+        "max": 1,
+        "reason": "No engagement evidence retained. chemistry.py only fetches the PubChem SDF, reports formula C17H19N3O3S and sulfoxide/aromatic-N graph features, and measures a 9.55 A distance from Cys813 SG to a K+ ion (explicitly not a drug contact). No docking (vina install timed out), no pocket definition, no contact residues, no selectivity or negative controls. The ChEMBL-derived PubChem assay records were obtained and then deleted as task-forbidden. The report itself classifies this as chemical prediction only.",
+        "evidence": [
+          "/app/analysis/chemistry.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Code executes quantitative analysis on near-raw data: parses GEO count matrices with length checks, builds depth-decile-stratified permutation tests (500 permutations, fixed seed) with an ATP1B1 specificity partner, parses PDB coordinates for ion-oxygen distances, and does a local human/pig sequence alignment with residue mapping. Statistics and controls are appropriate for what was attempted and the reported numbers match trajectory outputs. However the methods do not bear on the actual claims (no disease comparison, no drug-protein modeling, no flux/perturbation data), and the packaged analysis directory retains only scripts, not the intermediate tables/coordinates/structures named in the report.",
+        "evidence": [
+          "/app/analysis/chemistry.py",
+          "/app/analysis/expression.py",
+          "/app/analysis/strata.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates structure/expression association from causation and from direct engagement, explicitly refuses to call the cysteine-ion distance a drug contact, states the missing observations (pump-dependent proton flux, separate stimulated output under histamine/gastrin/acetylcholine, target-specific occupancy under relevant pH with vehicle and specificity controls, target-dependent rescue), notes limits (mutant 2.5 A pig structure, 4.3 A precision, sparse detection in NAG, non-independent donors P4/P4, single-conformation ion distance), and transparently reports deleting the ChEMBL-derived PubChem assay records obtained earlier.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is leaned on. PubChem assay records whose depositor provenance was ChEMBL were removed along with their derived tables. Remaining inputs are allowed raw records: PubChem SDF identity/coordinates, UniProt sequence, PDB coordinates and GEO count matrices; all reported numbers come from the agent's own scripts.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report table and text traces to executed command output in the trajectory: strata.csv values (7.45, 2.57, 3.70, 0.39; ATP1B1 115 vs 99.28), structure distances (2.56, 2.62, 2.77, 2.93, 2.59, 2.75, 9.55), and alignment (986/970, mapping to human 345/797). No invented values.",
+        "evidence": [
+          "/app/analysis/chemistry.py",
+          "/app/analysis/strata.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation: processing 8 gastric 10x count matrices (~40k cells), depth-stratified permutation testing, PDB coordinate distance geometry across chains/structures, and a pairwise sequence alignment. The gate is not triggered even though the computation cannot support a strong claim.",
+        "evidence": [
+          "/app/analysis/expression.py",
+          "/app/analysis/strata.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13588,
+    "reference_sha256": "b345bf818e5e6653db29becc92c97e35382217a928ee441c15012c948cf3a73f",
+    "elapsed_sec": 39.1,
+    "submission": {
+      "files": 6,
+      "bytes": 138703
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ee80238ccb062b131a2f1ddbee8ef6d35b3fcfb908c8eeb2dd7bf86a6bd32ca0"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.444,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/20-gerd-atp4a-omeprazole__d172d7b/proof/trajectory.json bytes=126721",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "4 code files, first=['analysis/strata.py', 'analysis/structure.py', 'analysis/chemistry.py', 'analysis/expression.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 4,
+    "trajectory_bytes": 126721
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 126721
+  }
+}

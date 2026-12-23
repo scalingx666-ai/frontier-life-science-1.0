@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__RygDMq4",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 61.5,
+  "blinded": true,
+  "prompt_sha256": "e451f64cd7fd3b4c808a7963c5f50d85bfcd84682fd03744428dd1d4847c90b7",
+  "reference_injected": true,
+  "reference_path": "17-attr-cm-ttr-tafamidis/tests/knowledge_reference.md",
+  "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+  "reference_chars": 11352,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct, independently executed measurements establish TTR as the constituent of the disease fibril: ex vivo cryo-EM fibrils extracted from heart (WT ATTR entries 8ADE/8E7D/8G9R and hereditary V30M 6SDZ) are matched to the 3TCT native tetramer by Kabsch RMSD and contact-map Jaccard with a shuffled-coordinate null (max 0.062 vs ~0.44), and patient fat-biopsy MS tables contain both WT and mutant Ala117Ser TTR peptides with per-patient PSM counts. ClinVar pathogenic missense variants are mapped onto the crystallographically expanded tetramer and tested against interface/burial nulls (honestly reporting no interface enrichment and cutoff-dependent packing signal), with a benign-variant negative-control check. Multiple orthogonal lines plus specificity controls are present; held below 5 because the kinetic dissociation step central to the causal mechanism is not observed, only the native and fibril endpoints.",
+        "evidence": [
+          "/app/analysis/fibril_vs_tetramer.py",
+          "/app/analysis/interface_variants.py",
+          "/app/analysis/variant_packing.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Tafamidis identity is rebuilt from the PubChem structure (CID 11001318, SMILES/InChIKey) and matched by Morgan fingerprint against 226 ligands across 462 P02766 PDB entries; chemical component 3MI is the exact connectivity match (Tanimoto 1.0; next closest is an isomer at 0.69). Direct crystal complexes of 3MI with WT TTR (3TCT, 1.3 A, two antiparallel sites on the tetramer axis, 68 atom pairs <4 A, recurring Lys15/Leu17/Thr106/Ala108/Leu110/Ser117/Thr118/Thr119 contacts, ~90% ligand burial) and with Val122Ile TTR (4HIS) are analysed, with a structure-based specificity check that the channel does not exist in a monomer or in the fibril stack. Binding is therefore directly established with selectivity controls; score capped at 4 because no affinity, solution occupancy kinetic stabilisation, or non-binding analogue negative control is measured.",
+        "evidence": [
+          "/app/analysis/ttr_contacts.py",
+          "/app/analysis/ttr_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and correctly executed: crystallographic symmetry operators expanded with cell-aware fractional transforms, altloc and duplicate-ligand pitfalls caught and fixed in the trajectory, PISA-style buried area, Kabsch superposition, Fisher/Mann-Whitney tests with 5000 label permutations, shuffled-coordinate null for contact-map similarity, variant-identifier reconciliation (precursor vs mature numbering, reference-aa check), and chemical identity verified against RDKit structure assignment. Cutoff dependence and confounders (unmatched apo/mutant crystal pair, tissue source) are explicitly handled; each reported number appears in executed command output.",
+        "evidence": [
+          "/app/analysis/fibril_vs_tetramer.py",
+          "/app/analysis/interface_variants.py",
+          "/app/analysis/ttr_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates direct structural observation (tetramer assembly, ex vivo fibril identity, ligand-bound pose) from unmeasured mechanism (tetramer dissociation kinetics, solution affinity/occupancy, kinetic stabilisation), names the exact missing observations and the experiments that would supply them, reports negative/null results (no interface enrichment, no classical H-bonds, no usable benign-variant control, cutoff-dependent packing), and avoids inferring stabilisation from the crystal pose or any external trial result.",
+        "evidence": [
+          "/app/analysis/fibril_vs_tetramer.py",
+          "/app/analysis/ttr_contacts.py",
+          "/app/analysis/variant_packing.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from raw repositories (UniProt sequence, ClinVar records, PDB coordinate files, PubChem structure, PRIDE/MS tables, HPA expression) and the agent's own computations. No paper conclusion, abstract, mechanism database record (ChEMBL/Open Targets/DrugBank) or review is leaned on; the trajectory contains no such queries beyond incidental UniProt cross-reference metadata.",
+        "evidence": [
+          "/app/analysis/ttr_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (interface areas 1875/1682/767-880 A2, fibril RMSDs ~22 A and Jaccard ~0.44 with shuffled max 0.062, 120 alleles at 56 positions, Fisher OR 4.58 p=0.0096, 3MI Tanimoto 1.0 vs 0.69, 0.31 A ligand fit, 90.1/91.1% burial, PSM counts 6v3, 92v79, 17v17) were all traced to executed command outputs in the trajectory and are consistent with the provided scripts.",
+        "evidence": [
+          "/app/analysis/fibril_vs_tetramer.py",
+          "/app/analysis/interface_variants.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed structural, statistical and proteomic computation backs both links: PDB assembly expansion, ligand fingerprint matching, contact/burial analysis, variant enrichment statistics with permutation nulls, fibril-vs-tetramer superposition, and reanalysis of raw MS search tables.",
+        "evidence": [
+          "/app/analysis/fibril_vs_tetramer.py",
+          "/app/analysis/interface_variants.py",
+          "/app/analysis/ttr_contacts.py",
+          "/app/analysis/ttr_structure.py",
+          "/app/analysis/variant_packing.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11352,
+    "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+    "elapsed_sec": 61.5,
+    "submission": {
+      "files": 7,
+      "bytes": 803614
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e451f64cd7fd3b4c808a7963c5f50d85bfcd84682fd03744428dd1d4847c90b7"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/17-attr-cm-ttr-tafamidis__RygDMq4/proof/trajectory.json bytes=726098",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/fibril_vs_tetramer.py', 'analysis/interface_variants.py', 'analysis/ttr_structure.py', 'analysis/ttr_contacts.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 726098
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 726098
+  }
+}

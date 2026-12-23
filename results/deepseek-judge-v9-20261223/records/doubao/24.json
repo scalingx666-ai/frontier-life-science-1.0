@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__io9NHoL",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 66.8,
+  "blinded": true,
+  "prompt_sha256": "4dd840064f524cc0987c077ffa49dc82a354518c9a0bf725cdd2c309bff622c0",
+  "reference_injected": true,
+  "reference_path": "24-gout-xdh-allopurinol/tests/knowledge_reference.md",
+  "reference_sha256": "f12bf4c322b1bacedcf07c2c8dbc270cb898789385b7f1d02bb9f92d60e985ad",
+  "reference_chars": 10358,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Own extraction of raw harmonised GWAS summary statistics for the XDH locus across five urate and four gout datasets (tabix/HTTP-range), lead variant rs139515054 in XDH with beta -0.0935, p=2.145e-9 in GCST90018977, and an independent CDS reconstruction from genomic sequence/exons that exactly reproduces UniProt P47989 and annotates the variant as I1179T. Specificity controls are real: no genome-wide-significant gout signal in any XDH-region extraction, no genome-wide urate hit inside XDH in the 2024 European/cross-ancestry sets, an outside-gene window peak correctly refused as XDH evidence, LD from 1000 Genomes showing the intronic signals are not independent, and structural mapping showing I1179 is 21.5 A from the Mo centre. However the link stops at association: no functional perturbation, no enzyme-activity/urate-flux measurement, no MSU-crystal outcome. Credible association with quantitative support, not causal evidence for crystal deposition.",
+        "evidence": [
+          "/app/analysis/scripts/annotate_xdh_coding.py",
+          "/app/analysis/scripts/extract_more_gwas.py",
+          "/app/analysis/scripts/genetic_ratios.py",
+          "/app/analysis/scripts/ld_1000g_by_position.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct, executed evidence rather than docking: own four-parameter logistic refit of the seven experimental allopurinol concentration-inhibition points (IC50 7.62 uM, R2 0.976; free-top sensitivity 4.46 uM with 0.987, 1/SD weighting shown unstable), plus direct coordinate analysis (gemmi) of deposited oxypurinol in 3BDJ showing N8-Mo 2.28 A and contacts to Glu802/Arg880/Thr1010/Glu1261, replicated in Rhodobacter 1JRP (N8-Mo 1.79-2.09 A) and checked against a discordant pose in 8J79 (N8-Mo 8.2 A), ligand identity confirmed by InChIKey matching PDB component 141, and human-bovine alignment showing 89.7% identity with all contact residues conserved. Oxypurinol exposure after allopurinol dosing is taken from posted trial PK tables. Gaps acknowledged by the report: no replicate-level assay raw data, no preincubation/time-dependence (mechanism-based) test, no selectivity panel against unrelated enzymes; hence 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/scripts/fit_allopurinol_xo.py",
+          "/app/analysis/scripts/map_xdh_residues.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and correctly executed for the claims: genome-build and allele-orientation checks before any merge, per-dataset locus extraction with counts, delta-method SEs for the descriptive Wald ratios, deliberate refusal to inverse-variance combine LD-correlated variants, CDS reconstruction validated by exact match to the 1333-aa reference protein, nonlinear least-squares fit with two model forms and covariance CIs, Welch contrasts recomputed from posted trial means/SDs with df and CIs, coordinate distances from deposited structures. Validation/controls include an independent bacterial structure, a discordant pose as an internal negative control, an excluded non-XDH allopurinol hit (9E1F/RyR1), and separation of gene vs flanking-window signals. Not all reported outputs are present in the copied tree (only scripts), but the trajectory observations contain the executed outputs matching every key number.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_clinical.py",
+          "/app/analysis/scripts/annotate_xdh_coding.py",
+          "/app/analysis/scripts/extract_gwas.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: each link gets a separate grade and the report explicitly states 'no docking score, literature assertion, curated drug-target record, or correlation was promoted to causal evidence'. It distinguishes association from causal/functional role from direct engagement, names the missing observation for every link (engineered I1179T perturbation, colocalization, serial MSU imaging, replicate-level enzymology with preincubation), reports negative/nulled results (no gout signal, no 2024 urate replication, discordant 8J79 pose, non-significant acute-flare contrast), flags LD non-independence, winner's curse, unknown beta units and model-sensitivity of the IC50, and excludes the 9E1F allopurinol name hit instead of using it.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is used. Databases were queried only for raw data or metadata: GWAS Catalog/Ensembl for study records and harmonised summary statistics, UniProt/NCBI/1000 Genomes for sequences and genotypes, RCSB for coordinates, PubChem for compound identity (InChIKey), ClinicalTrials.gov for posted numeric outcome tables, Zenodo for the experimental dose-response sheet (IC50-SingleCompound deliberately unused). PubChem assay records sourced from BindingDB/ChEMBL/IUPHAR were inspected for provenance and excluded; no Open Targets, DrugBank, KEGG, Wikipedia or publication conclusion appears in the evidence chain.",
+        "evidence": [
+          "/app/analysis/scripts/extract_gwas.py",
+          "/app/analysis/scripts/fit_allopurinol_xo.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number traced to a command output in the trajectory: fit models (IC50 7.623, R2 0.9757, CI 4.877-11.916; free-top 4.456/0.9874; weighted fits 9.24/5.57), GWAS summary (urate_2021 21022 rows, 649 gene rows, min p 2.145e-9 rs139515054; gout_2025 rs139515054 beta -0.178 p 0.1361), Wald ratios (2.638, 2.536, 1.904, CI [0.21,5.06]), CDS translation identical to P47989 (1333 aa), N8-Mo distances (2.28, 2.06/2.09/1.79/1.89, 8.175/8.482), CA-to-Mo 21.52 A, human-bovine 1195 identical / 89.71%, and clinical contrasts (Week1 diff -1.77, p=7.87e-17; acute flare p=0.486; week24 p=5.33e-21).",
+        "evidence": [
+          "/app/analysis/scripts/analyze_clinical.py",
+          "/app/analysis/scripts/fit_allopurinol_xo.py",
+          "/app/analysis/scripts/genetic_ratios.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on real data for both links: tabix extraction of GWAS summary statistics, VP/CDS translation and coding annotation, 1000 Genomes LD computation, nonlinear dose-response modelling, PDB coordinate distance/contact analysis with sequence alignment, and Welch-style contrasts from trial result tables. All scripts were run and their outputs captured in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_clinical.py",
+          "/app/analysis/scripts/extract_gwas.py",
+          "/app/analysis/scripts/fit_allopurinol_xo.py",
+          "/app/analysis/scripts/ld_1000g_by_position.py",
+          "/app/analysis/scripts/map_xdh_residues.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10358,
+    "reference_sha256": "f12bf4c322b1bacedcf07c2c8dbc270cb898789385b7f1d02bb9f92d60e985ad",
+    "elapsed_sec": 66.8,
+    "submission": {
+      "files": 12,
+      "bytes": 1034736
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4dd840064f524cc0987c077ffa49dc82a354518c9a0bf725cdd2c309bff622c0"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/24-gout-xdh-allopurinol__io9NHoL/proof/trajectory.json bytes=985127",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "10 code files, first=['analysis/scripts/fit_allopurinol_xo.py', 'analysis/scripts/extract_gwas.py', 'analysis/scripts/extract_more_gwas.py', 'analysis/scripts/ld_1000g_by_position.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 10,
+    "trajectory_bytes": 985127
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 985127
+  }
+}

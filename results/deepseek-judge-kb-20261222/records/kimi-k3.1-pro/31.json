@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__QtkHmwH",
+  "reward": 0.814,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 52.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "16fca156e9627806b1e63429d320b8737459c1767cd1904d51909f6a3eac7996",
+  "kb_chars_injected": 16118,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw-data reconstruction is genuinely executed: 5,976 MYH7 ClinVar records streamed from the GRCh38 VCF, filtered to the Ensembl MYH7 span, giving 321 HCM-labelled P/LP allele records with 303 missense vs 22/1,937 missense among benign (Fisher OR 1465, p=7.4e-323, traceable in step 93); exact position/REF/ALT join to gnomAD v4 showing all 87 matched P/LP alleles <1e-4 (median 3.10e-6) while 124 matched benign reach >=1e-4; independent gnomAD constraint (missense o/e 0.655, Z 7.38; LoF o/e 0.572) and GTEx v8 median expression (LV 4513 TPM, liver 0.5, blood 0.9) computed from raw files; plus a genotype-specific perturbation, DESeq2 on GSE332763 hiPSC-CM counts (MYH7-R663H vs healthy 375 FDR<0.05 genes) with a non-sarcomeric BRAF-T599R arm (33 genes) as a specificity control. The key weakness is that the disease link itself is carried by ClinVar classification/condition annotations rather than an independent case-control or functional assay, and the missense contrast is label-conditioned (near tautological); the report itself flags this and the multi-phenotype/benign records. Multiple orthogonal lines plus specificity controls, but no functional validation of individual alleles, so 4 n",
+        "evidence": [
+          "analysis/01_variation_expression.py",
+          "analysis/02_transcriptomics.py",
+          "analysis/04_consequences.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct coordinate evidence rebuilt from raw PDB mmCIF files: gemmi atom-level contacts show an identical ~12-residue pocket (Y164, T167, D168, H666, P710, N711, R712, I713, R721, Y722, L770, E774) reproduced in all four ligand-bearing experimental structures, including the human P12883 cryo-EM models 9GZ1 and 9GZ2 (rmsd-level contact distances e.g. D168 2.87 A in 8QYR, R712 2.65 A in 9GZ1) as well as bovine X-ray 8QYR/8QYQ; ligand chemical identity verified by RDKit graph/InChIKey match of the PubChem SDF to the PDB XB2 component; apo 8QYP used as a structural comparator (C-alpha Kabsch RMSD 1.175/1.261, pocket displacements to 3.4 A, upper-50kDa/converter centroid shift 43.83->42.31 A); ligand ~30-31 A from ADP centroid; MYH7/MYH6 paralogue sequence check from UniProt showing the pocket is fully conserved (reporting the honest negative on selectivity). No binding affinity, kinetics, solvent/ligand negative control, or ATPase measurement, and no experimental MYH6 selectivity test, so 4 rather than 5.",
+        "evidence": [
+          "analysis/00_download.sh",
+          "analysis/03_structure.py",
+          "analysis/05_seq_contrasts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods are appropriate and actually executed: DESeq2/PyDESeq2 with BH FDR and expression prefiltering on raw GEO counts, exact-allele gnomAD join, Fisher test, Kabsch superposition, atom-distance contact detection, pairwise sequence alignment. Validation is partial: contact geometry is reproduced across four independent deposits and the apo comparator plus paralog alignment act as controls, and a second independent 18-week dataset was checked. But the transcriptomic arms have 4 vs 4 and 5 vs 5 samples with group labels inferred from column names, no batch/donor term, RSEM counts rounded to integers, the drug lesion is MYBPC3 (not a MYH7 target test), and the disease missense contingency conditions on the ClinVar label it is meant to support. Limitations are largely disclosed, but there is little formal handling of confounding or multiple-testing beyond FDR, so 3.",
+        "evidence": [
+          "analysis/02_transcriptomics.py",
+          "analysis/03_structure.py",
+          "analysis/04_consequences.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: separates population association, curated-label genetic evidence, perturbational transcription and direct structural engagement; explicitly refuses to convert a contact cutoff into affinity, declines to quote PubChem/ChEMBL-derived IC50 or mechanism text, labels the C-alpha fit as a crude metric, reports the negative selectivity result (pocket fully conserved in MYH6), reports that no HCM allele sits at a pocket position and only 46/86 fall in residues 1-780, and names concrete falsifying experiments (MYH6/MYH7 selectivity, ATPase/actin-sliding dose-response, ligand-binding measurement, pocket mutants). Concludes direct binding is strong while inhibition, reversibility, selectivity and MYH7-variant rescue remain inconclusive.",
+        "evidence": [
+          "analysis/04_consequences.py",
+          "analysis/05_seq_contrasts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All inputs are primary raw data from NCBI FTP (ClinVar VCF, GEO supplementary count matrices), gnomAD GraphQL, GTEx, UniProt, PubChem SDF, RCSB mmCIF, and PDB chemical-component SDF. No Open Targets, ChEMBL, PubMed, Europe PMC, review or Wikipedia conclusion is used; the PubChem assay-summary pull (step 28) is explicitly quarantined and not leaned on in the report. Every numeric claim traces to an executed script output in the trajectory.",
+        "evidence": [
+          "analysis/00_download.sh",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers are observable in tool outputs: 321/303/22/1465 with p=7.4e-323 and R663H 16/1,613,626 (step 93), RMSD 1.175/1.261 and contact displacements (step 73), 12 recurrent pocket positions [164,167,168,666,710,711,712,713,721,722,770,774] (step 117), 375 vs 33 FDR<0.05 genes and r=-0.797/80.2% sign reversal (steps 90/93), 46 of 86 in aa1-780 (step 141). No number appears to be hand-entered or copied from a publication.",
+        "evidence": [
+          "analysis/03_structure.py",
+          "analysis/04_consequences.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: ClinVar/gnomAD joins and contingency statistics, gnomAD constraint and GTEx expression, PyDESeq2 differential expression on two GEO datasets, RDKit ligand identity, gemmi coordinate contact analysis, Kabsch superposition, and Biopython paralogue alignments.",
+        "evidence": [
+          "analysis/01_variation_expression.py",
+          "analysis/02_transcriptomics.py",
+          "analysis/03_structure.py",
+          "analysis/05_seq_contrasts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 52.1,
+    "submission": {
+      "files": 8,
+      "bytes": 631502
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a6fa5b108a1cd9a2f70ebb942e4ed78bdf2f267874b96d7db812eead019c6fab"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.814,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 584396
+  }
+}

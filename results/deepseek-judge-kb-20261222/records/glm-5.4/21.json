@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__EiWwyCt",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 41.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "75d94a460797dd33d5f3a3d970e94fce3819d2b8e35f050f721be291ae2c3416",
+  "kb_chars_injected": 16141,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent analysed four independent GEO perturbation datasets from near-raw data: carrageenan DRG time course (size-factor normalised counts, OLS, BH FDR), direct PGE2 treatment of rat DRG neurons with design-preserving permutation test, human iPSC sensory-neuron inflammatory soup with batch adjustment, and LPS vs saline vs restraint stress in mouse PVH hypothalamus with a positive inflammatory control (Cxcl10 q=0.013). This is controlled perturbation with matched challenge controls, but only the hypothalamic Ptgs2 transcript induction is cleanly positive (n=2/group, raw p=0.0227, q=0.163), and there is no functional outcome (firing threshold, temperature, local PGE2). No causal disease-target claim is reached; the report says so. Controlled perturbation with a major gap -> 3.",
+        "evidence": [
+          "analysis/geo_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct measurement from deposited coordinates (no docking): heavy-atom contact distances and polar-contact criteria for every IBP copy in 1EQG (ovine COX-1, 2 copies, Tyr355 2.65-2.78 A, Arg120 2.70-2.84 A), 4PH9 (mouse COX-2, 2 copies, 1.81 A, Tyr356/Arg121), and 4RS0 (H90W mutant, used only as supporting and not as wild-type). Isoform-covered, residue-level, with the mutant and species differences handled explicitly and oxygens distinguished from non-polar contacts. Missing is any solution affinity, functional IC50 or selectivity ratio - the agent explicitly declines to claim one. Direct structural engagement with isoform comparison and controls -> 4.",
+        "evidence": [
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Sound, reproducible basic statistics: DESeq2-style median-of-ratios size factors, log2CPM with pseudocount, OLS contrasts with explicit residual df, BH FDR genome-wide, a 5000-permutation set test that preserves the 3/4/4 sample design with a fixed seed, Welch tests with within-set FDR and a positive control (Cxcl10), and assertion checks on all key outputs. Limitations are acknowledged (n=2, day0 naive not vehicle, FPKM not raw counts, average-difference not CEL, BH applied over 22 of 31 targeted genes is a minor inconsistency). No leakage or fabricated splits; a simple method done correctly with independent datasets and controls -> 4.",
+        "evidence": [
+          "analysis/geo_analysis.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: separates association/perturbation/crystal occupancy, refuses to convert crystal contacts into affinity, inhibition or a COX-1/COX-2 selectivity ratio, reports non-significant results as non-significant (permutation p=0.073 / 0.147 after correction, r=0.827 with p=0.122), names the exact missing observations (within-neuron current-clamp with vehicle and Ptgs1/Ptgs2 perturbation and PGE2 rescue; simultaneous body temperature plus local PGE2 with hypothalamic Ptgs2 loss; paired raw human COX-1/COX-2 concentration-response curves), and states what would change the verdict. No overclaiming anywhere.",
+        "evidence": [
+          "analysis/geo_analysis.py",
+          "analysis/structure_analysis.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No literature, abstract, Open Targets, ChEMBL mechanism or review conclusion is used to support any link. Only GEO, PDB, PubChem identity metadata and PDBe/PubChem assay metadata were retrieved; the agent explicitly deleted the cached PubChem assay summaries and states curated/literature activity claims were excluded from every calculation. All report numbers trace to its own executed code.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked outputs match the report: permutation p=0.0734, Bonferroni 0.1475, Scn set effect 0.6136, GSE367 Ptgs2 3 h difference 73.0 with p=0.0227, Cxcl10 q=0.0129, Ptgs1 day1 log2FC -0.229, 1EQG/4PH9 two IBP copies each; final inline assertions confirm the same values from the generated tables. No hand-typed number found.",
+        "evidence": [
+          "analysis/geo_analysis.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on real downloaded data: raw mmCIF distance/contact geometry for ibuprofen in COX structures, RDKit identity checks on the PubChem SDF, and multiple normalisation/regression/permutation analyses of four GEO datasets, plus figures generated from the result tables.",
+        "evidence": [
+          "analysis/drug_identity.py",
+          "analysis/geo_analysis.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.4,
+    "submission": {
+      "files": 7,
+      "bytes": 913183
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "010d562bcf319c5336da9923944e7f741daaee0a3b76c642312a659916e67d83"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 869887
+  }
+}

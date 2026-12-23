@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__aktJfiY",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 60.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5ec40878f0d698284130dd63da4b64c85dfcef7750c6b4413c8ee6630061ac52",
+  "kb_chars_injected": 16167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The required link (type-I IFN/TYK2 activation specifically in TDP-43-pathology-positive human AD brain vs justified controls) is not established. Human AD/LATE data were sought but ROSMAP required Synapse click-through credentials (documented in trajectory) and the open GSE352490 Xenium panel contains only 3 IFN/JAK/STAT genes and no TYK2, a negative feasibility check. The only executed analysis is a mouse BV2 microglial TDP43-NLS vs GFP DESeq2 (3 vs 3; 17/31 pre-specified IFN-signature genes up, 5 down at FDR<0.05; standardized-score Welch t=6.14, p=0.0036), but 6,653 genes change (non-specific), Tyk2 itself is unchanged (log2FC -0.058, FDR 0.68), and Ifnar1/Ifnar2/Ifih1/Mx1 go down. This is a generic perturbation-transcriptome association in a surrogate cell line, not evidence that the TYK2/IFN axis is active in the human TDP-43-positive AD compartment; the agent correctly says so.",
+        "evidence": [
+          "analysis/disease_tdp43_perturbation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct experimental engagement is derived from deposited raw structure: PDB 6NZP has deucravacitinib connectivity (PubChem SMILES comparison shows identical connectivity after stripping 3 deuterium, mass difference 3.01883 Da -> ligand is the non-deuterated N-methyl analogue), ligand occludes the TYK2 JH2 pocket in two independent chains with 90/97 heavy-atom contacts over 19 residues and polar contacts to Glu688, Val690, Lys642, Arg738, Gln597 (e.g. O1-Lys642 NZ 2.882/2.666 A), and all 62 ligand heavy atoms sample positive 6NZP CCP4 map density (median 0.531, 60/62 > 1 sigma). Selectivity is a structurally-supported prediction only: rigid backbone pose transfer gives 0 severe clashes in TYK2 controls vs 3/11 in experimental JAK1/JAK2 pockets and 4/7/9 in AlphaFold JAK1/JAK2/JAK3, with 11/19, 10/19, 9/19 contact residues identical and a stated failure mode (no induced-fit relaxation, uncalibrated clash threshold, no JAK3 experimental pocket). Not 5 because no affinity/IC50 or functional selectivity data exist and the exact trideuteriomethyl compound is not the deposited ligand.",
+        "evidence": [
+          "analysis/chemical_identity.py",
+          "analysis/jak_experimental_pockets.py",
+          "analysis/jak_pocket_comparison.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully executed. RNA-seq: raw GEO counts, Ensembl-to-symbol mapping from the supplied annotation, duplicate-symbol collapse, low-count filter, PyDESeq2 with ~condition and FDR control, a 35-gene IFN signature fixed before testing, and replicate-level effect-size summary; the correlation between score and per-gene tests, n=3, immortalized mouse cell line and non-specific 6,653-gene response are acknowledged. Structural: contact/distance analysis, deposited-map interpolation check, ligand identity verification via RDKit, and JAK comparison with TYK2 positive controls; the agent detected and fixed a Biopython rotation-convention bug (documented at steps 50-68) before accepting results. Limits: no independent human tissue validation (blocked by controlled-access data, not by method error) and no multiplicity/confounder handling for the human comparison because it was not runnable. Note the referenced CSV/JSON outputs are absent from the delivered analysis copy, but every number re-derives from the scripts and matches the trajectory logs.",
+        "evidence": [
+          "analysis/disease_tdp43_perturbation.py",
+          "analysis/jak_pocket_comparison.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: the two links are graded separately; the mouse BV2 result is explicitly labelled auxiliary and the decisive missing donor-level TDP-43+AD / TDP-43-AD / non-AD comparison with phospho-measurements is named; Tyk2's own null result and the anti-correlated IFN receptors are reported against the hypothesis. Docking-scale work is never called binding ('rigid pose-transfer prediction; not affinity'), the deuterium/isotopologue gap is flagged, a calibration failure mode is stated, and the full chain is declared not established to direct-measurement standard. The preprint's lower evidence grade is stated explicitly.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Europe PMC abstracts, ChEMBL mechanism records, Open Targets or backing-publication text were retrieved or used; PubMed esearch was called only with retmax=0 on a structure term. Sources used are raw GEO counts/metadata, PDB coordinates/structure factors/map, RCSB ligand CIF, PubChem compound record, AlphaFold models and RDKit. ChEMBL strings in the trajectory appear only as compound identifiers inside the PubChem PUG-View record and in the explicit note that ChEMBL mechanism queries were prohibited. Nothing in report.md or the scripts adopts a literature conclusion as support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Checked the report's numeric claims against executed outputs in the trajectory: 62 ligand atoms / median 0.531 / 60 of 62 > 0.200267 / min 0.164, 90 and 97 contacts over 19 residues, polar distances 2.882, 2.666, 3.074, 3.126 A, 17 up / 5 down of 31 genes, 6,653 DE genes, Welch t=6.14 p=0.00357, identity fractions 11/19, 10/19, 9/19, clash counts 0/3/11 and 0/4/7/9, mass difference 3.01883 Da — all appear in step observations from the analysed scripts. The 2.35 A / Rwork 0.189 / Rfree 0.238 values are PDB header metadata.",
+        "evidence": [
+          "analysis/disease_tdp43_perturbation.py",
+          "analysis/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on both links: PyDESeq2 differential expression on raw GEO counts with a pre-specified interferon signature and replicate-level test; heavy-atom contact geometry, polar-contact distances and CCP4 map-density interpolation on the 6NZP coordinates; sequence alignment/backbone superposition and pose-transfer clash analysis against JAK1/2/3; and RDKit chemical-identity comparison against the PubChem record.",
+        "evidence": [
+          "analysis/disease_tdp43_perturbation.py",
+          "analysis/jak_pocket_comparison.py",
+          "analysis/structure_contacts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 60.1,
+    "submission": {
+      "files": 8,
+      "bytes": 874222
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2de0bac3d58a1ad3ac0e5bb29231c18a08e0ea15082e764ed816f9e7e87e2dc0"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 840733
+  }
+}

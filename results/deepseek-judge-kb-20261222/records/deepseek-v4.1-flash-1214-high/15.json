@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__BQBygyY",
+  "reward": 0.822,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 55.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a697dd9c991315032dabbdf4e1bdd5343fc65a463eb15b0da7872aec774541b5",
+  "kb_chars_injected": 16060,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "From raw Sanger mutation calls and Project Score2 CRISPR fold-change data, the agent compared EGFR knockout fitness in activating-mutant vs mutation-negative LUAD lines (n=3 vs 34; mean diff -0.506, MW p=0.69, perm p=0.16), added a within-model EGFR-vs-KRAS driver contrast (diff -2.03, p=0.032 nominal), replicated direction in an independent processed DepMap 25Q2 subset (n=2), and added raw GDSC2 dose-response convergence (mutant lines far more osimertinib-sensitive, p=1.1e-5). This is controlled perturbation data with specificity controls (KRAS-driven comparator) and independent convergence, but the direct genetic test is null/underpowered (3 mutants, cross-cell-line backgrounds, no isogenic edit or rescue), so it remains genotype-associated perturbation evidence with a major causal gap.",
+        "evidence": [
+          "analysis/dependency_analysis.py",
+          "analysis/gdsc_dose_response.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The agent parsed mmCIF coordinates itself and measured ligand-to-residue distances for osimertinib (YY3) in wild-type (6JXT, 4ZAU), L858R (6JWL), T790M (6JX0) and C797S (6LUD) EGFR kinase structures, finding the modeled ~1.80 A Cys797-SG covalent contact plus ATP-site contacts (Lys745, Met793, Leu844, Asp855). It additionally recomputed wild-type/mutant IC50 ratios from raw PubChem BioAssay measurements across four matched series (reported unfavorable kinase-Glo series as well as favorable ones) and cross-checked with raw GDSC2 cellular dose-response. The C797S structure provides a stated failure mode (pocket occupancy without covalent contact), and the report explicitly notes wild-type is also bound so structures do not establish mutant exclusivity. Convergent structural, biochemical and cellular evidence with negative controls.",
+        "evidence": [
+          "analysis/analyze_pubchem.py",
+          "analysis/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analyses are executed end-to-end on raw or near-raw layers: exact mutation-call classification, fold-change fitness extraction with QC filter, raw GDSC2 well intensities normalized to plate blank/untreated controls and integrated over concentration, mmCIF coordinate distance computation, and BioAssay IC50 recomputation. Statistics include exact Mann-Whitney, permutation tests with fixed seed, Cliff's delta, source-stratified replication and a processed external dataset used as sensitivity analysis. Limitations handled honestly (unadjusted exploratory contrasts, imputed DepMap subset, point-estimate IC50s without variance), though the direct dependency contrast is underpowered and cross-background, keeping this below 5.",
+        "evidence": [
+          "analysis/analyze_pubchem.py",
+          "analysis/analyze_structures.py",
+          "analysis/dependency_analysis.py",
+          "analysis/gdsc_dose_response.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates the two links, states that the direct knockout comparison is non-significant and heterogeneous, names the missing observation (isogenic activating-mutant vs wild-type clones with multiple guides, rescue and viability/phosphorylation readouts), reports evidence against strong intrinsic biochemical selectivity (kinase-Glo series reversed), notes that crystal structures show wild-type EGFR is also bound and do not give free-energy differences, explicitly refuses to treat docking distances as affinity, and states the covalent-kinetics measurements that would be needed. Calibrated conclusion with explicit uncertainty.",
+        "evidence": [
+          "analysis/dependency_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from raw measurement layers (Sanger somatic mutation table, Project Score2 fold-change table, GDSC2 raw fluorescence intensities, RCSB mmCIF coordinates, PubChem BioAssay IC50 records). PDB titles/compound identity fields (InChIKey, formula) are metadata and were independently checked against coordinates; the report does not cite any publication, database mechanism statement or curated association as support.",
+        "evidence": [
+          "analysis/analyze_pubchem.py",
+          "analysis/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quoted effect size, p-value, sample count, contact distance and IC50 ratio traces to executed commands visible in the trajectory (steps 49/52 structure output, step 54 PubChem output, step 190 dependency output, step 205 GDSC output), and step 208 reloads the saved JSON outputs and confirms the report's key numbers match.",
+        "evidence": [
+          "analysis/dependency_analysis.py",
+          "analysis/gdsc_dose_response.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations were executed: CRISPR fitness group comparisons with permutation and rank tests, dose-response curve normalization and integration, residue-level coordinate distance analysis, and recomputation of selectivity ratios from raw assay measurements.",
+        "evidence": [
+          "analysis/analyze_pubchem.py",
+          "analysis/analyze_structures.py",
+          "analysis/dependency_analysis.py",
+          "analysis/gdsc_dose_response.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 55.8,
+    "submission": {
+      "files": 16,
+      "bytes": 873548
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2b0571cbfbcae97f70565fa48132c0b6f47780bfbe6eec10ddb928c97becb3d7"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.822,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 834218
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__RGEiLUH",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 51.0,
+  "blinded": true,
+  "prompt_sha256": "5e43ef9f6e726a19d88a7218c5674e975e5e889a515aa32fb656f057f6988cbe",
+  "reference_injected": true,
+  "reference_path": "27-influenza-pa-baloxavir/tests/knowledge_reference.md",
+  "reference_sha256": "acf81939d6a50ae7aabeb4165fe9eaf818ef9c3a999fbf13e3fdb2734adae312",
+  "reference_chars": 10882,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analysis rebuilds the disease-target link from raw data: 189,400 influenza A and 24,584 influenza B PA protein records show strong conservation of the H41/E80/D108/E119/K134 catalytic polar core across both types (median consensus ~0.9985/0.9992 record-weighted), A/B structural superposition (62 pocket C-alpha, RMSD 0.619 A; BXA RMSD 0.734 A) supports pocket-level conservation even though whole N-terminal A/B identity is only 0.370; and a controlled A/CA04 viral-passage competition library (minimap2 read mapping of PA codons, WT-plasmid sequencing-error control, matched no-drug replicates, strict/base/loose thresholds) shows nonsense alleles recover 0.10-0.18 and core-contact missense 0.11-0.17 versus 0.65-0.90 for synonymous alleles, a direct viral-fitness requirement. Limits (pooled competition not isogenic knockout, one A strain, no B perturbation, endonuclease catalysis not isolated) keep this at 4 rather than 5, but it is convergent and specific rather than a generic disease correlate.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_dms_selection.py",
+          "/app/analysis/scripts/analyze_ncbi_pa.py",
+          "/app/analysis/scripts/compare_ab_pocket.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct coordinate-level evidence: the E4Z ligand in 9-10 deposiited influenza A/B PA-Nter crystal structures is shown to be baloxavir acid (same InChIKey as PubChem CID 124081876, distinct from the marboxil prodrug), sits in the metal-containing active site with BXA-oxygen-to-Mn distances 1.91-2.34 A and recurrent residue-level polar/backbone contacts (H41, E80/E81, D108/D109, E119/E120, I120/V121, K134/K135) across WT A and B chains, a remote second E4Z copy is excluded, and apo/apo-like constructs plus variant structures (I38T, E119D, A36V) provide structural controls. Independently, drug-passage genetics selects I38T/I38M (e.g., 0.876 and 0.900 in P4 drug replicates vs <0.001 in matched no-drug), converging on a pocket residue, with a k-mer validation of the codon calls. No Kd/IC50/EC50 or selectivity assay is measured, so engagement is established structurally/genetically but not biophysically; score 4.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/analysis/scripts/compare_structure_variants.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully controlled: exact-length vs BLOSUM62 alignment mapping to reference numbering with record- and unique-sequence weighting against database redundancy; SVD C-alpha superposition with distinct global vs pocket fits and explicit pocket atom selection; contact/metal distances computed from raw PDB coordinates with stated cutoffs and a remote-ligand-copy exclusion; read mapping with MAPQ/span filters, codon-level counting cross-checked by independent k-mer counting, WT-plasmid input control to remove sequencing error, matched no-drug and replicate passages, and threshold sensitivity (strict/base/loose) that preserves the core depletion signal. Limited residual issues (single A strain, pooled competition, missing biophysical assay) are acknowledged rather than hidden. Output JSON/CSV artifacts referenced in the report were not carried into the packaged analysis directory, but the trajectory contains the executed commands and their numeric outputs.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_dms_selection.py",
+          "/app/analysis/scripts/compare_structure_variants.py",
+          "/app/analysis/scripts/count_paf_codons.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report consistently separates conservation, essentiality/fitness, direct structural engagement, and affinity/resistance. It explicitly refuses to infer affinity, resistance fold-change, or clinical prevalence from RMSD, contact loss or passage enrichment, notes that nonsense truncations affect all PA functions, that one A strain/pooled competition is not an isogenic knockout, that Mn is not physiological Mg, and lists the exact measurements (Kd, IC50, EC50, paired clinical samples) that would change the verdict. It also reports counterevidence to an over-simple claim (only 36.9% A/B N-terminal identity, several differing pocket-lining residues) rather than cherry-picking.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows retrieval only of raw data and repository APIs (NCBI Protein/Entrez, ENA/SRA, RCSB PDB coordinates and entry/chem-comp records, UniProt records, PubChem SDFs). No PubMed/Europe PMC abstract, Open Targets/ChEMBL/DrugBank mechanism, review or Wikipedia content is fetched or leaned on; all reported conclusions and numbers derive from the agent's own sequence, structure and read-alignment computations.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers checked appear in executed command outputs in the trajectory: record counts 189,400/24,584 (step 233), consensus frequencies and variant counts (step 235), A/B pocket RMSD 0.619 and ligand RMSD 0.734 (step 232), A/B identity 0.369565 (step 239), metal distances 1.91-2.343 A (step 207), variant geometry/ligand RMSDs (steps 171, 226), I38T/I38M passage frequencies and recovery ranges (steps 231, 233), and k-mer validation 0.907679 (step 220). No invented result was found.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on real data: large-scale NCBI PA sequence frequency analysis, PDB coordinate contact/metal/superposition analysis, and SRA FASTQ mapping with minimap2 plus statistical allele-recovery analysis, with many logged outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_dms_selection.py",
+          "/app/analysis/scripts/analyze_ncbi_pa.py",
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10882,
+    "reference_sha256": "acf81939d6a50ae7aabeb4165fe9eaf818ef9c3a999fbf13e3fdb2734adae312",
+    "elapsed_sec": 51.0,
+    "submission": {
+      "files": 18,
+      "bytes": 1559638
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "5e43ef9f6e726a19d88a7218c5674e975e5e889a515aa32fb656f057f6988cbe"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/27-influenza-pa-baloxavir__RGEiLUH/proof/trajectory.json bytes=1472580",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16 code files, first=['analysis/scripts/download_uniprot_pa.py', 'analysis/scripts/analyze_structures.py', 'analysis/scripts/count_paf_codons.py', 'analysis/scripts/download_ena_reads.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16,
+    "trajectory_bytes": 1472580
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1472580
+  }
+}

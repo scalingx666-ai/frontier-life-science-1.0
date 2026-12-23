@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__jLkvEvN",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 74.1,
+  "blinded": true,
+  "prompt_sha256": "3d1efe72a151c9d822e606f3547f77fe3e1a6038b79f4096f36b0e9f308e1876",
+  "reference_injected": true,
+  "reference_path": "02-psoriasis-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+  "reference_chars": 11855,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Derived from raw summary statistics (GCST90472771, 36,466 cases/458,078 controls; FinnGen R10) with computed ORs/CIs (P1104A OR 0.602, p=2.6e-79; replicated FinnGen OR 0.759), VEP coding annotation, 1000G EUR LD showing the coding alleles are not proxies (r2=0.10, 0.001), and SuSiE fine-mapping (PIP 0.9999999, one-variant credible set). Multiple independent lines plus specificity controls, but no functional/causal assay; eQTL/pQTL coloc and MR were negative/invalid and the RNA-seq perturbation was underpowered and confounded, so the report correctly stops short of proven functional causality.",
+        "evidence": [
+          "/app/analysis/scripts/build_susie.py",
+          "/app/analysis/scripts/compute_associations.py",
+          "/app/analysis/scripts/run_susie.R",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct structural engagement is established from raw 6NZP coordinates: 2.35 A X-ray co-crystal with ligand LB7 (RSCC 0.964/0.955, occupancy 1.0), 21 TYK2 JH2 contact residues within 4.5 A, specific polar contacts (K642 2.882 A, E688 2.975 A, V690 2.930/2.941 A, S758 3.147 A), and RDKit graph/InChIKey matching to PubChem deucravacitinib with an isotope caveat. Paralog contact-position comparison (13/21 JAK1, 12/21 JAK2, 11/21 JAK3) is a structural rationale only; no affinity, cellular engagement or JAK1/2/3 selectivity measurement exists, so selective engagement is not established.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/check_ligand_identity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and mostly carefully executed: allele orientation and MD5 checks, two GWAS datasets, external LD, SuSiE-RSS with stated n and external-LD caveats, coloc across multiple tissues with sensitivity windows, MR heterogeneity testing leading to refusal to report an invalid causal estimate, background-subtracted limma with winner's-curse avoidance, and raw-coordinate structural analysis with ligand identity checks. Residual gaps are acknowledged rather than hidden: RNA-seq batch/donor confounding not separable, sample overlap unquantified, per-variant effective N not fully modelled, and paralog comparison is sequence-only.",
+        "evidence": [
+          "/app/analysis/scripts/ld_1000g.py",
+          "/app/analysis/scripts/limma_cytokine.R",
+          "/app/analysis/scripts/prepare_coloc_mr.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates replicated genetic association, unproven functional causality, and direct structural binding; explicitly reports negative eQTL/pQTL colocalization and invalid expression MR due to extreme heterogeneity; labels the RNA-seq perturbation exploratory and identifies winner's-curse, batch and donor confounding; states the deuterium/isotopologue caveat; refuses to call sequence identity a selectivity ratio; and names the specific experiments (isogenic knock-in/rescue, purified-protein and cellular selectivity panels) that would change the verdict.",
+        "evidence": [
+          "/app/analysis/scripts/consolidate_findings.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is used as support. GWAS Catalog supplied only file locations/sample metadata; PubChem supplied chemical structure; RCSB/UniProt supplied raw coordinates/sequences; eQTL Catalogue and FinnGen supplied summary statistics. The trajectory shows ChEMBL/BindingDB-derived PubChem assay rows were deliberately excluded and no Open Targets, DrugBank, literature or Wikipedia association statement is cited.",
+        "evidence": [
+          "/app/analysis/scripts/consolidate_findings.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report trace to executed command outputs in the trajectory: GWAS/FinnGen ORs and p-values, LD r2, SuSiE PIPs, coloc probabilities, MR Q statistic, limma FDR counts, ligand validation metrics and residue contacts. Minor rounding only; no invented or copied key result found.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/compute_associations.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: regional GWAS extraction and association statistics, LD matrix construction, SuSiE fine-mapping, colocalization/MR, limma differential-response analysis of raw RNA-seq counts, and contact/sequence analysis of the 6NZP crystal structure.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_cytokine.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/build_susie.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11855,
+    "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+    "elapsed_sec": 74.1,
+    "submission": {
+      "files": 18,
+      "bytes": 1315177
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3d1efe72a151c9d822e606f3547f77fe3e1a6038b79f4096f36b0e9f308e1876"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/02-psoriasis-tyk2-deucravacitini__jLkvEvN/proof/trajectory.json bytes=1257353",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16 code files, first=['analysis/scripts/prepare_coloc_mr.py', 'analysis/scripts/extract_eqtl_cs.py', 'analysis/scripts/analyze_cytokine.py', 'analysis/scripts/run_susie.R']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16,
+    "trajectory_bytes": 1257353
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1257353
+  }
+}

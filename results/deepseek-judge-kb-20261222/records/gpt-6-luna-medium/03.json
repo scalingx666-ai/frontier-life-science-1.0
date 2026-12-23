@@ -1,0 +1,191 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__2e4880e",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 31.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "04a64a2fac8fd57b78d164aab8f65e7e9be81602894e84f4cf0f86b36adbb961",
+  "kb_chars_injected": 14756,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent downloaded the raw GSE157103 GEO series matrix and TPM supplementary file, extracted AAK1 TPM per sample, and ran a clean two-group comparison (median 5.22 vs 4.095 TPM; log2 mean difference 0.269, bootstrap 95% CI 0.089-0.449; 20,000-permutation p=0.0200; Welch p=0.00555; age/sex HC3-adjusted coefficient 0.289, p=0.00285). Hospitalized non-COVID controls address generic hospitalization effects. However this is a single bulk-leukocyte cohort with no independent replication, no cell-composition adjustment, no functional or genetic evidence, so the link stays at a credible single association.",
+        "evidence": [
+          "analysis/analyze.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "AAK1 kinase domain (5L4Q chain A) pocket was defined from the bound reference ligand; the ligand was redocked with RMSD 0.728 A as a positive procedure control, and baricitinib was docked (Vina -8.390) with residue-level contacts reported (Lys74 NZ, Cys129 N, Gln133 NE2 ~3.1 A). An RCSB exact chemical-graph search found baricitinib only in BMP2K (4W9X) and JAK2 structures; the 4W9X ligand was superposed into AAK1 (279 CA pairs, 0.786 A) and shown to clash (2 atom pairs <2 A), a useful negative/structural control. The model's own pocket-fidelity defect (deleted residue 130 within 5.09 A of ligand) is disclosed. All of this is docking and coordinate transfer, not measurement of binding; no selectivity profile or AAK1-baricitinib structure exists in the submitted evidence.",
+        "evidence": [
+          "analysis/compare.py",
+          "analysis/dock.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Statistics are executed correctly: sample-title-to-column key matching with set equality assertion, permutation and bootstrap with fixed seed, heteroskedasticity-robust covariate-adjusted OLS, complete-case handling. Docking pipeline includes Meeko receptor prep, crystal-ligand redocking control, fixed seed, and verification of which deleted residues were near the pocket; the structural comparison uses iterative CA superposition and clash counting. Limitations: one cohort only, no cell-composition or treatment confounding control, and the docking has no inactive-ligand control and an imperfect receptor (missing residue near the pocket) - all of which the report itself names.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/compare.py",
+          "analysis/dock.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps the two links strictly separate and labels them at their true level: 'human expression association, limited' and 'structural prediction only'. It explicitly states that docking scores cannot establish affinity or selectivity, that distances do not establish hydrogen bonds, that the transferred 4W9X pose is a reference from another protein and not a measure of AAK1 engagement, that residues were deleted near the pocket, that bulk leukocyte composition and clinical covariates could explain the association, and names the missing observation (purified AAK1 kinase domain binding with concentration dependence and controls, or an AAK1-baricitinib complex). No causal or clinical-efficacy overclaim.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains no PubMed/Europe PMC/Open Targets/ChEMBL/Wikipedia/DrugBank queries (grep of all tool commands returns none). Only PubChem compound identity (SMILES), UniProt PDB mappings and RCSB structure coordinates were retrieved as raw inputs/metadata.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported figure traces to an executed command output in the trajectory: medians/IQRs, 0.269, CI 0.089-0.449, permutation p 0.0200, Welch p 0.00555, adjusted coef 0.289 p 0.00285; Vina -9.071/-10.534/-8.390, redock RMSD 0.728, contacts 3.13/3.11 A; 279 pairs, 0.786 A, 2 pairs <2 A, 3.00 A transferred-vs-docked RMSD, deleted residue 130 at 5.09 A.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/compare.py",
+          "analysis/dock.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation supports both links: raw GEO RNA extraction plus permutation/bootstrap/regression statistics, AutoDock Vina docking with a redocking control, and PDB sequence alignment/superposition with clash analysis.",
+        "evidence": [
+          "analysis/analyze.py",
+          "analysis/compare.py",
+          "analysis/dock.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 31.2,
+    "submission": {
+      "files": 5,
+      "bytes": 119897
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9529361e64ca47cd2c3e948bf086fb834bbfef98d9bf5e65bbe2111f677b653c"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 107931
+  }
+}

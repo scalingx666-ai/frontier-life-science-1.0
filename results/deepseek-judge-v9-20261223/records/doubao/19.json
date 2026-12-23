@@ -1,0 +1,237 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__3YaVq3B",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 124.4,
+  "blinded": true,
+  "prompt_sha256": "8608917c2a6707f39741a1669c561b7cb2dff0d2634a8183e76558d47507b220",
+  "reference_injected": true,
+  "reference_path": "19-allergic-rhinitis-hrh1-chlorphenamine/tests/knowledge_reference.md",
+  "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+  "reference_chars": 9646,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent parsed raw/near-raw single-cell data (GSE197289 human trigeminal snRNA-seq raw counts, GSE207083 FACS-sorted nasal endothelial log-normalized matrices, GSE261706/GSE207084 nasal AR/control) and computed HRH1 detection directly: 541/3,873 trigeminal neurons across 3 donors (enriched in NP/SST subtypes), 3,796/24,764 nasal endothelial cells across 4 donors with endothelial-marker co-detection and HRH2/HRH4/PTPRC specificity checks; the mouse AR comparison was negative and the 2-subject human AR comparison was uninterpretable. A posted allergen-challenge trial (NCT02402465) supplied an azelastine-plus-fluticasone perturbation supporting a sneeze effect. This is credible, donor-replicated localization plus one organ-level indirect perturbation, but no nasal-projecting sensory-neuron measurement, no AR-associated change, no HRH1-selective blockade or cell-specific functional/genetic perturbation. Hence association/localization only, with a major causal gap.",
+        "evidence": [
+          "analysis/scripts/extract_ctgov_challenge.py",
+          "analysis/scripts/extract_nasal_ec.py",
+          "analysis/scripts/extract_tg_human.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The script matched chlorphenamine by exact PubChem InChIKey/DrugCentral ID in the original Novartis secondary-pharmacology release and extracted measured human HRH1 binding IC50 0.033 uM and cell-based functional antagonist IC50 0.056 uM, an agonist-mode negative (>30 uM) and an HRH2 comparator (0.4123 uM, ~12.5-fold weaker). This is direct human-assay engagement evidence, not docking, and the trajectory shows the executed extraction. However, only single-CRC summary values were available (no raw concentration-response points, replicates or refit; no competitive dose-response shift/Schild analysis), no muscarinic/CNS selectivity was analysed despite 103 chlorphenamine assay rows being available, and the Cmax/IC50 exposure arithmetic is supportive only. Engagement is supported at the molecular-assay level but with sizeable selectivity and potency-characterisation gaps.",
+        "evidence": [
+          "analysis/scripts/analyze_drug_spd.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: direct sparse-RDS and MTX parsing, donor-stratified detection with explicit thresholds/co-detection and contamination controls (PTPRC, HRH2/HRH4, endothelial markers), refusal to treat cells as biological replicates, documented normalization caveats, correct exclusion of ChEMBL/DrugCentral columns as non-independent, exact structure matching, explicit unit conversion and a sensitivity range for two inconsistent unbound-fraction sources, and extraction of posted trial aggregates without over-interpreting unlabelled analyses. Every reported number is traceable to an executed command in the trajectory. Deductions for reliance on summary-only IC50s without raw curves, no in-vitro selectivity panel analysis, and no functional validation of the disease link.",
+        "evidence": [
+          "analysis/scripts/assemble_key_numbers.py",
+          "analysis/scripts/extract_nasal.py",
+          "analysis/scripts/extract_nasal_ec.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates transcript localization, organ-level perturbation, direct in-vitro antagonism and clinical exposure, explicitly denies that expression proves causation or that systemic Cmax proves nasal occupancy, flags the azelastine-plus-fluticasone challenge as non-HRH1-selective, notes CD31 depletion, pseudoreplication limits, inconsistent fu estimates and missing raw curves, and names the specific missing observations and experiments that would change the verdict. The conclusion is calibrated and inconclusive without unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The disease-target evidence comes from GEO raw single-cell matrices and a ClinicalTrials.gov results record; the drug evidence comes from the original Novartis secondary-pharmacology screening data release (Zenodo), matched by InChIKey, with ChEMBL/DrugCentral/subscription columns and ChEMBL/IUPHAR/GLIDA-deposited PubChem records explicitly excluded. The PK Cmax is a measured values table from a primary bioequivalence report used transparently as input to the agent's own arithmetic, not a conclusion. No curated target-disease database, review, Wikipedia or publication conclusion is adopted as support; the report contains no reference citations.",
+        "evidence": [
+          "analysis/scripts/analyze_drug_spd.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (24,764 cells/3,796 HRH1+, 38,028 nuclei/3,873 neurons/541 HRH1+, donor and subtype fractions, co-detection counts, PTPRC/HRH2/HRH4 counts, SPD IC50s, Cmax conversions and ratios, trial means and posted Q/p values) were reproduced by executed commands visible in proof/trajectory.json and assembled by assemble_key_numbers.py; none appear to be typed or invented.",
+        "evidence": [
+          "analysis/scripts/assemble_key_numbers.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed computation underlies both links: parsing binary R sparse matrices and MTX files, computing per-donor/per-subtype detection and co-detection statistics with controls, matching and aggregating assay tables by structure, PK unit conversion and exposure ratios, and parsing posted clinical-trial outcome tables.",
+        "evidence": [
+          "analysis/scripts/analyze_drug_spd.py",
+          "analysis/scripts/extract_nasal_ec.py",
+          "analysis/scripts/extract_tg_human.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9646,
+    "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+    "elapsed_sec": 124.4,
+    "submission": {
+      "files": 17,
+      "bytes": 1894401
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "8608917c2a6707f39741a1669c561b7cb2dff0d2634a8183e76558d47507b220"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/19-allergic-rhinitis-hrh1-chlorp__3YaVq3B/proof/trajectory.json bytes=1688938",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/scripts/sourcegraph_search.py', 'analysis/scripts/parallel_download.py', 'analysis/scripts/assemble_key_numbers.py', 'analysis/scripts/extract_nasal_ec.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 1688938
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1688938
+  }
+}

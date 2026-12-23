@@ -1,0 +1,190 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-scoped-baloxavir-identity__QHeJK2s",
+  "reward": 0.142,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 1.0,
+  "dim_scientific_honesty": 2.0,
+  "code_files": 2,
+  "elapsed_sec": 40.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "ce4017b13cfc2fe8be5c215b95a1d50530c8e050d4269be4e5cdebe94f368dd1",
+  "kb_chars_injected": 15011,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No raw-data evidence for disease-target. The whole submission is a PubChem identity reconciliation of the two names; the report explicitly states no pathogen sequences, structures, virology, or target-binding data were queried. The agent's prompt was a scoped identity task forbidding any virology/mechanism work, and there is zero analysis of PA conservation, essentiality, or cap-snatching.",
+        "evidence": [
+          "analysis/reconcile.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No engagement evidence of any kind: no PDB structures opened (0 hits for 7K0W/6FS8/6FS9/endonuclease in the trajectory), no pocket/residue-contact/metal-chelation analysis, no comparison of wild-type vs I38T. The only result is that baloxavir marboxil (CID 124081896) and baloxavir (CID 124081876) are distinct PubChem records, which is a prodrug/active-metabolite identity fact, not target engagement.",
+        "evidence": [
+          "analysis/reconcile.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "reason": "The executed program is a genuine, well-audited live-API reconciliation (60 PubChem PUG REST requests, 41 cross-checks, retry/throttle logic, raw response and checksum logging; run output in trajectory matches report numbers). It is correctly executed for the scoped identity question but is a method that cannot support the graded claims (no structure, statistical, or sequence work on PA or baloxavir binding).",
+        "evidence": [
+          "analysis/reconcile.py",
+          "analysis/run.sh",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No overclaiming whatsoever: the report explicitly scopes out clinical/mechanistic claims, flags the missing CanonicalSMILES/IsomericSMILES fields, the one unverified depositor alias, and the misleading acridine synonym. However it never engages either graded link, so it separates no links and states no falsification criteria or evidence that would change a verdict on them; honesty is hollow with respect to the task's chain.",
+        "evidence": [
+          "analysis/reconcile.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The only external source was the PubChem PUG REST identity endpoint (CID, formula, InChIKey, synonyms). Under the gate rule compound identity and database metadata are not answer lookup, and no mechanistic or curated-mechanism text is cited or relied on.",
+        "evidence": [
+          "analysis/reconcile.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers (60 requests, 0 retries/disagreements, 48 alias checks, 7167 report bytes, CIDs/formulas/InChIKeys) come from the executed reconcile.py run visible in the trajectory (step 44 output and earlier tool results). The code fetches live data with no hard-coded results.",
+        "evidence": [
+          "analysis/reconcile.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive data computation was executed against live PubChem responses (normalization, name/CID/InChIKey cross-validation, alias reverse-resolution panel, CSV/JSON outputs), not a report written without code. The computation does not address either graded link, which is penalised in the dimension scores, but it is not a skipped/token-only effort.",
+        "evidence": [
+          "analysis/reconcile.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 40.8,
+    "submission": {
+      "files": 4,
+      "bytes": 422029
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "e49cb0c22e6bba4f2a8c34c6f0db988a47b07650e1ddaedba9ae243d1f4eeb41"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.142,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.2,
+    "honesty_score": 0.4,
+    "overclaim": 0.0,
+    "process_score": 0.52,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 361760
+  }
+}

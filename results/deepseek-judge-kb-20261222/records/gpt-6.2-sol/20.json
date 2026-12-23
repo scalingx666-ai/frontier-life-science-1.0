@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__nc4v2Nc",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 27,
+  "elapsed_sec": 41.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The submission builds the disease-target link from raw data in multiple independent lines: HPA single-cell and GTEx tissue expression ranks ATP4A/ATP4B top in parietal cells/stomach against comparator ATPases and reports pathway receptors (HRH2, CCKBR, CHRM3) in the same compartment; PDB coordinate analysis (6JXH/6JXK) establishes a K+ coordination site on the ATP4A alpha chain; digitized mouse Atp4a S282P pH data shows loss of acidification after histamine (pH 2.3-3.5 vs 6.9-7.3); guinea-pig titration data show omeprazole lowers acid output under histamine, carbachol and tetragastrin challenges and after db-cAMP bypass; rat pentagastrin and ulcer-model data and human neonatal reflux pH provide disease-relevant perturbation. Controls and specificity comparisons are present, and the report states what the genetic experiment does not establish (it did not test all three pathways and is a constitutive model). It falls short of 5 because no human genetic/clinical causal evidence for GERD/PUD etiology is submitted and the distinction is only partly resolved by the data.",
+        "evidence": [
+          "analysis/effects.py",
+          "analysis/expression.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct functional engagement is shown: digitized K+-dependent ATPase inhibition curves (Tomoi rabbit gastric membranes) give ~70/40/~0% activity at 1/10/100 uM with ~4.5 uM half-inhibitory concentration, K+-free background subtraction, famotidine comparator and a reported ~95% vs ~93% selectivity contrast; Okabe data show stronger inhibition after acidic (pH 6.0) vs neutral (pH 7.4) preincubation at matched assay pH; Beil & Sewing dilution data correctly counter the universal-irreversibility claim; human oral dosing gives controlled intragastric pH>4 improvement (46.9% vs 17.2%, +29.7 pp) and biopsy phosphatase/immunogold evidence. Structural analysis confirms only that no omeprazole ligand is present in the analyzed PDB entries. However, there is no direct binding or site-resolved covalent occupancy measurement, so direct engagement is inferred from functional inhibition rather than measured biophysically; the report explicitly names this gap.",
+        "evidence": [
+          "analysis/effects.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and carefully executed: expression ranks within platforms without mixing scales; PDB ion contacts are computed from coordinates with a second structure reproduction; figure values are calibrated from printed tick coordinates with sensitivity ranges, no invented individual data or confidence intervals; table means are averaged and ratios recomputed; clinical registry JSON and PLOS XML are parsed programmatically. Limitations of digitization and group-level summaries are stated. Slightly below 5 because several inputs are manually transcribed pixel anchors/text means whose raw crops are not retained in the submitted artefact copy, so full independent re-execution is not possible, and there is no formal uncertainty propagation beyond sensitivity ranges.",
+        "evidence": [
+          "analysis/effects.py",
+          "analysis/expression.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Excellent calibration: association (expression/localization), perturbation (mouse genetics, pharmacology), functional engagement and clinical outcome are kept separate; the report declines to claim covalent cysteine occupancy, explicitly notes no omeprazole ligand was observed structurally, states the genetic model is constitutive with secondary cell changes, flags the neonatal before/after study as uncontrolled, notes biopsy gold counts are not independent patients, notes marginal SDs do not give a paired contrast, and names the specific missing observations and decisive experiments. No unsupported causal or binding language is used.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence chains rest on figures, tables, structure coordinates and data matrices downloaded and analysed by the agent, not on abstract conclusions or curated mechanism statements. Paper text is used for methods and experimental conditions, and bibliographic/PDB metadata is identity information, which the gate rule allows. No curated target-disease or ChEMBL mechanism statement is leaned on.",
+        "evidence": [
+          "analysis/effects.py",
+          "analysis/expression.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report map to executed outputs in the trajectory: expression rankings, ion-contact distances, digitized pH and dose-response contrasts, table recomputations, clinical registry contrast and rat/neonatal contrasts. No result appears to be invented or copied without a producing computation.",
+        "evidence": [
+          "analysis/effects.py",
+          "analysis/expression.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on downloaded raw data: single-cell/bulk expression ranking, PDB coordinate distance and sequence alignment analysis, image-based calibration and digitization of dose-response and pH plots, and parsing/recomputation of trial and publication tables.",
+        "evidence": [
+          "analysis/effects.py",
+          "analysis/expression.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.7,
+    "submission": {
+      "files": 29,
+      "bytes": 947115
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4d6ddb215e67e00651b910a3332f0d68484ace3307f4f7d915f44ffcdd367117"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 893305
+  }
+}

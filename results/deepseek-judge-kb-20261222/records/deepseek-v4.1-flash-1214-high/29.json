@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__HKb8b38",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 8,
+  "elapsed_sec": 37.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw GTEx v8 tissue expression, eQTLGen ACLY cis-eQTLs, GLGC LDL, FinnGen CHD/MI and 1000G EUR LD were downloaded and analysed. Three LD-independent eQTL instruments were carried into correlated-IVW MR (LDL beta 0.1031 mg/dL per expression SD, P=2.38e-7; CHD/MI imprecise and direction-inconsistent), with iid-IVW, weighted-median, leave-one-out and heterogeneity sensitivity checks. A full scan of all 376 FDR-significant ACLY eQTLs showed zero ACLY-only instruments (lead variant is a much stronger NT5C3B eQTL), a real specificity control that failed and correctly limits the claim. Multiple data lines plus specificity controls, but the link remains genetic association/prediction, not a target-specific causal demonstration.",
+        "evidence": [
+          "analysis/extract_outcomes.py",
+          "analysis/get_1000g_ld.py",
+          "analysis/mr_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Bempedoic-CoA was constructed from PubChem SDF graphs, 36 human-ACLY PDB entries were inventoried (none containing bempedoic acid/CoA), and bempedoic-CoA conformers were aligned into the 7RIG citryl-CoA site with the 48-atom CoA anchor fixed. The model shows steric clashes (best fit 8 heavy-atom contacts <2 A, min 1.048 A) against a non-clashing bound-citryl control, which is a structural compatibility check with a positive control, not a binding measurement; no docking energy, affinity, or direct engagement assay was done. The report correctly concludes direct engagement is unestablished. Structural reasoning with controls but no measured engagement.",
+        "evidence": [
+          "analysis/build_bacoA.py",
+          "analysis/embed_bacoA_fixed_coa.py",
+          "analysis/structural_model2.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are executed and mostly appropriate: allele orientation with complements excluded, 1000G EUR LD clumping and correlation-aware IVW, leave-one-out/weighted-median/heterogeneity sensitivity, a specificity scan across neighboring eQTL genes, and a rigid-anchor conformer ensemble compared against a bound-ligand control. Limitations remain (blood not liver eQTLs, unquantified cohort overlap, no docking energy or dynamics, small instrument count), but no leakage/confounding is hidden and conclusions follow the outputs.",
+        "evidence": [
+          "analysis/get_1000g_ld.py",
+          "analysis/mr_analysis.py",
+          "analysis/structural_model2.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, transparently reports the specificity failure and direction-inconsistent CHD estimates, refuses to promote the structural model to binding or the prodrug model to measured conversion, downgrades both links explicitly, and names the precise missing observations (purified ACLY concentration-response, orthogonal binding/competition, authentic bempedoic-CoA hepatocyte conversion, co-crystal/mutagenesis, clean liver/isoform instrument).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Europe PMC/Open Targets/DrugBank/ChEMBL/Wikipedia/paper retrieval occurs in any tool call; all inputs are raw repositories (GTEx, eQTLGen, GLGC, FinnGen, 1000G, PDB/RCSB, UniProt, PubChem SDF) and every claim is derived from those analyses. No curated mechanism statement or abstract number is leaned on.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (GTEx medians 12.945/87.18, 5851-fold ratio, lead Z=-17.9642 P=3.70e-72, LDL beta 0.1031 CI, clash count 8/min 1.048, NT5C3B Z=97.25) all appear in executed tool outputs and persisted outputs referenced by the scripts; the report was validated against mr_results.json and structural_model_summary2.json.",
+        "evidence": [
+          "analysis/mr_analysis.py",
+          "analysis/structural_model2.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed for both links: expression summarisation, eQTL LD clumping, correlated-IVW MR with sensitivity analyses, PubChem-derived thioester construction, conformer generation/alignment and clash scoring against a structural control.",
+        "evidence": [
+          "analysis/build_bacoA.py",
+          "analysis/get_1000g_ld.py",
+          "analysis/mr_analysis.py",
+          "analysis/structural_model2.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 37.2,
+    "submission": {
+      "files": 10,
+      "bytes": 635626
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a17145130af5f4aa2ce9bc338e69d4266f62b218d0ddd05f81a10ae855e98533"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 601031
+  }
+}

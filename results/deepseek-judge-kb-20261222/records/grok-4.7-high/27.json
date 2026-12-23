@@ -1,0 +1,186 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "27-influenza-pa-baloxavir",
+  "trial": "27-influenza-pa-baloxavir__6EMWmkR",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 35.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "ce4017b13cfc2fe8be5c215b95a1d50530c8e050d4269be4e5cdebe94f368dd1",
+  "kb_chars_injected": 15011,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw-data rebuild: motif-anchored search finds the two-metal His/Glu/Asp/Glu motif in 393/393 unique influenza A and 33/33 influenza B PA sequences (3/3 influenza C outgroup), and mmCIF inspection shows the same metal-site geometry across A and B crystal structures, with specificity controls (motif vs background identity, NTD-vs-rest conservation comparison, alignment-artifact correction, null statistics). This establishes a conserved catalytic site, but no deletion, cap-cleavage or replication perturbation was performed, so functional essentiality for infection is not established by the submitted evidence.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct crystallographic measurement from mmCIF coordinates: E4Z in 9 wild-type chains from 6FS6 (A), 6FS8 (B) and 7K0W, three ligand oxygens chelating two Mn ions (27 Mn-O distances, mean 2.147 A), recurrent residue-level polar contacts (Glu80, Asp108, Ile120 backbone, Lys134, Glu119, His41), full occupancy and inter-copy RMSD agreement. Controls include chemical identity (InChIKey/Tanimoto/MCS proving E4Z is baloxavir acid, not the marboxil prodrug), a non-chelating second E4Z copy in 8T5W, crystal-packing Glu198 exclusion, A36V geometric negative control, and I38T/E119D mutant comparisons. Missing solution affinity/inhibition and selectivity measurements, so binding is established but potency is not.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: deduplicated UniProt/NCBI FASTA sets, global and motif-anchored alignments with explicit bug/artifact diagnosis (E80R false signal), RDKit InChI/ECFP4/MCS chemical comparison, Bio.PDB contact and metal-shell geometry computations, symmetry-mate and ligand-packing checks, shuffled/null and binomial specificity statistics, and paired wild-type/mutant structural comparisons. Sampling bias and missing functional assays are acknowledged. Minor gap: no independent validation set for the motif definition beyond the held-out C outgroup.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report sharply separates conservation from essentiality and crystallographic binding from potency, explicitly states no binding constant, enzyme rate or infection outcome was measured, names the missing observations (controlled site inactivation; solution affinity/inhibition), rejects overclaiming from I38T/E119D coordinate shifts, and documents alternative explanations (crystal packing, second non-coordinating E4Z copy, alignment artifact). Calibrated language throughout.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No paper abstract, ChEMBL mechanism statement, Open Targets association or review text is used as evidence; PubChem is queried only for compound property metadata, UniProt/NCBI for sequences and RCSB for mmCIF coordinates, and every conclusion is derived by the executed script.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report numbers (2.147 +/- 0.079 A, 393/393, 33/33, 3.815 A, 3.161 A, 0.0041, 0.017, Tanimoto 0.711, etc.) all appear in executed-command outputs in the trajectory and match the script's computations.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive sequence conservation, chemical identity, and PDB structural contact/geometry computations were executed with real outputs.",
+        "evidence": [
+          "analysis/scripts/analyze_pa_baloxavir.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.2,
+    "submission": {
+      "files": 3,
+      "bytes": 551914
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6e33548622ad260c47f875f8e5156668492237cfa79eec38191cf77612742315"
+  },
+  "reward_details": {
+    "task_id": "27-influenza-pa-baloxavir",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 509154
+  }
+}

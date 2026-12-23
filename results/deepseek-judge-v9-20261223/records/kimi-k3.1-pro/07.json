@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__f8UZDzL",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 21,
+  "elapsed_sec": 39.0,
+  "blinded": true,
+  "prompt_sha256": "4625e1854bd35bee4abd682d15ad0af3fff76426b73f5bcf4bcbae2bff801b23",
+  "reference_injected": true,
+  "reference_path": "07-osteoarthritis-ctss-riluzole/tests/knowledge_reference.md",
+  "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+  "reference_chars": 10431,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Raw GEO counts (GSE114007 bulk, 135,896-cell GSE255460 scRNA, GSE98460 array) were actually analyzed. An unadjusted OA-vs-control CTSS bulk association (logFC +0.806, BH 0.041) collapses under age/sex adjustment; independent single-cell donor-level exact tests show no CTSS enrichment in catabolic FC/RegC/preFC states (mostly depletion) and locate signal in a small InfC population. This is a genuine but covariate-sensitive, localization-discordant observational association with specificity controls, not a robust disease-target link.",
+        "evidence": [
+          "/app/analysis/analyze_obesity_series.py",
+          "/app/analysis/analyze_singlecell_catabolic.py",
+          "/app/analysis/bulk_limma.R",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed Vina docking into the 4P6E CTSS active site with three seeds, a 2FC redocking pocket-recovery control (RMSD 0.70-1.09 A), a size-stripped comparator, and residue-distance analysis showing riluzole top poses stay 6.05-6.08 A from catalytic Cys25 SG and no heavy atom within 5 A of Cys25/His164. Structural pocket-recovery evidence with some controls exists, but it is docking only with no measured binding, inhibition, or selectivity against other proteases; engagement remains unproven.",
+        "evidence": [
+          "/app/analysis/dock_ctss.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Analysis is carefully executed on raw matrices: TMM/limma-voom with and without age/sex adjustment, donor-level rather than per-cell inference, exact Wilcoxon tests with BH correction, depth sensitivity analysis, SHA256/gzip validation of matrices, docking replicate seeds with RMSD pocket control and residue-level QC. Residual limits are acknowledged (small control group, age-grade entanglement, arbitrary cell labels, single rigid receptor), but no leakage or pseudo-replication is present.",
+        "evidence": [
+          "/app/analysis/bulk_ctss_controls.py",
+          "/app/analysis/bulk_limma.R",
+          "/app/analysis/dock_ctss.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report sharply separates expression association, causal cartilage catabolism, and direct drug engagement; explicitly calls docking prediction only, lists alternative explanations and confounders, states what evidence would change the verdict, and delivers a calibrated negative/inconclusive conclusion without unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All link evidence comes from raw GEO matrices/series, PDB coordinates, PubChem identity, and UniProt feature metadata analyzed in the trajectory; PubMed/NCBI queries were GEO dataset searches, not retrieval of conclusions. No publication, Open Targets, ChEMBL mechanism, or curated database conclusion is used as support.",
+        "evidence": [
+          "/app/analysis/bulk_limma.R",
+          "/app/analysis/dock_ctss.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (bulk logFC 0.806/0.704, docking scores -6.052/-6.082/-6.084, 2FC RMSD 1.086/0.922/0.699, Cys25 distances 6.05-6.09 A, pose-distance distribution over 57 poses, single-cell detection percentages) are all present in executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/bulk_limma.R",
+          "/app/analysis/dock_ctss.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, single-cell, and structural docking computations were executed and their outputs are recorded in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_obesity_series.py",
+          "/app/analysis/bulk_limma.R",
+          "/app/analysis/dock_ctss.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10431,
+    "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+    "elapsed_sec": 39.0,
+    "submission": {
+      "files": 23,
+      "bytes": 1611239
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4625e1854bd35bee4abd682d15ad0af3fff76426b73f5bcf4bcbae2bff801b23"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/07-osteoarthritis-ctss-riluzole__f8UZDzL/proof/trajectory.json bytes=1540927",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "21 code files, first=['analysis/analyze_singlecell_catabolic.py', 'analysis/bulk_limma.R', 'analysis/analyze_singlecell_clean.py', 'analysis/ctss_singlecell_testset.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 21,
+    "trajectory_bytes": 1540927
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1540927
+  }
+}

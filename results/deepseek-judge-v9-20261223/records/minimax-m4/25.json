@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__WBGTcz5",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 25,
+  "elapsed_sec": 62.5,
+  "blinded": true,
+  "prompt_sha256": "036b7f0880199b821f8cc072a3f01f130a82943ca2ec261606d7c85d619ced3b",
+  "reference_injected": true,
+  "reference_path": "25-fabry-gla-migalastat/tests/knowledge_reference.md",
+  "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+  "reference_chars": 12361,
+  "evidence_audit": {
+    "cited": 11,
+    "valid": 11,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The link is built from raw ClinVar records (1,174 criteria-provided P/LP NM_000169.3 variants, 500 LoF-class records, 97.8% Fabry phenotype assertions), raw gnomAD v4 constraint (LoF O/E 0.142, pLI 0.9998) and MANE transcript variants, and an independent structural test mapping variation onto 3S5Y (buried enrichment OR 4.88 vs gnomAD missense, near-pocket OR 2.56, ligand-distance and spatial-clustering permutations, Bonferroni and sensitivity analyses, P/LP records at all 11 ligand-contact residues). Counterevidence (61 P/LP alleles present in gnomAD, including hemizygotes) is reported. Convergent human-genetic plus structural evidence with specificity controls reaches level 4; it stops short of 5 because the genetic alleles are ClinVar assertions rather than segregation or functional assays and no formal falsification criterion is set out.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gnomad.py",
+          "/app/analysis/scripts/compare_clinvar_gnomad.py",
+          "/app/analysis/scripts/map_variants_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Direct structural engagement is measured: DGJ in 3S5Y (WT GLA, 2.105 A) and 3TV8 (D170A, 2.639 A), ligand validation from wwPDB XML (RSCC 0.966/0.936/0.933/0.945, RSR, EDIAm), 11 residue-level contacts with distances, reproducible pose (RMSD 0.088-0.308 A), galactose-bound pocket controls (Jaccard 0.83-1.00), apo/empty conformation controls (3HG2, 3GXN) showing no significant induced fit, exact chemical identity verified by SMILES/InChIKey including rejection of the NOJ stereoisomer in 3GXT, and selectivity tested against human off-target DGJ structures (GLB1 3THD, NAGA 4DO5, MYORG 7QQG) plus a raw GBA1 N370S qHTS curve (IC50 1.22 uM) which refutes GLA-exclusive binding. The non-identifiable GLA qHTS curve is explicitly not promoted to potency. Convergent structural evidence with selectivity and negative controls and stated failure modes.",
+        "evidence": [
+          "/app/analysis/scripts/conformation.py",
+          "/app/analysis/scripts/ligand_contacts.py",
+          "/app/analysis/scripts/ligand_validation.py",
+          "/app/analysis/scripts/offtarget_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "All analyses are re-runnable from raw CLinVar/gnomAD/UniProt/RCSB/PubChem downloads via run_all.sh. Handling is careful: MANE-transcript-only filtering, protein HGVS-based consequence calling rather than overlapping transcript terms, Fisher tests against gnomAD missense controls, permutation null, Bonferroni correction, exclusion sensitivity analyses, apo-vs-empty crystal-form controls for the conformational claim, duplicate assay detection (AID 2590 == 2671), and explicit identifiability criterion for the 4-parameter qHTS fits. Outputs in the trajectory reproduce the reported numbers.",
+        "evidence": [
+          "/app/analysis/run_all.sh",
+          "/app/analysis/scripts/conformation.py",
+          "/app/analysis/scripts/fit_pubchem_qhts.py",
+          "/app/analysis/scripts/map_variants_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates human-genetic causality, direct structural binding, conformational effect, and intracellular/clinical chaperone efficacy, and explicitly states the latter is not established by these data. It reports counterevidence (P/LP alleles in gnomAD, X-linked pLI caveat, ascertainment circularity), refuses to use the non-identifiable qHTS IC50 or PubChem's extrapolated 28.18 uM value, reports that GLA-exclusive selectivity is refuted, and lists the specific missing observations (segregation, allele activity assays, matched binding/activity panel, thermal stability, trafficking rescue).",
+        "evidence": [
+          "/app/analysis/scripts/fit_pubchem_qhts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All tool-call URLs target raw data sources (NCBI E-utilities/ClinVar, gnomAD API and GCS bucket, RCSB/PDBe, UniProt, PubChem raw SDF and BioAssay FTP). No Open Targets, ChEMBL, DrugBank, BindingDB, PubMed/Europe PMC or Wikipedia queries appear; the only mention of these in the trajectory is the task's prohibition text. PubChem assay summary was used only to locate AID numbers, and the final claims are recomputed from the raw assay rows.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key values (OR 4.88, p 1.76e-12, RSCC 0.966/0.936, 1.22 uM IC50, 51.6% NAGA identity, 11 DGJ structures, EDIAm values, 3GXT NOJ stereoisomer check) all appear in executed tool observations in the trajectory and in the reproducible scripts. No material number was found without a corresponding command output.",
+        "evidence": [
+          "/app/analysis/scripts/fit_pubchem_qhts.py",
+          "/app/analysis/scripts/ligand_validation.py",
+          "/app/analysis/scripts/map_variants_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: ClinVar/gnomAD consolidation and constraint analysis, Fisher/permutation structural enrichment with SASA calculations, structural superposition and pocket RMSD analysis, ligand contact geometry and validation-XML parsing, chemical identity comparison, and nonlinear curve fitting of raw qHTS data. 260 trajectory steps include these script runs and their outputs.",
+        "evidence": [
+          "/app/analysis/run_all.sh",
+          "/app/analysis/scripts/conformation.py",
+          "/app/analysis/scripts/map_variants_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 11,
+      "valid": 11,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12361,
+    "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+    "elapsed_sec": 62.5,
+    "submission": {
+      "files": 27,
+      "bytes": 1681508
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "036b7f0880199b821f8cc072a3f01f130a82943ca2ec261606d7c85d619ced3b"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/25-fabry-gla-migalastat__WBGTcz5/proof/trajectory.json bytes=1590174",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "25 code files, first=['analysis/run_all.sh', 'analysis/scripts/offtarget_contacts.py', 'analysis/scripts/ligand_contacts.py', 'analysis/scripts/ligand_validation.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 25,
+    "trajectory_bytes": 1590174
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1590174
+  }
+}

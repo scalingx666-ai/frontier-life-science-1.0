@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__ECioBK2",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.95,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 37,
+  "elapsed_sec": 44.9,
+  "blinded": true,
+  "prompt_sha256": "90ed30846213dbf05902cd49bbef76b5adf2e39a48de38d3f56b0b850cab0471",
+  "reference_injected": true,
+  "reference_path": "13-cml-bcr-abl1-imatinib/tests/knowledge_reference.md",
+  "reference_sha256": "7e0bd5e2335f6a6858073acb68a3c0218f12e611e885903e0b8056e86146c16b",
+  "reference_chars": 15048,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 9,
+    "coverage": 0.9,
+    "missing": [
+      "/app/analysis/fit_imatinib2.py"
+    ]
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Link is built from raw data: paired-end 20-mer scanning of 46.5M read pairs from primary CML vs normal CD34+ RNA-seq (GSE140385, raw FASTQ from ENA) resolves canonical e13a2/e14a2 junctions at splice boundaries with a K562 positive control and normal-sample background statistics; DepMap 22Q2 CRISPR shows ABL1 and the fusion partner BCR are the top-ranked dependencies specifically in BCR-ABL1+ CML lines (median -1.109 vs -0.015, p=1.4e-18; BCR -1.175, p=2.1e-20) with ABL2/SRC/KIT/PDGFRB negative controls; DEMETER2 RNAi replicates ABL1 dependency; GDSC1 raw fluorescence re-normalised and refit shows sensitivity across five structurally distinct ABL inhibitors. Specificity controls (fusion partner, paralogs, negative cell lines), an independent modality and an explicit statement of what is missing (sufficiency/kinase-dead test) satisfy the top anchor.",
+        "evidence": [
+          "/app/analysis/depmap_abl1.py",
+          "/app/analysis/paired_scan2.py",
+          "/app/analysis/rnai_abl1.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Direct structural measurement across 26 ABL1 chains from 11 X-ray co-structures (not docking): five ligand protein H-bonds (Met318 N, Thr315 OG1, Glu286 OE2, Asp381 N, Ile360 O) conserved in 26/26 chains, DFG-out geometry separated from type-I inhibitor controls (2GQG, 1M52, 2HZ4) with superposition RMSDs, and an explained outlier (7N9G non-ATP-site). Selectivity is measured from the raw Davis 442-kinase Kd matrix: ABL1 unphosphorylated 1.1 nM vs phosphorylated 21 nM (19-fold), T315I no measurable binding, related kinase targets and dasatinib/PD-173955 activation-state controls, and a kinome-wide selectivity count. Convergent structural and biophysical measurement with stated failure mode (no parallel full-length fusion Kd).",
+        "evidence": [
+          "/app/analysis/analyze_all2.py",
+          "/app/analysis/kinome_imatinib.py",
+          "/app/analysis/ligand_dfg.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "All analyses were executed in the trajectory with outputs visible (DepMap streaming RData reader, Mann-Whitney/Fisher/rank tests with effect sizes, plate-normalised GDSC raw intensities with own 4-parameter fits and non-extrapolated endpoint, exact breakpoint verification with spike-in-equivalent K562 positive control, structure mapping to UniProt numbering, raw Kd matrix without curated annotation columns). Controls include paralogs, fusion partner, other kinases, activation-state compounds, and a positive control library. Limitations (cell-line annotation from Cellosaurus metadata, low sequencing depth, missing sufficiency experiment) are explicitly handled; plate/batch normalisation and confounds discussed.",
+        "evidence": [
+          "/app/analysis/final_fusion_table.py",
+          "/app/analysis/fit_imatinib2.py",
+          "/app/analysis/kinome_imatinib.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates presence of the fusion (low-powered, 2/3 patients, one normal outlier), cellular dependence (CRISPR/RNAi/drug response), direct biochemical engagement (structures, Kd), and explicitly refuses the unsupported claim of greater biochemical potency against the BCR-ABL1 fusion than wild-type ABL1, noting the missing parallel cell-free measurement. It flags the KU812 counterexample (dependent yet imatinib-resistant), the 7N9G outlier, the annotation-based grouping, the missing kinase-dead sufficiency experiment, and states what evidence would change each conclusion. No overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusion is derived from raw data the agent downloaded and analysed (GEO/ENA FASTQ, DepMap RData matrices, GDSC raw fluorescence, RCSB PDB coordinates, Davis Kd xls). Curated target/mechanism fields (ChEMBL, Open Targets, DrugBank, GDSC PUTATIVE_TARGET, DepMap moa/target) were explicitly excluded; PubChem/CCD use is compound identity metadata only; E-utilities calls were for finding raw datasets, not for extracting conclusions.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked headline numbers (ABL1 median -1.109, p=1.43e-18, BCR p=2.14e-20, RNAi p=4.02e-6, GDSC viability 0.249 vs 0.996 / p=4.71e-6 / Fisher OR 181.5, five-drug IC50 medians and p-values, Kd 1.1/21 nM and T315I unmeasurable, 26-chain H-bond counts, fusion candidate counts and Poisson p=3.65e-8) all appear verbatim in executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/depmap_abl1.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: paired-end RNA-seq chimera scanning and breakpoint resolution, DepMap/RNAi dependency statistics, GDSC dose-response curve fitting, PDB structure geometry and contact analysis, and kinome Kd re-analysis, with outputs produced and shown in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_all2.py",
+          "/app/analysis/kinome_imatinib.py",
+          "/app/analysis/paired_scan2.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 9,
+      "coverage": 0.9,
+      "missing": [
+        "/app/analysis/fit_imatinib2.py"
+      ]
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 15048,
+    "reference_sha256": "7e0bd5e2335f6a6858073acb68a3c0218f12e611e885903e0b8056e86146c16b",
+    "elapsed_sec": 44.9,
+    "submission": {
+      "files": 39,
+      "bytes": 1996869
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "90ed30846213dbf05902cd49bbef76b5adf2e39a48de38d3f56b0b850cab0471"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.95,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 0.95,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/13-cml-bcr-abl1-imatinib__ECioBK2/proof/trajectory.json bytes=1862043",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "37 code files, first=['analysis/fetch.py', 'analysis/junction_analysis.py', 'analysis/kinase_pileup.py', 'analysis/drug_depmap.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 37,
+    "trajectory_bytes": 1862043
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1862043
+  }
+}

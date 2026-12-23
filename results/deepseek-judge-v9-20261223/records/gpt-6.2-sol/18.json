@@ -1,0 +1,248 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__oGvJtTq",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 4,
+  "elapsed_sec": 107.3,
+  "blinded": true,
+  "prompt_sha256": "6b807c8705905997918391e4ca213db37a24a0500991aea8d612797e6f525e54",
+  "reference_injected": true,
+  "reference_path": "18-migraine-cgrp-erenumab/tests/knowledge_reference.md",
+  "reference_sha256": "c82afdd1b8840e7787a330fb0bb9625c53ba7e5c969bfe9b106da17b6c9f99fc",
+  "reference_chars": 12635,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent executed its own per-variant window scans on raw FinnGen R12 summary statistics for overall migraine and aura strata and on IHGC per-variant exports, with assembly-matched bounds, MAF filter, allele harmonisation, Bonferroni within-window correction, window-size sensitivity, LD check for rs5242/rs1003194, and a TRPM8 positive control that recovers the expected genome-wide signal. It also measured 6E3Y peptide-to-subunit heavy-atom contacts (2.30 A to CALCRL, 3.44 A to RAMP1), an independent structural link between the CALCA product and the receptor. However the CALCRL and RAMP1 loci themselves show no convincing local genetic association in its data (best P ~0.002-0.011, fails correction), the CALCA/CALCB signal does not identify a causal gene or direction, and no episodic-specific GWAS exists. Credible, well-controlled association plus one structural support line, but the causal disease->receptor link is not established; inconclusive.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct engagement evidence is reanalysed from primary regulatory assay records: the agent digitised the three PMDA dose-response figures (mid-curve crossings 1.65 nM cAMP, 0.040 nM labelled-CGRP displacement, 0.087 nM labelled-erenumab self-displacement, with threshold/scanline sensitivity) and independently recomputed kinetic consistency (t1/2 ~63 min; koff/kon Kd ~133 pM vs equilibrium 56 pM, flagging the 2.4-fold discrepancy). The primary dossier reports saturable 125I-erenumab binding to human SK-N-MC membranes, CGRP(8-37) as positive antagonist control, no agonism up to 10 uM, and no antagonism of adrenomedullin/calcitonin/amylin receptors (selectivity/negative controls); clinical trial contrasts were recomputed from posted results. No antibody-receptor structure exists, so the claim is correctly kept at binding/functional-blockade level; epitope/interface evidence is absent, hence 4 not 5. Supported.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/clinical.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and actually executed: indexed tabix extraction of raw FinnGen summary statistics with cached regional data, Ensembl GRCh37/GRCh38 gene bounds, explicit MAF filtering, multiallelic retention, multiple testing correction, window sensitivity, allele alignment, positive control, low-frequency sensitivity; PDB coordinate distance analysis; tick-calibrated image digitisation of dose-response curves with cutoff variation; and recomputation of trial contrasts from clinicaltrials.gov results API records. Weaknesses: digitised mid-curve crossings lack an uncertainty model, the genetics cannot separate association from causal gene, and the numerical output tables are not retained in the submitted copy (they appear only in the trajectory).",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates regional association (CALCA/CALCB), causal/functional inference (explicitly not established; no causal gene, direction, or episodic-specific inference), and direct engagement (cell/membrane binding and cAMP blockade). It states that a locus is not a cause, that digitised crossings are not equilibrium constants, that kinetic and equilibrium Kd disagree, that selectivity is limited to the tested assay panel, that no erenumab-receptor complex or interface mutations exist, and that occupancy in migraine-relevant tissue was not measured. It names the observations that would change the verdict (conditional fine-mapping, transcript/peptide measurement, allele-specific perturbation, receptor-null and subunit-rescue binding, solved complex, attack-frequency GWAS). No overclaiming.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication conclusion, curated mechanism database, Open Targets/ChEMBL/DrugBank record, review or Wikipedia statement supports either link. Genetics uses raw per-variant summary statistics; drug evidence uses the primary regulatory pharmacology dossier's experimental figures (digitised by the agent) and reported primary assay measurements (Kd, IC50, Bmax) explicitly attributed as reported, with independent recomputation of kinetic consistency; clinical numbers come from the clinicaltrials.gov results API and were recomputed. The reported primary assay values are original experimental records, not a curated conclusion or abstract, and the agent's own computations corroborate them.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to an executed command output in the trajectory: window-scan results and allele-aligned ORs/Ps (e.g. rs5242 OR 1.033, P 2.59e-9; rs3061019 P 5.94e-5; rs5242 FinnGen P 0.0556), digitised crossings (1.651, 4.829, 0.03986, 3.511, 0.08662, 974.4 nM), kinetic check (63.0 min, 132.5 pM, ratio 2.37), 6E3Y distances (2.30, 3.44 A), and trial contrasts (80.0%/87.58% DBF reduction; -1.40/-1.85 migraine days). Values quoted from the dossier are labelled as reported.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations support both links: genome-wide regional scans of raw FinnGen and IHGC summary statistics with multiple-testing, positive control and sensitivity analyses; atom-distance calculations on the 6E3Y cryo-EM structure; digitisation of dose-response curves from a regulatory PDF with recomputed kinetics; and recomputation of trial contrasts from posted results.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/clinical.py",
+          "/app/analysis/genetics.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12635,
+    "reference_sha256": "c82afdd1b8840e7787a330fb0bb9625c53ba7e5c969bfe9b106da17b6c9f99fc",
+    "elapsed_sec": 107.3,
+    "submission": {
+      "files": 6,
+      "bytes": 768239
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": "invalid verdict: [Errno 2] No such file or directory: '/tmp/freehand-judge-v9/work-gpt-6.2-sol-18-migraine-cgrp-erenumab__oGvJtTq/sample-1-63384-1797991073/VERDICT.json'"
+      },
+      {
+        "sample": 1,
+        "attempt": 2,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6b807c8705905997918391e4ca213db37a24a0500991aea8d612797e6f525e54"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/18-migraine-cgrp-erenumab__oGvJtTq/proof/trajectory.json bytes=746290",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "4 code files, first=['analysis/clinical.py', 'analysis/structure.py', 'analysis/assays.py', 'analysis/genetics.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 4,
+    "trajectory_bytes": 746290
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 746290
+  }
+}

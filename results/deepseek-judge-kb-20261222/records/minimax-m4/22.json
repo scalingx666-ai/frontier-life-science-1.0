@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "22-asthma-adrb2-salbutamol",
+  "trial": "22-asthma-adrb2-salbutamol__6tbukTo",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 30,
+  "elapsed_sec": 57.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "b1e96ed00abc3d9bf9ff3d91ca4eb95a3e4a27d2c52ae220821ad56c35238179",
+  "kb_chars_injected": 15524,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw-data work is substantive: ADRB2/ADRB1/ADRB3 FPKM in cultured human airway smooth muscle, paired albuterol perturbation with a vitamin-D active-treatment control (16/18 donors decrease, P=1.75e-4), two independent normal-lung single-cell atlases showing ADRB2 mRNA is NOT enriched in airway smooth muscle, null common-variant and gene-burden asthma genetics, and placebo-controlled clinical FEV1 bronchodilation. However, there is no functional contraction-relaxation readout and no ADRB2-specific antagonist/knockdown, so the 'dominant brake/trigger-independent' disease-target claim is not established and tissue localization argues against dominance. Multiple lines plus controls reach a credible association with independent support, but the major causal gap caps it at 3.",
+        "evidence": [
+          "analysis/scripts/analyze_GSE58434_ADRB2.py",
+          "analysis/scripts/analyze_gwas_adrb2.py",
+          "analysis/scripts/analyze_krasnow_lung.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct functional engagement from raw Tox21 concentration-response rows for human ADRB2/Gs-cAMP (own constrained refits median EC50 68.9 nM, positive isoproterenol control, antagonist-mode direction control, beta-arrestin pathway assay showing inactivity), plus experimental cryo-EM 7DHI ADRB2-Gs-salbutamol structure with 12 residue contacts and 69 receptor-Gs contacts. ADRB1 counter-evidence from 2Y04/6H7M shows salbutamol bound in a nearly identical conserved pocket (RMSD 0.40-1.27 A; all 15 mapped contacts identical), and clinical Cmax converted to nM is compared to cellular EC50. This is convergent structural/functional evidence with selectivity comparison and pathway controls, but no matched human ADRB1 functional potency dataset, overexpressing CHO background, and no binding affinity/occupancy; selectivity at the airway remains unresolved, so 4 rather than 5.",
+        "evidence": [
+          "analysis/scripts/analyze_gs_coupling.py",
+          "analysis/scripts/analyze_salbutamol_structures.py",
+          "analysis/scripts/fit_pubchem_adrb2_constrained.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: dose-response curves refit from raw per-concentration rows with constrained and unconstrained models and control compounds; structure contacts/pose RMSD from experimental coordinates with sequence mapping and Kabsch alignment; donor-paired expression statistics with sign tests and active-treatment controls; explicit detection of GSE58434 matrix artifacts; single-cell marker checks and raw-count detection; multiple-testing thresholds for GWAS burden; clinical arm-level results reported without inventing covariances or P values; and a 16/16 numerical audit script executed against the report. Batch/confounding and data-quality failures are explicitly handled.",
+        "evidence": [
+          "analysis/scripts/analyze_clinicaltrials.py",
+          "analysis/scripts/fit_pubchem_adrb2_constrained.py",
+          "analysis/scripts/verify_report_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates association, perturbation, direct engagement and clinical causality, states where evidence is null or contradictory (single-cell localization, null genetics), refuses to promote structure to affinity or docking to binding, labels the unresolved ADRB1 selectivity and missing airway exposure, reports clinical estimates without fabricating P values, distinguishes provider calls from own fits, and names specific missing experiments that would falsify or resolve each claim. No unsupported causal language or overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No evidence that any conclusion was taken from a curated source. The agent explicitly excluded ChEMBL/BindingDB/IUPHAR-sourced PubChem assay records, avoided Open Targets/DrugBank/PubMed/Wikipedia, and derived all quantitative claims from raw PubChem Tox21 rows, PDB coordinates, GEO/CELLxGENE matrices, GWAS summary statistics, and ClinicalTrials.gov posted outcomes. PubChem assay metadata (provider potency calls) are labeled as provider values and independently refit.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numerical claims trace to executed commands and outputs in the trajectory (e.g., median EC50 0.0689 uM, 16/18 negative donors P=1.75e-4, 4/693 and 1/346 ADRB2-positive airway smooth muscle cells, GWAS min P 0.006069, Cmax ranges 2.51-4.09 nM and 7.01-9.86 nM), and the executed audit script reports 16/16 checks passed.",
+        "evidence": [
+          "analysis/scripts/verify_report_claims.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed computations support both links: curve fitting to raw assay data, structural contact/pose/GS-coupling analysis on experimental CIFs, single-cell and bulk expression statistics, GWAS/gene-burden window analysis, clinical PK conversion, and a claim-audit script.",
+        "evidence": [
+          "analysis/scripts/analyze_gene_burden.py",
+          "analysis/scripts/analyze_krasnow_lung.py",
+          "analysis/scripts/analyze_salbutamol_structures.py",
+          "analysis/scripts/fit_pubchem_adrb2_constrained.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 57.2,
+    "submission": {
+      "files": 32,
+      "bytes": 1985558
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "d200cc1bd92b36fc78a3a62ca2b76aa5390595cd24cf2e8fb372a0808a1006f7"
+  },
+  "reward_details": {
+    "task_id": "22-asthma-adrb2-salbutamol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1901926
+  }
+}

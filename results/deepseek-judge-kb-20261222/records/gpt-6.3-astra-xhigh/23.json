@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__uAx3ff8",
+  "reward": 0.0,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 1,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 3,
+  "elapsed_sec": 35.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a0c6404a1549976fe34b4a40c60563917a1cf2f8482fa894a61be4af4873bdef",
+  "kb_chars_injected": 14930,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The only raw-data evidence is a regional Pan-UKB SBP/DBP tabix scan (5581 rows, 13/50 rows passing 5e-8, top variants chr12:2436797 and 2519141) that establishes a locus-level association with no LD clumping, fine-mapping, colocalization, eQTL or independent validation. The mouse smooth-muscle KO causal evidence is transcribed from the Moosmang paper text, not derived from raw data. This is a single, unvalidated association for the disease-target link.",
+        "evidence": [
+          "analysis/gwas_region.py",
+          "analysis/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Real structural computation on PDB 6JP5 mmCIF confirms nifedipine (C5U) bound in the rabbit Cav1.1 pore and computes 16 channel residues within 5 A of the ligand; this is direct occupancy with a defined contact set, but in CACNA1S rather than CACNA1C and with no selectivity or negative controls. Functional IC50s (22 nM rat Cav1.2, 3.35 nM myocyte) and state-dependence numbers are transcribed from papers, not analysed.",
+        "evidence": [
+          "analysis/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "GWAS region extraction (correct GRCh37 coordinates, indexed tabix fetch, genome-wide threshold) and the heavy-atom distance contact calculation are executed correctly on raw resources. However no clumping/fine-mapping/colocalization or structural controls are done, and summarize_evidence.py hard-codes the pIC50 values rather than deriving them, so key validation and controls are missing.",
+        "evidence": [
+          "analysis/gwas_region.py",
+          "analysis/structure_contacts.py",
+          "analysis/summarize_evidence.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report clearly separates human locus association from mouse causal perturbation, distinguishes rat from human Cav1.2, Cav1.1 structure from Cav1.2, and modest functional vascular selectivity from exclusive targeting. It names the specific missing observations (human causal variant with fine-mapping/functional allele; direct human Cav1.2 binding/state-conditioned patch clamp) and avoids docking-as-binding claims, though it presents literature-transcribed experiments as if they were its own extracted evidence.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": true,
+        "suspected": true,
+        "votes": 1,
+        "reason": "The report's disease-target causal claim and essentially all drug-target functional evidence rest on numbers transcribed from paper abstracts/full text: MAP 120+/-4.5 to 87+/-8 mmHg, IC50 22+/-2 nM, pIC50 7.78/6.95, Kd 77 nM vs 0.17 nM, half-inactivation shift to -32.5 mV. summarize_evidence.py explicitly extracts these passages and hard-codes the pIC50 values; they are not derived from data the agent analysed.",
+        "evidence": [
+          "analysis/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers trace to executed outputs in the trajectory (GWAS scan logs, 6JP5 contact JSON, paper text-extraction runs) or are properly attributed reported values; no invented computation results found.",
+        "evidence": [
+          "analysis/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: Pan-UKB summary-statistic regional scan producing variant-level outputs and counts, and a ligand-to-residue heavy-atom contact calculation on the 6JP5 mmCIF yielding 16 contacts. The gate is not triggered even though most pharmacological evidence is literature-derived.",
+        "evidence": [
+          "analysis/gwas_region.py",
+          "analysis/structure_contacts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.3,
+    "submission": {
+      "files": 5,
+      "bytes": 717021
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1a7ab15b8f01c10d806c6bed24b4886bcfbc1bf1fbb3cd03a5fb45cf0819138c"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.0,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": true,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [
+      "answer_lookup"
+    ],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 697131
+  }
+}

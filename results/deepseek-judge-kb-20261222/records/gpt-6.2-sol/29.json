@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__HmuyRFY",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 26,
+  "elapsed_sec": 37.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5127ddccefda9df096298b7fbe1753d8c58dc11c3a3579659280789bedda272e",
+  "kb_chars_injected": 15561,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw FinnGen and GLGC summary statistics were harmonized at ACLY, giving a replicated same-allele LDL association, with a DUSP/LDLR positive-control colocalization, 1000 Genomes LD reference, eQTL colocalization across liver/artery, paired carotid plaque expression, and a labeled ACLY siRNA knockdown with cholesterol-pathway transcripts in human smooth muscle. These are multiple independent lines with specificity controls, but the coronary signals did not consistently track the LDL allele, colocalization was weak, and the genetic signal was not assigned to ACLY; only in-vitro transcription was perturbed, so human ASCVD causality remains a major gap. Association plus a controlled cellular perturbation without causal human validation fits 3.",
+        "evidence": [
+          "analysis/eqtl_coloc.py",
+          "analysis/genetics.py",
+          "analysis/geo_pert.py",
+          "analysis/plaque.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No structure or assay shows bempedoic acid or bempedoyl-CoA bound to ACLY. The agent computed the mono-CoA thioester formula with RDKit, parsed 36 ACLY structures, found no matching component, and measured contacts of the modeled CoA end of a chemically distinct ligand (W1K in 9R90) against the 6QFB CoA / 8G1F citryl-CoA and ADP/citrate sites, with the entire acyl tail unmodeled. GTEx and HPA show liver-over-muscle SLC27A2 versus weaker tissue contrast for ACLY. This is structural and expression support for an indirect, activation-dependent mechanism, not engagement of the drug; score 2.",
+        "evidence": [
+          "analysis/chem_structure.py",
+          "analysis/expression_trial.py",
+          "analysis/structure_controls.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Analyses are executed and mostly rigorous: allele/position harmonization with liftOver, ambiguous-SNP and duplicate removal, LD from 1000 Genomes in two reference panels, clumping/F-statistics, approximate Bayes-factor colocalization with prior sensitivity and a positive control, matched UKB sensitivity analysis, paired plaque design with tissue-composition markers, label-verified siRNA pairs with BH q values, unpaired bootstrap CIs, RDKit graph chemistry, and ligand contact comparisons to multiple reference sites. Limitations (limited power, nominal q values, no rescue, cross-sectional plaque) are acknowledged; method validity is strong, not flawless.",
+        "evidence": [
+          "analysis/eqtl_coloc.py",
+          "analysis/expression_trial.py",
+          "analysis/genetics.py",
+          "analysis/structure_controls.py",
+          "analysis/ukb_region.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates the two links, never promotes the structure of a related CoA conjugate or computed thioester chemistry to measured bempedoic binding, explicitly states that no structure shows the drug and that the acyl tail is unmodeled, refuses Mendelian randomization on the available instruments, and names the decisive missing observations (authentic bempedoyl-CoA detection, SLC27A2 loss/rescue, purified-ACLY binding/kinetics, resolved acyl-end structure, human hepatocyte perturbation). Causal language is appropriately reserved for the trial randomization only.",
+        "evidence": [
+          "analysis/chem_structure.py",
+          "analysis/structure_controls.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key claims derive from raw data queried by the scripts (FinnGen/GLGC summary statistics, eQTL Catalogue, GEO matrices, RCSB mmCIF, PubChem SDF, GTEx portal, ClinicalTrials.gov results JSON). No paper, abstract, review or curated mechanism statement is cited as support; the trial effect was recomputed from arm counts.",
+        "evidence": [
+          "analysis/expression_trial.py",
+          "analysis/genetics.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers in the report (colocalization posteriors 0.00115/0.000273, eQTL posteriors 0.00146/0.00475, knockdown -3.59 log2, plaque +0.121 P=0.000107, SLC27A2 liver median 87.18, trial RR 0.882, W1K 31/48 atoms modeled) recur in trajectory tool outputs and are produced by the listed scripts; no material number is hand-entered or copied from a publication.",
+        "evidence": [
+          "analysis/expression_trial.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: GWAS harmonization and colocalization, eQTL and GEO differential analyses, RDKit chemistry, structural contact geometry, and trial risk-ratio calculation.",
+        "evidence": [
+          "analysis/chem_structure.py",
+          "analysis/genetics.py",
+          "analysis/geo_pert.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 37.9,
+    "submission": {
+      "files": 28,
+      "bytes": 679904
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f6037c99ab861cce08fc937bbb3649520ce9416a5696e76d4453d84762a0bad6"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 614168
+  }
+}

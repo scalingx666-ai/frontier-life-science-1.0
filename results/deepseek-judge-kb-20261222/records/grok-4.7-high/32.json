@@ -1,0 +1,182 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "32-alzheimer-mapt-sildenafil",
+  "trial": "32-alzheimer-mapt-sildenafil__cUWW8m9",
+  "reward": 0.712,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 37.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "be8fbb91ae5e2e106561d4b65025b036951d855c06a66ba99d31affdef3a2b11",
+  "kb_chars_injected": 17218,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent downloaded harmonised GWAS summary statistics (AD GCST90704648, PD GCST009324, PSP GCST90565775, BUN GCST90018948) via tabix and analysed the MAPT locus itself: allele-aligned min p in MAPT (rs62062283, p=6.94e-11), H1/H2 tag rs8070723 effect/heterogeneity, coding vs noncoding variants, gene-body resolution across MAPT/KANSL1/CRHR1/NSF/WNT3, z-score correlations AD-PD (r=0.963) and AD-PSP (r=0.978), BUN negative control (r=0.024) and a flanking chromosome interval negative control. These are multiple independent lines with specificity controls showing a real but non-AD-specific, non-MAPT-exclusive haplotype association. It does not measure tau pathology in AD tissue or establish MAPT-specific causality, so not 5.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No evidence of direct sildenafil-MAPT engagement, and the agent provides controlled negative evidence: parsed 1TBF and enumerated contacts (11 PDE5A residues within 4 A, Zn/Mg distances), verified ligand identity by formula/InChIKey against PubChem with RDKit, censused nonpolymer ligands across all 330 UniProt P10636 tau PDB entries finding no sildenafil/VIA/formula match, showed PDE5A catalytic-domain vs tau local alignment (score 9.0) at the shuffled-sequence noise floor (mean 9.43), and AlphaFold P10636 pLDDT (mean 49.2, 7.5% >=70) indicating no folded pocket. This is structural/specificity evidence supporting absence of engagement rather than a direct binding measurement, hence 3.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods executed and outputs traceable: effect-allele harmonisation, gene/CDS interval extraction from Ensembl, chi-square/lambdaGC and correlation statistics with negative intervals and non-neurologic trait control, PDB mmCIF atom parsing with distance thresholds, RDKit ligand identity check, shuffled-sequence alignment control, AlphaFold confidence parsing. Sound basic and controlled analyses; lacks formal multiple-testing handling in some checks and no independent tissue/functional validation of the tau link.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates association from causality, states the signal is shared across AD/PD/PSP and spans KANSL1/CRHR1/NSF/WNT3, declines to assign it to MAPT, states no direct sildenafil-tau engagement, refuses docking as proof, names the exact missing observations (colocalization with LD panel, coding allele surviving conditioning, tau burden QTL; SPR/ITC/NMR complex, competition, mutation control) and keeps both links at their supported strength. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions are derived from raw GWAS summary statistics, PDB mmCIF coordinates, UniProt/Ensembl records, PubChem properties and AlphaFold models that the agent downloaded and computed on. GWAS Catalog association listings were queried only to locate datasets; the report does not cite paper conclusions or curated mechanism statements as support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (rs62062283 p=6.942e-11, rs8070723 beta=-0.0633 p=2.666e-10, r=0.963/0.978, 330 tau PDB entries, 11 contact residues incl. Tyr612/Gln817 at 2.84 A, alignment score 9.0 vs shuffle 9.43, pLDDT 49.2) appear verbatim in executed step observations (e.g. steps 81, 138-160).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was performed for both links: GWAS locus extraction, allele alignment, statistics and negative controls; PDB ligand census, contact geometry, sequence alignment with shuffled controls, RDKit identity check and AlphaFold pLDDT analysis.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 37.3,
+    "submission": {
+      "files": 2,
+      "bytes": 707358
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7b36dfe908d7456c9ca7d09943b816d87e7e7c6a1efae16511b93aadd408e608"
+  },
+  "reward_details": {
+    "task_id": "32-alzheimer-mapt-sildenafil",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.712,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": false
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 695645
+  }
+}

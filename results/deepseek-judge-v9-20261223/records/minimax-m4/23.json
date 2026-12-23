@@ -1,0 +1,248 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__wRHMssE",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 100,
+  "elapsed_sec": 60.4,
+  "blinded": true,
+  "prompt_sha256": "c8184c1f283ab479d206da6f14597e06b92743c2ee530479dec48b39e8018b6f",
+  "reference_injected": true,
+  "reference_path": "23-hypertension-cacna1c-nifedipine/tests/knowledge_reference.md",
+  "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+  "reference_chars": 11023,
+  "evidence_audit": {
+    "cited": 15,
+    "valid": 15,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis of raw BP GWAS summary statistics (745k-756k participants) shows genome-wide significant CACNA1C variants for SBP/DBP/PP with ABF credible sets, directional East Asian replication, GTEx v8/v10 aortic eQTL sign concordance, a negative full-locus v6 aortic colocalization, a negative rare-variant ACAT screen, IMPC cardiac phenotyping, and a digitized nifedipine calcium perturbation in human internal mammary artery SMC. Polygenicity is explicitly quantified (hundreds of BP clusters). This is credible association plus modest functional support, but the perturbation is pharmacologic not CACNA1C-specific, no CACNA1C perturbation in human vascular cells was performed, and the report itself concedes no direct causal demonstration of vascular tone; hence score 3 and an inconclusive verdict.",
+        "evidence": [
+          "/app/analysis/code/analyze_eas_replication.py",
+          "/app/analysis/code/analyze_gwas_locus.py",
+          "/app/analysis/code/coloc_gtex_v6_aorta.py",
+          "/app/analysis/code/digitize_human_ima_smc.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural contact analysis of the 2.9 A rabbit Cav1.1-nifedipine complex (PDB 6JP5) from coordinates, sequence mapping showing all 11 <=4 A contacts conserved in human Cav1.2, overlap with the human Cav1.2-benidipine pocket (8HMB) and Kabsch pocket/centroid comparisons, plus two independent digitized rat Cav1.2 patch-clamp IC50 datasets (16.7 nM and 0.152 uM) and Aplysia L-type trace reanalysis for kinetic/state dependence. Controls include ligand identity check via InChIKey, cross-ligand pocket geometry comparisons, digitization sensitivity, and explicit limits (state dependence not quantified for human Cav1.2). Convergent structural and functional evidence supports direct Cav1.2 inhibition, though human Cav1.2 nifedipine binding/current and a matched human holding-potential experiment remain missing.",
+        "evidence": [
+          "/app/analysis/code/analyze_aplysia_ltype_traces.py",
+          "/app/analysis/code/compare_binding_pockets.py",
+          "/app/analysis/code/digitize_thesis_cav12_nifedipine.py",
+          "/app/analysis/code/map_cav11_contacts_to_cav12.py",
+          "/app/analysis/code/structure_contacts.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed: allele harmonization, Wakefield ABF credible sets with prior sensitivity, full-locus colocalization with prior grid, EAS sign/direction checks, IVW/Wald eQTL estimates with delta-method SEs, ACAT rare-variant aggregation, IMPC Hedges g with BH correction, paired donor tests with BH, median-of-ratios normalisation and PCA, Kabsch superposition and contact distance calculation, Hill refits with pixel-bootstrap sensitivity. Negative results are carried through rather than hidden. Score 4 rather than 5 because the drug functional evidence rests on figure-digitized rather than raw traces, the human SMC evidence is digitized summary bars, and the report's cited results output files are not present in this submission copy (only the generating scripts are).",
+        "evidence": [
+          "/app/analysis/code/analyze_gwas_locus.py",
+          "/app/analysis/code/analyze_impc_cardio.py",
+          "/app/analysis/code/annotate_hypertension_exome.py",
+          "/app/analysis/code/coloc_gtex_v6_aorta.py",
+          "/app/analysis/code/independent_eqtl_wald.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report carefully separates association, causal inference and direct engagement: it labels GWAS/eQTL/IVW results as prediction/association, reports the negative v6 aortic colocalization, negative rare-variant screen, absent artery eGene, absent IMPC blood-pressure parameters, and null iPSC-cardiomyocyte response. It states that nifedipine binds rabbit Cav1.1 and inhibits rat Cav1.2 rather than human Cav1.2, that state dependence is not quantified for human Cav1.2, that tissue selectivity is not established, and names the specific missing experiments that would change the verdict. No unsupported causal language is used.",
+        "evidence": [
+          "/app/analysis/code/analyze_GSE129793.py",
+          "/app/analysis/code/coloc_gtex_v6_aorta.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions are derived from raw/primary data analysed by the agent (GWAS summary statistics, GTEx files, PDB coordinates, expression counts, traces, digitized figures). PubChem/RCSB/GTEx/GWAS Catalog queries are dataset or identity metadata; the report explicitly excludes ChEMBL/Open Targets/DrugBank/PubMed conclusions, and no curated mechanism statement is used as support. Published figures are re-digitized/reanalysed rather than citing their textual conclusions.",
+        "evidence": [
+          "/app/analysis/code/digitize_thesis_cav12_nifedipine.py",
+          "/app/analysis/code/structure_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported numbers trace to explicit scripts: e.g., the 35.0%/83.9% IMA-SMC reductions reproduce exactly from the hard-coded digitized bar pixels in digitize_human_ima_smc.py, the IC50 fit and prior-sensitivity credible sets are computed in the respective scripts, and the trajectory records the actual execution narrative. Although results output files are absent from this copy, no material number appears invented or copied without a corresponding computation.",
+        "evidence": [
+          "/app/analysis/code/analyze_gwas_locus.py",
+          "/app/analysis/code/digitize_human_ima_smc.py",
+          "/app/analysis/code/digitize_thesis_cav12_nifedipine.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation is present across 40 scripts: GWAS locus/credible-set statistics, colocalization, eQTL harmonization and IVW, exome annotation and ACAT aggregation, structure contact and pocket superposition, RNA-seq differential expression, trace reanalysis with Hill fitting, and figure digitization with uncertainty propagation.",
+        "evidence": [
+          "/app/analysis/code/analyze_aplysia_ltype_traces.py",
+          "/app/analysis/code/analyze_gwas_locus.py",
+          "/app/analysis/code/annotate_hypertension_exome.py",
+          "/app/analysis/code/compare_binding_pockets.py",
+          "/app/analysis/code/structure_contacts.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 15,
+      "valid": 15,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11023,
+    "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+    "elapsed_sec": 60.4,
+    "submission": {
+      "files": 102,
+      "bytes": 4372056
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c8184c1f283ab479d206da6f14597e06b92743c2ee530479dec48b39e8018b6f"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/23-hypertension-cacna1c-nifedipi__wRHMssE/proof/trajectory.json bytes=2399151",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "100 code files, first=['analysis/code/summarize_pubchem_audit.py', 'analysis/code/isolate_gtex_bad_variants.py', 'analysis/code/analyze_GSE129793.py', 'analysis/code/count_hypertension_polygenicity.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 100,
+    "trajectory_bytes": 2399151
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2399151
+  }
+}

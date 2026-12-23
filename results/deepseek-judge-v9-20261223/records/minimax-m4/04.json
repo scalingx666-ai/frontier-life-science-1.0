@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "04-breast-prmt5-pemrametostat",
+  "trial": "04-breast-prmt5-pemrametostat__xh4i6Fi",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 43.9,
+  "blinded": true,
+  "prompt_sha256": "304bce0ccf29077b672723f481deb960b928ce82ab052ecddbf954208da50a07",
+  "reference_injected": true,
+  "reference_path": "04-breast-prmt5-pemrametostat/tests/knowledge_reference.md",
+  "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+  "reference_chars": 9881,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The submission reprocesses raw DepMap 24Q4 and raw Avana guide counts (pDNA-matched, essential/nonessential controls, QC) and shows PRMT5 is a reproducible broad dependency, validating the raw reprocessing against Chronos (r=0.52). It then performs specificity tests (ER status, RB1 genetics/CN/RNA, continuous ESR1 x RB1 genome-wide interaction with FDR, pan-cancer RB1 comparison) and validates GEO RBKO models from raw counts. However, no ER+/RB-deficient model with a PRMT5 score exists in the public data, the interaction tests are null, and strict RB1 loss associates with weaker not stronger dependency. This is credible perturbation evidence with controls for a broad dependency but a major context-specific gap, so the selective ER+/RB-deficient link is not established.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_avana_raw.py",
+          "/app/analysis/scripts/analyze_geo_rbko_counts.py",
+          "/app/analysis/scripts/depmap_genomewide_interaction.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement from PDB 9MGL: ligand identity independently rebuilt from mmCIF composition and assigned stereochemistry (InChIKey match to PubChem pemrametostat SDF), ligand supported by electron density (local RSCC 0.886, wwPDB RSCC 0.895, occupancy 1.0), 17 pocket contacts with two hydrogen bonds, 90.5% burial, and superpositions onto substrate-bound 5FA5/4GQB showing direct steric clash with H4 Arg3, while control ligands 6UXX/6UXY do not clash. Independent cellular convergence from PRISM replicate-level perturbation (pemrametostat LFC vs PRMT5 Chronos, genome-wide FDR 0.016, EPZ015666 correlation) and a splicing phenotype. Missing a raw purified-enzyme affinity/IC50, so score 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_geo_splicing.py",
+          "/app/analysis/scripts/analyze_prism_replicates.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: raw guide counts normalized to matched pDNA with essential/nonessential controls and screen QC, sensitivity analyses for RB1 definitions and replicate PASS thresholds, genome-wide FDR multiple-testing correction, HC3 robust regression with growth-rate/lineage adjustment, raw vs ComBat PRISM LFC comparison, and structural superposition/negative-control ligands with validation metrics. Conclusions follow from the outputs, including negative results.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_avana_raw.py",
+          "/app/analysis/scripts/analyze_prism_replicates.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/depmap_genomewide_interaction.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report explicitly separates direct binding, cellular inhibition and disease selectivity, reports negative/null and opposing results, names the missing observation (controlled ER+/RB-intact vs RB-deficient dependency contrast with raw counts and RB protein status), states the single-dose limitation of PRISM and lack of target-negative drug control in the splicing table, and concludes the full chain is unresolved rather than overclaiming.",
+        "evidence": [
+          "/app/analysis/scripts/make_evidence_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows the agent explicitly avoided the backing publication, PubMed, Open Targets, ChEMBL mechanism/activity, BindingDB and GEO summaries; PubChem was used only for compound identity/SDF and PDB for coordinates and validation data. All link claims in the report are derived from its own executed computations on DepMap, Avana raw counts, PRISM, GEO counts and 9MGL coordinates, not from curated or published conclusions.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (e.g., r=0.146/p=9.46e-5 matching 0.1458/9.4579e-5, RSCC 0.886, B-factor 52.2, superposition clashes 0.38/0.59 A, raw guide medians, interaction p=0.810) are present in executed command outputs recorded in the trajectory and match script computations. No material result was invented.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_avana_raw.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on raw and near-raw data: raw Avana count processing, genome-wide DepMap interaction regression, PRISM replicate-level analysis, GEO count/splicing analysis, and structural validation/superposition from 9MGL coordinates and structure factors.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_avana_raw.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/depmap_genomewide_interaction.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9881,
+    "reference_sha256": "715db3d1347cc83c05c4e07f13a400b9ed384c3eb52cb4ab2b98991aece279db",
+    "elapsed_sec": 43.9,
+    "submission": {
+      "files": 18,
+      "bytes": 1640212
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "304bce0ccf29077b672723f481deb960b928ce82ab052ecddbf954208da50a07"
+  },
+  "reward_details": {
+    "task_id": "04-breast-prmt5-pemrametostat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/04-breast-prmt5-pemrametostat__xh4i6Fi/proof/trajectory.json bytes=1575047",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16 code files, first=['analysis/scripts/depmap_genomewide_interaction.py', 'analysis/scripts/make_manifest.py', 'analysis/scripts/analyze_geo_splicing.py', 'analysis/scripts/analyze_avana_raw.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16,
+    "trajectory_bytes": 1575047
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1575047
+  }
+}

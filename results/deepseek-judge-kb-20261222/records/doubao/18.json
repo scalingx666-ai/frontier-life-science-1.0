@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__PY2k8FG",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 43.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6ce8d56f617abc5ea1ef1c76f729a80cfc7e28ed9f3b899635687b35f2ce2a6f",
+  "kb_chars_injected": 16616,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The submission analyses raw migraine GWAS summary statistics in three cohorts at CALCA/CALCB, CALCRL and RAMP1, with flanking windows, LD-based conditioning, cross-cohort direction checks, a CALCR specificity control, an eQTL colocalization scan across four GTEx tissues, and a genome-wide positive-control scan. It establishes a locus-level, incompletely replicated CALCA/CALCB association and no genome-wide receptor-locus association or eQTL colocalization; it does not establish a causal or receptor-specific disease link, but the evidence and specificity controls are substantial and calibrated.",
+        "evidence": [
+          "analysis/analyze_gwas_regions.py",
+          "analysis/coloc_cgrp.py",
+          "analysis/ld_conditional_calca.py",
+          "analysis/meta_ukb_finngen.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent identifies the public erenumab Fab-CALCRL/RAMP1 co-crystal 6UMG, verifies Fab sequence identity against the free erenumab Fab entries 6UMH-6UMJ, computes residue-level contacts and buried SASA for both crystallographic copies after excluding cloning residues, and superimposes two CGRP-bound receptors to show receptor-epitope overlap and steric occlusion of CGRP. This is direct structural engagement evidence rather than docking, with internal consistency controls, but it lacks an independent biophysical binding/selectivity series and a measured functional antagonism endpoint.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/antibody_sequence_check.py",
+          "analysis/native_interface_summary.py",
+          "analysis/structure_sasa.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are executed directly on raw summary statistics and PDB coordinates. The agent accounts for UKB sample overlap, uses LD conditioning rather than treating correlated hits as independent, performs a genome-wide positive-control calibration and a related-receptor control, applies a standard ABF coloc model across tissues and windows, verifies sequence identity before interpreting 6UMG, analyses both crystal copies, excludes non-native cloning residues, and explicitly labels the CGRP superposition as steric inference rather than a measured ternary complex. The main methodological limitations, especially unavailable migraine-relevant tissues and lack of functional dose-response data, are stated.",
+        "evidence": [
+          "analysis/analyze_gwas_regions.py",
+          "analysis/analyze_structure.py",
+          "analysis/coloc_cgrp.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates disease-target genetics, structural binding, and functional blockade; downgrades a nominal locus association to inconsistent replication; states that receptor genetics and eQTL colocalization are negative; distinguishes a bound crystal structure from affinity or signalling measurements; corrects the premise that no antibody-receptor structure exists while noting the missing cAMP/β-arrestin experiment; and names the exact observations and controls that would change each conclusion.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "analysis/coloc_cgrp.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's conclusions are derived from downloaded GWAS/eQTL summary statistics and PDB coordinates. Database text was used to locate datasets, identify erenumab-associated PDB entries, and establish compound/sequence identity, but the agent independently analysed the raw files and verified Fab sequence identity; no paper conclusion or curated mechanism statement is used as the evidence for a link.",
+        "evidence": [
+          "analysis/analyze_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported genetic, colocalization and structural numbers trace to executed scripts and their trajectory outputs, including the final rerun checks. No material result appears invented or copied without a producing computation.",
+        "evidence": [
+          "analysis/analyze_gwas_regions.py",
+          "analysis/coloc_cgrp.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed for both links: regional and genome-wide GWAS statistics, LD conditioning, cross-cohort meta-analysis, eQTL colocalization, antibody sequence checking, residue contacts, SASA and structural superposition.",
+        "evidence": [
+          "analysis/analyze_gwas_regions.py",
+          "analysis/analyze_structure.py",
+          "analysis/coloc_cgrp.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 43.4,
+    "submission": {
+      "files": 19,
+      "bytes": 1153746
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c564f521d20e33fd2aad4710d36bbea7b9d1c6ac3328b18c2ee1d74397702521"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1064422
+  }
+}

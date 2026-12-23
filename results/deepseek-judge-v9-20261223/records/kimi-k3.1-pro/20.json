@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__NHhrYCD",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 51.2,
+  "blinded": true,
+  "prompt_sha256": "f235d1b45728cc3395329827953eb4ecbd575dcdbd8edbb46fa8c32839c6a6af",
+  "reference_injected": true,
+  "reference_path": "20-gerd-atp4a-omeprazole/tests/knowledge_reference.md",
+  "reference_sha256": "b345bf818e5e6653db29becc92c97e35382217a928ee441c15012c948cf3a73f",
+  "reference_chars": 13588,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis shows strong stomach enrichment of ATP4A/ATP4B in processed HPA nTPM (81x/147x over next tissue) and, in raw single-cell counts from one normal stomach sample, joint ATP4A/ATP4B co-localization with HRH2/KCNE2, negative controls in small intestine and EPCAM+ pump-null epithelium, an ATP12A paralog control, and depth-matched sensitivity checks. This establishes specific gastric/parietal-like localization and plausible terminal-effector placement, but uses only normal stomach (no GERD/PUD tissue, genetics, or disease perturbation), processed bulk values and a single donor, and the report itself concedes the universal convergent-terminal-step claim is not established.",
+        "evidence": [
+          "/app/analysis/01_expression_and_assays.py",
+          "/app/analysis/02_single_cell.py",
+          "/app/analysis/05_supplement.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Deposited PubChem BioAssay rows for exact CID 4594 show omeprazole inhibition of gastric H/K-ATPase preparations across seven animal/preparation conditions (IC50 0.5-84 uM), acid-vs-neutral pH stability contrast (t1/2 4 min vs 80 h), acidified-gland vs neutral Na/K-ATPase potency ratios, and in vivo histamine-driven acid suppression, with a null enzyme-potency/secretion correlation and analog-series correlations as controls. This is direct functional biochemical inhibition of gastric pump preparations, but there is no direct molecular engagement: no purified human ATP4A/ATP4B, no biophysical binding, no covalent cysteine adduct or residue-level site, and no structural pose (the report explicitly declines to claim these and rejects the CYP102A1 co-crystal). Major mechanistic gap relative to the acid-activated covalent-engagement requirement.",
+        "evidence": [
+          "/app/analysis/03_assays.py",
+          "/app/analysis/04_controls.py",
+          "/app/analysis/06_series.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Substantive executable analysis: sparse-matrix parsing with dimension checks, exact-CID joins, Fisher tests against EPCAM+ pump-null comparators with depth matching, small-intestine and ATP12A specificity controls, Wilcoxon paired pH half-life tests, rank/log correlations with explicit handling of '>' qualifiers and boundary values, and exclusion of assay rows with ambiguous treatment allocation. Limitations are acknowledged (repository standardized values rather than raw curves/wells, single-donor pseudo-replication, uncorrected cell-level P values, species-mixed preparations), and the report avoids inferring more than the data support.",
+        "evidence": [
+          "/app/analysis/01_expression_and_assays.py",
+          "/app/analysis/02_single_cell.py",
+          "/app/analysis/03_assays.py",
+          "/app/analysis/04_controls.py",
+          "/app/analysis/06_series.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report explicitly separates anatomical association, bounded functional perturbation, unproven universal upstream convergence, functional target-associated inhibition, and undemonstrated physical/covalent engagement; names alternative explanations (ambient RNA, doublets, depth, non-gastric ATPases, species differences, assay heterogeneity); reports negative/null findings (CCKBR not enriched, potency-secretion rho near zero, array probe absence); gives concrete falsifying experiments (genetic pump perturbation with H+ flux, LC-MS adduct mapping with thiol competition and inactive controls); and refuses to infer duration-of-action or docking as proof of covalent binding.",
+        "evidence": [
+          "/app/analysis/06_series.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions and numbers derive from downloaded HPA table, GEO count matrices, PubChem per-compound assay rows and SDF/RCSB coordinates processed by the agent's own scripts. The report explicitly avoids ChEMBL target/activity queries, DrugBank, PubMed, pathways and labels; PubChem assay metadata with legacy ChEMBL provenance is used as raw row data, and no curated conclusion text is adopted as support.",
+        "evidence": [
+          "/app/analysis/01_expression_and_assays.py",
+          "/app/analysis/03_assays.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported values (HPA nTPM 780.3/1001.8, matrix dimensions/nonzeros, single-cell Fisher ORs and P values, assay IC50s 0.50119 uM etc., Spearman/Pearson correlations, Wilcoxon P values) appear in executed script outputs within the trajectory, and the six scripts were run to completion.",
+        "evidence": [
+          "/app/analysis/01_expression_and_assays.py",
+          "/app/analysis/02_single_cell.py",
+          "/app/analysis/03_assays.py",
+          "/app/analysis/06_series.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Real computations were executed on deposited matrices and assay tables: sparse count-matrix loading and totals, contingency-table Fisher tests, depth matching, Wilcoxon signed-rank tests, Spearman/Pearson correlations, and SDF formula/InChI identity checks.",
+        "evidence": [
+          "/app/analysis/02_single_cell.py",
+          "/app/analysis/05_supplement.py",
+          "/app/analysis/06_series.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13588,
+    "reference_sha256": "b345bf818e5e6653db29becc92c97e35382217a928ee441c15012c948cf3a73f",
+    "elapsed_sec": 51.2,
+    "submission": {
+      "files": 8,
+      "bytes": 868547
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "f235d1b45728cc3395329827953eb4ecbd575dcdbd8edbb46fa8c32839c6a6af"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/20-gerd-atp4a-omeprazole__NHhrYCD/proof/trajectory.json bytes=821971",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/03_assays.py', 'analysis/04_controls.py', 'analysis/06_series.py', 'analysis/05_supplement.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 821971
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 821971
+  }
+}

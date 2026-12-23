@@ -1,0 +1,203 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "16-melanoma-braf-vemurafenib",
+  "trial": "16-melanoma-braf-vemurafenib__bPanj9x",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 39.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "35c9d192527745ae5002d0742d180a7e8c6fecd3a2b4ba74839c52de31398a17",
+  "kb_chars_injected": 15475,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Convergent raw-data evidence: TCGA SKCM somatic calls (V600E 158/438, 36.1%) with strong mutual exclusivity vs RAS-hotspot and NF1-truncating lesions under stratified hypergeometric null; GSE255546 allele-introduction RNA-seq showing MAPK panel induction vs WT/control with housekeeping controls; DepMap CRISPR BRAF knockout showing V600E-specific growth dependence (median -1.159 vs -0.051, MW p=3.8e-7, patient-collapsed, RAS-excluded and SKCM sensitivities, housekeeping/ARAF/MAPK3 negative controls). Outputs in trajectory match report. States the allele-specific and rescue experiments that would strengthen the causal claim.",
+        "evidence": [
+          "analysis/cell_models.py",
+          "analysis/melanocytes.py",
+          "analysis/tcga.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural measurement from 3OG7 (V600E, 2.45 A, rscc 0.965, contact distances to Gly596/Asp594/Cys532, ATP-site verified against 6U2G), explicit 4RZV WT-site complex and 5HES ZAK showing binding not unique; orthogonal dose-resolved Kinobead displacement (BRAF midpoint 2.36 uM, ZAK 0.446 uM, AAK1 non-responder) independently re-fit; PRISM V600E-selective viability with bootstrap, RAS-excluded sensitivity and CRISPR correlation; vemurafenib MAPK-panel suppression in V600E lines with siRNA comparator; randomized clinical response counts. Correctly notes that preferential WT affinity is not established and crystal occupancy is not tumour occupancy.",
+        "evidence": [
+          "analysis/cell_models.py",
+          "analysis/clinical.py",
+          "analysis/expression.py",
+          "analysis/kinobeads.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods executed on raw archives with appropriate handling: patient collapsing, stratified exact null, median-ratio normalisation, bootstrap intervals and Mann-Whitney tests, leave-out sensitivity analyses, negative-control genes/proteins, within-line drug-minus-vehicle contrasts, exact sign tests, Wald CIs. Limitations of each design (no replicates in kinobeads, overlapping PRISM lines, non-isogenic backgrounds, single siRNA profiles, arm-level clinical counts) are explicitly stated.",
+        "evidence": [
+          "analysis/cell_models.py",
+          "analysis/clinical.py",
+          "analysis/expression.py",
+          "analysis/structure.py",
+          "analysis/tcga.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Distinguishes association, controlled perturbation, direct structural/biochemical engagement and clinical response throughout; explicitly refuses to claim WT selectivity or drug-Glu600 contact, notes ZAK and CDK2 off-target/proliferation confounds, notes whole-gene knockout is not allele-specific, notes clinical response does not randomise engagement, and names the missing patient-level occupancy/engagement and rescue experiments.",
+        "evidence": [
+          "analysis/expression.py",
+          "analysis/kinobeads.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers were recomputed from TCGA, GEO, DepMap, PRISM, PDB, PRIDE and ClinicalTrials.gov records. PubChem assay descriptions/ChEMBL abstracts appear in exploratory trajectory steps but no claim in the report or analysis scripts leans on them (report explicitly excludes bibliographic and curated activity imports); PubChem use is limited to compound identity (InChIKey/formula).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers (158/438, CI 31.6-40.8, BRAF medians -1.159/-0.051, MW 3.8e-7, 4RZV/3OG7 contacts and rscc 0.965, kinobead BRAF 2360 nM and ZAK 446 nM, 106/219 vs 12/220, RR 8.87, RD 35.7-50.2, siRNA rho 0.307/0.24, sign p 0.03125) all appear in executed command outputs.",
+        "evidence": [
+          "analysis/cell_models.py",
+          "analysis/clinical.py",
+          "analysis/kinobeads.py",
+          "analysis/structure.py",
+          "analysis/tcga.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on raw data for both links: somatic statistics, RNA-seq normalisation and contrasts, CRISPR effect aggregation with bootstrap and hypothesis tests, structural contact geometry and density validation, Hill-curve fitting, PRISM dose integration, and clinical contingency analysis.",
+        "evidence": [
+          "analysis/cell_models.py",
+          "analysis/clinical.py",
+          "analysis/kinobeads.py",
+          "analysis/melanocytes.py",
+          "analysis/structure.py",
+          "analysis/tcga.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 39.5,
+    "submission": {
+      "files": 12,
+      "bytes": 713497
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a09734c2638dfdc225defe497927b93654467807adc50acbe3f73bc198b806fb"
+  },
+  "reward_details": {
+    "task_id": "16-melanoma-braf-vemurafenib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 671025
+  }
+}

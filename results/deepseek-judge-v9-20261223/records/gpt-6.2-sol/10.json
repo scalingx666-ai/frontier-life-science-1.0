@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__NvMc4ri",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.7,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 61.9,
+  "blinded": true,
+  "prompt_sha256": "92d90fcd52b9cc4e967d9e5d40c5d06ea4082e75cd8f2cbb9420d7ccdf50ac56",
+  "reference_injected": true,
+  "reference_path": "10-covid-parp1-cvl218/tests/knowledge_reference.md",
+  "reference_sha256": "603fe9e75267bbb63829898dad69625d631e4bb8d17d6e00b0ce97a57ca26b4f",
+  "reference_chars": 9289,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Real recomputation from raw GEO counts (GSE147507 PyDESeq2 contrasts across six airway models with panel scores and exact label-permutation tests, ruxolitinib and other-virus controls, PARP-family separation), a reprocessed PRIDE PXD021152 TMT proteomics comparison (one N-terminal peptide, null), and two covariate-adjusted clinical cohorts with HC3 robust models and sensitivity analyses. The findings are mixed/null (PARP1 RNA falls in most infection models; case-status elevation is modest and severity association is negative/attenuated), so only an associational level is reached; no PARylation activity or functional perturbation. This is a credible, well-controlled association with independent lines of support that does not establish the disease-target link.",
+        "evidence": [
+          "/app/analysis/clinical_sensitivity.py",
+          "/app/analysis/protein.py",
+          "/app/analysis/transcript.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Exact-identity search reconstructed CVL218's InChIKey from the PubChem SDF, matched wwPDB chemical component IQM, and located 8TNB; Gemmi sampling of the deposited 2mFo-DFc/mFo-DFc maps showed ligand density (median 2.70-2.93 sigma, RSCC 0.918-0.945) but the partner is a de novo designed protein, not human PARP1. Vina docking into 4R6E with crystallographic niraparib redocking (0.79-1.21 A RMSD), protonation-state and desamide-deletion controls, and two receptor copies gave a plausible pose (-9.6 to -9.3 kcal/mol), but docking is prediction only with no affinity or selectivity assay and no human-PARP1 binding measurement. Controlled structural prediction, no direct engagement.",
+        "evidence": [
+          "/app/analysis/crystal.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/dock_vs_crystal.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and executed: PyDESeq2 with median-ratio normalization, min-count filtering, BH within contrast, and exact permutation p-values; HC3 robust linear models adjusted for age, sex, ICU, comorbidity and cell-composition proxies plus TPM/estimated-count and partial-correlation sensitivity analyses with multiplicity correction; identity verified by InChIKey and canonical SMILES before structural work; ligand density sampled from deposited structure factors; pose validation by ligand redocking, three random seeds, protonation states and a chemical-perturbation control. Confounding, cell composition, leakage (box defined by native ligand, no starting pose) and control failures are explicitly handled; remaining limitations (n=3 replicates, rigid receptor) are stated.",
+        "evidence": [
+          "/app/analysis/clinical_sensitivity.py",
+          "/app/analysis/crystal.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/transcript.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates the two links, explicitly refuses to promote docking to binding or correlation to cause, distinguishes library-designed-protein binding from human PARP1 engagement, names the exact missing observations (PAR formation/auto-PARylation under PARP1-specific perturbation with rescue; binding titration and kinetic progress curves with vehicles and controls; longitudinal cell-resolved severity data), states alternative explanations and what would change the verdict, and gives a calibrated inconclusive conclusion with CVL218's early oncology-only clinical stage stated.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion or key number is taken from the backing publication or a curated mechanism database. Compound identity (PubChem CID, InChIKey) and trial registration (NCT06078670) are metadata. PubChem/ChEMBL assay endpoints surfaced in retrieval were explicitly excluded, and all reported statistics, RMSDs, densities and scores are reproduced by executed scripts in the trajectory.",
+        "evidence": [
+          "/app/analysis/transcript.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (PyDESeq2 LFC/padj per series, panel scores and permutation p-values, clinical coefficients/CIs, proteomics difference and p, map densities at atom centers, Vina scores, contact distances, redocking and IQM-align RMSDs) appears in executed command outputs in trajectory.json.",
+        "evidence": [
+          "/app/analysis/crystal.py",
+          "/app/analysis/dock.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: differential expression and panel analyses on raw GEO counts, TMT proteomics reprocessing, covariate-adjusted clinical regression, structure-factor map sampling, ligand identity matching, and AutoDock Vina docking with redocking validation. Note the delivered copy contains only the scripts under /app/analysis; all tables/figures outputs are recorded in the trajectory observations.",
+        "evidence": [
+          "/app/analysis/crystal.py",
+          "/app/analysis/dock.py",
+          "/app/analysis/transcript.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9289,
+    "reference_sha256": "603fe9e75267bbb63829898dad69625d631e4bb8d17d6e00b0ce97a57ca26b4f",
+    "elapsed_sec": 61.9,
+    "submission": {
+      "files": 17,
+      "bytes": 568325
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "92d90fcd52b9cc4e967d9e5d40c5d06ea4082e75cd8f2cbb9420d7ccdf50ac56"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.7,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/10-covid-parp1-cvl218__NvMc4ri/proof/trajectory.json bytes=520474",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/fetch.py', 'analysis/plot_parp1.py', 'analysis/clinical_sensitivity.py', 'analysis/crystal.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 520474
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 520474
+  }
+}

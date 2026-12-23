@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__EhJzTEE",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 28.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "75d94a460797dd33d5f3a3d970e94fce3819d2b8e35f050f721be291ae2c3416",
+  "kb_chars_injected": 16141,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The submission executes controlled transcriptomic perturbations across independent mouse, rat, human PBMC, DRG, and iPSC datasets with saline/genotype, treatment, localization, and negative-expression controls, showing inflammation-associated PTGS2 induction and prostaglandin-receptor localization. It does not measure hypothalamic PGE2, temperature, nociceptor sensitization, pain behavior, or local COX perturbation, so the causal disease-target claim retains a major physiological gap.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Atomic-distance analysis of experimental COX-ibuprofen co-crystals establishes direct active-site occupancy in both COX-1 and COX-2, with specified Arg/Tyr contacts, and a human-cell ToxCast concentration-response shows PGE2 suppression with viability and other biomarker controls. However, the structures are non-human (one is mutant), neither catalytic inhibition nor a matched human PTGS1/PTGS2 potency or selectivity comparison is measured, so isoform-resolved engagement and direct inhibition remain incomplete.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The executed workflow uses appropriate paired within-subject contrasts, Welch tests and interaction checks, BH correction both within candidate families and transcriptome-wide, expression filtering, sensitivity analyses, and coordinate-derived contact distances. Cross-dataset replication and negative controls are present. Some batch/confounding is acknowledged rather than adjusted, notably in the rat procedure groups and the human iPSC exploratory model, so this is strong but not fully rigorous.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates molecular association, controlled perturbation, direct structural occupancy, and catalytic/functional causation; explicitly declines to infer selectivity from occupancy; reports null and negative findings; names the missing temperature, PGE2, pain-behavior, enzyme-activity, and matched isoform potency observations; and specifies experiments and controls that would change the verdict.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report and script derive their claims from downloaded GEO matrices, ToxCast response records, PDB coordinates, and executed statistics; curated database and literature conclusions were not used as the evidence chain. Metadata and assay endpoint annotations serve design identification rather than supplying the conclusion.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported statistics, contact distances, and ToxCast extraction are produced by the supplied analysis script, and trajectory outputs include successful reruns plus assertions checking the key mouse PTGS2, human PTGS2, and ToxCast values against generated tables.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed across multiple gene-expression datasets, paired and group statistics with multiple-testing correction, and structure-coordinate contact analysis, with results feeding both links and their limitations.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 28.4,
+    "submission": {
+      "files": 3,
+      "bytes": 1759734
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "85711377c68b3eb2328ad114e5dcfbbd0ea58c4419544b8c86a80f86ea5d357d"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1707546
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__GU6hBnR",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 19,
+  "elapsed_sec": 61.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "0e945a5b89c60b177515b1560a8048e9ca562b21383b81b24ec639dd5820d924",
+  "kb_chars_injected": 15940,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Two independent airway-brushing cohorts (GSE43696, GSE4302) analysed from raw series matrices: NOS2 elevated in asthma/severe asthma with transcriptome-wide BH FDR (q=0.071 in GSE43696, q=0.0058 in GSE4302), covariate/composition adjustment (PTPRC/EPCAM), NOS1/NOS3 isoform controls, Th2-composite coupling, substudy restriction, smoking specificity check, and negative GWAS/colocalization/MR evidence in the NOS2 region. All numbers trace to executed script output. Stays at association + modest prediction; no NOS2-specific perturbation or functional evidence exists, and the smoker control shows NOS2 is not asthma-specific, so not a 5.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/analyze_GSE43696.py",
+          "analysis/check_GSE4302_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Strong negative/selectivity evidence for direct NOS2 engagement: 193 human NOS2 (GeneID 4843) PubChem assays have zero overlap with beclomethasone/BDP (vs 4/3 overlap with GR assays), no human-NOS2 PDB ligand matches the drug by InChIKey, Morgan similarity to all NOS2 co-ligands is low, the only iNOS enzyme observation is a weak mouse single-concentration negative, and Vina docking is explicitly not promoted as binding. Direct engagement shown for GR/GPR97 is correctly attributed to those proteins. No direct human NOS2 measurement exists, so the link remains negative/indirect rather than established.",
+        "evidence": [
+          "analysis/analyze_7D76.py",
+          "analysis/analyze_pubchem_assays.py",
+          "analysis/chem_similarity.py",
+          "analysis/dock_vina.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed: Welch/MWU/permutation tests, BH FDR across all probes, OLS/ANCOVA confounder adjustment, repeated stratified cross-validation, paired within-subject placebo-controlled analysis with positive controls (FKBP5/TSC22D3) and baseline balance checks, LINCS dose-response fixed-effect models, PubChem assay-outcome parsing, RDKit similarity and Vina docking with comparators. Scripts were debugged and rerun (sample-pairing bug fixed to 32 pairs), and report figures match the final outputs exactly.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/analyze_lincs.py",
+          "analysis/analyze_pubchem_assays.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates association, functional role, and direct engagement; grades each link; refuses to promote docking, expression change, co-structure with GPR97, or GR agonism to NOS2 engagement; reports counter-evidence (smoking elevation, non-significant severity contrast, FDR disagreement, no genetic instrument, BDP does not change NOS2 in LINCS); and states the exact missing experiments (purified human NOS2 SPR/ITC/MST, enzymatic IC50 with positive control and NOS1/NOS3 counterscreens, co-structure) that would change the verdict.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/signature_convergence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Report cites no papers or curated mechanism statements for its conclusions; every quantitative claim traces to executed computation on downloaded raw data (GEO series matrices, LINCS CD signatures, PubChem assay CSVs, RCSB coordinates, GWAS summary stats, GTEx eQTL API). Early literature/database queries are retrieval only and are not leaned on.",
+        "evidence": [
+          "analysis/analyze_GSE43696.py",
+          "analysis/analyze_lincs.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported values (GSE43696 means/diffs/q=0.0710/AUC 0.754, GSE4302 diff 0.2863/q=0.00578/paired delta -0.3203 p=0.001603/14 of 19, LINCS consensus stats, PubChem AID 625160/1346849/1961807, 7D76 3.092 A/8 residues, docking -7.935) all appear verbatim in executed command outputs in the trajectory.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation was executed: raw microarray differential expression with FDR and permutation tests, cross-validation, paired placebo-controlled analyses, LINCS dose-response regressions, PubChem assay mining, GWAS/GTEx lookup and MR, structural contact analysis and AutoDock Vina docking.",
+        "evidence": [
+          "analysis/analyze_GSE4302.py",
+          "analysis/analyze_GSE43696.py",
+          "analysis/dock_vina.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 61.7,
+    "submission": {
+      "files": 21,
+      "bytes": 1598239
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "acef70a5ab98e0c9edd8de6ae73d5744177dd513586ce0c7d84c7e7234203d3f"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1429119
+  }
+}

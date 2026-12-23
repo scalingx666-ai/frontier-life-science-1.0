@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__a52ce45",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 42.1,
+  "blinded": true,
+  "prompt_sha256": "026cb240d26eb1aeef7b676ff7822464778b6394d0384e1ceedec68bc5c64ab5",
+  "reference_injected": true,
+  "reference_path": "15-nsclc-egfr-osimertinib/tests/knowledge_reference.md",
+  "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+  "reference_chars": 11985,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis joins Cell Model Passports mutation calls to Project Score CRISPR fitness and GDSC2 osimertinib response. Two independent perturbation lines with negative controls (KRAS/RPL5 fitness; camptothecin, gefitinib, erlotinib) exist: mutant adenocarcinoma models show strong osimertinib sensitivity (median LN_IC50 -3.288 vs 2.121, MW p=7.4e-6) while the CRISPR fitness contrast is null/heterogeneous (median -2.50 vs 0.19, p=0.132; exon19del HCC-827 not depleted, +0.31). n=3-4 mutant vs 34-48 non-isogenic cell lines, no isogenic control; evidence is mixed but the report honestly limits the claim. Major gap keeps this at controlled perturbation with a major gap.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/controls.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Ligand identity confirmed by InChIKey DUYJMQONPNNFPI-UHFFFAOYSA-N matching PubChem CID 71496458 to PDB ligand YY3. Direct coordinate measurement in 6JWL (L858R construct) gives C9-SG(Cys797) 1.80 A with a recorded covalent bond and 4 A contacts (Thr790, Cys797, Leu858); in 4ZAU the same C9-SG distance is 3.35 A with no modeled covalent connection, and 6LUD (C797S) also lacks a covalent connection - a residue-level negative control. Cellular mutant-vs-wild-type selectivity is compared with a null camptothecin control. No biochemical mutant-vs-WT selectivity or kinetics, which the report states explicitly; hence 4 not 5.",
+        "evidence": [
+          "/app/analysis/structures.py",
+          "/app/analysis/verify.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Concrete, executed pipeline: QC-passed screen filtering, replicate averaging, exact mutation-call classification, fixed-seed bootstrap CIs and two-sided Mann-Whitney tests, gene and drug negative controls, InChIKey identity check, atomic-distance computation with chain/residue verification. Outputs in trajectory match every reported number. Limitations: no multiple-testing correction, reference group defined only by absence of an EGFR call, only the exact p.E746_A750delELREA string used, n=3-4 mutant models, non-isogenic. Report discloses most of these.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/controls.py",
+          "/app/analysis/verify.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Explicitly separates CRISPR genetic perturbation, cellular drug response, and structural engagement; states the non-significant heterogeneous CRISPR result and HCC-827 counterexample rather than hiding them; notes that a crystal snapshot with/without a modeled bond cannot establish affinity or reaction rate; names the missing observations (isogenic allele introduction/correction, matched purified biochemical selectivity, occupancy/signaling) and keeps the conclusion calibrated. Minor slip: refers to analysis/logs/ which is not present in the submitted directory.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication, database conclusion or curated mechanism statement is used as evidence; every claim is computed from downloaded raw files (CMP mutation/fitness/drug tables, RCSB CIF coordinates, PubChem identity API used only for compound identity).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers (medians, bootstrap CIs, p-values, model-level values, 1.8014 A / 3.3502 A distances, InChIKey) appear in tool observations produced by the executed scripts.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/verify.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: statistical comparison of CRISPR fitness and GDSC dose-response across genotype groups with controls, and structural coordinate analysis of covalent geometry across multiple PDB entries.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/controls.py",
+          "/app/analysis/verify.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11985,
+    "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+    "elapsed_sec": 42.1,
+    "submission": {
+      "files": 8,
+      "bytes": 145208
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "026cb240d26eb1aeef7b676ff7822464778b6394d0384e1ceedec68bc5c64ab5"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/15-nsclc-egfr-osimertinib__a52ce45/proof/trajectory.json bytes=127748",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/controls.py', 'analysis/download.py', 'analysis/structures.py', 'analysis/verify.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 127748
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 127748
+  }
+}

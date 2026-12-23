@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__PSdXK3s",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 62.2,
+  "blinded": true,
+  "prompt_sha256": "236f8ff4c42406edd719d6df25668663d47ec9d1fc29b5b8a2bbeadcf8545c26",
+  "reference_injected": true,
+  "reference_path": "15-nsclc-egfr-osimertinib/tests/knowledge_reference.md",
+  "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+  "reference_chars": 11985,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Genotype-stratified EGFR dependency was computed from raw DepMap 24Q2 corrected/uncorrected CRISPR, DEMETER2 RNAi and Sanger Project Score2 fitness data, with WT controls, copy-number-adjusted covariate modelling (HC3 CI), leave-one-out influence analysis, and documented WT-dependent exceptions. Signal is reproducible in RNAi and Sanger after BH correction but weak/fragile in corrected CRISPR, and no isogenic allele swap exists; the report states this gap explicitly.",
+        "evidence": [
+          "/app/analysis/03_integrate_dependency_drug.py",
+          "/app/analysis/04_sanger_crispr.py",
+          "/app/analysis/07_rnai.py",
+          "/app/analysis/08_sensitivity.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Direct engagement is supported by two independent raw-data lines: coordinate-level parsing of experimental PDB complexes (4ZAU WT, 6JXT WT, 6JWL L858R, 6JX0 T790M, 6LUD C797S) giving Met793/Cys797 contacts and explicit Cys797 SG-C9 covalent LINK geometry, and robust dose-response refits of raw PRIDE PXD005336 kinobeads LFQ intensities (half-depletion ~92-161 nM, R2 0.90-0.97) ignoring the supplied fitted columns. Compound identity was independently verified via RDKit InChIKey/formula across PRISM, GDSC and PDB CCD. Mutant-vs-WT biochemical selectivity is explicitly left unresolved and the missing matched kinase Kd/IC50 series is named.",
+        "evidence": [
+          "/app/analysis/02_structures.py",
+          "/app/analysis/06_pride_binding.py",
+          "/app/analysis/10_identity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Raw GDSC2 plate wells were processed from scratch (blank subtraction, plate-median NC-1 normalisation, replicate averaging), PRISM replicates collapsed and AUC integrated over log dose, and all genotype contrasts reported with Welch and Mann-Whitney tests plus BH FDR and permutation; sensitivity analyses cover copy number, expression covariates, leave-one-out and assay-family multiplicity. Scripts were actually executed (trajectory shows outputs and a 12/12 self-consistency check) and results match the report.",
+        "evidence": [
+          "/app/analysis/05_gdsc_raw.py",
+          "/app/analysis/06_pride_binding.py",
+          "/app/analysis/08_sensitivity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates association (genotype-enriched dependency), direct engagement (co-crystal contacts and kinobeads competition) and mutant selectivity, rejects docking-style inference, documents WT-dependent and mutant-insensitive exceptions, notes shared cell-line convergence is not independent cohorts, and names the exact missing observations (isogenic allele swap, rescued EGFR, matched purified mutant/WT Kd/IC50, allele-resolved occupancy). No overclaiming.",
+        "evidence": [
+          "/app/analysis/06_pride_binding.py",
+          "/app/analysis/08_sensitivity.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All link evidence is derived from downloaded raw datasets (DepMap, PRISM, GDSC2, DEMETER2, Sanger, PDB coordinates, PRIDE LFQ columns) with executed code. Retrieval was limited to raw data files, repository metadata/identifiers and compound identity (PubChem/RCSB CCD used only for SMILES/InChIKey checking); no paper abstract, curated mechanism statement, Open Targets/ChEMBL/DrugBank conclusion or Wikipedia text supports any claim.",
+        "evidence": [
+          "/app/analysis/10_identity.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics (e.g. 91.7/161.0 nM half-depletion, permutation p=0.00796, RNAi MW p=7.12e-5, PRISM/GDSC p-values, structure distances) all appear in executed-script outputs recorded in the trajectory; no material number is untraceable.",
+        "evidence": [
+          "/app/analysis/03_integrate_dependency_drug.py",
+          "/app/analysis/06_pride_binding.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation includes genotype construction from MAFs, statistical testing of dependency and drug-response contrasts across five datasets, structural contact geometry parsing, and nonlinear curve fitting of kinobeads competition data.",
+        "evidence": [
+          "/app/analysis/02_structures.py",
+          "/app/analysis/03_integrate_dependency_drug.py",
+          "/app/analysis/05_gdsc_raw.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11985,
+    "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+    "elapsed_sec": 62.2,
+    "submission": {
+      "files": 12,
+      "bytes": 1509962
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "236f8ff4c42406edd719d6df25668663d47ec9d1fc29b5b8a2bbeadcf8545c26"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/15-nsclc-egfr-osimertinib__PSdXK3s/proof/trajectory.json bytes=1426494",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "10 code files, first=['analysis/10_identity.py', 'analysis/05_gdsc_raw.py', 'analysis/01_depmap.py', 'analysis/08_sensitivity.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 10,
+    "trajectory_bytes": 1426494
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1426494
+  }
+}

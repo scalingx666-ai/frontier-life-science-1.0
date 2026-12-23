@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "26-hfref-sglt2-dapagliflozin",
+  "trial": "26-hfref-sglt2-dapagliflozin__kiAKCqd",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 59.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "407455dbd15b059b081c797d4354f9b1667976ec991c4267767c93a11dac48d9",
+  "kb_chars_injected": 15593,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from raw GTEx v8 tissue/sample matrices (kidney cortex 36.0 TPM rank 1 vs left ventricle 0.0227 TPM rank 53), a kidney-compartment co-expression analysis (Spearman rho 0.81 with LRP2, negative with TAL/collecting-duct markers), two human HFrEF cardiac datasets (bulk FPKM, Welch/MWU/BH, age-sex adjusted HC3 model with NPPB positive control, and snRNA UMI counts across 7,535+4,181 cells showing 3 and 4 SLC5A2 UMIs versus thousands for SLC5A1), ClinVar germline variant aggregation (66 P/LP, 52 familial renal glucosuria, 0 cardiac traits), and a direct tabix extraction of an HFrEF GWAS (4 gene-body variants, min p=0.29; 879 +/-500kb variants, min p=0.0057, Bonferroni 5.7e-5). This is convergent, specific (with SLC5A1 as a tissue-specificity negative control and NPPB as assay positive control) and states the falsifying observations, but the HFrEF-linked evidence is a null common-variant scan with only 4 gene-body variants plus an expression null, so it does not positively establish the disease-target link; the grading reflects strong analysis of a genuinely weak/inconclusive link rather than positive HFrEF causality.",
+        "evidence": [
+          "analysis/scripts/analyze_geo_hfref.py",
+          "analysis/scripts/analyze_snrna.py",
+          "analysis/scripts/extract_hfref_gwas_loci.py",
+          "analysis/scripts/gtex_summary.py",
+          "analysis/scripts/summarize_clinvar.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence: parsed the 2.80 A cryo-EM 8HEZ coordinates with gemmi, confirmed LE6 InChIKey/formula matches PubChem dapagliflozin, and computed 23 residues within 4.5 A with residue-atom distances (Gln457 2.64 A, Ser287 2.68 A, Asn75, His80, Glu99, Lys321), sodium 9.95 A away. Conformational state assigned by TM C-alpha Kabsch RMSD (0.17-0.51 A to other inhibitor complexes vs 1.9-2.6 A to occluded/inward references) and a central-clearance pore profile. SGLT1 selectivity addressed by 59.15% sequence identity, 17/23 conserved contact residues, 6 substitutions listed, and an SGLT1 (7WMV) superposition at 1.05 A; correctly refrained from claiming a measured selectivity ratio since no paired binding/transport data exist. Lacks an experimental biophysical affinity or true negative control, so 4 not 5.",
+        "evidence": [
+          "analysis/scripts/inspect_structures.py",
+          "analysis/scripts/pore_profile.py",
+          "analysis/scripts/sequence_pocket_map.py",
+          "analysis/scripts/sglt1_ligand_transfer.py",
+          "analysis/scripts/structure_rmsd.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly rigorous: explicit Welch/log-scale plus Mann-Whitney plus BH across tested rows and HC3 robust age/sex-adjusted models; positive (NPPB) and specificity (SLC5A1) controls; barcode/header matching and per-cell-type aggregation for snRNA; documented that the advertised raw-count file is 0 bytes so no pseudobulk NB claim was made; Bonferroni correction and proximity-to-gene caveat for the GWAS hit; structure analysis uses defined 4.5 A cutoff, TM-only C-alpha fit and a geometric ligand transfer explicitly not treated as binding energy. Deducted one point because the GWAS evidence is very thin (4 gene-body variants), the HFrEF bulk/snRNA datasets are companions rather than independent replication (acknowledged), and result tables/logs referenced by the report are not present in the submitted analysis directory for re-checking (all key numbers are however present as executed command outputs in the trajectory).",
+        "evidence": [
+          "analysis/scripts/analyze_geo_hfref.py",
+          "analysis/scripts/analyze_snrna.py",
+          "analysis/scripts/consolidate_results.py",
+          "analysis/scripts/pore_profile.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Exemplary calibration: separates the two links, grades disease-target as weak/inconclusive and explicitly refuses to treat expression association, null GWAS or clinical drug effect as causal; states that the nulls are not exclusions and names the missing observations (target-specific perturbation with rescue, rare-variant burden, eQTL/pQTL instrument with mediation); distinguishes measured structural occupancy from Kd/IC50 and structure-based SGLT1 prediction from measured selectivity fold; labels docking/geometric transfer as a model; notes ambient-RNA and nuclear-transcript-loss alternatives for the snRNA result; and explicitly declines to assess clinical efficacy from unanalyzed trial data.",
+        "evidence": [
+          "analysis/scripts/consolidate_results.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Grep of the trajectory shows no Open Targets/DrugBank/ChEMBL/BindingDB/KEGG or PubMed/Europe PMC queries; those terms occur only in the task's prohibition text and the report's statement of non-use. All numbers in the report trace to executed commands on downloaded raw records (GTEx matrix, GEO series matrices, GWAS SSF via tabix, ClinVar eSummary, PDB mmCIF). Sortable identifiers (accessions, InChIKey, rsIDs) are metadata, not conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material value was located in trajectory command outputs: e.g. the 8HEZ contact probe printed Gln457 2.644 / Ser287 2.684 and sodium 9.95 A, gtex_summary printed 36.0052 and 0.0226988 TPM, the GEO output printed Welch p 0.3388 and NPPB p 0.00153, the snRNA output printed 3 and 4 UMIs for SLC5A2, and the GWAS extraction printed 4 gene-body variants, min p 0.2922 at rs9934336 and 879 +/-500kb variants with min 0.005744. A beta/SE label swap in one log was noticed and re-run in the trajectory.",
+        "evidence": [
+          "analysis/scripts/inspect_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed: gemmi coordinate parsing, Kabsch RMSD and pore-clearance geometry, sequence alignment and pocket mapping, GTEx TPM statistics, Welch/MWU/BH/HC3 regression, single-nucleus sparse matrix row streaming and per-cell-type aggregation, and remote tabix GWAS extraction with Bonferroni testing.",
+        "evidence": [
+          "analysis/scripts/analyze_geo_hfref.py",
+          "analysis/scripts/analyze_snrna.py",
+          "analysis/scripts/extract_hfref_gwas_loci.py",
+          "analysis/scripts/inspect_structures.py",
+          "analysis/scripts/structure_rmsd.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 59.9,
+    "submission": {
+      "files": 16,
+      "bytes": 1138984
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c387202c2219d2ad9cbf47b7723395f7bce2e64e611b286bde430f0b0cd22dcc"
+  },
+  "reward_details": {
+    "task_id": "26-hfref-sglt2-dapagliflozin",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1081802
+  }
+}

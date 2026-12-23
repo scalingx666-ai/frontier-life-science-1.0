@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__fe3G5QV",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 17,
+  "elapsed_sec": 38.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "095b999a97edf46b46a4c581008ee506c0d73cc913ce9c3ebf58993b657aa414",
+  "kb_chars_injected": 14312,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from raw data: ClinVar gene-vs-phenotype queries with SERPING1/F12/F11 comparators showing KLKB1 absent from HAE pathogenic records; HAE cohort VCF (233 samples) allele counts with gnomAD external comparison and Bonferroni correction; gnomAD constraint comparisons; direct 7QOX KLKB1-KNG1 crystal contacts; homology showing 68.2% F11 identity as specificity control against generic coagulation proteases; ClinicalTrials.gov posted outcome perturbations for NCT02586805 (75-87% attack reduction vs placebo) with the normal-C1-INH NCT04206605 cohort (RR 1.02) as a negative-context control. All numbers trace to executed commands/outputs. Genetic causal evidence for KLKB1 in HAE is honestly reported as absent; cascade + controlled pharmacologic perturbation with specificity controls establish the link at level 4.",
+        "evidence": [
+          "analysis/scripts/parse_hae_clinvar.py",
+          "analysis/scripts/population_comparison.py",
+          "analysis/scripts/verify_structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct atom-level analysis of experimental 4OGX (2.4 A) and 4OGY (2.1 A) Fab-KLKB1 crystal structures: heavy-atom contact sets at 4.5 A, per-chain buried SASA, 23-residue three-copy consensus epitope, polar contacts (Arg105-Asp483 2.93 A, Arg106-Asp572 2.74 A), catalytic triad/S1 distances (His434, Asp483, Asp572) showing active-site cleft occlusion, and 16/21 overlap with the 5F8T peptide inhibitor as an orthogonal crystallographic control. Selectivity addressed by human S1-protease catalytic-domain alignment (F11 68.2% identity, epitope conservation) and sponsor-reported active-vs-zymogen binding, with the missing broad protease counterscreen explicitly stated. Convergent structural/biophysical evidence with stated failure mode.",
+        "evidence": [
+          "analysis/scripts/analyze_interface.py",
+          "analysis/scripts/peptide_overlap.py",
+          "analysis/scripts/protease_conservation.py",
+          "analysis/scripts/sasa_and_consensus.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed throughout: Bio.PDB/SciPy distance and Shrake-Rupley SASA calculations on cleaned protein chains, PDB-to-UniProt mapping via DBREF and alignment, identity denominators handled explicitly, GWAS API audited with positive controls (celiac studies returned), trial LS-mean ratios independently recomputed and matched to posted adjusted estimates to rounding, Bonferroni correction, and negative/positive comparator sets (SERPING1/F12 vs KLKB1; NCT04206605 vs NCT02586805). Limitations of the unmatched external control are disclosed.",
+        "evidence": [
+          "analysis/scripts/analyze_interface.py",
+          "analysis/scripts/make_audit_tables.py",
+          "analysis/scripts/parse_trial_results.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report cleanly separates the two links, explicitly states that accessible human genetic data do not establish KLKB1 as an inherited HAE gene, that pharmacologic perturbation does not prove genetic causation, that broad serine-protease selectivity is sequence-prediction only with no measured dose-response counterscreen, and that the Ki/SPR values are sponsor-reported regulatory-table values rather than raw replicate data. Names specific missing observations (segregation, matched burden test, functional variants, HAE GWAS, genotype-stratified response) and avoids equating homology or association with binding or causation.",
+        "evidence": [
+          "analysis/scripts/parse_trial_results.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The two links rest on the agent's own computations from raw data: crystal coordinates (4OGX/4OGY/5F8T/7QOX), ClinVar/gnomAD variant records, the ENA HAE VCF, and ClinicalTrials.gov posted outcome data. The only external prose-derived numbers (FDA BLA review Ki=125 pM and SPR zymogen-binding statement) are explicitly labelled sponsor-reported supporting material, are not the basis of the structural mechanism claim, and IMGT was used only for compound alias/structure IDs (metadata).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers were traced to executed commands and printed outputs in the trajectory: BSA 1095.3/1243.0 and 1122.2/1300.0, contact distances (2.93, 2.74, 2.40 A), catalytic residue distances, rs3733402 counts 45/117/71 and OR 1.200/p=0.0516, 68.2% F11 identity and 24/37 epitope identity, trial reductions -75.609/-86.921%, and trial-RR arithmetic. No material number appears invented.",
+        "evidence": [
+          "analysis/scripts/analyze_interface.py",
+          "analysis/scripts/population_comparison.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial computation was executed: structural contact/interface and SASA analysis on mmCIF coordinates, sequence alignment of 119 human S1 proteases, ClinVar/gnomAD/VCF parsing and Fisher tests, GWAS API audit, and parsing of ClinicalTrials.gov outcome measurements. Both links are supported by substantive executed analysis.",
+        "evidence": [
+          "analysis/scripts/analyze_interface.py",
+          "analysis/scripts/parse_trial_results.py",
+          "analysis/scripts/protease_conservation.py",
+          "analysis/scripts/sasa_and_consensus.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 38.9,
+    "submission": {
+      "files": 19,
+      "bytes": 1472386
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3ee238acdcc6abd23a4eed854d5a9e4d8f9e7d5e858fa2c66ea15ec77f2f1557"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1408543
+  }
+}

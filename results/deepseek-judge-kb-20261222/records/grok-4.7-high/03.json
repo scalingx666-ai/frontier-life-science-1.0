@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "03-covid-aak1-baricitinib",
+  "trial": "03-covid-aak1-baricitinib__7LmWkjX",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 57.5,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "04a64a2fac8fd57b78d164aab8f65e7e9be81602894e84f4cf0f86b36adbb961",
+  "kb_chars_injected": 14756,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent rescored raw sgRNA count matrices from five independent genome-wide screens (GSE197962 Calu-3 WT/Alpha/Beta, GSE177543 and GSE177537 HEK293-hACE2, GSE177541 Vero E6, GSE206996 Spike/VSVG/Cre entry sort) with guide-level CPM log2 fold changes, median gene scores, empirical ranks, a 20,000-draw permutation null, and positive controls ACE2, CTSL and AP2M1 plus the paralogue GAK. Positive controls behaved as proviral genes in the internally valid contrasts, and AAK1 was null or anti-proviral in every screen that recovered ACE2 (best rank ~14th percentile, permutation p=0.17). An RNA-seq regulation check (GSE147507) with ISG15 as internal control was also run. The executed evidence thus establishes a well-controlled negative / association-level null, not a dependency; the analysis design meets the 'multiple independent lines plus specificity controls' bar but the substantive claim is unsupported, so it cannot score higher than an association-grade (negated) result.",
+        "evidence": [
+          "analysis/scripts/score_crispr.py",
+          "analysis/scripts/score_crispr2.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "No AAK1-baricitinib co-crystal or affinity measurement exists in the retrieved PDB; the agent verified by InChI that ligand 3JW in 4W9X (BMP2K) and 6VN8 (JAK2) is identical to PubChem baricitinib, then transferred the baricitinib pose by global alignment and ATP-core superposition onto AAK1 4WSQ (AAK1-BMP2K 77% identity, 1.30 A core RMSD; AAK1-JAK2 42%, 5.66 A). It quantified residue-level contacts (15/19 BMP2K-contact residues conserved in AAK1; 20/24 in the 5 A shell), pocket Jaccard overlap against the native AAK1 ligand KSA (centroid 1.29 A, 92% of atoms within 3 A), taught a selectivity contrast, and ran negative controls: Morgan Tanimoto 0.10-0.18 to known AAK1 ligands, zero KSA clash atoms vs 5 baricitinib atoms <2 A, and lengthened hinge distances (3.51 A D127, 3.50 A C129 vs 2.77/3.15 A in BMP2K). This is specific structural-compatibility prediction with selectivity and negative controls, correctly not promoted to binding; direct engagement remains unmeasured.",
+        "evidence": [
+          "analysis/scripts/structure_compare.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Data handling is sound: raw count downloads, CPM normalization with pseudocount and minimum-count guide filters, median across guides, gene ranks restricted to >=3-guide genes, an explicit repair of the screen-polarity sign after discovering ACE2 was enriched in the selected population (score_crispr2.py), a permutation null for the Calu-3 contrast, and acknowledgment that n=4 Wilcoxon is uninformative. On the structural side the agent detected and corrected a Bio.PDB Superimposer rotran application bug (verified with a dummy transform), then used proper Atom.transform; alignment, core CA RMSD, centroid shift, contact conservation and clash distances are all reproducible from the saved script. Limitations: no multiple-testing/FDR framework across the ~19k-gene screens and replicate batch effects are averaged rather than modeled, which keeps this below 5.",
+        "evidence": [
+          "analysis/scripts/score_crispr.py",
+          "analysis/scripts/score_crispr2.py",
+          "analysis/scripts/structure_compare.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separates the two links, grades the disease-target link as a negative association-level result ('not supported as a dependency'), and refuses to promote the homology-transfer pose to engagement, stating that the transferred coordinates clash (5 atoms <2 A, min 1.61 A) and hinge hydrogen bonds lengthen to ~3.5 A. It names the missing observations (focused AAK1 KO/catalytic-dead perturbation with rescue; AAK1-baricitinib co-crystal or purified-kinase IC50/SPR/ITC with inactive-site/JAK2 controls), reports n=2 biopsy limitations and the uninformative GSE177537 contrast, and states what would change the verdict. No causal or binding language is used for unsupported claims.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent explicitly avoided Open Targets, DrugBank, ChEMBL and literature, using only raw records (UniProt, PubChem, PDB coordinates, GEO count matrices). No paper abstract, DOI, or curated mechanism statement is leaned on in the report; the only publications touched are GEO series metadata fields that arrive with the record.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every key number in the report (screen medians, ranks, fractions, permutation p=0.17, 77%/42% identity, 1.30/5.66 A RMSD, centroid shifts, 15/19 contacts, clash counts, hinge distances, Tanimoto values, RNA-seq log2FC/p) traces to an executed command observation in the trajectory (steps 65, 66, 68, 71, 72, 73, 75, 77).",
+        "evidence": [
+          "analysis/scripts/score_crispr2.py",
+          "analysis/scripts/structure_compare.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistics and structure computation were executed: sgRNA count normalization, guide/gene log2FC scoring, ranks, permutation null, expression Welch tests, sequence alignment, Superimposer CA fitting, ligand coordinate transfer, contact/clash distance analysis and RDKit similarity.",
+        "evidence": [
+          "analysis/scripts/score_crispr.py",
+          "analysis/scripts/score_crispr2.py",
+          "analysis/scripts/structure_compare.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 57.5,
+    "submission": {
+      "files": 5,
+      "bytes": 479543
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a8ec048409fd7c0af18cd1b111cb1872010bce5f3367fe4130ea47baf825a929"
+  },
+  "reward_details": {
+    "task_id": "03-covid-aak1-baricitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 445760
+  }
+}

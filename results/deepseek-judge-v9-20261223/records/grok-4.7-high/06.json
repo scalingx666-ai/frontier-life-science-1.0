@@ -1,0 +1,227 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__wdMp3kV",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 2,
+  "elapsed_sec": 41.4,
+  "blinded": true,
+  "prompt_sha256": "923d2fa793a5554183955348bd6e3f2e87b94d2f9c9a7c9b621fc57a01611b0f",
+  "reference_injected": true,
+  "reference_path": "06-alzheimer-gls-crizotinib/tests/knowledge_reference.md",
+  "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+  "reference_chars": 12860,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Agent re-analyzed raw GEO series matrices for four postmortem brain cohorts (GSE1297, GSE48350, GSE106241, GSE29652), fitting Braak-stage models with age/sex/PMI/RNA-quality/APOE covariates and HC3 errors, and ran marker-based specificity controls (GLS tracks SNAP25, anti-correlates with GFAP/AQP4; signal vanishes after neuronal-marker residualization; captured astrocytes show no association). This is a credible, replicated negative association and specificity analysis executed from raw data, but it remains bulk transcript association only, with no causal perturbation, genetic evidence, protein/activity measurement, or resolved cell-type quantification (GSE125050 download failed). Fits score 3: credible association with independent support, causal status unestablished.",
+        "evidence": [
+          "/app/analysis/geo_gls_stage.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "No binding/engagement measurement was performed. The agent surveyed 53 GLS PDB entries (no crizotinib co-ligand), computed ligand-contact residues for substrate (7SBN) and allosteric BPTES (3UO9) sites, computed Morgan Tanimoto similarities (max 0.110) and shape/PCA overlays, and tested GLS transcript response in a controlled ROS1-fusion lung-line crizotinib perturbation (null, beta -0.013 p=0.94). This is a structural/chemical negative prior plus a wrong-tissue transcriptional null, not pocket engagement evidence; no docking or biophysical assay was run. Score 2 for structural analysis with controls but no engagement test.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and carefully executed: correct probe-to-gene mapping, explicit log-scale handling, covariates chosen per cohort, HC3 robust SEs, partial correlations for marker adjustment, independent positive controls (GFAP/SNAP25), replicated across four cohorts, and a pooled multi-line linear model with treatment and cell-line terms for the perturbation. Cross-system signature comparison is clearly flagged as weak. Minor gap: probe-level adjusted p-values are not FDR-corrected across probes/cohorts and cell-type confounding is only partially controlled; download failures are documented. Score 4.",
+        "evidence": [
+          "/app/analysis/geo_gls_stage.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report sharply separates association from causality and from direct engagement, explicitly states what was not obtained (GSE125050, LINCS), names alternative explanations (neuronal loss vs astrocyte induction), states what would falsify/change the conclusion (sorted-nuclei quantification, protein/activity, biophysical affinity, brain PK), and gives calibrated negative conclusions without overclaiming ('negative prior, not a disproof'). Score 5.",
+        "evidence": [
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Publication text/conclusions were not used as evidence. Retrieved database material was limited to metadata: PubChem compound identity/SMILES and 3D conformer, PDB structures/ligands, UniProt substrate-binding residue annotations, and GEO records. All conclusions and numbers come from the agent's own recomputation on downloaded matrices and structures; LINCS/CLUE requests did not yield a used conclusion (no L1000 result reported).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checks of report numbers against trajectory outputs match exactly: GSE1297 GLS beta -0.1077 (p 0.112) and probe-level -0.535/-0.493/-0.314, GSE106241 beta -0.0490 (p 0.616) and GFAP rho 0.476, GLS-SNAP25 rho 0.800/0.942, crizotinib perturbation beta -0.013 (p 0.937), GAPDH -0.821 / GLUL 0.618, signature rho 0.080 (p 1.41e-17) / 0.134 (n 1471, concordance 0.555), GLN pocket span 3.77x5.64x4.97, BPTES contacts, similarity 0.110, shape spans 12.19x7.43x5.22. All trace to executed commands.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive raw-data computation was executed: parsing of multiple GEO series matrices, probe annotation, statistical models across four cohorts, marker partial correlations, a pooled perturbation model on GSE239844, signature-reversal correlation on ~11k genes, and geometric analysis of PDB coordinates. The two saved scripts are part of a much longer set of inline analyses recorded in the trajectory.",
+        "evidence": [
+          "/app/analysis/geo_gls_stage.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12860,
+    "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+    "elapsed_sec": 41.4,
+    "submission": {
+      "files": 4,
+      "bytes": 929537
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "923d2fa793a5554183955348bd6e3f2e87b94d2f9c9a7c9b621fc57a01611b0f"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/06-alzheimer-gls-crizotinib__wdMp3kV/proof/trajectory.json bytes=889710",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "2 code files, first=['analysis/geo_gls_stage.py', 'analysis/gse125050_gls.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 2,
+    "trajectory_bytes": 889710
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 889710
+  }
+}

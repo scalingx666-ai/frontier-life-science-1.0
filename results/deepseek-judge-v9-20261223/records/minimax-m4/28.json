@@ -1,0 +1,243 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__fymYM5P",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 44.2,
+  "blinded": true,
+  "prompt_sha256": "c07577fb9e1470b42779d81e3e67204f4625eb2979f7eb44347b44ea5ac2d635",
+  "reference_injected": true,
+  "reference_path": "28-hae-klkb1-lanadelumab/tests/knowledge_reference.md",
+  "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+  "reference_chars": 10238,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The agent rebuilt multiple independent lines from raw/near-raw data: parsed the full ClinVar VCF for eight HAE-pathway genes (269 P/LP SERPING1 angioedema records vs 0 KLKB1 angioedema records, 21 KLKB1 prekallikrein-deficiency records), gnomAD v4 pLoF counts and constraint, FinnGen I9_ANGIO region statistics, MEROPS KNG1 cleavage records independently mapped onto UniProt P01042 to place the scissile bonds flanking the RPPGFSPFR bradykinin peptide, and the experimental KLKB1-KNG1 complex 7QOX with contact/ΔSASA analysis. Specificity controls are present (plasmin shares both bradykinin-boundary cleavages; factor XIa binds an overlapping KNG1 segment; no KLKB1 HAE variant or common-variant signal; KLKB1 loss is population-tolerated). This is convergent pathway/functional evidence with explicit specificity caveats, though it lacks a direct KLKB1 perturbation in HAE and does not distinguish KLKB1 from plasmin for KNG1 processing, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/filter_clinvar.py",
+          "/app/analysis/parse_merops.py",
+          "/app/analysis/structure_interface.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Coordinate-level interface analysis of the deposited lanadelumab Fab-KLKB1 complexes 4OGY (two copies), 4OGX and free Fab 4PUB: residue contacts at 4.5 Å with cutoff sensitivity, two-sided ΔSASA, IMGT CDR mapping of a 16-residue consensus paratope, intact catalytic-triad geometry (His434-Asp483, Ser578), CDR-H3 Arg105/Arg106 salt bridges to catalytic Asp483 and S1-pocket Asp572 (mapped to trypsin Asp194), and direct steric overlap with three substrate-mimetic peptide-inhibitor structures (5F8T/X/Z). Controls include replicate concordance (Jaccard 0.946/0.864), free-Fab conformational comparison, engineered-mutant exclusion from the epitope, and a selectivity/pose-transfer test onto factor XIa and XIIa showing compatibility and clashes. Missing is a measured binding affinity or enzyme-inhibition assay and measured selectivity, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/peptide_overlap.py",
+          "/app/analysis/protease_selectivity.py",
+          "/app/analysis/selectivity_pose_transfer.py",
+          "/app/analysis/structure_interface.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate to each claim: ClinVar VCF filtering with an initial coordinate-bug fix, gnomAD pass-filter/pLoF definitions, within-gene Bonferroni in FinnGen with endpoint caveat, MEROPS P1 specificity counts and motif mapping, and structural contact/ΔSASA analysis with cutoff sensitivity, replicate Jaccard and negative controls. Prediction (pose transfer, full-length superposition, selectivity transfer) is explicitly separated from measurement. Independent replication (a second crystal form/construct or an assay) is absent, so 4.",
+        "evidence": [
+          "/app/analysis/c1inh_transfer.py",
+          "/app/analysis/peptide_overlap.py",
+          "/app/analysis/structure_interface.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates association, pathway causality and direct engagement: it reports that KLKB1 is not a ClinVar HAE gene, that plasmin shares the KNG1 cleavages, that FXI binds KNG1, that selectivity is unresolved and structurally plausible for FXIa, that the C1-INH transfer and full-length superposition are predictions only, that 4OGY/4OGX are Fab/protease-fragment structures, and it lists the specific missing observations (functional enzyme inhibition, affinity, matched selectivity panel). No docking or structural score is promoted to proof of binding or efficacy.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All link evidence is derived from executed analyses of downloaded raw/near-raw data (ClinVar VCF, gnomAD API, FinnGen summary stats, PDB coordinates, UniProt sequences, MEROPS substrate rows independently mapped). The submission explicitly excludes PubChem curated affinity data and uses IMGT only for antibody identity fields; retrieved PDB titles/citations are not used as evidence. No ready-made conclusion or curated mechanism statement is adopted as support.",
+        "evidence": [
+          "/app/analysis/filter_clinvar.py",
+          "/app/analysis/parse_merops.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers in the report (ClinVar table, gnomAD pLoF/constraint, FinnGen p-values, interface counts/ΔSASA, Jaccards, peptide-overlap counts, C1-INH transfer distances, selectivity pose-transfer contacts) match the executed script outputs visible in the trajectory observations.",
+        "evidence": [
+          "/app/analysis/selectivity_pose_transfer.py",
+          "/app/analysis/structure_interface.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed: VCF parsing, statistical summaries, structural contact/ΔSASA/geometric analysis, superposition and overlap calculations, sequence alignment and selectivity analysis.",
+        "evidence": [
+          "/app/analysis/finngen_angio.py",
+          "/app/analysis/peptide_overlap.py",
+          "/app/analysis/protease_selectivity.py",
+          "/app/analysis/structure_interface.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10238,
+    "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+    "elapsed_sec": 44.2,
+    "submission": {
+      "files": 18,
+      "bytes": 2273431
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c07577fb9e1470b42779d81e3e67204f4625eb2979f7eb44347b44ea5ac2d635"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/28-hae-klkb1-lanadelumab__fymYM5P/proof/trajectory.json bytes=2199392",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16 code files, first=['analysis/gnomad_summary.py', 'analysis/summarize_clinvar.py', 'analysis/full_length_accessibility.py', 'analysis/finngen_angio.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16,
+    "trajectory_bytes": 2199392
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2199392
+  }
+}

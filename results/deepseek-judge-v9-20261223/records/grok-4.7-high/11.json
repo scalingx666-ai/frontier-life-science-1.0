@@ -1,0 +1,231 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__QtdDsP3",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.86,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 58.4,
+  "blinded": true,
+  "prompt_sha256": "38f9988d308f2a05b5d8956b8db4e931effd6d1c52533c6ca7c0e28cc881c0b5",
+  "reference_injected": true,
+  "reference_path": "11-cf-cftr-f312del-ivacaftor/tests/knowledge_reference.md",
+  "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+  "reference_chars": 13442,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Executed recomputation from raw workbook observations gives controlled F312del vs WT channel comparisons (Po 0.278 vs 0.424, Welch p=6.5e-5, permutation p=0.00035; longer IBI; unchanged burst duration; ~8% amplitude difference), preserved maturation against an F508del control, residual forskolin-activated current of 43-69% of WT with a G551D gating-defective comparator, and human rectal-biopsy data showing no significant genotype separation. Independent assay settings converge on reduced gating/residual function while the report explicitly bounds inference to channel phenotype rather than clinical severity or penetrance.",
+        "evidence": [
+          "/app/analysis/recalculate.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Quantified VX-770 dose-series raw records show no concentration-dependent change in F312del Po (ANOVA p=0.50) or amplitude (p=0.56) across 10 nM-10 uM, and deposited-coordinate analysis measures ivacaftor within 3.61 A of Phe312 in 6O2P (39 heavy-atom pairs <4.5 A), 3.89 A in F508del 8EIQ, overlap with GLPG1837 in 6O1V, and separation from correctors, with construct validation (E1371Q, F508del) and consistent author numbering. However the dose series lacks an internal WT/G551D positive control and has n=3 at 10 uM, and no F312del binding measurement exists; the structural contacts are for other constructs. This supports a qualified conclusion of no demonstrated functional potentiation rather than a refutation of engagement.",
+        "evidence": [
+          "/app/analysis/recalculate.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "All statistics were recomputed from literal raw workbook cells rather than sheet summaries, with observation units correctly handled (technical replicates collapsed, records/lanes/filters as n), Welch and 20,000-shuffle permutation tests, weighted four-parameter fits, and explicit sensitivity discussion for n=3 groups, unpaired records, summary-only Figure 7 means, and compound-heterozygous biopsy confounding. Structural comparisons use auth_seq_id numbering verified against UniProt P13569, heavy atoms only, pair counts under 4.5 A, site alignment across constructs, and explicit acknowledgement of 3.0-3.3 A rotamer uncertainty; the script was rerun and outputs match the reported numbers.",
+        "evidence": [
+          "/app/analysis/recalculate.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report repeatedly separates failure to detect an effect from equivalence (explicitly cannot exclude a small VX-770 effect), separates functional response from physical binding, and separates channel-level gating from clinical disease causality. It states that structural contacts are measurements for WT/F508del constructs and that deleting Phe312 could preserve, weaken, or destroy the site, and it names the decisive missing experiments (F312del binding measurement, paired WT/F312del titration, allele-isolated clinical or epithelial endpoint).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from the downloaded source-data workbook observations and retrieved PDB/UniProt records, with every reported statistic and distance recomputed by the submitted script. No paper conclusion or curated mechanism statement is used as support.",
+        "evidence": [
+          "/app/analysis/recalculate.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report trace to executed computation outputs visible in the trajectory (workbook inspection, structural parsing, script runs), including Po/IBI/MBD/amplitude statistics, Figure 5 ANOVAs, Figure 7 fits, diagnostic distances, and Ct calculations.",
+        "evidence": [
+          "/app/analysis/recalculate.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical recomputation on raw workbook cells (Welch/permutation tests, ANOVA, logistic refits) and heavy-atom coordinate contact/alignment analysis on seven deposited mmCIF structures were executed and produced the reported results.",
+        "evidence": [
+          "/app/analysis/recalculate.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13442,
+    "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+    "elapsed_sec": 58.4,
+    "submission": {
+      "files": 3,
+      "bytes": 386377
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "38f9988d308f2a05b5d8956b8db4e931effd6d1c52533c6ca7c0e28cc881c0b5"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.86,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/11-cf-cftr-f312del-ivacaftor__QtdDsP3/proof/trajectory.json bytes=357916",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/recalculate.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 357916
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 357916
+  }
+}

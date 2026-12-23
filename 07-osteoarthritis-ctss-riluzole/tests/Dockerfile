@@ -18,6 +18,7 @@ RUN mkdir -p /app /app/data/raw /tests /logs/verifier /logs/agent
 WORKDIR /tests
 COPY test.sh /tests/test.sh
 COPY rubric.toml /tests/rubric.toml
+COPY knowledge_reference.md /tests/knowledge_reference.md
 COPY policy /tests/policy
 COPY verify /tests/verify
 

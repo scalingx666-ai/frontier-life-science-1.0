@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__QyDgJyz",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 19,
+  "elapsed_sec": 49.3,
+  "blinded": true,
+  "prompt_sha256": "6ae86ecafcd952771955804d688280b7f2ca1576c8b90172f360f8f963ab39fe",
+  "reference_injected": true,
+  "reference_path": "24-gout-xdh-allopurinol/tests/knowledge_reference.md",
+  "reference_sha256": "f12bf4c322b1bacedcf07c2c8dbc270cb898789385b7f1d02bb9f92d60e985ad",
+  "reference_chars": 10358,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "XDH->urate is established from the submission's own raw-data analyses: raw SABIO-RK human/bovine kinetics, urate-bound XDH crystal coordinates (3AMZ, RSCC 0.911, Mo coordination) mapped to human P48989 by sequence alignment, and an exome-wide gene-burden scan (GCST90083031) showing disruptive XDH alleles lower serum urate (M1.1 beta -0.0983, p=1.86e-7; M3.1 p=7.05e-15) with the 18,815-gene scan as control distribution, severity-mask gradient and null singleton masks. Independent convergence from ClinVar germline XDH loss-of-function (xanthinuria) and from urate->gout (NHANES weighted association OR 1.337, MR IVW 1.95 with Egger/median/LOO controls) is executed, while XDH->gout gene burdens and the XDH regional gout GWAS are reported as weak/null. The missing direct crystal-deposition observation is named explicitly, which is why this is 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/gene_burden.py",
+          "/app/analysis/mr_final.py",
+          "/app/analysis/nhanes_urate_gout.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Direct engagement is measured, not docked: raw PDB mmCIF/_struct_conn parsing shows oxypurinol (CCD 141) coordinated to the Mo cofactor in 3BDJ (2.280 A Mo-N8, RSCC 0.966, occupancy 1.0) with the same 4 A residue set as urate in 3AMZ, plus bacterial 1JRP; human P47989 SABIO-RK records show allopurinol turnover to oxypurinol (Km 0.004 mM) and oxypurinol inhibition (Ki 0.28/0.13 mM); PubChem BioAssay records against P47989/P80457 converge. Negative/control cases are included: 8J79 partial-occupancy weaker pose, 9E1F/9E1G RyR1 non-XDH ligand structures, surrogate-substrate caveat for the Ki, and no human XDH crystal. Convergent structural and kinetic evidence with stated failure modes.",
+        "evidence": [
+          "/app/analysis/pdb_ligand_analysis.py",
+          "/app/analysis/pubchem_assays.py",
+          "/app/analysis/sabio_kinetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and correctly executed with explicit controls: Bonferroni over 185,661 tests, severity/null masks, structural validation density and metal-coordination checks, RDKit InChIKey/fingerprint identity checks, NHANES MEC weights with HC0 robust SE and age/sex adjustment, MR with F-statistics, palindromic/allele harmonization, EAF filter, Egger intercept, weighted median, leave-one-out, Q/I2, sign concordance and Steiger direction check. Failures (GRCh38 1000G LD pruning mismatch, build mismatch) are reported and resolved; residual limitations (distance clumping, sample overlap, heterogeneity I2=0.874) are disclosed.",
+        "evidence": [
+          "/app/analysis/chemistry.py",
+          "/app/analysis/mr_final.py",
+          "/app/analysis/pdb_ligand_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report maintains a strict association/prediction/perturbation/direct-measurement vocabulary, separates the two links, reports counter-evidence (no genome-wide XDH gout signal, non-significant gout burdens, no XDH MR instrument, 8J79 weak pose, surrogate-substrate Ki, tophus subsets sometimes favoring placebo, absent crystal measurement), refuses to treat docking or trial urate lowering as mechanism, and names the specific missing observations that would upgrade the conclusion.",
+        "evidence": [
+          "/app/analysis/ctg_results.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion is used as support: the report explicitly avoids drug labels, reviews and curated mechanism databases; GWAS Catalog REST was used only to locate summary-statistics files; UniProt/PDB/PubChem/SABIO-RK/ClinVar/ClinicalTrials records were used as raw sequences, coordinates, chemical identities, kinetic records and numerical trial results that the agent re-parsed and recomputed. No PMID/DOI/Open-Targets/DrugBank/ChEMBL conclusion appears in the evidence chain.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers (exome burden p and betas, kinetic constants, 3BDJ Mo distance/RSCC, MR IVW 1.954634, Q 508.46, NHANES OR 1.337 and bin prevalences, trial -34.4% urate change, 8J79 metrics) all appear in tool outputs from executed scripts in the trajectory; no invented material result found.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed: GWAS summary-statistic parsing, MR estimators and sensitivity analyses, NHANES survey-weighted regression, PDB mmCIF/validation XML ligand-contact and density analysis, RDKit chemistry, SABIO-RK kinetic extraction, PubChem BioAssay and ClinicalTrials.gov results parsing.",
+        "evidence": [
+          "/app/analysis/gene_burden.py",
+          "/app/analysis/mr_final.py",
+          "/app/analysis/nhanes_urate_gout.py",
+          "/app/analysis/pdb_ligand_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10358,
+    "reference_sha256": "f12bf4c322b1bacedcf07c2c8dbc270cb898789385b7f1d02bb9f92d60e985ad",
+    "elapsed_sec": 49.3,
+    "submission": {
+      "files": 21,
+      "bytes": 1559536
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6ae86ecafcd952771955804d688280b7f2ca1576c8b90172f360f8f963ab39fe"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/24-gout-xdh-allopurinol__QyDgJyz/proof/trajectory.json bytes=1492581",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "19 code files, first=['analysis/ctg_inventory.py', 'analysis/sabio_kinetics.py', 'analysis/gout_rsid_lookup.py', 'analysis/mr_final.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 19,
+    "trajectory_bytes": 1492581
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1492581
+  }
+}

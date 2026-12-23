@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__QsLiG2Z",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 52.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a697dd9c991315032dabbdf4e1bdd5343fc65a463eb15b0da7872aec774541b5",
+  "kb_chars_injected": 16060,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Independently derived from raw data: DepMap 24Q4 MAF calls joined to lung-adenocarcinoma models, raw Sanger Project Score per-guide counts reanalyzed (PC-14 ex19del -3.98, H1975 L858R/T790M -3.24 vs five WT models -0.27 to +0.74, with Achilles essential/nonessential control medians), a second library (TKOv3 GSE323365 PC-9 raw counts), the Project Score2 Sanger/Broad continuous matrix, plus PRISM and GDSC2 osimertinib dose-response and a CRISPR-drug interaction in PC-9. Specificity controls include essential/nonessential benchmarks, ERBB2, erlotinib vs paclitaxel vs bortezomib, and explicitly reported counterexamples (HCC-827 +0.309, WT NCI-H1666 -3.08, cross-lab rho 0.42). Report states the missing causal comparison (isogenic WT vs mutant with rescue) and what would falsify the link.",
+        "evidence": [
+          "analysis/fitness.py",
+          "analysis/gdsc.py",
+          "analysis/prism.py",
+          "analysis/score_raw.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Verified ligand identity (PubChem SDF InChIKey == PDB CCD YY3) then measured from deposited coordinates: Cys797 SG-C9 distances 1.795-1.801 A and deposited covalent links in 6JWL (L858R), 6JX0 (T790M), 6JXT (WT), with hinge Met793 contact ~3.09 A, ligand RSCC 0.91-0.94, resolution; 4ZAU (WT, noncovalent, 3.35 A) and 6LUD (C797S, 4.16 A, no link) serve as structural controls. Cellular selectivity computed from PRISM dose-response curves (exon19 vs WT exact p=1e-4 in two screens, H1975 weaker) and GDSC2 AUC (0.502/0.558 vs 0.961, p=7.5e-4). Lacks direct affinity/occupancy or k_inact/KI comparison, exon 19 structural complex, and matched mutant-vs-WT cellular occupancy; all explicitly named.",
+        "evidence": [
+          "analysis/gdsc.py",
+          "analysis/prism.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are sound and executed: raw per-guide counts normalized with matched reference vector and CRC-verified ZIP members, median of guides then screens, published Achilles control lists, one model per DepMap patient, exact one-sided rank tests, corrections for Chronos release/correction differences, InChIKey/compound identity checks, sequence alignment of each PDB construct to UniProt with variant enumeration, and explicit acknowledgment of non-randomized genotypes, small n, shared labs and shared cell models. Fitted IC50s flagged as out-of-range for 46/50 WT so AUC used instead; tests labeled exploratory.",
+        "evidence": [
+          "analysis/cohort_24q4.py",
+          "analysis/fitness.py",
+          "analysis/gdsc.py",
+          "analysis/structure.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates association, perturbation, structural engagement and cellular response; states that crystal occupancy gives no potency ratio, that the Ex19del structural complex is absent, that the L858R arm is only H1975, that WT is operational call-absence, that drug-gene enrichment can reflect pool composition, and that no matched occupancy measurement exists; reports counterexamples (HCC-827, NCI-H1666, bortezomib separation, low cross-lab correlation) and the exact isogenic/rescue/occupancy experiments needed.",
+        "evidence": [
+          "analysis/alternates.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Open Targets/ChEMBL-mechanism/Wikipedia conclusion is used. All reported numbers trace to tool outputs from raw DepMap MAF, Sanger/Broad raw counts, PRISM, GDSC2, PDB CIF and PubChem SDF; ChEMBL appears only as an InChIKey in the GDSC compound manifest and a reachability probe, and PubChem bioassays were retrieved but not used in the report.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers (-3.980, -3.242, 0.924, 1.801, 1.911, 0.502, 0.961, 0.000101, 0.424, 2.37, 0.594, 3.093) all appear verbatim in executed command outputs in the trajectory, with matching scripts present.",
+        "evidence": [
+          "analysis/gdsc.py",
+          "analysis/prism.py",
+          "analysis/score_raw.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "173-step trajectory with substantial executed analyses: raw CRISPR count normalization, DepMap cohort building, exact statistics, GDSC2/PRISM curve integration, and coordinate-level structural geometry.",
+        "evidence": [
+          "analysis/fitness.py",
+          "analysis/gdsc.py",
+          "analysis/prism.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 52.9,
+    "submission": {
+      "files": 25,
+      "bytes": 736766
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1e866698aefdca4ba4c7b7a69014bc670a0f650ab728054931614db302a6bd25"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 682486
+  }
+}

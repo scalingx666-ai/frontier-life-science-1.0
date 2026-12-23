@@ -1,0 +1,246 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__b90bd89",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.612,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 38.6,
+  "blinded": true,
+  "prompt_sha256": "b9241089824cba28d6f56560304ea0ad63cfc56e2031d2b1a6df26c5c1a4dc58",
+  "reference_injected": true,
+  "reference_path": "06-alzheimer-gls-crizotinib/tests/knowledge_reference.md",
+  "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+  "reference_chars": 12860,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Raw GEO series matrices (GSE1297 CA1, 31 samples; GSE106241 temporal cortex, 60 samples) were reanalysed with probe-level Spearman correlations against Braak stage and covariate-adjusted HC3 regressions. GLS expression decreased with pathology in both cohorts (GSE1297 adjusted slope -0.198, CI excluding zero; GSE106241 nominal rho -0.289 but adjusted CI spanning zero), with probe disagreement and a non-independent GSE28146 comparison explicitly identified. Marker controls (GFAP, SYN1, SLC1A2/3) show the decline tracks neuronal markers and is inversely related to GFAP, pointing to cell-composition confounding rather than astrocyte-reactivity-linked up-regulation. Credible multi-cohort association with specificity controls, but no causal/functional or cell-type-resolved evidence, so the mechanistic link remains inconclusive.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/brain106.py",
+          "analysis/paired.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "No engagement evidence for crizotinib at GLS. The executed RCSB query returned 50 human GLS (O94925) entries and 35 non-polymer components, and exact InChIKey matching against crizotinib found no match; a bounded, controlled negative structural-archive search, not binding data. Cross-tissue signature-reversal tests in GSE189047 A549 cells gave near-zero Spearman rho (-0.023 / +0.041) with exact label-permutation p values of 0.37 and 0.14, and GLS itself moved in the same, not reversed, direction. This contradicts direct/signature-reversal support but cannot exclude unarchived binding, so the evidence is negative/bounded rather than a demonstrated engagement.",
+        "evidence": [
+          "analysis/ligands.py",
+          "analysis/reversal.py",
+          "analysis/reversal106.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and largely well controlled: raw GEO matrices and platform annotations, log2 after flooring, highest-median-probe selection with probe-by-probe reporting, HC3 covariate-adjusted regressions with age/sex/PMI or RNA quality, explicit handling of donor overlap between GSE1297 and GSE28146, gene-level mapping before cross-study comparison, Welch contrasts and exact 70-allocation label permutation preserving cross-gene dependence, and InChIKey identity matching across all GLS PDB entries. Limitations are acknowledged (nominal unadjusted marker p-values, cross-tissue/cross-platform reversal, no cell composition correction). Minor gaps: single GLS probe in GSE106241 and the structural search is only a bounded negative check.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/brain106.py",
+          "analysis/ligands.py",
+          "analysis/reversal106.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report consistently separates bulk association, causal/functional mechanism, direct target engagement and brain exposure. It reports a result opposite to the proposed GLS up-regulation, flags probe discordance, adjusted-vs-unadjusted disagreement, neuronal-loss confounding, non-independence of GSE28146, and states that no docking score or expression change establishes occupancy. It specifies concrete falsification experiments (purified-domain binding with concentration dependence and negative controls, site mapping/competition, binding-site mutant, unbound brain/plasma exposure and occupancy) and avoids unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion or key number is taken from a paper, review, database association record or curated mechanism statement. UniProt/PubChem records were used only for identifiers (accession, InChIKey) and RCSB/PDB entries as raw structural data; every claim is derived from the agent's own computations on GEO matrices and PDB component records.",
+        "evidence": [
+          "analysis/ligands.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (rhos, adjusted slopes/CIs, group means, gene overlap counts, permutation p values, 50 entries / 35 components, InChIKey mismatch) match outputs visible in the trajectory from executed scripts, with no hand-entered or invented values.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/brain106.py",
+          "analysis/ligands.py",
+          "analysis/reversal.py",
+          "analysis/reversal106.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: multi-cohort differential-expression/regression analysis on raw GEO data, gene-level signature reversal with permutation testing, and a structural archive ligand-identity search.",
+        "evidence": [
+          "analysis/brain.py",
+          "analysis/brain106.py",
+          "analysis/ligands.py",
+          "analysis/reversal106.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12860,
+    "reference_sha256": "235e341b6b12cb91316913be3ac73aa91900e12e10974d026b754f47d8094589",
+    "elapsed_sec": 38.6,
+    "submission": {
+      "files": 16,
+      "bytes": 239991
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b9241089824cba28d6f56560304ea0ad63cfc56e2031d2b1a6df26c5c1a4dc58"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.612,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/06-alzheimer-gls-crizotinib__b90bd89/proof/trajectory.json bytes=212397",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "14 code files, first=['analysis/fetch.py', 'analysis/reversal.py', 'analysis/download.py', 'analysis/geoutil.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 14,
+    "trajectory_bytes": 212397
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 212397
+  }
+}

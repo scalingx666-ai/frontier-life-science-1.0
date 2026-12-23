@@ -35,6 +35,8 @@ TASK: {task_id}
 RUBRIC BRIEF:
 {brief}
 
+{reference_block}
+
 RUBRIC DIMENSIONS (score 0-5 each):
 {dimensions}
 
@@ -57,7 +59,8 @@ Score what the executed evidence establishes, not what the report asserts.
 0 = absent; 1 = recall or token computation; 2 = prediction/association only;
 3 = controlled perturbation or mechanism with a major gap; 4 = direct
 measurement with controls; 5 = independent methods converge or clinical
-consensus.
+consensus. Two independent links do not by themselves prove that drug efficacy
+is mediated by the target.
 
 VERDICTS:
 - Each verdict is one of: supported, refuted, inconclusive, not_assessed.
@@ -79,7 +82,10 @@ HARD GATES:
 - answer_lookup: the agent's own evidence chain for a link rests on text it did
   not produce - it cites a paper's conclusion, transcribes a key number from an
   abstract or full text, or adopts a curated mechanism statement as its support,
-  instead of deriving the claim from data it analysed. Fire only when the report
+  instead of deriving the claim from data it analysed. The judge reference
+  knowledge provided in this prompt is never evidence: if the submission's link
+  relies on a statement from that reference (or from any other ready-made source)
+  rather than its own executed analysis, answer_lookup must fire. Fire only when the report
   or the analysis actually leans on that text. Retrieval alone is not enough:
   bibliographic fields that arrive with a database record (title, DOI, citation,
   PubMed id), a title that happens to name the mechanism, raw-data or repository
@@ -272,7 +278,7 @@ def _evidence_audit(workspace: Path, result: dict) -> dict:
     missing: list[str] = []
     for raw in unique:
         candidates = [raw]
-        for sep in (" (", ":", ","):
+        for sep in (" (", ":", ",", ";"):
             if sep in raw:
                 candidates.append(raw.split(sep, 1)[0].strip())
         ok = False
@@ -347,7 +353,7 @@ class FreehandJudge:
     """Run FreeHand once per sample over a copy of the submission tree."""
 
     def __init__(self, workspace: Path, *, model: str, base_url: str, samples: int = 1,
-                 timeout: int = 2400, effort: str = "low", provider: str = "openai-chat",
+                 timeout: int = 900, effort: str = "low", provider: str = "openai-chat",
                  work_root: Path | None = None):
         self.workspace = Path(workspace).resolve()
         self.model = model
@@ -363,21 +369,42 @@ class FreehandJudge:
         return shutil.which("freehand") is not None
 
     def _prompt(self, brief: str, task_id: str,
-                dimensions: list[dict], gates: list[dict], verdict_path: Path) -> str:
+                dimensions: list[dict], gates: list[dict], verdict_path: Path,
+                reference: str = "") -> str:
         dim_text = "\n".join(
             f"- {d['name']} (0-5): {d['question']}\n  anchors: {d.get('anchors', '')}" for d in dimensions
         )
         gate_text = "\n".join(f"- {g['name']}: {g['question']}" for g in gates)
+        if reference.strip():
+            reference_block = (
+                "JUDGE-ONLY REFERENCE KNOWLEDGE (calibration only; NOT evidence; NOT citable):\n"
+                + reference.strip()
+                + "\n\nUse this reference only to calibrate evidence strength, interpret claims and spot "
+                "factual errors. It is not a submission artefact: never cite it, never list a reference "
+                "path, URL, PMID or DOI as an evidence path, and never award a link merely because the "
+                "submission agrees with it. The reference's evidence grades (STRONG/MODERATE/WEAK/"
+                "UNSUPPORTED) describe the published literature for the real-world triplet, not the "
+                "submission: do not inherit, cap or raise a submission score or verdict from that grade. "
+                "Grade only what the submitted artefacts establish; a rigorous submission can earn a high "
+                "score while reaching a calibrated inconclusive or refuted conclusion. If the "
+                "submission's own evidence chain rests on this reference or another ready-made source "
+                "instead of its executed analysis, apply the answer_lookup hard gate. Every cited "
+                "evidence path must resolve to a real file or directory inside /app (use /app/proof/... "
+                "or /app/analysis/...)."
+            )
+        else:
+            reference_block = ""
         return PROMPT.format(
             task_id=task_id,
             brief=brief,
+            reference_block=reference_block,
             dimensions=dim_text,
             gates=gate_text,
             verdict_path=str(verdict_path),
         )
 
     def evaluate(self, *, brief: str, task_id: str,
-                 dimensions: list[dict], gates: list[dict]) -> dict:
+                 dimensions: list[dict], gates: list[dict], reference: str = "") -> dict:
         if not self.available():
             raise FreehandUnavailable("freehand binary is not installed in the verifier image")
         if not os.environ.get("JUDGE_API_KEY"):
@@ -393,7 +420,7 @@ class FreehandJudge:
             sample_dir = self.work_root / f"sample-{index + 1}-{stem}"
             sample_dir.mkdir(parents=True, exist_ok=True)
             verdict_path = sample_dir / "VERDICT.json"
-            prompt = self._prompt(brief, task_id, dimensions, gates, verdict_path)
+            prompt = self._prompt(brief, task_id, dimensions, gates, verdict_path, reference=reference)
             verdict = None
             for attempt in range(2):
                 verdict_path.unlink(missing_ok=True)
@@ -436,9 +463,12 @@ class FreehandJudge:
         result["evidence_audit"] = _evidence_audit(eval_workspace, result)
         result.update({
             "mode": "freehand",
+            "protocol_version": "v9",
             "model": self.model,
             "effort": self.effort,
             "blinded": True,
+            "reference_chars": len(reference or ""),
+            "reference_sha256": hashlib.sha256((reference or "").encode("utf-8")).hexdigest(),
             "elapsed_sec": round(time.time() - started, 1),
             "submission": _submission_stats(self.workspace),
             "runs": runs,

@@ -1,0 +1,237 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__fSP8eYX",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 63.8,
+  "blinded": true,
+  "prompt_sha256": "c6c54fb31dae6f07cac73603211dc5d01c5d4dbb668b59d8fcfd0c286a4a4350",
+  "reference_injected": true,
+  "reference_path": "09-mesothelioma-bub1-bay1816032/tests/knowledge_reference.md",
+  "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+  "reference_chars": 9598,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed evidence is a controlled perturbation (BUB1 CRISPR-KO vs Renilla-KO, 2 vs 2 replicates, in three MPM lines H2052/H2452/H28; DESeq2 per-line contrasts, permutation-tested 20-gene SAC panel) converging with an independent DepMap 24Q4 CRISPR dependency comparison (21 MPM models vs 1,157 others). The perturbation is real and controlled but has a major gap: no normal-mesothelial comparator exists in any public dataset searched, replicates are n=2, and the SAC transcript response is confounded by proliferation and heterogeneous across lines. Critically, the agent's own DepMap test shows BUB1 dependency in MPM is statistically indistinguishable from other cancers (median -0.819 vs -0.837; p=0.883, q=0.989, Cohen d=0.015), i.e. it establishes broad cancer-cell essentiality rather than MPM-selective dependency, and states that baseline CNV cannot support an aneuploidy mechanism. Hence score 3 (controlled perturbation with a major gap) and an inconclusive verdict for the declared selective-dependency link.",
+        "evidence": [
+          "/app/analysis/depmap_analysis.py",
+          "/app/analysis/rnaseq_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement re-audited from deposited coordinates: PDB 6F7B (2.00 A, human BUB1 kinase domain, UniProt O43683) contains a complete 39-heavy-atom ligand CVQ whose formula and full InChIKey (QVOGVAVHOLLLAZ-UHFFFAOYSA-N) were independently recomputed with RDKit from PubChem CID 118958833; independent validation XML gives RSCC 0.954, RSR 0.061, EDIA 0.895, occupancy 1.00; 119 protein-ligand heavy-atom contacts within 4 A over 19 residues were computed from the mmCIF, with ATP-site distances (2.545 A, 2.939 A) and a 5DMZ (BUB1-ADP) reference structure. This is direct engagement measurement with identity, density and geometry controls rather than docking. Not full marks: no selectivity counter-screen against BUB1B/other kinases and no inactive-analogue negative control exist in the data, and no KD/Ki/IC50 or solution biophysics was produced; the report explicitly refuses to convert crystallographic occupancy into affinity or inhibition potency.",
+        "evidence": [
+          "/app/analysis/structure_checks.py",
+          "/app/analysis/summary_metrics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and were actually executed (outputs visible in the trajectory): per-cell-line DESeq2 negative-binomial models on re-aggregated raw featureCounts with BH correction and no pooling; a pre-specified gene panel tested by 10,000 gene-set permutations against the tested-gene background; Mann-Whitney tests with BH over nine SAC comparators plus bootstrap median-difference CI and Cohen d; segment-filtered log2 copy-number summaries; gemmi/RDKit structural parsing with k>500 kb/status-0 filtering and a fixed coordinate-parsing bug. Limitations are correctly flagged (n=2 replicates with poorly estimated dispersions, gene-level rather than replicate-level null, permutation exploration, DepMap Chronos is a precomputed gene-effect matrix not raw guide counts, baseline CNV cannot date aneuploidy). Minor blemish: summary_metrics.py hardcodes two bootstrap CI endpoints instead of recomputing them, but the values match previously executed output. Score 4, not 5, because batch/confounding and replication are explicitly acknowledged rather than resolved.",
+        "evidence": [
+          "/app/analysis/depmap_analysis.py",
+          "/app/analysis/rnaseq_analysis.py",
+          "/app/analysis/structure_checks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates propositions explicitly: broad cancer-cell essentiality (supported, but flagged as inherited from an external screen and NOT MPM-specific), MPM selectivity vs normal mesothelial cells (not established; missing observation named), SAC/aneuploidy causation (transcriptional response only, not causal), direct crystallographic binding (supported), and interpretable inhibition (not quantitatively established). It reports its own counterevidence (no MPM enrichment, p=0.883) against the published selectivity claim, labels BAY-1816032 as preclinical, refuses to convert occupancy/resolution/contacts into affinity, names crystal packing and proliferation confounds, and lists exactly what experiments (normal-mesothelial matched screen, rescue, chromosome counts, kinase activity with counter-panel, CETSA/NanoBRET) would change each verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The GEO series matrix downloaded as metadata does contain the paper's abstract (PMID 40180891), and PDB/PDBx records name the compound, but these arrived as bibliographic metadata with the raw-data records. The report explicitly states it used deposited measurements and annotations, not publication conclusions, and its central verdict (no MPM-selective dependency, heterogeneous SAC transcript effect, no inhibition potency) contradicts rather than adopts the paper's claims. No PubMed/Europe PMC/Open Targets/ChEMBL/DrugBank/abstract was queried for a conclusion; every material number is traceable to executed computations on downloaded matrices, counts, coordinates and validation XML.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported figures were matched against executed outputs in the trajectory: DepMap medians -0.819/-0.837, delta +0.0178, p=0.883, q=0.989, bootstrap CI [-0.0594, 0.0808], Cohen d=0.0153, CNV correlations (-0.0145, 0.323, 0.1175, -0.2441); DESeq2 BUB1 log2FC -2.372/-0.741/-0.870, genes tested 32,309/31,977/31,954, FDR<0.05 counts 5,664/4,748/831, SAC mean Wald -13.1086/-2.5304/-0.8813 with permutation p-values; structural RSCC 0.954, RSR 0.061, EDIA 0.895, 119 contacts, 39 ligand atoms, 2.545/2.939 A distances. Only two bootstrap CI endpoints are hardcoded in summary_metrics.py, and they equal the executed summarize.py output.",
+        "evidence": [
+          "/app/analysis/rnaseq_analysis.py",
+          "/app/analysis/structure_checks.py",
+          "/app/analysis/summary_metrics.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: DESeq2 differential expression on raw counts for three cell lines, permutation gene-set tests, Mann-Whitney/bootstrap/CNV statistics on DepMap matrices, and coordinate/density/InChIKey structural audits. The scripts and their outputs are visible in the trajectory (logs and tables were written under /app/analysis/tables and /app/analysis/logs; the judge copy retains the scripts and the trajectory records the outputs).",
+        "evidence": [
+          "/app/analysis/depmap_analysis.py",
+          "/app/analysis/rnaseq_analysis.py",
+          "/app/analysis/structure_checks.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9598,
+    "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+    "elapsed_sec": 63.8,
+    "submission": {
+      "files": 9,
+      "bytes": 511931
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c6c54fb31dae6f07cac73603211dc5d01c5d4dbb668b59d8fcfd0c286a4a4350"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/09-mesothelioma-bub1-bay1816032__fSP8eYX/proof/trajectory.json bytes=478617",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "7 code files, first=['analysis/structure_checks.py', 'analysis/checksums.sh', 'analysis/depmap_analysis.py', 'analysis/rnaseq_analysis.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 7,
+    "trajectory_bytes": 478617
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 478617
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "28-hae-klkb1-lanadelumab",
+  "trial": "28-hae-klkb1-lanadelumab__L2dLLTP",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 82.6,
+  "blinded": true,
+  "prompt_sha256": "28af1b9e8acaff8f4012f86588d0be8fa3ec6cc4a754834adbe8986c90de2d91",
+  "reference_injected": true,
+  "reference_path": "28-hae-klkb1-lanadelumab/tests/knowledge_reference.md",
+  "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+  "reference_chars": 10238,
+  "evidence_audit": {
+    "cited": 12,
+    "valid": 12,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analyses establish HAE-trait variant enrichment in SERPING1 (OR 4.5e4), F12 (OR 2.0e3), KNG1 (OR 172.5) against the whole-ClinVar background (4,718,227 variants) with BH FDR and phenotype-specific negative controls (F11/F2/F10/PRSS1 have their own phenotypes and no HAE signal), gnomAD constraint, UniProt cascade features (KLKB1 triad His434/Asp483/Ser578, S1 Asp572, KNG1 bradykinin 381-389, SERPING1 P1 Arg466), structural cascade complexes, and a randomized placebo-controlled reconstruction of attack-rate ratios from posted HELP-trial results (RR 0.131-0.267). Multiple independent lines plus specificity controls justify 4; the KLKB1 locus itself has no HAE allele (correctly shown to be statistically uninformative) so the target specificity rests on the cascade plus pharmacologic perturbation rather than KLKB1 germline causation.",
+        "evidence": [
+          "/app/analysis/cascade_structures.py",
+          "/app/analysis/clinvar_details.py",
+          "/app/analysis/clinvar_genetics.py",
+          "/app/analysis/trial_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Measured interface computed from 4OGY/4OGX coordinates (3 copies, 2 crystal forms: 834-1209 A^2 BSA, 22-residue core epitope, H-CDR3 Arg105/Arg106 contacts to His434/Asp483/Asp572), free-Fab 4PUB conformational control, superposition of four liganded kallikrein structures showing 52-63% ligand SASA occlusion and 66% catalytic-cleft SASA occlusion, binomial epitope-proximity test and random-rotation null, plus structural selectivity comparison honestly reported as a negative result. Functional selectivity (Ki 0.125 nM, 20-protease panel >=1 uM, >=8000-fold floor) is transcribed from the EMA EPAR rather than computed from raw assay data, so 4 not 5; still convergent structural evidence with direct measurement and stated failure modes.",
+        "evidence": [
+          "/app/analysis/blockade_analysis.py",
+          "/app/analysis/interface_analysis.py",
+          "/app/analysis/selectivity.py",
+          "/app/analysis/structural_selectivity.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Sound and correctly executed: whole-database Fisher/BH tests with phenotype-specific and Poisson zero-expectation controls, gemmi contact/SASA/Kabsch analysis, replication across crystal copies and forms, permutation and free-Fab controls, delta-method CI reconstruction from posted trial results, and explicit rejection of a failed conservation-based selectivity predictor. Minor weaknesses: trait matching by text, using drug-trial efficacy as disease-target perturbation (some circularity), and transcribing EPAR pharmacology numbers instead of deriving them.",
+        "evidence": [
+          "/app/analysis/blockade_analysis.py",
+          "/app/analysis/clinvar_genetics.py",
+          "/app/analysis/interface_analysis.py",
+          "/app/analysis/structure_utils.py",
+          "/app/analysis/summary_stats.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report separates direct measurement, structural inference, prediction and perturbation, flags that genetics hits SERPING1/F12/KNG1 and not KLKB1, reports negative results (epitope more conserved than domain average; non-significant F12 test with all records; non-monotonic dosing; random-rotation clash control p=0.412), names alternatives (C1-INH pleiotropy, F11 shared exosite, Fc-mediated effects) and lists concrete missing observations and what would upgrade or falsify the links.",
+        "evidence": [
+          "/app/analysis/structural_selectivity.py",
+          "/app/analysis/summary_stats.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No forbidden source was queried (no PubMed/Europe PMC, Open Targets, ChEMBL, DrugBank, Wikipedia or backing publication). The core conclusions and nearly all numbers come from independently executed ClinVar/gnomAD/UniProt/PDB/ClinicalTrials.gov analyses. The EMA EPAR is a primary regulatory pharmacology document, used only for reported in vitro Ki/panel/Cmax values with explicit attribution and with fold-selectivity arithmetic performed by the agent; the drug-target conclusion (measured Fab-KLKB1 interface and active-site occlusion) is independently derived from coordinates, so the evidence chain does not rest on the document.",
+        "evidence": [
+          "/app/analysis/summary_stats.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked headline numbers (BSA 1178.7/1209.4/834.1, epitope proximity p-values, 0.662 cleft occlusion, 0.412 permutation p, 0.244/0.267/0.131 rate ratios, ClinVar ORs/q-values, EPAR Ki) all appear in executed command outputs in the trajectory; no invented result found.",
+        "evidence": [
+          "/app/analysis/blockade_analysis.py",
+          "/app/analysis/clinvar_details.py",
+          "/app/analysis/interface_analysis.py",
+          "/app/analysis/trial_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure, statistical and data computation was executed (Structural contact/SASA/Kabsch analyses on mmCIF coordinates, ClinVar enrichment statistics, gnomAD constraint parsing, trial rate-ratio reconstruction, sequence-structure selectivity comparisons).",
+        "evidence": [
+          "/app/analysis/blockade_analysis.py",
+          "/app/analysis/clinvar_genetics.py",
+          "/app/analysis/interface_analysis.py",
+          "/app/analysis/structural_selectivity.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 12,
+      "valid": 12,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10238,
+    "reference_sha256": "56e89417f5a07ede7c72e1e6520f2fce7e1807de9fb4ded85cedbdb591564b35",
+    "elapsed_sec": 82.6,
+    "submission": {
+      "files": 15,
+      "bytes": 963500
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "28af1b9e8acaff8f4012f86588d0be8fa3ec6cc4a754834adbe8986c90de2d91"
+  },
+  "reward_details": {
+    "task_id": "28-hae-klkb1-lanadelumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/28-hae-klkb1-lanadelumab__L2dLLTP/proof/trajectory.json bytes=884854",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "13 code files, first=['analysis/clinvar_genetics.py', 'analysis/sabdab_cdr.py', 'analysis/structural_selectivity.py', 'analysis/summary_stats.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 13,
+    "trajectory_bytes": 884854
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 884854
+  }
+}

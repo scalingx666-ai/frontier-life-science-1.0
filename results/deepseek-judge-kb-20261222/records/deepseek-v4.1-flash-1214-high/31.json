@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__khsPJdk",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 51.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "16fca156e9627806b1e63429d320b8737459c1767cd1904d51909f6a3eac7996",
+  "kb_chars_injected": 16118,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Recomputes from raw ClinVar GRCh38 MYH7 records that 320 P/LP records are HCM-labelled vs 45 other-MYH7-disease-only, and shows P/LP-HCM variants concentrate in the 85-778 motor domain relative to HCM VUS (58.6% vs 34.6%, Fisher p=2.9e-15), with an explicit pleiotropy check showing other MYH7 disease variants are also motor-domain. Independently, gnomAD v4.1 shows missense depletion (observed/expected 0.634, Z=6.81) and P/LP-HCM SNVs are more often absent from population data than VUS (OR 2.16, p=5.6e-9). The human iPSC R663H RNA comparison is weak and line-confounded (only 1 BH-significant gene), correctly downgraded. Specific to MYH7 and HCM, phenotype-disaggregated, with population and functional-tense controls; not a case-control penetrance study, so not 5.",
+        "evidence": [
+          "analysis/01_clinvar_disease.py",
+          "analysis/02_gnomad_rare_variants.py",
+          "analysis/08_human_myh7_cell_model.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Atom-level analysis of seven RCSB structures: XB2 identity verified against PubChem mavacamten by InChIKey/formula, six bound structures place ligand in the same motor-domain pocket contacting 13 residues (12 recurring in >=5/6), with an apo structure (8QYP, no XB2) as structural negative control and a measured 24.7-25.7 A separation from ADP/Mg showing a non-nucleotide allosteric pocket. Primary patent tables give parsed biochemical IC50 0.67/0.56 uM (bovine cardiac myosin, with the 0.5 uM protein precision caveat) and rat myocyte/rat contractility bands, plus sequence analysis showing 12/12 pocket residues conserved in bovine and rat. Strong structural engagement plus mechanics, but no human-protein potency, no direct selectivity assay extracted (skeletal myosin data exists in patent but unused), so 4 not 5.",
+        "evidence": [
+          "analysis/03_rcsb_drug_target.py",
+          "analysis/05_patent_motor_assays.py",
+          "analysis/06_link_variants_to_pocket.py",
+          "analysis/07_species_sequence_context.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed on raw data: classification parsed from ClinicalSignificance text after detecting legacy ClinSigSimple disagreement, Fisher tests with explicit 2x2 counts, variant matching by chr/pos/ref/alt with max population AF, contact cutoffs/altloc deduplication/numbering shift verified by C-alpha matching, cross-species alignment, BH correction, and an exact 70-way label-permutation test for the GEO treatment analysis (p=0.056, correctly called uncertain). Limitations (non-independent ClinVar submissions, line confounding in GSE332763, 4 vs 4 treated mice, cross-species assays) are explicitly handled rather than hidden. Not 5 because some claims rest on curated ClinVar assertions and the drug potency is animal-protein only.",
+        "evidence": [
+          "analysis/01_clinvar_disease.py",
+          "analysis/02_gnomad_rare_variants.py",
+          "analysis/03_rcsb_drug_target.py",
+          "analysis/04_geo_mavacamten.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Cleanly separates association, mechanism and direct engagement: states structural binding does not give affinity/rates, does not equate cross-species IC50 with human potency, flags that R502W is MYBPC3 not MYH7, notes the iPSC comparison is line-confounded and largely null after BH, shows P/LP residues are not enriched in the drug pocket (OR 1.74, p=0.37), and explicitly rejects a universal genotype-to-response rule. States what would change the verdict (segregation, human concentration-response, variant-specific functional data) and gives calibrated inconclusive judgments on the rescue analyses.",
+        "evidence": [
+          "analysis/05_patent_motor_assays.py",
+          "analysis/06_link_variants_to_pocket.py",
+          "analysis/08_human_myh7_cell_model.py",
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence chain is built from raw variant tables (ClinVar, gnomAD VCF/constraint), PDB coordinate files, GEO count matrices, UniProt sequences and the primary patent assay tables, all parsed computationally. No Open Targets/ChEMBL mechanism statements, abstracts or review conclusions are used as support; PubChem/UniProt/PDB records supply only identity and sequences.",
+        "evidence": [
+          "analysis/00_fetch_inputs.py",
+          "analysis/01_clinvar_disease.py",
+          "analysis/05_patent_motor_assays.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (5950/436/320/45, 181/309 vs 624/1806, p=2.85e-15, gnomAD O/E 0.634 Z=6.81, OR 2.16, 13 contacts, 24.75-25.68 A, IC50 0.67/0.56, 97.6%/96.8%, 70 permutations p=0.056, pocket OR 1.74) matches script outputs captured in the trajectory (steps 103, 106, 110, 113, 116, 128). The only hardcoded values (0.5 uM myosin, 274 Da mass) are confirmed in the retrieved patent text at steps 95/99.",
+        "evidence": [
+          "analysis/03_rcsb_drug_target.py",
+          "analysis/05_patent_motor_assays.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations span ClinVar classification/dispersion statistics, gnomAD VCF matching and constraint, atom-level PDB contact and geometry analysis, patent table parsing, ortholog alignment, BH-corrected differential expression and exact permutation testing; all scripts were run with outputs shown.",
+        "evidence": [
+          "analysis/01_clinvar_disease.py",
+          "analysis/03_rcsb_drug_target.py",
+          "analysis/04_geo_mavacamten.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 51.7,
+    "submission": {
+      "files": 12,
+      "bytes": 744553
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "136d9558d701950285b2b126dcbe8190b9840904dcab66c8e1da90f13b0ec669"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 681837
+  }
+}

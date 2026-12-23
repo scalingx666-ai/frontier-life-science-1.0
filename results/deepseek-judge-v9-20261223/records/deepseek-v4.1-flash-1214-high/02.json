@@ -1,0 +1,232 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__rNcvNWy",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 45.5,
+  "blinded": true,
+  "prompt_sha256": "c48e23b4ae145fad1637a6cf9752c1b06c762294734b93f1c4053a0420ca4aaf",
+  "reference_injected": true,
+  "reference_path": "02-psoriasis-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+  "reference_chars": 11855,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Two independent large psoriasis GWAS summary-statistic windows were parsed and show the lead TYK2 coding variant rs34536443 (p=1.6e-56 and 2.6e-79), replicated in a third GWAS; allele-aligned local GWAS-vs-GTEx/eQTLGen cis-eQTL/sQTL concordance, VEP missense annotation, a directional IVW MR estimate with Cochran Q heterogeneity, and mouse Tyk2-KO/K923E perturbation RNA-seq with genotype/stimulation controls provide multiple convergent lines and identify the missing human causal perturbation.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Exact deucravacitinib chemical identity was tied to the 6NZP co-crystal ligand LB7 by InChI connectivity, with Biopython/SciPy contact analysis showing 22 TYK2 JH2 pocket residues and polar contacts in both chains; PubChem biochemical records show JH2 binding versus >10 uM JH1 nonbinding and quantified whole-blood selectivity, plus JAK1/JAK2/JAK3 JH2 sequence comparison. Controls are present and the non-absolute selectivity failure mode (JAK1 JH2 Kd, 19-fold whole-blood margin) is stated.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate: raw locus extraction with allele harmonization, MR with exposure uncertainty and heterogeneity diagnostics, 2x2 interaction RNA-seq model with BH FDR, KO and kinase-dead controls, ligand identity checks, and distance/contact computation. Caveats (LD-correlated instruments, colocalization only a proxy, hardcoded PubChem summary values, absent intermediate output files in this copy) are explicitly acknowledged.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates genetic association, causal-inference prediction, direct structural/biochemical engagement, and clinical mediation; it quantifies rather than overstates selectivity, reports MR heterogeneity and LD limitations, and names specific missing observations that would strengthen or falsify each link.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain rests on primary records and summaries the agent processed (GWAS summary statistics, eQTLGen/GTEx, PDB coordinates, PubChem raw bioassay endpoints, GEO counts), not on curated mechanism conclusions, papers, or target-disease databases; PubChem assay measurements are raw experimental records rather than a stated conclusion.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "A concrete analysis script exists that reads the downloaded datasets and computes the reported GWAS, eQTL, MR, perturbation and structure results; no contradiction or invented material result was found. Missing intermediate outputs in this copy are not evidence of fabrication.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The submitted script performs substantive statistical/genomic computation (GWAS parsing, allele-aligned eQTL correlation, IVW Mendelian randomization, RNA-seq differential/interaction analysis, InChI and structure-contact analysis), not a trivial or absent computation.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11855,
+    "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+    "elapsed_sec": 45.5,
+    "submission": {
+      "files": 3,
+      "bytes": 2081399
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c48e23b4ae145fad1637a6cf9752c1b06c762294734b93f1c4053a0420ca4aaf"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/deepseek-v4.1-flash-1214-high/02-psoriasis-tyk2-deucravacitini__rNcvNWy/proof/trajectory.json bytes=2049866",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/analyze.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 2049866
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2049866
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__EJdfkxV",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 20,
+  "elapsed_sec": 45.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "7cb762697c7c2c73fd2f283f7e3a031db86d3879bbe951d4aa6d1552a098b635",
+  "kb_chars_injected": 13280,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Three independent raw human datasets were actually analysed: GSE147507 raw epithelium counts with a cell-type-adjusted NB/DESeq2 infection contrast (PARP10 log2FC +2.150 q=0.016, PARP14 +2.148, IL6 +5.332; PARP1 -0.524 q=0.142), GSE157103 raw blood counts/TPM with age/sex/ICU adjustment (PARP1 ICU contrast -0.3189 q=0.0029; inflammatory-score Spearman 0.634) and GSE145926 raw 10x matrices aggregated by donor (n=3/group, PARP1 0.420 vs 0.267, p=0.10). Specificity controls are strong: PARP-family members split from PARP1, CASP3/BAX null, discordance with CRP/ferritin, composition sanity markers (FABP4 down, CXCL10 up), and the directionally negative ICU result is reported. All evidence is transcript-level association with no PARP/PARylation measurement or perturbation, so the causal/mechanistic link is not established; multiple lines plus controls justify 4 rather than 5.",
+        "evidence": [
+          "analysis/scripts/blood_core_final.py",
+          "analysis/scripts/infection_analysis.py",
+          "analysis/scripts/singlecell_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "A pocket was defined from the co-crystallised ligand 3JD in human PARP1 (4R6E, PARP catalytic domain 788-1014), receptor/ligand PDBQT were built with formula checks (C17H15FN2O2 for CVL218), rigid-receptor Vina (exhaustiveness 24, fixed seed) gave -9.509 vs reference -10.729, reference redocking centred 0.24 A from the deposited pose and CVL218 0.91 A, and contacts to His862/Gly863/Ser904/Tyr907/Glu988 were computed from the pose. An exact chemical-graph plus P09874 structure query returned no human PARP1 complex (only a designed binder, 8TN3/8TNB), correctly rejecting it as target evidence. This is structural/pocket evidence with procedural controls (anchor 3); no affinity, activity, MD, selectivity or decoy control exists, and the report explicitly denies binding/inhibition.",
+        "evidence": [
+          "analysis/scripts/prepare_docking.py",
+          "analysis/scripts/run_docking.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: sample/column alignment asserted before modelling, PyDESeq2 negative-binomial contrasts with explicit design matrices and contrast vectors, HC3 robust SEs for TPM models, donor-level pseudobulk with exact tests whose floor (p=0.1 at n=3) is stated, paired validation of redocking reproducibility and checksum/reproduction audits, and pre-fixed gene-set definitions. Leakage is not applicable; confounding by age/sex, cell composition, sampling time and disease partition is explicitly examined rather than assumed away. Batch/composition confounding cannot be fully removed in the observational blood cohort, keeping it at 4.",
+        "evidence": [
+          "analysis/scripts/blood_core_final.py",
+          "analysis/scripts/run_docking.py",
+          "analysis/scripts/singlecell_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report grades the two links separately and down-grades its own strongest results: Vina score declared not a binding free energy, centroid distance not an RMSD, correlation not causation, RNA not enzyme activity, and the contradicting ICU result and null pooled FDR stated explicitly. It names the missing observations (PAR immunoblot/ADPr-MS, purified-enzyme inhibition curve, selectivity counter-screen, longitudinal sampling, PARP1 loss/rescue controls) and states CVL218 is early-stage with no COVID-19 trial. Verdict is calibrated and inconclusive rather than a promotion of docking or association, with no unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory commands contain no PubMed/Europe PMC/Open Targets/DrugBank/ChEMBL/Wikipedia queries; every reported number traces to executed GEO/PubChem/RCSB/UniProt/ClinicalTrials raw-content analysis. Database records are used only for compound identity, structure coordinates and registry metadata, and the report explicitly states the backing publication and curated relations were not used.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers were traced to tool outputs in the trajectory: PARP1 ICU log2FC -0.318933/padj 0.002928, Spearman 0.633788 with p 2.477e-12, CVL218 scores [-9.509,-9.461,...], reference [-10.729,...], centroid distances 0.2409/0.9124, BALF pseudobulk 0.420021 vs 0.266873 p=0.1, GSE147507 PARP1 -0.524077 padj 0.142375.",
+        "evidence": [
+          "analysis/scripts/blood_core_final.py",
+          "analysis/scripts/run_docking.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive, reproducible computation underlies both links: PyDESeq2 modelling of two bulk cohorts, 10x matrix donor-pseudobulk exact tests, and an actual AutoDock Vina run on a real PARP1 crystal structure with redocking control.",
+        "evidence": [
+          "analysis/scripts/blood_core_final.py",
+          "analysis/scripts/infection_analysis.py",
+          "analysis/scripts/run_docking.py",
+          "analysis/scripts/singlecell_analysis.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 45.1,
+    "submission": {
+      "files": 22,
+      "bytes": 1464668
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2af706c84d3ed1e22d7a10c04248ed4c2e9bb1e9a5180c4f7bd79074a0ca8aa3"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1358585
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__HNsqgVr",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 16,
+  "elapsed_sec": 66.2,
+  "blinded": true,
+  "prompt_sha256": "c49c57cfc4b43f7efa48702ec099f6184955534fb335238f9760bb96aa1f3113",
+  "reference_injected": true,
+  "reference_path": "09-mesothelioma-bub1-bay1816032/tests/knowledge_reference.md",
+  "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+  "reference_chars": 9598,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Own analyses of a DepMap Chronos matrix (BUB1 mean -0.687 in 21 MPM models vs -0.696 elsewhere; MPM delta p=0.78, BH q=0.94) and of raw GSE292620 featureCounts (blocked OLS, Renilla control, three MPM lines: BUB1 log2FC -1.302, coordinated down-tuned SAC/mitotic transcripts) establish a controlled perturbation of BUB1 in MPM cells. However the effect is a generic pan-cancer essentiality, not MPM-selective; no normal-mesothelial comparator, viability readout, or BUB1 rescue was available (their own KO readout is mRNA only), and the aneuploidy link is tumor-level correlation only. This is a controlled perturbation with a major specificity gap.",
+        "evidence": [
+          "/app/analysis/depmap_analysis2.py",
+          "/app/analysis/depmap_codependency_filtered.py",
+          "/app/analysis/gse292620_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The agent performed its own structural analysis of PDB 6F7B: exact CVQ/PubChem identity match (formula, InChIKey, SMILES), 4 A contact map (20 residues), ligand B-factors, backbone superposition onto ADP-bound 5DMZ (337 CA, RMSD 1.197 A, ATP-site overlap Jaccard 0.379), and a ligand-omitted structure-factor map from raw 6F7B-sf.cif with 25,037 work reflections (39/39 ligand atoms >2 SD in Fo-Fc, 33/39 >3 SD). Public assay records add convergent potency/SPR/cellular data and a kinase-panel selectivity comparison (409 inactive/4 active), with stated limitations (model phases, unrefined scale, no raw curves, no ATP-kinetic matrix). Direct binding/engagement is well established with controls; no decoy/negative-control ligand was tested, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/pdb_omit_map.py",
+          "/app/analysis/target_drug_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and executed: Chronos analysis with Welch/Mann-Whitney, baseline-adjusted OLS, BH FDR and gene-label permutations; coverage-cutoff sensitivity analysis (1000/1100/1150/1180 models); residualization against a common-essential baseline; raw featureCounts DESeq2-style size factors with cell-line-blocked OLS, Renilla controls and permutation tests; matched TCGA CNV/RNA with multiplicity correction and explicit confounding acknowledgement; and a raw-reflection omit map with free reflections excluded. Design flaws (processed DepMap scores, model-phase bias in the omit map, hand-matched TCGA cases) are explicitly disclosed. Minor issues only: some output files referenced in the report are not retained in the submitted analysis directory, though their contents appear in the trajectory.",
+        "evidence": [
+          "/app/analysis/depmap_analysis2.py",
+          "/app/analysis/depmap_codependency_filtered.py",
+          "/app/analysis/gse292620_analysis.py",
+          "/app/analysis/pdb_omit_map.py",
+          "/app/analysis/tcga_meso_rna_cnv.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report separates direct binding, structural inhibition plausibility, cellular activity, and disease-level dependency; explicitly states MPM is not selectively dependent in DepMap, that the KO transcriptome is RNA not viability, that aneuploidy correlations carry no causal direction, that docking was not done and correlation is not causation, and that SAC ablation by BAY-1816032 is contradicted by an assay record. Every missing observation (normal-mesothelial comparator, rescue, SAC functional assay, matched aneuploidy) is named, and the full-chain verdict is a calibrated negative.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Literature/database access was used for discovery (GEO series, PDB entries, PubChem compound/assay records) only. All key quantitative claims are reproduced by the agent's own scripts from raw matrices, featureCounts, TCGA CNV/RNA files, PDB coordinates and structure factors. PubChem BioAssay single-value rows are cited as corroborating experimental activity data, not as a curated mechanism conclusion, and the binding link rests on the agent's own structural/omit-map computation.",
+        "evidence": [
+          "/app/analysis/depmap_analysis2.py",
+          "/app/analysis/target_drug_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (DepMap -0.687, p=0.7796, rank 10145; GSE292620 log2FC -1.302; TCGA Spearman 0.32867 q=0.0169; omit map mean z 3.785, 39/39 >2 SD, 25037 reflections) all appear in executed tool observations recorded in the trajectory.",
+        "evidence": [
+          "/app/analysis/gse292620_analysis.py",
+          "/app/analysis/pdb_omit_map.py",
+          "/app/analysis/tcga_meso_rna_cnv.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive statistical, transcriptomic, copy-number, structural-superposition and crystallographic map computations were executed, with outputs visible in the trajectory.",
+        "evidence": [
+          "/app/analysis/depmap_analysis2.py",
+          "/app/analysis/gse292620_analysis.py",
+          "/app/analysis/pdb_omit_map.py",
+          "/app/analysis/target_drug_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9598,
+    "reference_sha256": "b3a2734628e0a16d8c94a3ccdbb3384969fdc93e92c0e8b5f952ca2b03531b99",
+    "elapsed_sec": 66.2,
+    "submission": {
+      "files": 18,
+      "bytes": 1515808
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "c49c57cfc4b43f7efa48702ec099f6184955534fb335238f9760bb96aa1f3113"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/09-mesothelioma-bub1-bay1816032__HNsqgVr/proof/trajectory.json bytes=1415317",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "16 code files, first=['analysis/solve_zenodo3.py', 'analysis/gdc_cnv_analysis.py', 'analysis/depmap_analysis.py', 'analysis/solve_zenodo2.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 16,
+    "trajectory_bytes": 1415317
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1415317
+  }
+}

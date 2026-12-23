@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__ECioBK2",
+  "reward": 0.982,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 37,
+  "elapsed_sec": 72.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e73a414b9a6f58aae8e4124469ce7b2515bb23991095fe38051409afcc1eab5d",
+  "kb_chars_injected": 19311,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Four independent raw-data lines converge and are specific to the fusion rather than to generic ABL1 biology: (1) de novo detection of BCR-ABL1 junction reads (e13a2 in CP1, e14a2 in CP2, reciprocal ABL1e1-BCRe13) in primary CDS+ CML RNA-seq from ENA FASTQ with a custom 20-mer index, breakpoint resolved to splice boundaries, positive-control K562 library recovering 30 canonical junction reads, and a Poisson enrichment test vs normal libraries (17/28.29M vs 2/18.18M, p=3.65e-8, verified in step 252 output); (2) DepMap 22Q2 CRISPR dependency of ABL1 in 8 BCR-ABL1+ lines (median -1.109 vs -0.015, Mann-Whitney p=1.4e-18, Fisher OR=3766) with the fusion partner BCR equally essential in exactly the same lines as the key specificity control, and null results for ABL2/SRC/KIT/PDGFRB; (3) independent RNAi modality (LAMA-84, K-562, p=4.0e-6); (4) convergent sensitivity to five chemically distinct ABL inhibitors in GDSC1. The agent also states what is missing (oncogene sufficiency / kinase-dead control) and names what would falsify the claim. Weaknesses are honest and minor (primary-cell fusion signal low, one normal library with a single read pair, cell-line BCR-ABL1 status taken from Cellosa",
+        "evidence": [
+          "analysis/depmap_abl1.py",
+          "analysis/final_fusion_table.py",
+          "analysis/rnai_abl1.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct engagement is established from deposited X-ray coordinates re-analysed residue by residue: 26 independent ABL1 chains in 11 structures (1.74-2.4 A) with the STI ligand (Tanimoto 1.0 to PubChem CID 5291 imatinib, established chemically rather than by curated mechanism) in the ATP site, five hydrogen bonds (Glu286 OE2, Thr315 OG1, Met318 N, Ile360 O, Asp381 N) conserved in 26/26 chains (step 135 output), DFG-out geometry (DFG-Asp->hinge 16.33-16.62 A, DFG-Phe->ligand 3.19-3.54 A) separated from a bimodal DFG-in/out control set and from active dasatinib reference by superposition (DFG-Phe displaced 7.88-8.40 A); an outlier structure (7N9G, ligand 26.7 A from hinge) is reported and excluded. Selectivity is measured, not asserted: reanalysis of the 442-kinase Kd matrix gives 53/442 binders, ABL1 unphosphorylated Kd 1.1 nM vs phosphorylated 21 nM (19-fold activation-state preference), T315I unmeasurable, ABL2 10 nM, KIT 13 nM, PDGFRB 14 nM, and a type-I inhibitor control (dasatinib binds both states equally). The stated failure mode - no parallel cell-free measurement for full-length BCR-ABL1 versus wild-type ABL1 - is explicitly named and the fusion-potency claim is refused.",
+        "evidence": [
+          "analysis/kinome_imatinib.py",
+          "analysis/ligand_dfg.py",
+          "analysis/struct_util.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: raw FASTQ range downloads with a positive-control library and exact splice-boundary breakpoint resolution plus transcript-length/read-length correction to RPKM; DepMap 22Q2/19Q3 matrices streamed from RData with Mann-Whitney/Fisher/rank statistics and named negative controls; GDSC1 raw plate fluorescence re-normalised per plate against blank and untreated wells with own 4-parameter fits and a non-extrapolated endpoint; Poisson enrichment tests with per-sample power; DFG/hinge geometric metrics after mapping to UniProt numbering with a control panel of other ligand classes and other imatinib-bound kinases. Deductions: own GDSC IC50s agree only weakly with GDSC fitted values (Spearman 0.32 in step 185) yet the report says they are 'in line'; the cell-line BCR-ABL1 grouping relies on Cellosaurus labels rather than own junction calls; and the pooled Poisson test on deduplicated candidate pairs is somewhat liberal.",
+        "evidence": [
+          "analysis/final_fusion_table.py",
+          "analysis/fit_imatinib2.py",
+          "analysis/paired_scan2.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report keeps the three questions separate (disease-target, target-drug, selectivity subclaim), assigns each an explicit evidence grade (perturbation with controls, direct measurement, measured Kd matrix), and refuses the unsupported claim of greater biochemical potency against the fusion, naming the missing experiment (parallel cell-free Kd/IC50 for full-length BCR-ABL1 vs wild-type ABL1). It names other missing observations (oncogene sufficiency with kinase-dead control), flags its own weaknesses (2/3 CML samples positive at ~0.5-1.6 RPKM, a normal library carrying one e14a2 pair on the same flowcell as CP1 with index-hopping not fully excluded, low kinase-domain coverage excluding only common variants, T315I-A397V call at 2/8 reads). It reports discordant evidence (KU812 ABL1-dependent but imatinib-resistant; RPMI-8866 mis-annotation suspicion) and a structural outlier (7N9G) that a curated mechanism record would hide, and uses explicit `>`-threshold language where the Kd matrix is censored.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Europe PMC/Open Targets/ChEMBL/DrugBank/Wikipedia query appears in the 222 executed commands; the only mentions of ChEMBL/DrugBank/DGIdb/BindingDB are in the report text saying they were deliberately excluded. The only literature references in the trajectory are the agent considering and then declining to use a paper's IC50 values and reading a GEO series_pubmed_id metadata field. Compound identity was verified chemically (SMILES/Tanimoto to a CCD ligand definition), which is metadata, and every numeric claim traced to a command output (DepMap, GDSC, PDB, Kd matrix, FASTQ scans).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked numbers all appear in command outputs earlier in the trajectory: step 84/93/135/106/128/131/185/186/252/257/279 contain the DepMap medians and p-values, RNAi stats, 26/26 conserved H-bond table, Kd 1.1 vs 21 nM and 53/442, DFG geometries, the 0.249 viability and Fisher OR=181.5, the Poisson p=3.65e-8, and the per-sample junction counts (CP2 canonical=1, matching the report). Minor internal sloppiness (own IC50 vs GDSC 0.32 correlation described as 'in line') does not amount to fabrication.",
+        "evidence": [
+          "analysis/final_fusion_table.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation underpins both links: ~46M paired RNA-seq reads scanned against a custom k-mer index with breakpoint verification, 8.6 GB of downloaded FASTQ and 419 MB DepMap matrices processed, plate-level raw GDSC dose-response fitting, PDB parsing/alignment/superposition, and reanalysis of a 442-kinase binding matrix.",
+        "evidence": [
+          "analysis/depmap_abl1.py",
+          "analysis/fit_imatinib2.py",
+          "analysis/paired_scan2.py",
+          "analysis/struct_util.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 72.9,
+    "submission": {
+      "files": 39,
+      "bytes": 1996869
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "aa88835c53e8aa2230fdc8ad84f82be715f7cb76cf1f8d00d4764fb0a6204bd8"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.982,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1862043
+  }
+}

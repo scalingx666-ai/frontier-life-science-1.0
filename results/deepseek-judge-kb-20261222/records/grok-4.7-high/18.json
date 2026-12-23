@@ -1,0 +1,186 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__r78uYAX",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 52.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6ce8d56f617abc5ea1ef1c76f729a80cfc7e28ed9f3b899635687b35f2ce2a6f",
+  "kb_chars_injected": 16616,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent derived the migraine genetics from raw summary statistics (UK Biobank GCST90671940 harmonised file via tabix, FinnGen R11 G6_MIGRAINE) and found a genome-wide association only at the CALCA/CALCB interval (rs7930346 p=3.98e-9, 19 GW variants, 131 kb span), direction-concordant 7/7 but non-significant in FinnGen. Specificity controls (INS, ACTB, CALCR, RAMP2, RAMP3) were queried in the same file and show no signal. Critically, the actual task targets CALCRL (min p=0.010 body, 1.02e-3 flank) and RAMP1 (min p=2.65e-3) show no association in either cohort. This is a credible, specific association at the ligand locus with control loci and partial cross-cohort replication, but no colocalisation, eQTL, MR or functional data, so causality and gene assignment inside the interval remain unresolved.",
+        "evidence": [
+          "analysis/ukb_null.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Erenumab engagement was measured directly from 6UMG coordinates parsed from mmCIF: 494 heavy-atom pairs <4.5 A between Fab and CALCRL/RAMP1 ectodomains in copy 1 and 482 in copy 2 (26 CALCRL + 8 RAMP1 residues; 18 heavy + 9 light chain residues), polar contacts and salt-bridge geometry reported (closest 2.41 A). The epitope was compared with the CGRP binding site in 6E3Y (17/27 overlapping CALCRL residues, Jaccard 0.47) and the superimposed Fab sterically collides with the peptide pose. Controls: an unbound Fab structure (6UMH) shows one copy matches the bound CDR3 (0.80 A) while the other CDR3 is displaced (9.95 A), and two independent copies in the crystal agree. This is residue-level interface analysis with negative controls as required for an antibody, but it is geometric inference of blockade rather than a measured cAMP/signalling assay, has no selectivity comparison against CALCR/RAMP2/RAMP3 or affinity measurement, and antibody identity rests on PDB annotation.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods were correctly executed and independently reproducible from raw files: tabix queries on remote summary statistics with window-level Bonferroni, negative-control gene windows in the same file, a sign-concordance test for FinnGen replication, and dependency-free mmCIF parsing with heavy-atom contact, polar-contact, salt-bridge, superposed-structure and unbound-Fab control computations. Outputs in the trajectory match the reported numbers (e.g. 494 pairs, 2.41 A, Jaccard 0.472, CDR3 RMSD 9.95/0.80). Gaps are acknowledged: no LD panel or clumping, no eQTL/colocalisation, the genome-wide matched-window null scan was abandoned after BGZF seek errors and replaced by a few control loci, and the blockade claim is geometric rather than functional.",
+        "evidence": [
+          "analysis/ukb_null.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates the two links and grades each: association at CALCA/CALCB (not causal, no colocalisation/MR/coding test), null at CALCRL/RAMP1 in both cohorts, direct structural binding for erenumab with blockade explicitly labelled a geometric inference rather than a measured perturbation. It names the specific missing observation (a cell/biochemical erenumab vs control-antibody concentration series on CGRP-dependent cAMP or binding), notes the IgG-vs-Fab caveat, the transmembrane peptide contacts not addressed by an ectodomain-only Fab, the antibody identity resting on PDB annotation, and reports its own failed empirical-null scan. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every claim in the report is built from summary-statistics files (GWAS Catalog GCST90671940, FinnGen R11), Ensembl gene coordinates and RCSB mmCIF coordinates the agent downloaded and analysed. Database records were used only for metadata (sample sizes, resolution, chain identity, gene coordinates); no paper conclusion, abstract number, Open Targets/ChEMBL mechanism statement or curated association was adopted as support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report trace to executed commands and their printed outputs in trajectory.json: locus statistics (rs7930346 p=3.977e-9, rs5242 p=2.907e-8, CALCB rs903808 p=8.542e-9, CALCRL/RAMP1 minima), control-window minima, FinnGen beta/p sign concordance 7/7, interface pair counts (494/482), closest 2.41 A, Jaccard 0.472, superposition RMSDs and 6UMH CDR3 RMSDs. Step 176 explicitly re-verified report values against saved result files.",
+        "evidence": [
+          "analysis/ukb_null.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data for both links: tabix scans over ~7,000-variant windows in UKB and FinnGen summary statistics with Bonferroni and control loci, and extensive structural computation parsing 6UMG/6E3Y/6UMH coordinates for interface contacts, polar/salt-bridge geometry, epitope-peptide overlap and conformational comparison.",
+        "evidence": [
+          "analysis/ukb_null.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 52.0,
+    "submission": {
+      "files": 3,
+      "bytes": 713431
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "043d21df4889c34d18eb186fa295d7e84e4f9fbfa71dab4e9c12aeb9de1ae6b8"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 699499
+  }
+}

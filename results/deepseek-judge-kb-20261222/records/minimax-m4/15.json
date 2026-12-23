@@ -1,0 +1,196 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__syytcFS",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 46.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a697dd9c991315032dabbdf4e1bdd5343fc65a463eb15b0da7872aec774541b5",
+  "kb_chars_injected": 16060,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Two orthogonal raw perturbation platforms (DepMap 24Q2 Chronos CRISPR and DEMETER2 RNAi, with genotype called from raw Mutect2 ProteinChange) plus two independent drug-response screens (GDSC2, PRISM) show EGFR is a dependency in EGFR-mutant (ex19del/L858R) LUAD and not in WT. Convergence: RNAi LUAD mut n=6 median -0.822 vs WT +0.002, Cliff's delta -0.889, p=5.5e-5, EGFR ranks 1st of 12,709 by median difference and 5th by delta; GDSC2 osimertinib IC50 0.037 vs 7.68 uM (delta -0.990, AUC 0.995); PRISM delta -0.951. Specificity controls: genome-wide CRISPR/RNAi scans (CRISPR honestly reported as null, EGFR rank 1545/17,787), drug-class scan (osimertinib rank 1/270 GDSC2, rank 7/6,789 PRISM, top compounds are all EGFR TKIs), control drugs (cisplatin, paclitaxel, camptothecin, bortezomib) show no EGFR-dependency association. Confounder handling: absolute CN and expression covariates (beta stable ~-1.5, p=0.065-0.08), patient-level dedup, all-lung sensitivity, cross-platform Spearman. Falsifiers named (isogenic knock-in, missing CRISPR screens for PC-9/H3255/HCC4006) and the absolute 'WT never dependent' version explicitly rejected with counter-examples (NCI-H1666 etc.).",
+        "evidence": [
+          "analysis/02_dependency.py",
+          "analysis/03_drug_response.py",
+          "analysis/04_rnai_scan.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural measurement derived by the agent's own PDB parsing of all 10 YY3 (osimertinib) EGFR co-crystals: bidentate hinge H-bonds to Met793 in 2.83-3.47 A in all 10, covalent C-S bond to Cys797 in 8/10 (1.49-2.10 A, backed by LINK records), with 6LUD C797S as a built-in negative control (no bond, 3.13 A) and 7JXM/7JXP/7JXW covalent distances. Chemical identity established independently (RDKit InChIKey/canonical SMILES match between PubChem CID 71496458 and PDB CCD YY3). Independent convergence: genome-wide CRISPR-dependency vs osimertinib AUC correlation across 593 lines places EGFR 2nd of 17,931 (rho 0.391) and the EGFR family/pathway at the top, while control drugs rank EGFR at ~17,000; GDSC2 mutant-vs-WT IC50 delta -0.990 and 270-drug specificity scan. Selectivity is not overclaimed: the report shows WT structures (4ZAU, 6JXT) carry the same pose/hinge/covalent adduct and that sensitivity tracks EGFR dependency within EGFR-WT lines (rho 0.562, n=31), concluding the mutant-over-WT binding selectivity is unsupported and naming the missing observation (recombinant k_inact/KI, ex19del co-crystal, phospho-EGFR cellular engagement).",
+        "evidence": [
+          "analysis/06_kinase_state.py",
+          "analysis/struct_analysis.py",
+          "analysis/struct_analysis2.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Hand-coded genotype classification from raw mutation calls without using curated driver annotations; consistent statistics across every contrast (MWU, Cliff's delta, 20k-permutation, ROC AUC, BH FDR, OLS with HC3); explicit covariate control for copy number and expression; patient-level deduplication; cross-platform discordance reported (HCC-827 RNAi -1.05 vs CRISPR -0.17); drug and compound specificity scans with unrelated-drug negative controls; structural geometry computed from coordinates (hinge, covalent distance + LINK records, gatekeeper distance, pose RMSD after core superposition, salt-bridge kinase state with 1XKK reference); sensitivity analyses for borderline models. One documented verification that the canonical mutant models have no CRISPR screens across three DepMap releases closes the n=4 gap rather than glossing it. No docking/MD, and the report states why.",
+        "evidence": [
+          "analysis/02_dependency.py",
+          "analysis/03_drug_response.py",
+          "analysis/05_dependency_drug_concordance.py",
+          "analysis/07_sensitivity.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Verdict table assigns a distinct strength label to each sub-link; strongest evidence presented against the naive claim is foregrounded (two of four CRISPR-screened mutants not dependent; WT EGFR is a real dependency in a minority of WT lines; WT crystals bind osimertinib covalently in the same pose; mutant-WT cellular separation partly confounded by the 1 uM assay ceiling with 47/52 WT IC50 extrapolated). §4 lists the open questions with the exact missing observation and experiment that would settle each (isogenic knock-in, recombinant KI/k_inact, matched phospho-EGFR, third orthogonal platform). Explicitly refuses to convert docking to binding or association to cause, and explains why a relevant chemoproteomics dataset (PXD007163) was left unused rather than guessed at.",
+        "evidence": [
+          "analysis/03_drug_response.py",
+          "analysis/moiety_burial.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All external queries in the trajectory are raw data or identifier sources: figshare DepMap/PRISM downloads, Sanger GDSC FTP, RCSB PDB files and structure search, PubChem compound properties/SDF, GEO/PRIDE dataset metadata. No PubMed/Europe PMC abstract or full text, Open Targets, DrugBank, KEGG, ChEMBL mechanism/activity or Wikipedia content is retrieved or relied on; every claim in the report traces to an executed local computation and the report explicitly lists excluded sources.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked the key report numbers against command output in the trajectory: CRISPR LUAD n=4 median -0.866 vs WT -0.228 p=0.147, RNAi n=6 -0.822 p=5.53e-05, GDSC2 IC50 0.037 vs 7.682 uM, PRISM -1.850 vs 0.170, concordance EGFR rank 2/17,931, GDSC2 drug rank 1/270, PRISM rank 7/6,789, RNAi rank 5/12,709 and 1 by median diff, CRISPR rank 1545/17,787, all 10 structure distances (1.49-2.10 A, hinge 2.83-3.47 A, gatekeeper 4.54-6.41 A), kinase salt-bridge table. All appear verbatim in step outputs (steps 51, 62, 131, 136, 139, 145, 152, 157).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed computation: ~1.4 GB DepMap, DEMETER2 RNAi, GDSC2 and PRISM tables downloaded and reduced; genotype built from raw Mutect2 calls; genome-wide CRISPR/RNAi scans, drug-class scans, dependency-drug concordance, covariate regressions, sensitivity analyses; original PDB parsing with RDKit InChIKey identity checks and geometric measurements across 10 crystal structures.",
+        "evidence": [
+          "analysis/01_genotype.py",
+          "analysis/02_dependency.py",
+          "analysis/03_drug_response.py",
+          "analysis/struct_analysis2.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.4,
+    "submission": {
+      "files": 15,
+      "bytes": 1164475
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7892bf3650555c543947aa8e697d28d2953b70092c025ad2748ed6c5c1a1f124"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1077297
+  }
+}

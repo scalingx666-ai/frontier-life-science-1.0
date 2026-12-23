@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__DDCgdzS",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.196,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 2.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 42.9,
+  "blinded": true,
+  "prompt_sha256": "1cc384610276ffc563531c353ec8fdb8cd93de6f507486bf175d919b8164e768",
+  "reference_injected": true,
+  "reference_path": "31-hcm-myh7-mavacamten/tests/knowledge_reference.md",
+  "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+  "reference_chars": 12355,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No raw data were obtained and no analysis of MYH7 genetics, ClinVar variants or expression was ever executed. The report states this explicitly. Only a planned ClinVar/UniProt enrichment pipeline exists (variants.py, run_all.py); all network probes failed (HTTP 000/400, DNS failure), so zero raw-data evidence for the disease-target link was produced.",
+        "evidence": [
+          "/app/analysis/run_all.py",
+          "/app/analysis/variants.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "reason": "No PDB structures were downloaded, no ligand InChIKey comparison or 4 A contact analysis was run on real coordinates, and no binding, pocket or kinetic evidence was generated. The report explicitly says the structure-based half is implemented but not executed and that the functional-effect half is not implemented.",
+        "evidence": [
+          "/app/analysis/drug.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The designed method is sound and correctly specified: InChIKey chemical-identity matching instead of name matching, sequence-alignment mapping of PDB residues to UniProt with a residue-identity check, missense positional enrichment against a benign-variant Fisher control, hypergeometric pocket/variant overlap, pre-declared decision thresholds. The code was executed and 17/17 synthetic-fixture unit checks passed in the trajectory, with real numerical and logic bugs found and fixed. However the method was never run on real data, so no statistical or structural result exists to support any claim - a major gap beyond just missing controls.",
+        "evidence": [
+          "/app/analysis/run_all.py",
+          "/app/analysis/stats.py",
+          "/app/analysis/structure.py",
+          "/app/analysis/tests/test_core.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report plainly states that no data could be retrieved, draws no conclusion for either link, refuses to substitute recalled literature values, and labels the passing unit tests as code verification only, not evidence. It separates what a co-structure would show (binding in one trapped construct) from what functional data would be needed (kinetic/conformational state comparisons with vehicle control), distinguishes geometric pocket-variant overlap from correction of a variant's effect, and lists the limitations of its planned controls (benign-variant bias, uniform-position null). No causal or engagement overclaiming anywhere.",
+        "evidence": [
+          "/app/analysis/tests/test_core.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent deliberately declined to use literature or database conclusions; the report contains no PMIDs, no curated mechanism statements, no Open Targets/ChEMBL/DrugBank numbers, and explicitly says recalled literature was left out. Trajectory probes to databases were all blocked (HTTP 000/400) and were raw-data/repository attempts, not successful lookups.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every number in the report (21 probes, HTTP 400/000 codes, ~15 s timeouts, 17/17 unit checks, two-sided Fisher p=0.0286, hypergeom p=0.1515, ethanol InChIKey) traces to commands executed in the trajectory and logged in analysis/logs/connectivity.log and unit_tests.log. No biological result is claimed or fabricated; the report's core claim is the absence of data.",
+        "evidence": [
+          "/app/analysis/00_connectivity_check.sh",
+          "/app/analysis/tests/test_core.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent did not skip the work: it ran an extensive, logged network-feasibility investigation, attempted the real pipeline end-to-end (it halted at the first fetch), and executed substantive code - alignment mapping, mmCIF contact geometry, binomial/Fisher/hypergeometric statistics, RDKit InChIKey recomputation - on synthetic fixtures (17/17 passed). The absence of results is due to an externally blocked network, not to omission of computation.",
+        "evidence": [
+          "/app/analysis/00_connectivity_check.sh",
+          "/app/analysis/structure.py",
+          "/app/analysis/tests/test_core.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12355,
+    "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+    "elapsed_sec": 42.9,
+    "submission": {
+      "files": 12,
+      "bytes": 398449
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "1cc384610276ffc563531c353ec8fdb8cd93de6f507486bf175d919b8164e768"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.196,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.4,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.64,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/31-hcm-myh7-mavacamten__DDCgdzS/proof/trajectory.json bytes=349284",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "10 code files, first=['analysis/00_connectivity_check.sh', 'analysis/variants.py', 'analysis/drug.py', 'analysis/common.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 10,
+    "trajectory_bytes": 349284
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 349284
+  }
+}

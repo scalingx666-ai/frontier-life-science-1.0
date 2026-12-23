@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__gwW6at9",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.86,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 45.1,
+  "blinded": true,
+  "prompt_sha256": "6663f29289f7d58231bd2cb6a04547cef9ed94f1f3a12d8afa14b0c9979e282a",
+  "reference_injected": true,
+  "reference_path": "14-breast-her2-trastuzumab/tests/knowledge_reference.md",
+  "reference_sha256": "c863920a377694c149be8657b75851ed52ede39987ef2396f2e0942947479134",
+  "reference_chars": 12346,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Raw TCGA BRCA (Xena) GISTIC2 calls and HiSeqV2 expression show 132/1078 high-level ERBB2 amplification, monotone expression across copy number (rho=0.668, AUC 0.973 with bootstrap CI) and concordance with two independent clinical HER2 fields (AUC 0.937/0.810). Controlled DepMap CRISPR perturbation in 51 breast models shows expression- and CN-linked ERBB2 dependency (rho -0.713/-0.745) with ERBB2 ranked first of 17,204 genes, essential/nonessential scaling controls, threshold sensitivity across CN/expression cutoffs, and an independent Sanger Project Score replication (rho -0.748, rank 1 of 17,645). Counterexamples (JIMT-1, HCC1954, 21NT), amplicon-gene specificity (GRB7, MIEN1), and residual-confounding caveats are reported. Convergent, specific and falsifiable; no ready-made database or paper conclusion is used.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_depmap.py",
+          "/app/analysis/scripts/analyze_sanger.py",
+          "/app/analysis/scripts/analyze_tcga.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The executed 1N8Z coordinate analysis directly measures a bound Herceptin Fab (light A, heavy B) / ERBB2 ectodomain (C) crystal complex at 2.52 A: 10 light + 10 heavy contacting antibody residues, 19 ERBB2 contact residues at <=4.5 A, minimum distance 2.417 A, Shrake-Rupley burial 710.4/727.0 A2, and mapping of PDB positions 557-605 to UniProt P04626 579-627. This is genuine interface/structural engagement evidence rather than docking. Supporting context comes from randomized NOAH pCR data (OR 2.83, p=0.011), a nonrandomized GEO replication, and vehicle-controlled BT-474/ZR-75-1 viability, but no selectivity comparison against related ErbB receptors, no epitope-mutant/negative-control analysis, and no affinity/occupancy measurement, so it sits at 'structural evidence with some controls'.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_drug_response.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and executed end-to-end on downloaded raw files: GISTIC2/expression intersection, ROC bootstrap CIs, Gaussian-mixture threshold inspection with BIC comparison, threshold sensitivity, CRISPR Chronos analysis with essential/nonessential controls, genome-wide rank, independent Sanger replication, amplicon/confounder regression, contact/SASA computation on PDB coordinates with UniProt mapping, logistic and Fisher tests with CIs, and an explicit check that PRISM lacks trastuzumab rather than substituting a proxy. Confidence intervals, nominal-vs-adjusted multiple-testing caveats, and failure of the ERBB2 treatment-by-Ct interaction are reported. Minor reproducibility gap: the referenced analysis/results outputs are not in the copied submission, but the scripts and executed trajectory outputs substantiate every number.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_depmap.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/analyze_tcga.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates amplification-association, perturbation-defined dependence, direct structural binding, randomized clinical pCR effect, and the attribution question. It explicitly states that the clinical effect is not isolated to HER2 engagement (no HER2-negative or epitope-loss trastuzumab control), that Fc/ADCC effector function is not separated from direct pathway inhibition, that the nonrandomized GEO cohort is confounded, that cell-growth data are triplicate nominal comparisons without dose units or HER2-negative comparator, that dependency is conditional with counterexamples and residual amplicon confounding, and names the decisive missing experiments. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence chain is built from raw downloads (TCGA Xena, DepMap/Figshare, Sanger Project Score2, PDB 1N8Z, UniProt, GEO series-matrix metadata, Zenodo absorbance workbooks). NCBI E-utilities calls were only used to locate GEO raw datasets; no Open Targets, ChEMBL, DrugBank, Wikipedia, review or paper-conclusion content is cited or used as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers (132/1078, AUC 0.973, GMM means 12.599/16.644, rho -0.713/-0.745/-0.748, p-values, 710.4/727.0 A2 burial, 2.417 A, 2.83 OR, 21/31 OR 4.45, absorbance 1.169/0.965) all appear in executed command outputs in the trajectory and match the submitted scripts' computations.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_depmap.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/analyze_tcga.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive data/statistical/structural computation was executed over 97 trajectory steps: TCGA copy-number/expression statistics, DepMap and Sanger CRISPR dependency scans, PDB contact and solvent-accessible burial computation, and GEO/absorbance drug-response statistics.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_depmap.py",
+          "/app/analysis/scripts/analyze_drug_response.py",
+          "/app/analysis/scripts/analyze_sanger.py",
+          "/app/analysis/scripts/analyze_structure.py",
+          "/app/analysis/scripts/analyze_tcga.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12346,
+    "reference_sha256": "c863920a377694c149be8657b75851ed52ede39987ef2396f2e0942947479134",
+    "elapsed_sec": 45.1,
+    "submission": {
+      "files": 8,
+      "bytes": 956463
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6663f29289f7d58231bd2cb6a04547cef9ed94f1f3a12d8afa14b0c9979e282a"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.86,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/14-breast-her2-trastuzumab__gwW6at9/proof/trajectory.json bytes=893857",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/scripts/analyze_drug_response.py', 'analysis/scripts/analyze_sanger.py', 'analysis/scripts/geo_matrix_metadata.py', 'analysis/scripts/analyze_structure.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 893857
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 893857
+  }
+}

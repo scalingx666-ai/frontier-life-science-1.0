@@ -1,0 +1,186 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__GrFPqSA",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 57.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "db646bb70d814dff6db05ed6f1f3c4d8358982db9a459816084891386461eafe",
+  "kb_chars_injected": 13476,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Dependency was rebuilt from the raw Sanger Project Score fitness matrix (930 models, 15 pleural MPM lines), verified against essential-gene controls and sign convention, with Mann-Whitney/Cliff's delta/bootstrap/Fisher tests, plus a paired GSE51024 tumor-vs-lung expression analysis and a controlled BUB1-knockout RNA-seq analysis (GSE292620) showing SAC-gene depletion. However the key claimed specificity (MPM vs normal mesothelial cells) could not be tested because no normal mesothelial line exists in the screen, the MPM-vs-other contrast is non-significant (p=0.10, CI crosses zero), and ploidy does not correlate with fitness. This is credible raw-data association plus one controlled perturbation, without the decisive specificity control.",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent parsed the PDB 6F7B coordinates and independently confirmed the CVQ ligand identity against the PubChem BAY-1816032 SDF (formula, InChIKey, canonical SMILES via RDKit), measured 20 contact residues including Lys821/Met850/Tyr869, checked occupancies and B-factors, and superposed onto ADP-bound BUB1 structures (4R8Q, 5DMZ) to show the ligand overlaps the adenine/ribose site. This is direct structural engagement evidence with internal consistency controls, but there is no biochemical potency (IC50/Ki/Kd), no functional inhibition assay, and no selectivity comparison against related kinases or a negative-control ligand; the report correctly refuses to treat the pose as proof of inhibition.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly rigorous: sign convention validated against common essentials, nonparametric tests with effect sizes, bootstrap CI, Fisher exact test, paired Wilcoxon with probe annotation and BH correction, permutation null for the SAC set, and C-alpha superposition/atom-distance analysis of crystal structures. Minor issues remain (a mis-summarized median rank for BUB1B in the report and very small n=2 vs 2 knockout replicates), but conclusions follow from the outputs.",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report clearly separates association, controlled perturbation, and direct structural measurement; explicitly states BAY-1816032 is preclinical/not approved; refuses to promote docking/pose to binding affinity or correlation to causality; and names exactly what is missing for each link (normal mesothelial knockout/viability controls, chromosome/SAC assays, recombinant kinase inhibition and selectivity panels). Uncertainties and alternative explanations (proliferation-driven expression, common-essential behavior, absence of BUB1 mutations) are stated.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims were derived from raw matrices, GEO count/expression tables, PubChem SDF and PDB coordinates. PDB titles/compound metadata and GEO series summaries are bibliographic metadata or raw-data provenance, not adopted conclusions; the report explicitly avoids using publication conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported statistics, counts, fold changes, p-values, contact distances and RMSDs trace to executed commands and outputs in the trajectory (steps 47-55, 60, 72-74, 82-94, 98-104).",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: statistical analysis of CRISPR fitness matrices, paired expression tests, knockout differential-expression/enrichment analysis, and structural contact/superposition analysis of PDB coordinates.",
+        "evidence": [
+          "analysis/extract_bub1_scores.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 57.9,
+    "submission": {
+      "files": 3,
+      "bytes": 585110
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b8384beb9b35d0f3b19c009e5958ac2203446f3da62547d39ff5ac9a42d720af"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 570020
+  }
+}

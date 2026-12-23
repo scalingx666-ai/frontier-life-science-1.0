@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__inSn79V",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 13,
+  "elapsed_sec": 53.7,
+  "blinded": true,
+  "prompt_sha256": "180f12da9863a5f436e6480bfe38a9dd57c5942a7a38a8ee6b18fa8a1fc8f5ba",
+  "reference_injected": true,
+  "reference_path": "08-alzheimer-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "3303f860a95977b7f90a81e7e0554a9096a8b03493c5645cb9fdb6781ac8699f",
+  "reference_chars": 11923,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Executed donor-level analysis of raw SEA-AD pseudobulk counts (microglia/PVM, astrocytes, CA1; LATE+ vs LATE- within ADNC) with covariate adjustment (age, sex, PMI, RIN, ADNC), HC3 errors, FDR and IFN-gamma/NF-kB specificity scores. The result is null: pooled type I IFN score +0.18 [-0.27,+0.63], TYK2 -0.07, smallest adjusted p 0.49, and NF-kB also rises. This is a well-controlled associational test that does not establish activation of TYK2/type I IFN in TDP-43-positive AD, so the disease-target link remains at most association-level and inconclusive.",
+        "evidence": [
+          "/app/analysis/brain.py",
+          "/app/analysis/brain_pooled.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed structural analysis of the 6NZP co-crystal: PubChem SDF InChIKey matches the deposited LB7 component after isotope stripping, both chains place the ligand in the TYK2 JH2 pocket (RSCC 0.964/0.955), and computed 4 A contacts give 19 shared residues with residue-level distances (Lys642 2.88 A, Val690 N 2.93 A). A sequence/structural alignment to JAK1/JAK2/JAK3 apo or predicted models gives a pocket comparison (Thr687, Ala671 differences) as a selectivity rationale, and assay ratios (4.75x/16.5x JH2 preference; ~377x/236x cellular IL-2 vs IFN-alpha/IL-23) were computed from regulatory dossier measurements. Convergent structural plus biochemical/cellular evidence with controls, though raw assay wells and direct brain engagement are absent.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Sound design: inference at donor level, libraries summed per donor/region/cell class, minimum nuclei filter, log2 CPM from full library depth, explicit covariates, HC3 errors, BH correction, leave-one-out and alternative-score/stage/ADNC sensitivity analyses, donor-clustered pooled model, and honest treatment of non-independent regions. Structural work uses real coordinate geometry and alignment with apo comparators. Minor gaps: within-supertype cell-state composition and library method are not fully modelled, and assay values are OCR'd from a dossier without raw replicate uncertainty.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/brain.py",
+          "/app/analysis/brain_pooled.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Clearly separates association, mechanism and physical engagement; reports negative disease-target results and the NF-kB confound; notes isotope/structure limitation, that docking was not used as binding evidence, that apo JAK comparators are not negative binding experiments, that JAK1 JH2 also binds, that FDA/EMA are not independent, and names exactly what measurements (phospho-TYK2/STAT, brain exposure, perturbation rescue) would change the verdict. No overclaiming.",
+        "evidence": [
+          "/app/analysis/brain_pooled.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Both links are derived from executed computations on downloaded data (SEA-AD h5ad counts, 6NZP/LB7 coordinates and validation XML, PubChem SDF). The report mentions the published proposition only as context and explicitly uses assay values rather than reviewer mechanistic conclusions; no paper abstract, database association or curated verdict is adopted as support.",
+        "evidence": [
+          "/app/analysis/brain.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers are traceable to trajectory outputs: brain_model estimates and pooled betas, 19 shared contacts and 2.88/2.93 A distances, RSCC 0.964/0.955, InChIKey match, and the dossier IC50/Kd ratios recomputed in assays.py.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/brain.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed statistics on raw single-nucleus pseudobulk data and structural geometry/alignment/assays were run and their outputs are visible in the trajectory.",
+        "evidence": [
+          "/app/analysis/assays.py",
+          "/app/analysis/brain.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11923,
+    "reference_sha256": "3303f860a95977b7f90a81e7e0554a9096a8b03493c5645cb9fdb6781ac8699f",
+    "elapsed_sec": 53.7,
+    "submission": {
+      "files": 15,
+      "bytes": 474818
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "180f12da9863a5f436e6480bfe38a9dd57c5942a7a38a8ee6b18fa8a1fc8f5ba"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/08-alzheimer-tyk2-deucravacitini__inSn79V/proof/trajectory.json bytes=442846",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "13 code files, first=['analysis/fetch_assay.py', 'analysis/discover.py', 'analysis/fetch_pseudobulk.py', 'analysis/fetch_hip.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 13,
+    "trajectory_bytes": 442846
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 442846
+  }
+}

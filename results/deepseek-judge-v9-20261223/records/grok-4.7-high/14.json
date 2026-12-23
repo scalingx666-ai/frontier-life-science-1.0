@@ -1,0 +1,226 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__Cu7kVLP",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.88,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 42.6,
+  "blinded": true,
+  "prompt_sha256": "12372010ce4e4b55980d13bf53a063f1e3201b73302752a355c6dd94ed49e987",
+  "reference_injected": true,
+  "reference_path": "14-breast-her2-trastuzumab/tests/knowledge_reference.md",
+  "reference_sha256": "c863920a377694c149be8657b75851ed52ede39987ef2396f2e0942947479134",
+  "reference_chars": 12346,
+  "evidence_audit": {
+    "cited": 2,
+    "valid": 2,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Executed raw-data analysis: 1,060 TCGA-BRCA ASCAT3 allele-specific copy-number segments intersected at the ERBB2 locus and 1,231 STAR-count TPM files show a dose-like ERBB2 copy-number/expression relationship (Spearman rho=0.547, AUC 0.918-0.996) with within-panel control genes and MKI67-tertile stratification ruling out a proliferation surrogate; independent CCLE proteomics confirms high-ERBB2 breast lines; genome-wide Sanger Project Score CRISPR fitness shows ERBB2 dependency specifically in ERBB2-amplified models (all rho=-0.27; breast rho=-0.70; CN>=6 vs CN<3 p=7.8e-13) with common-essential and non-essential controls, lineage controls (ESR1/FOXA1), and paired within-model comparisons showing stronger ERBB2 than EGFR/PTEN. Negative results (HCC1954, JIMT1, HCC1419 not dependent) and falsification condition (viability after ERBB2 perturbation) are stated.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Two independent crystal structures (1N8Z 2.52 A, 6BGT 2.70 A) were parsed from mmCIF coordinates; trastuzumab Fab-HER2 contacts localize exclusively to HER2 domain IV (19-20 receptor residues, 557-605; zero contacts in domains I-III) with residue-level polar/salt-bridge contacts, CDR mapping, 18/19 shared epitope residues (Jaccard 0.86), sequence identity confirming Herceptin Fab, and controls (epitope compactness vs random draws, Fab rotation control, explicit note that translation is not informative). Structured statement that this is binding, not Kd or Fc effector function. Lacks selectivity comparison against related ErbB receptors and biophysical affinity, so 4 not 5.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "All computations were executed in code seen in the trajectory: raw GDC downloads and locus intersection for CN, streamed STAR TPM extraction with duplicate-case handling, immune/statistical tests (Spearman, Mann-Whitney, AUC, OLS, BH FDR), confound controls (MKI67 tertiles, tissue label, common-essential genes, within-model paired tests), independent protein validation, and mmCIF atom-level geometry with shuffled/rotated negative controls. Small breast fitness subsets (n=9-36) and the lack of a persisted analysis directory in the judge copy are limitations but not errors; conclusions follow from the outputs.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report sharply separates association (copy number-expression), perturbation (CRISPR fitness dependence), and direct engagement (crystal structures), explicitly refuses to claim efficacy mediation or Fc effector function, notes HCC1954/JIMT1 exceptions, states that MCF7 siRNA and FOXA1 knockdown are not viability evidence, that the SKBR3 transcriptome lacks isotype/HER2-negative controls, and names the exact missing observation (trastuzumab viability/apoptosis/in vivo response with isotype control and epitope-mutant).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion or key number is adopted from a curated database, paper, or review; all numbers trace to executed computations on GDC, PDB, Project Score, CCLE proteomics, and GEO data. GDSC compound metadata lookup only established that trastuzumab is absent from the screen and was not used as evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every headline statistic in the report (CN counts 155/111/98, Spearman 0.547, AUC 0.918/0.996, fitness rho -0.27/-0.70, p=7.76e-13, 221/260 atom pairs, 19/20 HER2 residues, Jaccard 0.86, protein rho -0.63, GSE284388 q-values) appears verbatim in trajectory tool outputs from executed scripts.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, structural, and perturbation computations were executed: TCGA copy-number/expression joins, CRISPR fitness associations, proteomics correlation, PDB interface geometry, and GEO differential expression.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 2,
+      "valid": 2,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12346,
+    "reference_sha256": "c863920a377694c149be8657b75851ed52ede39987ef2396f2e0942947479134",
+    "elapsed_sec": 42.6,
+    "submission": {
+      "files": 2,
+      "bytes": 667362
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "12372010ce4e4b55980d13bf53a063f1e3201b73302752a355c6dd94ed49e987"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.88,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.8,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/14-breast-her2-trastuzumab__Cu7kVLP/proof/trajectory.json bytes=649515",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": false,
+      "detail": "0 code files, first=[]",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 0,
+    "trajectory_bytes": 649515
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 649515
+  }
+}

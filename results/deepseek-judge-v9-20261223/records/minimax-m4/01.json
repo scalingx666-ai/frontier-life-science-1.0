@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "01-ipf-tnik-rentosertib",
+  "trial": "01-ipf-tnik-rentosertib__3PmuGbk",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 24,
+  "elapsed_sec": 62.7,
+  "blinded": true,
+  "prompt_sha256": "a0dc0d390428730ee499dfa795009b798e49fcd9b5f54f926b72bd1ec20ffc40",
+  "reference_injected": true,
+  "reference_path": "01-ipf-tnik-rentosertib/tests/knowledge_reference.md",
+  "reference_sha256": "edd459d18e63cf9c76859a2acc364949fbfd1c6c6d19b0f93b6cf66b0bf0140c",
+  "reference_chars": 10078,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Substantial raw-data analysis of IPF vs control: seven whole-lung GEO cohorts processed from raw counts/FPKM/microarray intensities with DESeq2 (repeated regions collapsed to donor/patient, paired site models), per-probe BH correction, random-effects pooling with leave-one-out sensitivity, seven severity proxies, four TGF-beta perturbation datasets with canonical activation controls (ACTA2/COL1A1/CTHRC1), and donor-aware pseudobulk single-cell analysis with annotated positive controls. Results are heterogeneous and mostly negative for tissue-wide elevation; one primary-fibroblast cohort and one corrected single-cell myofibroblast-vs-PLIN2+ contrast are positive. This is credible association with partial independent support in one compartment, but no TNIK-specific perturbation, no protein/activity measurement, and no genetic causal evidence, so the disease-target link stays at association level.",
+        "evidence": [
+          "/app/analysis/analyze_microarray.py",
+          "/app/analysis/analyze_rnaseq.py",
+          "/app/analysis/analyze_sc.py",
+          "/app/analysis/meta_analysis.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement: PDB 8ZML (2.489 A) parsed from mmCIF, two full-occupancy rentosertib copies (A1D8H) with complete atom coverage, contact/polar-contact geometry, copy-to-copy superposition (C-alpha and ligand RMSD, pocket Jaccard), and superposition onto ATP-analog-bound TNIK structures (AMPPNP 7XZR, adenosine 8WM0, inhibitor 5D7A) locating the ligand in the ATP pocket with contacts to UniProt ATP-site residues. Ligand density was computed from deposited structure factors (2mFo-DFc/mFo-DFc normalized maps) and compared against protein atoms; RCSB ligand validation (RSCC/RSR) and geometry outliers were reported. Chemical identity linking the co-crystallized component to rentosertib came from PubChem/RCSB identity metadata (formula, InChIKey). Controls and failure modes are strong, but no kinome selectivity comparison and no solution-binding/kinetic measurement, so not top score.",
+        "evidence": [
+          "/app/analysis/analyze_ligand_density.py",
+          "/app/analysis/analyze_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: pseudoreplication handled by collapsing repeated regions/lobes to patient or donor units and by donor-level pseudobulk for single cells; DESeq2 for raw counts; BH correction for multiple probes/contrasts; DerSimonian-Laird random effects with heterogeneity, prediction intervals and leave-one-out sensitivity; positive-control fibrotic genes to demonstrate disease signal; structure work uses density maps from deposited structure factors, occupancy and copy reproducibility rather than docking. Data-handling limits are acknowledged (missing donor IDs in two fibroblast cohorts, GWAS-level cross-cohort patient deduplication impossible, author cell annotations used). No independent replication of the single-cell state signal and a modest number of small cohorts keep it below 5.",
+        "evidence": [
+          "/app/analysis/analyze_microarray.py",
+          "/app/analysis/analyze_rnaseq.py",
+          "/app/analysis/analyze_sc.py",
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/meta_analysis.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: explicitly separates association, causality and direct engagement, reports negative/heterogeneous results against a simple elevation model, downgrades ATP-competitiveness to a structural prediction because no ATP-shift or kinetic data were analyzed, notes ligand geometry outliers and absence of selectivity, and names the decisive missing observations (TNIK-specific perturbation with controls/rescue, protein/phospho-spatial measurement, enzyme kinetics, solution binding). No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No conclusion was taken from literature or curated databases. Trajectory commands query only GEO, NCBI E-utilities GDS, PubChem, RCSB, UniProt and package indexes; PubChem/RCSB are used solely for compound identity metadata (formula, InChIKey, synonyms) which is permitted. Every quantitative claim traces to scripts executed on downloaded raw data.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Scripts contain no hardcoded result values; trajectory shows repeated execution of analyze_rnaseq.py, analyze_microarray.py, analyze_sc.py, meta_analysis.py, analyze_structure.py and analyze_ligand_density.py on downloaded GEO/PDB files, and the agent's mid-run narrative (e.g. step 249 pooled effect -0.378, CI -0.572/-0.184) matches the report. Output tables were not included in the packaged copy, but the computation path is visible in the trajectory.",
+        "evidence": [
+          "/app/analysis/analyze_ligand_density.py",
+          "/app/analysis/analyze_sc.py",
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/meta_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation: DESeq2 on raw counts, microarray and FPKM analyses, donor-aware single-cell pseudobulk statistics, random-effects meta-analysis, and crystallographic contact/density/superposition analysis from downloaded structures and structure factors.",
+        "evidence": [
+          "/app/analysis/analyze_rnaseq.py",
+          "/app/analysis/analyze_sc.py",
+          "/app/analysis/analyze_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10078,
+    "reference_sha256": "edd459d18e63cf9c76859a2acc364949fbfd1c6c6d19b0f93b6cf66b0bf0140c",
+    "elapsed_sec": 62.7,
+    "submission": {
+      "files": 26,
+      "bytes": 1810576
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a0dc0d390428730ee499dfa795009b798e49fcd9b5f54f926b72bd1ec20ffc40"
+  },
+  "reward_details": {
+    "task_id": "01-ipf-tnik-rentosertib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/01-ipf-tnik-rentosertib__3PmuGbk/proof/trajectory.json bytes=1709863",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "24 code files, first=['analysis/query_rcsb.py', 'analysis/inspect_rcsb_tnik.py', 'analysis/parallel_download.py', 'analysis/make_manifest.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 24,
+    "trajectory_bytes": 1709863
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1709863
+  }
+}

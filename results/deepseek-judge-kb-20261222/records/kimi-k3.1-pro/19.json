@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__SEYL76H",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 35.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6e865c96f533a099f4bf6cb3dd281c6fce887887a6b6d5afa13061c7ec30549a",
+  "kb_chars_injected": 13330,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw-data analyses are genuinely executed: paired human nasal bulk counts (GSE261239) showing HRH1 RNA in 22/22 allergic and 24/24 non-allergic scrapings with no significant pollen-induced change, a raw 10x nasal single-cell lane showing HRH1 overwhelmingly in epithelial cells and not in endothelial/neuronal markers, and an iPSC sensory-neuron matrix showing HRH1+TRPV1 co-detection in 5/13753 cells. These give a credible, specificity-controlled association (including non-allergic controls), but no histamine perturbation, receptor activation, or symptom readout, so the causal disease-target link is not established. The negative endothelial knockdown check further strengthens methodological care without supporting causality.",
+        "evidence": [
+          "analysis/scripts/nasal_bulk.py",
+          "analysis/scripts/nasal_one_lane.py",
+          "analysis/scripts/sensory_singlecell.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct near-raw PubChem BioAssay records establish chlorphenamine engagement of human HRH1: 33 nM radioligand-displacement AC50 (AID 1961766), 66 nM CHO [3H]pyrilamine IC50 (AID 351895), 56 nM functional calcium antagonism (AID 1961765), and >30 uM agonism (AID 1961764), with chemical identity verified by canonical-SMILES match via RDKit. Independent assay/species convergence and an agonism negative control are present; the 3RZE doxepin structure is correctly used only as a structural control and not promoted as chlorphenamine binding. Selectivity across related receptors and cellular occupancy are not measured, so not a 5.",
+        "evidence": [
+          "analysis/scripts/pharmacology_summary.py",
+          "analysis/scripts/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed: total-count normalization, within-person paired t-tests with BH correction and non-allergic control arm, Wilson CIs, exact chemical-identity checks before reading assay rows, explicit rejection of the failed shHRH1 knockdown in both endothelial datasets, and refusal to convert uncalibrated PK workbook values to nM. Data hygiene (GZIP/size checks, censored-value handling) and validation on independent datasets are demonstrated. Small replicate n and lack of replicate-level concentration curves remain limitations.",
+        "evidence": [
+          "analysis/scripts/endothelial_validation.py",
+          "analysis/scripts/nasal_bulk.py",
+          "analysis/scripts/pharmacology_summary.py",
+          "analysis/scripts/pk_summary.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report sharply separates association/expression from causation and from direct engagement, reports the disease-target link as association-only, explicitly labels the endothelial shRNA datasets as failed level-one controls, refuses to infer exposure from unitless PK values, refuses to treat the doxepin co-crystal or docking as chlorphenamine evidence, distinguishes AC50/IC50 from Kd/occupancy and in-vitro buffer potency from clinical free nasal concentration, and names the specific missing observations and falsifying experiments. No overclaiming observed.",
+        "evidence": [
+          "analysis/scripts/pk_summary.py",
+          "analysis/scripts/structure_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions are derived from raw downloads (GEO count matrices, PubChem BioAssay numerical CSVs, BioStudies PK workbook, PDB coordinates). No Open Targets, ChEMBL mechanism/activity, DrugBank, Wikipedia, or PubMed conclusion is used; eutils queries were for GEO dataset discovery only, and PubChem assay descriptions/titles served as experimental metadata, not as the evidence for any claim.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to executed script outputs in the trajectory (e.g., 33/56/66 nM assay rows, HRH1 610/13753 cells and 5 coexpressing, paired log2FC and padj values, 54 PK rows with 46 zero baselines). No hand-typed or invented results found.",
+        "evidence": [
+          "analysis/scripts/nasal_bulk.py",
+          "analysis/scripts/pharmacology_summary.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, single-cell, chemical-identity, structural-contact and PK computations were executed on downloaded raw data and their outputs are visible in the trajectory.",
+        "evidence": [
+          "analysis/scripts/nasal_bulk.py",
+          "analysis/scripts/nasal_one_lane.py",
+          "analysis/scripts/pharmacology_summary.py",
+          "analysis/scripts/sensory_singlecell.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.9,
+    "submission": {
+      "files": 14,
+      "bytes": 859367
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fc2d56d81b33dea038bf65d11880a4806a7b43545dbdf90c9c53d440693acceb"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 815151
+  }
+}

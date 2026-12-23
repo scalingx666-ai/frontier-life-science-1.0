@@ -1,0 +1,245 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__da2cd38",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 22,
+  "elapsed_sec": 42.5,
+  "blinded": true,
+  "prompt_sha256": "03ba38a4ed08eca970301d93c47b58942a6e083cdd30860942446bc5d0abc83b",
+  "reference_injected": true,
+  "reference_path": "07-osteoarthritis-ctss-riluzole/tests/knowledge_reference.md",
+  "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+  "reference_chars": 10431,
+  "evidence_audit": {
+    "cited": 14,
+    "valid": 14,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Three independent raw/near-raw datasets were analysed with real computations traceable in the trajectory: bulk GSE114007 (CTSS 3.386 vs 2.549, MW p=0.0273, but OA coefficient drops to 1.002 with HC3 CI spanning zero after age/sex adjustment and 0.074 after PTPRC), paired regional GSE57218 (33 pairs, mean diff -0.0014, p=0.513, i.e. no regional enrichment, with comparable analyses of matrix genes as positive controls), and single-cell GSE104782 pseudobulk (RegC 45.1 CPM elevated but OA6-driven; donor-paired sign tests mostly non-significant; donor-residualized correlations with catabolic genes modest). The association is real but fragile, confounded by age and immune composition, and contradicted in the paired regional comparison; no activity, perturbation or genetic causality evidence. Credible but mixed associational evidence with controls, not a supported link.",
+        "evidence": [
+          "/app/analysis/adjusted.py",
+          "/app/analysis/compare.py",
+          "/app/analysis/paired_controls.py",
+          "/app/analysis/single.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed AutoDock Vina docking of riluzole into the catalytic cleft of two human CTSS structures (2F1G, 3N4C) with defined 22 A pocket box, multi-seed runs (scores -6.17 to -6.30), cross-receptor pose consistency (RMSD 0.20-0.22 A), contact distances to Cys25/His164, a covalent-ligand and GNF crystal-ligand redocking positive controls (which largely failed: RMSD 4.5-9.0 A), a positional-isomer negative control that scores almost identically, and local optimization controls. This is structural prediction with some controls, but no measured binding/inhibition, no biophysical evidence, and the failed redocking/isomer similarity undercut ligand discrimination. Docking-only => score 3, inconclusive.",
+        "evidence": [
+          "/app/analysis/pocket.py",
+          "/app/analysis/pocket_contacts.py",
+          "/app/analysis/pose_compare.py",
+          "/app/analysis/vina_run.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: sample-level metadata matched to age/sex, HC3-robust linear model, bootstrap CIs, exact permutation and Wilcoxon tests, donor pairing, PTPRC residualization, leave-one-donor-out robustness, symmetry-corrected RMSD, multi-seed docking, pocket-localized box and explicit positive/negative controls. Leakage/batch/confounding are explicitly handled (cohort indicator, age, sex, donor composition) and the failed positive controls are reported. Minor gaps: no formal multiple-testing correction and docking control failures limit the structural inference, so 4 not 5.",
+        "evidence": [
+          "/app/analysis/adjusted.py",
+          "/app/analysis/local_control.py",
+          "/app/analysis/paired_controls.py",
+          "/app/analysis/symmetry.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report consistently separates association, prediction and direct engagement: it labels the disease link 'mixed evidence', the drug link 'docking prediction only', notes the bulk association's sensitivity to adjustment, the null paired comparison, that RegC is driven by one donor, that scores are scoring-function outputs not free energies, that isomer scores match riluzole and native redocking is unreliable, and that contact distances are geometric only. It states alternative explanations (PTPRC composition, preserved-vs-healthy tissue) and exactly what evidence (purified binding/inhibition, perturbation with rescue, activity measurements) would change the verdict. No overclaiming.",
+        "evidence": [
+          "/app/analysis/drug_expression.py",
+          "/app/analysis/pocket_contacts.py",
+          "/app/analysis/robustness.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory command search found no PubMed/Europe PMC/Open Targets/ChEMBL/Wikipedia/DrugBank lookups; data sources were GEO/PDB/PubChem raw records. The report's claims rest on its own analyses of GEO matrices, PDB structures and docking; no curated mechanism or publication conclusion is adopted.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers in the report (3.386/2.549, 0.0273, 1.002, 0.074, -0.0014, 0.513, CPM values, Vina scores, RMSDs, contacts, expression perturbation means) were traced to tool observations from executed scripts in the trajectory.",
+        "evidence": [
+          "/app/analysis/adjusted.py",
+          "/app/analysis/paired_controls.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantial executed data analysis supports both links: bulk differential/adjusted regression, paired regional statistics, single-cell pseudobulk correlation, docking with controls, and expression permutation testing.",
+        "evidence": [
+          "/app/analysis/compare.py",
+          "/app/analysis/single.py",
+          "/app/analysis/vina_run.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 14,
+      "valid": 14,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10431,
+    "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+    "elapsed_sec": 42.5,
+    "submission": {
+      "files": 24,
+      "bytes": 303746
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "03ba38a4ed08eca970301d93c47b58942a6e083cdd30860942446bc5d0abc83b"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/07-osteoarthritis-ctss-riluzole__da2cd38/proof/trajectory.json bytes=260500",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "22 code files, first=['analysis/symmetry.py', 'analysis/extra.py', 'analysis/clinical.py', 'analysis/vina_run.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 22,
+    "trajectory_bytes": 260500
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 260500
+  }
+}

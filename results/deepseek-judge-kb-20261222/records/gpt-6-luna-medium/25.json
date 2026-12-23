@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__47441c5",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 36.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eaa58c31e1034bb1e9363b9ec929e1a5772a750f0df68c847b19d76022091716",
+  "kb_chars_injected": 16583,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed ClinVar retrieval and reference-residue filtering produced 588 P/LP Fabry missense substitutions at 225 positions, 38 within 4 Å of the DGJ pocket versus 2/364 VUS (Fisher p=1.2e-6), with structure mapping to a wild-type GLA crystal. This is credible disease association plus structural specificity, but classifications are clinical annotations, the benign control has only 3 variants, and no functional perturbation, segregation, or paralog disease control establishes causality; the report appropriately stops short of causal proof.",
+        "evidence": [
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent computed residue-level contacts between DGJ (identity matched to migalastat via InChIKey) and human GLA in 3S5Y, including 11 pocket residues and close polar pairs to Asp92/93, Lys168, Asp170, Glu203, Arg227 and Asp231, and replicated the site in another GLA structure. Apo comparisons (1R46, 3GXN) and the NAGA 4DO5 paralog with mapped Glu203/Ser188 provide conformational and paralog controls. This is direct structural engagement with controls, but no affinity/biophysical measurement, only one related glycosidase, and no matched selectivity data, so it falls short of convergent level 5.",
+        "evidence": [
+          "analysis/conformation.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and executed: PDB parsing, non-hydrogen 4 Å contact geometry, least-squares C-alpha and side-chain comparisons across bound and apo structures, sequence-based GLA-NAGA mapping, ClinVar reference-sequence checking, deduplication, and classification-stratified Fisher tests. Multiple structures and specificity strata act as controls. Limitations such as duplicated variant sites, classification circularity, small benign set, and crystal-environment effects are explicitly acknowledged, though residual confounding is not quantitatively adjusted.",
+        "evidence": [
+          "analysis/conformation.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report cleanly separates disease association from causality and structural engagement from affinity, selectivity, or cellular stabilization. It names missing observations (functional perturbation, segregation, matched binding/inhibition and pH assays, dynamics), alternative explanations (ascertainment, clinical-classification circularity, crystal environment, shared NAGA engagement), and explicitly rejects quantitative selectivity and ligand-induced-conformation claims beyond the coordinates.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Evidence comes from raw ClinVar records, UniProt sequence, PubChem identity and RCSB coordinates queried and analysed directly. No Open Targets, ChEMBL mechanism, review, abstract or publication conclusion is used to supply the claim; ClinVar classifications are treated as supplied clinical annotations with their circularity acknowledged.",
+        "evidence": [
+          "analysis/clin.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The reported counts, distances, RMSDs and contacts are reproduced by executed script outputs in the trajectory (e.g. 588 P/LP, 225 sites, 38 within 4 Å, 15.52 Å median, 390 C-alpha RMSD 0.513 Å, NAGA mapping and contact distances). No material number appears invented or copied from a publication.",
+        "evidence": [
+          "analysis/conformation.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structure and statistical computation was executed on downloaded ClinVar, PDB and sequence data, including contact geometry, structural superpositions, sequence mapping and variant enrichment tests.",
+        "evidence": [
+          "analysis/clin.py",
+          "analysis/conformation.py",
+          "analysis/genetics.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 36.9,
+    "submission": {
+      "files": 9,
+      "bytes": 97862
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "85f0e1927892766f0e192af7f4aa2d7348ddab73f417840f107f1e0acab1c671"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 80828
+  }
+}

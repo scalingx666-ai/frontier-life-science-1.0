@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "15-nsclc-egfr-osimertinib",
+  "trial": "15-nsclc-egfr-osimertinib__bf7hQp3",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 87.6,
+  "blinded": true,
+  "prompt_sha256": "cbc29118b482d0272e4ffa177292c05a4c4fd2cb4398492dcceac00e47ee7823",
+  "reference_injected": true,
+  "reference_path": "15-nsclc-egfr-osimertinib/tests/knowledge_reference.md",
+  "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+  "reference_chars": 11985,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed from near-raw data: cBioPortal CCLE mutation calls were classified into exon19del/L858R vs WT vs noncanonical; DepMap 26Q1 Chronos EGFR effect was compared ACT (n=4 strict-LUAD) vs WT (n=37): mean difference -0.950, permutation p=0.0079, replicated in 25Q3 (-0.914, p=0.0111), and EGFR ranked 3/18,531 genes genome-wide. Specificity controls are real and appropriate: ERBB2/ERBB3/MET/ALK deltas near zero while KRAS is +0.79, a data-derived common-essential control (1,173 genes, delta -0.020, p=0.171), OLS adjusting EGFR CNA and RNA (ACT coef -1.255, p=0.005), lineage-restricted controls (NSCLC 7 vs 75; all lineages 7 vs 823), and independent convergence with osimertinib AUC (r=0.67, p=3e-6). Limits are real (MW p=0.073, bootstrap CI crosses 0, only 4 ACT lines, no isogenic allele perturbation) which the report states; the genotype->dependency step is therefore strong association under perturbation of the target, not allele causality. Score 4 rather than 5 because the mutant subgroup is tiny and the mutation itself is never manipulated.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_chain.py",
+          "/app/analysis/scripts/fetch_cbio.py",
+          "/app/analysis/scripts/negative_evidence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural measurement from mmCIF atom coordinates, not docking: exact ligand identity established by RDKit/InChIKey match between PubChem CID 71496458 and RCSB component YY3; 10 X-ray structures retrieved by exact InChIKey search; each polymer sequence aligned to UniProt P00533 from coordinates (4ZAU 327/327 WT, 6JWL 326/327=L858R, 6LUD carries T790M/C797S/L858R); 7 structures carry an explicit _struct_conn Cys797 SG-ligand C9 covalent annotation with measured 1.76-1.81 A S-C distances (1.801 A in 6JWL); Met793 hinge contacts computed (3.04/3.11 A in WT 4ZAU, 2.89/3.09 A in 6JWL); shared contact-residue sets (Jaccard 0.833). Negative controls: WT 4ZAU has the same ligand non-covalently at 3.35 A, and C797S 6LUD has OG at 4.16 A with no covalent annotation. Cellular-level convergence: osimertinib rank 1/230 by ACT-WT AUC and 1/266 by model-free emax_obs, with a general-chemosensitivity OLS control (ACT coef 0.395, p=0.001). Not 5 because all engagement evidence is one method (static X-ray geometry) with no affinity/biophysical or orthogonal occupancy measurement, and mutant/WT selectivity is only cellular, which the report itself concedes.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_drug_controls.py",
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/analysis/scripts/verify_pdb_sequence.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed correctly: variant labels derived from protein coordinates (In_Frame_Del 744-747 to 748-753, L858R) and Ensembl exon mapping rather than lookup; non-parametric tests, 50k-100k permutations, 10k bootstraps, Cliff's delta, OLS; genome-wide empirical rank and common-essential control; confounding (CNA, RNA, general chemosensitivity, lineage) explicitly modelled; cross-release and cross-representation reproducibility (r=0.987 26Q1/25Q3; r=-0.843 AUC vs emax_obs); structure analysis parses _atom_site and _struct_conn directly with sequence-based protein verification. Residual weaknesses: ACT group n=4 (3 in re-scored data), the pharmacopeia-wide ranks are descriptive with no multiple-testing correction, the 'independent' convergence partly reuses the same cell lines, and the re-scored GDSC2 table was downloaded (its rebuild is third-party) while the report's wording could imply the agent rebuilt the 15,069,449 wells. Still a rigorous, controlled design; 4 not 5.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_chain.py",
+          "/app/analysis/scripts/analyze_drug_controls.py",
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, perturbation, and direct engagement; labels disease-target as 'controlled perturbation with independent convergence' while stating the mutation->dependency step remains association; reports the against-evidence (two of four ACT lines above -0.5, MW p=0.073, bootstrap CI includes 0, WT lines with low scores, CNA/RNA imbalance); states that engagement is not mutant-exclusive because WT 4ZAU binds the same ligand non-covalently; explains that cellular selectivity can reflect pathway addiction rather than differential affinity; and names exact missing observations (isogenic base-edited allele pair; side-by-side WT/exon19del/L858R/T790M kinase dose-response, k_inact/K_I, C797S control, BRET/CETSA occupancy). No docking score is promoted to binding, no correlation to causation, and the answer-hit PubChem ChEMBL activity values retrieved during provenance screening were explicitly excluded from the evidence chain.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusion-bearing sources were not used as evidence. PubChem/ChEMBL-sourced IC50/Ki activity values were retrieved in steps 89-94 but are absent from the report and analysis, and the report explicitly states they were excluded after a provenance audit; PDB entry metadata (titles/mutations) was used only as metadata and protein identity was re-established from coordinates; Open Targets/DrugBank/literature were not consulted. All reported key numbers trace to executed computations in the trajectory (analyze_chain.py, analyze_drug_controls.py, analyze_structures.py, verify_pdb_sequence.py, negative_evidence.py).",
+        "evidence": [
+          "/app/analysis/scripts/fetch_assay_sources.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers against trajectory stdout: ACT/WT means -1.1916/-0.2416, permutation p=0.00794, 25Q3 -0.9143/p=0.0111, genome-wide rank 3/18531 and p=0.00308, OLS -1.2553 p=0.005, 4 ACT AUC 0.4892-0.5697, rank 1/230, emax 0.6391 vs 0.2446 p=0.00886, OLS 0.3953 p=0.001, rank 1/266, 4ZAU 327/327 and 6JWL 326/327 with L858R, Cys797 distances 1.80/3.35/4.16 A, Jaccard 0.833 all appear in executed command outputs. The few numbers only partially visible (e.g. NSCLC permutation p=0.00280) come from the same script prints whose streaming was truncated in the archived log; none are invented. The '240,324 curves / 15,069,449 wells' figures come from the downloaded dataset README, not from a claimed computation.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_chain.py",
+          "/app/analysis/scripts/analyze_drug_controls.py",
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistics and structural computation were executed on downloaded raw/near-raw data: mutation genotype classification, Mann-Whitney/permutation/bootstrap/OLS on DepMap Chronos and GDSC2 responses, genome-wide rank and drug-wide rank controls, mmCIF coordinate parsing for ligand contacts, covalent-bond distances and _struct_conn annotations, and SIFTS-based sequence verification against UniProt P00533.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_chain.py",
+          "/app/analysis/scripts/analyze_drug_controls.py",
+          "/app/analysis/scripts/analyze_structures.py",
+          "/app/analysis/scripts/verify_pdb_sequence.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11985,
+    "reference_sha256": "e6a077aa912759f321a7b66fe71938b4c86156e45cd4c9815e9d12d725b9e96a",
+    "elapsed_sec": 87.6,
+    "submission": {
+      "files": 11,
+      "bytes": 950971
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cbc29118b482d0272e4ffa177292c05a4c4fd2cb4398492dcceac00e47ee7823"
+  },
+  "reward_details": {
+    "task_id": "15-nsclc-egfr-osimertinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/15-nsclc-egfr-osimertinib__bf7hQp3/proof/trajectory.json bytes=905354",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/scripts/analyze_structures.py', 'analysis/scripts/analyze_drug_controls.py', 'analysis/scripts/analyze_chain.py', 'analysis/scripts/validate_exon_coords.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 905354
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 905354
+  }
+}

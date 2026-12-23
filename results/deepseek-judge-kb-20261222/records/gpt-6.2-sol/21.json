@@ -1,0 +1,200 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "21-pain-fever-ptgs-ibuprofen",
+  "trial": "21-pain-fever-ptgs-ibuprofen__aKweUb9",
+  "reward": 0.77,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 46.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "75d94a460797dd33d5f3a3d970e94fce3819d2b8e35f050f721be291ae2c3416",
+  "kb_chars_injected": 16141,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The submission derives controlled perturbation evidence for downstream PGE2 sufficiency in sensory-axon sensitisation and for central PGE2/EP3-dependent fever, plus independent human and mouse expression associations. However, it does not establish that COX-1/2 synthesis is causally required: no isoform-specific loss-and-rescue with local prostanoid and pain/fever outcomes was available. This leaves the central upstream disease-to-COX link at mechanism-with-a-major-gap rather than full support.",
+        "evidence": [
+          "analysis/expression.py",
+          "analysis/physiology.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence is derived from raw diffraction data via ligand-omitted difference maps for ibuprofen in sheep COX-1 and mouse COX-2, with residue contacts, substrate-pose overlap, working/free calculations, map-SD comparisons and retained-pocket-atom negative controls. Independent cell-free data measure human COX-2 inhibition and right-censored COX-1 activity, with other compounds as assay-activity controls. The evidence supports direct COX engagement and some selectivity, but human COX-1 inhibition and a matched human isoform potency comparison are not established; animal crystallographic orthologues are mapped to human sequence.",
+        "evidence": [
+          "analysis/activity.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The analyses use raw or near-raw workbook, PDF-vector, diffraction and assay data. They include within-animal averaging, paired/age-stratified expression contrasts, size-factor normalisation, exact label permutations, alternative time windows, pre-injection controls, full model/resolution handling for crystallography, negative spatial references, and explicit handling of censoring and unmatched assay conditions. The limitations of published phases, extracted plotted summaries and assay metadata are stated rather than hidden.",
+        "evidence": [
+          "analysis/activity.py",
+          "analysis/expression.py",
+          "analysis/physiology.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates downstream PGE2 perturbation from upstream COX causality, structural binding from affinity or turnover, demonstrated human COX-2 inhibition from censored human COX-1 results, and association from causal inference. It names specific missing observations, including isoform-specific local loss/rescue with pain and fever outcomes and matched human isoform concentration-response data, and states what would change the verdict. No unsupported causal or selectivity language is used.",
+        "evidence": [
+          "analysis/activity.py",
+          "analysis/physiology.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is based on data the agent analysed: public raw diffraction files, source-data workbooks, GEO tables and compound assay records. Retrieved paper text and database metadata are used for locating data or protocols, while the report explicitly excludes a paper conclusion that could not be backed by outcome data. No ready-made mechanism conclusion is adopted as support for a link.",
+        "evidence": [
+          "analysis/activity.py",
+          "analysis/physiology.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The material numerical claims match executed script outputs in the trajectory, including fever contrasts and permutation tests, axonal figure extraction, expression changes, ligand density and contact results, and cell-free inhibition values. No consequential number appears invented or copied without a producing computation.",
+        "evidence": [
+          "analysis/activity.py",
+          "analysis/physiology.py",
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computations support both links: calibrated data extraction and permutation inference, paired expression analysis, crystallographic omit maps and contact/overlap analysis, and inhibition-data filtering and censoring analysis. These are executed analyses rather than a text-only report.",
+        "evidence": [
+          "analysis/activity.py",
+          "analysis/expression.py",
+          "analysis/physiology.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 46.7,
+    "submission": {
+      "files": 8,
+      "bytes": 803243
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "81aba35e07592683c7228c8e9b5bb36a801a15043b9d5593f19cf392b74d7ec5"
+  },
+  "reward_details": {
+    "task_id": "21-pain-fever-ptgs-ibuprofen",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.77,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 771438
+  }
+}

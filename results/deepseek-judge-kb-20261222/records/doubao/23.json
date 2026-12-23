@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__WwQttyZ",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 11,
+  "elapsed_sec": 41.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "a0c6404a1549976fe34b4a40c60563917a1cf2f8482fa894a61be4af4873bdef",
+  "kb_chars_injected": 14930,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The trajectory executes a real SBP GWAS scan, liftover/harmonization, GTEx expression analysis, and an ABF coloc model with prior sensitivity and synthetic controls. It finds a genome-wide significant CACNA1C SBP association and aortic eQTL colocalization with nearby-gene and other-tissue comparisons. This supports a genetic/regulatory association but not a functional causal role in vascular tone or peripheral resistance, and the report correctly stops at that level.",
+        "evidence": [
+          "analysis/scripts/colocalize_sbp_cacna1c.py",
+          "analysis/scripts/scan_sbp_gwas.py",
+          "analysis/scripts/test_coloc_implementation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The analysis directly parses experimental structures: the rabbit Cav1.1-nifedipine complex 6JP5, its EM map density at the modeled ligand, and human Cav1.2 structures bound to other dihydropyridines. It maps all 16 nifedipine-contact residues to human Cav1.2 and across related Cav1 channels and extracts a deposited Cav1.2 current-block series. This is convergent structural and functional evidence, though it lacks a human Cav1.2-nifedipine co-structure/affinity and state-resolved measurements.",
+        "evidence": [
+          "analysis/scripts/analyze_cav_pocket.py",
+          "analysis/scripts/check_ligand_density.py",
+          "analysis/scripts/compare_human_dhp_sites.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are generally sound and executed: GWAS filtering and allele harmonization, liftover verification, standard Wakefield/ABF coloc with three prior widths, synthetic same/distinct/null controls, contact extraction from coordinates, sequence alignment, and a local-background ligand-density check. Limitations such as the single-causal-variant coloc assumption, bulk-tissue eQTLs, ambiguous functional-data units, and absent state protocols are acknowledged; LD-aware fine-mapping and human direct binding remain missing.",
+        "evidence": [
+          "analysis/scripts/analyze_cav_pocket.py",
+          "analysis/scripts/check_ligand_density.py",
+          "analysis/scripts/colocalize_sbp_cacna1c.py",
+          "analysis/scripts/test_coloc_implementation.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates association, structural homology, and direct human measurement; explicitly rejects claiming that one locus determines polygenic hypertension; states that aortic coloc is prior-sensitive and not decisive; and names the missing causal perturbation, human Cav1.2-nifedipine affinity/co-structure, state-dependence experiment, and matched native-tissue selectivity experiment. It avoids overclaiming while reporting what the data do establish.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's support comes from executed analyses of GWAS summary statistics, eQTL summary data, structures, maps, and deposited numerical tables. Database records used (PDB, PubChem, GTEx/eQTL metadata, Zenodo) supply identifiers or raw data rather than a ready-made target-disease conclusion; no curated mechanism statement or publication conclusion is used as the evidence.",
+        "evidence": [
+          "analysis/scripts/colocalize_sbp_cacna1c.py",
+          "analysis/scripts/scan_sbp_gwas.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory contains the commands and outputs producing the GWAS counts, lead-SNP statistics, colocalization posteriors, structure contacts, ligand-density metrics, and dose-response table values. The report values are traceable to executed computation and consolidation output, not invented or copied from a paper.",
+        "evidence": [
+          "analysis/scripts/colocalize_sbp_cacna1c.py",
+          "analysis/scripts/summarize_evidence.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links, including a 7-million-row GWAS scan, eQTL harmonization and colocalization, synthetic coloc tests, PDB contact extraction and sequence mapping, EM-map density quantification, and parsing of a deposited functional table.",
+        "evidence": [
+          "analysis/scripts/analyze_cav_pocket.py",
+          "analysis/scripts/check_ligand_density.py",
+          "analysis/scripts/colocalize_sbp_cacna1c.py",
+          "analysis/scripts/scan_sbp_gwas.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 41.9,
+    "submission": {
+      "files": 13,
+      "bytes": 1346531
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6b8f43724d86047a39879444f4838cc55e4f8729fabbd83cc2fcb42d760084e8"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1274042
+  }
+}

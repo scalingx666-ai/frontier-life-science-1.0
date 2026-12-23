@@ -1,0 +1,197 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "14-breast-her2-trastuzumab",
+  "trial": "14-breast-her2-trastuzumab__UJ4aC6t",
+  "reward": 0.982,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 29,
+  "elapsed_sec": 48.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "eca2ecc33408340da73feaea563e7dcdf4f27f0b74735daba36118f0b5ff060d",
+  "kb_chars_injected": 16327,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Recomputed from raw data: TCGA-BRCA primary tumours (n=1093) show ERBB2 CN segment signal tightly coupled to ERBB2 RNA (rho=0.667), and in matched RPPA (n=876) to total HER2 and HER2 pY1248 protein; cutoff sensitivity at 0.5/1.0/1.5/2.0, OR=282 for top-quartile enrichment. Functional link established by ERBB2 CRISPR knockout fitness in DepMap breast models (rho=-0.744) replicated in an independent Sanger Project Score screen (rho=-0.525) with cross-resource concordance (r=0.947), plus a non-breast specificity comparison and explicit non-dependent exceptions (HCC1954, JIMT-1) and a negative downstream control (pAKT not elevated). Trajectory outputs confirm every reported statistic was produced by executed code.",
+        "evidence": [
+          "analysis/analyze_depmap_stats.py",
+          "analysis/analyze_sanger_stats.py",
+          "analysis/analyze_tcga.py",
+          "analysis/analyze_tcga_rppa.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Six independent HER2/trastuzumab-Fab structures (2 X-ray, 4 cryo-EM) analysed from coordinates: 26-37 residue-pair contacts, 69-123 atom-pair contacts, 2.42-3.02 A min distance, 1457-1843 A2 buried surface, and a conserved core of 9 HER2 UniProt positions (580-624) at 4 A. Target identity verified by 100% sequence alignment to UniProt P04626 within the extracellular topology; antibody chains verified. Specificity control: pertuzumab in the same structures binds a disjoint HER2 epitope (0 overlap at 4 A). Failure modes named: no Kd/kinetics, no full-length membrane receptor. No docking.",
+        "evidence": [
+          "analysis/analyze_her2_sequence.py",
+          "analysis/analyze_structural_controls.py",
+          "analysis/analyze_structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed methods are appropriate and mostly validated: per-case collapsing of technical files, multiple CN cutoffs, independent-resource replication, permutation p-value floor correctly computed for n=2 designs, SASA via Shrake-Rupley, negative/pertuzumab control, and explicit caveats about rounded RSEM counts for DESeq2 and un-replicated or single-sample datasets. Gaps keeping it below 5: ad hoc 10-gene cell-cycle panel as the primary functional endpoint, batch/confounding not formally modelled in the GEO reanalyses, and the strongest drug dataset lacks isotype/Fc-silenced and HER2-negative controls.",
+        "evidence": [
+          "analysis/analyze_depmap_stats.py",
+          "analysis/analyze_gse284388_deseq.py",
+          "analysis/analyze_structural_controls.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report separates the two links and grades each (strong association; perturbation-supported; direct structural; moderate attribution), reports negative results (GSE163490, GSE121787, pAKT null, amplified-but-non-dependent lines), explicitly states that the public data cannot separate HER2 engagement from Fc/ADCC or prove causal tumour regression, and names the specific missing experiment (isogenic HER2+/- with isotype and Fc-silenced antibody, receptor occupancy, Kd measurements). No promotion of docking or correlation to binding/cause.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Open Targets/ChEMBL/Wikipedia conclusion is used. GEO series metadata (titles, design) is used only for sample grouping; GEO search hits were for dataset discovery. Every reported number traces to an executed script output in the trajectory (e.g. tcga_stats, depmap_stats, sanger_stats, structure_stats, deseq stats, cell-cycle Welch tests).",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks confirm reported values match trajectory outputs: rho=0.6672/p=9.64e-142, OR=282.42, depmap rho=-0.7444/-1.7596, sanger table incl. HCC1954 CN 54.12, structure contacts and buried surfaces, DESeq2 counts 5988/6162/5253 with concordance 1.0 and r=0.985, cell-cycle deltas -0.310/-0.317 with p=4.2e-11/3.4e-11.",
+        "evidence": [
+          "analysis/analyze_structures.py",
+          "analysis/analyze_tcga.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation executed across TCGA copy-number/RNA/RPPA, DepMap and Sanger CRISPR screens, six PDB coordinate structures with interface and pertuzumab control calculations, and multiple GEO perturbation datasets with DESeq2 and paired statistics.",
+        "evidence": [
+          "analysis/analyze_depmap_stats.py",
+          "analysis/analyze_gse284388_deseq.py",
+          "analysis/analyze_structures.py",
+          "analysis/analyze_tcga.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 48.1,
+    "submission": {
+      "files": 31,
+      "bytes": 2542583
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4544d39a753df01574daf9fc0c4aae5745e58d5e7968844f4d3f1d43fff745d3"
+  },
+  "reward_details": {
+    "task_id": "14-breast-her2-trastuzumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.982,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2431391
+  }
+}

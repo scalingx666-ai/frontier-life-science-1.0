@@ -1,0 +1,202 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__f6nDPNV",
+  "reward": 0.92,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 14,
+  "elapsed_sec": 71.8,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "6ce8d56f617abc5ea1ef1c76f729a80cfc7e28ed9f3b899635687b35f2ce2a6f",
+  "kb_chars_injected": 16616,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report derives the disease-target signal directly from raw GWAS summary statistics (UKB, GERA+UKB, MVP) in 2 Mb windows around CALCA/CALCB, CALCRL and RAMP1, with allele/OR standardisation, genome-wide thresholds, single-causal-variant fine-mapping, LD tagging, an independent (non-overlapping) MVP replication with random-effects meta-analysis, GTEx eQTL-LD convergence (CALCB rs12282127) and rare-variant burden from four UKB exome files. It demonstrates the gene-nesting trap (CALCA nested inside CALCB) and reports null common-variant signal at CALCRL/RAMP1 as a specificity/negative result. Multiple independent lines plus explicit missing observations (formal colocalization blocked by GTEx access; no episodic-migraine-specific GWAS) justify 4; the receptor genetics themselves remain weak, and no functional perturbation of disease biology is presented.",
+        "evidence": [
+          "analysis/analyze_calcb_eqtl.py",
+          "analysis/analyze_migraine_loci.py",
+          "analysis/fine_map_cgrp_loci.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Binding is a direct structural measurement computed from RCSB 6UMG coordinates: two crystallographic copies give reproducible interface contacts, buried SASA (~2.7k/2.4k A2), 21-22 CALCRL and 6 RAMP1 residues, plus UniProt sequence verifications. Superposition of the 6UMG ECD onto two independent CGRP-bound active receptors (6E3Y, 7KNU) shows epitope overlap with the CGRP surface and steric clash, correctly framed as structural prediction rather than a ternary measurement. Family-level functional evidence parsed from EP3184546B1 provides cAMP IC50s, radioligand Ki, and >420-700-fold selectivity over AM1/AM2/AMY1/rat CGRP receptor as negative controls. Failure modes are named (isolated ECD, IgG1 Fab vs marketed IgG2, no exact VH1+VL14 signaling measurement). Convergent structural + functional perturbation with controls.",
+        "evidence": [
+          "analysis/analyze_6umg.py",
+          "analysis/analyze_patent_assays.py",
+          "analysis/compare_6umg_6e3y.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Sound execution throughout: the overlapping UKB-containing meta-analysis was excluded to avoid sample-overlap confounding; independent MVP was combined by inverse-variance fixed effects and DerSimonian-Laird random effects with I2/heterogeneity reporting; exome-wide Bonferroni thresholds computed from actual test counts; GTEx LD and dynamic eQTLs queried per variant; crystal-copy reproducibility and construct-residue filtering used as structural controls. Limitations are acknowledged (fine-mapping omits LD, GTEx full nominal statistics unavailable, patent subclone-to-sequence mapping ambiguous). Execution and outputs in the trajectory match the reported numbers.",
+        "evidence": [
+          "analysis/analyze_6umg.py",
+          "analysis/analyze_migraine_loci.py",
+          "analysis/fine_map_cgrp_loci.py",
+          "analysis/random_effects_meta.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report consistently separates LD/association from causal gene, direct X-ray binding from mechanistic prediction of blockade, and family-level perturbation from exact-drug functional measurement. It explicitly corrects the prompt's false premise about the absence of a public antibody-receptor structure, downgrades CALCA causality because of gene nesting, reports null CALCRL/RAMP1 genetics despite the known pharmacology, lists the exact missing observations (episodic-migraine GWAS, full 102k meta-analysis, formal colocalization, exact-drug signaling/competition data, ternary structure), and states what would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "analysis/analyze_patent_assays.py",
+          "analysis/compare_6umg_6e3y.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims are computed from raw GWAS summary statistics, Ensembl/GTEx APIs, RCSB coordinates and the primary patent assay tables. No paper abstract, review, Open Targets/ChEMBL/DrugBank mechanism statement or Wikipedia text is used as support; the report explicitly states the IMGT card's mechanism note was not used, and database citation strings (e.g. PDB citation title) are metadata only. The GWAS Catalog was used to locate raw summary-statistics files and sample descriptions, which is data retrieval, not a curated conclusion.",
+        "evidence": [
+          "analysis/analyze_migraine_loci.py",
+          "analysis/analyze_patent_assays.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (lead P values, LD r2, fine-mapping posteriors/credible-set sizes, burden OR/P, GTEx eQTL P and r2, 6UMG contacts/SASA/interface residues, superposition RMSDs and Fab-CGRP clash distances, patent IC50/Ki and selectivity folds) appears in executed command outputs in the trajectory, produced by scripts present in /app/analysis.",
+        "evidence": [
+          "analysis/analyze_6umg.py",
+          "analysis/analyze_migraine_loci.py",
+          "analysis/analyze_patent_assays.py",
+          "analysis/fine_map_cgrp_loci.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations support both links: GWAS locus extraction/meta-analysis/fine-mapping, rare-variant burden scans, GTEx LD/eQTL analysis, atomic-level protein interface calculation from PDB coordinates with buried SASA and cross-copy replication, structural superposition against active receptor complexes, and parsing/selectivity calculation from patent assay tables.",
+        "evidence": [
+          "analysis/analyze_6umg.py",
+          "analysis/analyze_calcb_eqtl.py",
+          "analysis/analyze_migraine_loci.py",
+          "analysis/compare_6umg_6e3y.py",
+          "analysis/random_effects_meta.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 71.8,
+    "submission": {
+      "files": 16,
+      "bytes": 2050229
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "143946593cd38cb51d0bc84b86627dc10fad7379bd86065d4d52784bcf6dc3d8"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.92,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1966888
+  }
+}

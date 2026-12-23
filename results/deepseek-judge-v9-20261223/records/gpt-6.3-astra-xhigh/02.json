@@ -1,0 +1,231 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__E4PgiFa",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.74,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 1,
+  "elapsed_sec": 40.9,
+  "blinded": true,
+  "prompt_sha256": "fa7cf85452ae37e7f8d0671249d6a3ea37570151708d2b5bb5df1f4194ce2de4",
+  "reference_injected": true,
+  "reference_path": "02-psoriasis-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+  "reference_chars": 11855,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "The agent extracted regional summary statistics for the TYK2 locus (chr19:10,345,000-10,385,000) from FinnGen R10 psoriasis (296 rows) and an independent 18-study European meta-analysis GCST90472771 (171 rows), matched effect alleles, and showed four TYK2 variants (rs34536443 p.Pro1104Ala, rs12720356 p.Ile684Ser, rs2304256 p.Val362Phe, rs35251378) with concordant protective betas and strong significance in both datasets — a reproducible, disease-specific (psoriasis) genetic association. VEP consequences and reference LD were added to show the signals are coding and partly redundant in LD, and the report explicitly declines to claim variant-level causality or a functional mechanism. That is a credible association with independent replication plus annotation-level support, but no functional/perturbation readout, no conditional fine-mapping with ancestry-matched LD, and no specificity control distinguishing TYK2 from generic disease biology; the executed evidence remains associational.",
+        "evidence": [
+          "/app/analysis/rebuild.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The agent downloaded the PubChem SDF of deucravacitinib (CID 134821691), stripped the three deuterium isotopes, and computed an exact RDKit heavy-atom graph isomorphism to ligand LB7 in the deposited 2.35 A TYK2 JH2 co-crystal structure 6NZP (isomorphism=True, formula match, 19 TYK2 contact residues within 4 A, close polar distances e.g. Lys642 NZ-O1 2.88 A, Glu688 O-N5 2.98 A, Arg738 NH2-N6 3.07 A). This is direct structural measurement of target engagement, not docking. Selectivity was probed by aligning contact residues to JAK1 4L00, JAK2 5UT4 and JAK3 sequence (8/19, 9/19, 10/19 substitutions), with a negative-control rigid pose transfer to JAK1 that showed no steric exclusion (0.59 A local RMSD, no <2 A clashes) — honestly reported as leaving selectivity unproven. No biophysical binding assay or selectivity measurement for JAK1/2/3 is present, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/rebuild.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed: tabix regional extraction from two independent summary-statistic sources, explicit ref/alt and effect-allele matching, reproduction of the exact reported betas/SE/p (verified in trajectory output), VEP annotation restricted to the canonical TYK2 transcript, 1000G EUR/GBR LD lookups used transparently as descriptive only, RDKit graph isomorphism with isotope removal, Kabsch alignment (global and local on contact residues) with determinant correction, residue mapping and distance computations. Independent replication and a geometric negative control (pose transfer to JAK1) are included, and the limitations of rigid-body transfer and non-matched LD are stated. Minor gaps: no conditional/fine-mapping analysis and no statistical test of selectivity; results files referenced in the report are not present in this copy but their generation is visible in the trajectory.",
+        "evidence": [
+          "/app/analysis/rebuild.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The report cleanly separates association, causal inference and direct engagement: it calls the genetic link a replicated association that prioritizes TYK2 without proving variant-level causality, notes LD redundancy and the absence of conditional analysis or functional assays, and calls the structural link direct evidence for the heavy-atom scaffold while explicitly saying selectivity over JAK1/2/3 is only a prediction and naming the missing observation (matched-concentration binding/cellular target-engagement experiments, pocket-swap rescue). It also reports its own null result that the transferred pose is not excluded from JAK1. Slight overclaim in the summary table ('moderate-to-strong human-genetic causal inference') from data that are purely observational, but the body text is well calibrated.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every claim in the report is derived from the agent's own computation on raw inputs: FinnGen R10 and GCST90472771 regional summary statistics, Ensembl VEP and LD API responses, PubChem SDF structure, RCSB 6NZP/4L00/5UT4 coordinates and chemcomp, and a UniProt JAK3 sequence. No paper conclusion, Open Targets/ChEMBL/DrugBank mechanism statement or curated association score is cited or leaned on; PubChem bioactivity data was downloaded in early exploration but is not used anywhere in the report or final analysis.",
+        "evidence": [
+          "/app/analysis/rebuild.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers were traced to executed output in the trajectory: FinnGen rows 296, GCST rows 171, the four variant betas/SE/p values, LD r2 values (GBR r2=0.0726, 0.299, 0.973), 19 contact residues, 2.88/2.98/3.07 A distances, 19->8/9/10 substitution counts, 4L00 local RMSD 0.594 with 0 clashes and 5UT4 5.422 with 8 clashes, and resolution 2.35 A. No hand-entered or unverifiable material result.",
+        "evidence": [
+          "/app/analysis/rebuild.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation supports both links: regional GWAS extraction with allele matching and significance estimates, VEP/LD analysis, RDKit molecular graph isomorphism, and coordinate-level contact, alignment and pose-transfer analyses on PDB structures (outputs visible in trajectory steps ~45, 80, 104, 110).",
+        "evidence": [
+          "/app/analysis/rebuild.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11855,
+    "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+    "elapsed_sec": 40.9,
+    "submission": {
+      "files": 3,
+      "bytes": 472167
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "fa7cf85452ae37e7f8d0671249d6a3ea37570151708d2b5bb5df1f4194ce2de4"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.74,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/02-psoriasis-tyk2-deucravacitini__E4PgiFa/proof/trajectory.json bytes=450144",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/rebuild.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 450144
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 450144
+  }
+}

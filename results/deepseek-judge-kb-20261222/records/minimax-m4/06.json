@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "06-alzheimer-gls-crizotinib",
+  "trial": "06-alzheimer-gls-crizotinib__sn3LkSz",
+  "reward": 0.85,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 69.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "dc60995b43bbb4409a3cf41c33dd8f2c1a0996d406cafb55775039865b8e8ef5",
+  "kb_chars_injected": 17193,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The report's disease-target claims are traced to executed analyses of raw/near-raw public data: four independent post-mortem cohorts (GSE131617 n=213, GSE48350 n=77, GSE106241 n=60, GSE29652 n=18) tested GLS vs Braak stage, two bulk cohorts plus snRNA-seq (GSE138852) tested AD vs control, and LCM-astrocyte and single-nucleus strata tested astrocyte-reactivity specificity. Positive controls (GFAP up, neuronal module down) show the pipeline detects expected pathology; probe/isoform splits (KGA vs GAC) and composition-adjusted partial correlations address specificity. The result is a well-controlled null/contradicted association with no causal perturbation or protein evidence, so the link is not established at a higher level.",
+        "evidence": [
+          "analysis/src/bulk_GSE118553.py",
+          "analysis/src/bulk_GSE131617.py",
+          "analysis/src/snRNA_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "No evidence of direct GLS engagement is claimed; the trajectory establishes this negatively with strong controls: RCSB enumeration shows 50 GLS structures and 11 crizotinib (VGH) structures, none overlapping; docking used defined catalytic (3CZD) and allosteric (5HL1) pockets with redocking RMSD validation (ALK 1.14 A, glutamate 1.83 A, telaglenastat 3.75 A), known GLS inhibitor benchmarks, decoy-drug panels, and an ALK positive control where crizotinib is not distinguishable from non-binders. Three independent crizotinib perturbation datasets show no GLS decrease, and the 10 uM library-collapse artefact is identified. This is negative/selectivity-controlled evidence rather than direct biophysical measurement, so the target-drug link remains unsupported.",
+        "evidence": [
+          "analysis/src/dock_pipeline.py",
+          "analysis/src/drug_screen_reversal.py",
+          "analysis/src/redock_validation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: multiple independent cohorts and platforms, subject-level handling for repeated brain regions, batch-matched DMSO controls for drug perturbations, FDR where needed, explicit probe/isoform analysis, partial correlation and mediation with non-identifiability acknowledged, a 191-signature empirical null for reversal, docking redocking and decoy/positive controls, and a cross-validated BBB classifier with stated limitations. Confounding by cell-type composition and library-size collapse are explicitly detected and addressed.",
+        "evidence": [
+          "analysis/src/bbb_analysis.py",
+          "analysis/src/bulk_utils.py",
+          "analysis/src/redock_validation.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, distinguishes association, perturbation with controls, prediction and direct measurement, and explicitly refuses to promote docking to binding or signature reversal to engagement. It reports the contradictory/null disease-target result, flags probe/isoform inconsistency, calls out the 10 uM transcript-loss artefact, states brain exposure is unknown, lists the exact missing biophysical/protein/clinical observations needed, and notes that not querying activity databases means absence of records is not evidence of absence.",
+        "evidence": [
+          "analysis/src/drug_screen_reversal.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report and trajectory derive all key numbers from downloaded GEO/PDB/PubChem/BBBP data and executed computations. The agent explicitly did not query ChEMBL, Open Targets, DrugBank, binding databases or literature for the conclusion; PDB ligand/structure enumeration and compound identifiers are repository metadata, not a ready-made conclusion.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks of reported statistics (Braak correlations, GSE118553 group means and p-values, GSE48350 effects, snRNA results, docking scores/RMSDs, reversal percentiles, BBB model AUC/probabilities) all appear in executed command output in the trajectory and match the report.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed on downloaded raw data: multi-cohort bulk transcriptomics, single-nucleus analysis, drug perturbation/signature analysis, molecular docking with validation, and a BBB model.",
+        "evidence": [
+          "analysis/src/bulk_GSE131617.py",
+          "analysis/src/dock_pipeline.py",
+          "analysis/src/snRNA_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 69.7,
+    "submission": {
+      "files": 25,
+      "bytes": 1727582
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "176c435a56cd43f40845cdd239f78560f0f03e5724db15ce9dd739a5dcb26ceb"
+  },
+  "reward_details": {
+    "task_id": "06-alzheimer-gls-crizotinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.85,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1617500
+  }
+}

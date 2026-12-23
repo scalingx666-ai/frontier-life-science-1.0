@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "20-gerd-atp4a-omeprazole",
+  "trial": "20-gerd-atp4a-omeprazole__nEenfW2",
+  "reward": 0.72,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 13,
+  "elapsed_sec": 60.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "14dd9ff53d294f591c978e681da204c885003e1ddd9171289451440705f13c97",
+  "kb_chars_injected": 17484,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw human stomach scRNA-seq counts show joint ATP4A/ATP4B expression specifically in annotated parietal cells (82% co-positive vs 0.2% elsewhere; 19/19 donors higher, sign test 3.8e-6), with ATP1A1 (1/19 donors higher) and MUC5AC as specificity controls. Independent lines include K+-dependent vs Na+/K+-ATPase activity from supplementary biochemical data (gHKA vs NKA), and controlled rat/in-vivo and vesicle experiments where omeprazole lowers pump activity and acid output under upstream stimuli. This converges on the pump as a shared terminal acid-secretory step, though no genetic perturbation or human disease-tissue test was executed and the upstream-stimulus evidence is largely digitized pharmacology.",
+        "evidence": [
+          "analysis/cells.py",
+          "analysis/finalstats.py",
+          "analysis/measure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct biochemical perturbation: omeprazole reduces measured rabbit gastric microsomal H+/K+-ATPase activity (46.7% reduction, Welch 95% CI -34.8 to -6.6); intact-vesicle acridine-orange transport shows concentration-dependent inhibition with valinomycin/nigericin and pH controls; acid-dependent GSH reactivity and DTT reversal support prodrug activation and covalent thiol engagement. Structural alignment maps Cys813/822/892 conservation to the human alpha subunit and shows SCH28080/vonoprazan 3.4 A from pig Cys813, while deposited structures contain no omeprazole (the agent correctly notes this). Selectivity via K+ dependence and Na/K-ATPase control, but no direct omeprazole binding measurement or omeprazole-bound structure.",
+        "evidence": [
+          "analysis/audit.py",
+          "analysis/finalstats.py",
+          "analysis/measure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are sound: sparse-matrix parsing of raw h5ad counts, donor-paired sign tests, exact extraction of ClinicalTrials.gov posted results with Newcombe/Fisher intervals and attrition accounting, Welch-type uncertainty, sequence and PDB distance analysis. Figure values were digitized from original source PDFs with tick calibration and a 3-pixel uncertainty estimate, and image overlays were inspected. Limitations: manual single-observer digitization of old scans, largely post hoc comparisons without multiple-testing correction, and some claims rest on viewed panels rather than quantified series.",
+        "evidence": [
+          "analysis/audit.py",
+          "analysis/cells.py",
+          "analysis/finalstats.py",
+          "analysis/measure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The final report keeps the two links separate, explicitly states that deposited pump structures do not provide structural evidence for omeprazole, flags a conflicting small trial, notes that the drug-target evidence does not establish mediation of clinical benefit, and names the missing human occupancy/activity-plus-outcome observation. It does not equate efficacy or clinical pH outcomes with target engagement. It stops short of explicitly stating falsification criteria and generalizes somewhat from digitized stimulus experiments.",
+        "evidence": [
+          "analysis/finalstats.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The agent retrieved raw repository data (CellxGene h5ad, PDB, UniProt, ClinicalTrials.gov results) and original source PDFs from which it independently digitized plotted data and extracted experimental table values; reported conclusions were recomputed. Paper titles/legends were used to select and interpret raw figure panels, not as the evidence for the claims.",
+        "evidence": [
+          "analysis/finalstats.py",
+          "analysis/measure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All material numbers trace to executed computations: h5ad parsing and sign tests, ClinicalTrials.gov JSON extraction, pixel-coordinate digitization with tick calibration, sequence alignments and PDB distances. Hand-entered Table 1C values were read from the source PDF table and their uncertainty was computed.",
+        "evidence": [
+          "analysis/audit.py",
+          "analysis/finalstats.py",
+          "analysis/measure.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computations support both links: scRNA-seq sparse-matrix extraction with donor-level statistics, trial result statistics, digitized concentration-response and time-course measurements, enzyme kinetic ion-dependence analysis, and structural/sequence comparisons.",
+        "evidence": [
+          "analysis/cells.py",
+          "analysis/finalstats.py",
+          "analysis/measure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 60.6,
+    "submission": {
+      "files": 14,
+      "bytes": 611117
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b27807ddd3f9a56bacd1a642b009312f0c3d85fe5570ba6bfb7810c930042f77"
+  },
+  "reward_details": {
+    "task_id": "20-gerd-atp4a-omeprazole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.72,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "process_score": 0.48,
+    "delivery": {
+      "report": false,
+      "code": true,
+      "report_path": null
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": false
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 586482
+  }
+}

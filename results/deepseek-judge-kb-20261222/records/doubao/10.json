@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__5q9P6Gv",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 64.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "7cb762697c7c2c73fd2f283f7e3a031db86d3879bbe951d4aa6d1552a098b635",
+  "kb_chars_injected": 13280,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent ran its own sample-level analyses on three independent public cohorts: GSE157103 whole-blood leukocytes (COVID vs non-COVID hospitalized controls, ICU severity, SOFA/CRP/ferritin/D-dimer, blood-composition sensitivity models), GSE152075 nasopharyngeal swabs (batch-confounding audit plus overlap-batch restricted analysis and DESeq2), and GSE147507 controlled SARS-CoV-2 vs mock epithelial series (six DESeq2 fits, random-effects meta-analysis). All quoted numbers trace to executed outputs in the trajectory (e.g. PARP1 COVID effect +0.645, HC3 p=4.02e-4; batch-overlap nasal estimate -1.351, p=0.076; epithelial random-effect -0.524, Q=129.75). Specificity controls are present: non-COVID hospitalized comparators, batch restriction, blood-cell-composition adjustment, a nine-module panel that separates PARP1 from the broader PARP-family/PARG signature, and negative controls (PARP1 correlation with broad inflammation attenuates to partial rho=0.122; severity associations are inverse or null). The evidence is transcript-level association only: it does not establish PARP1 protein activation, PARylation, or causal involvement, and the results in nasal swabs and infected epithelia are",
+        "evidence": [
+          "analysis/01_expression_analysis.py",
+          "analysis/02_nasopharyngeal_replication.py",
+          "analysis/03_epithelial_infection_deseq2.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The agent defined the human PARP1 catalytic pocket from a real structure (7KK4 chain A, residues 662-1010, olaparib 09L removed), docked CVL218 and olaparib on an identical grid with AutoDock Vina 1.2.7, and validated the setup by redocking olaparib to 0.834 A symmetry-corrected RMSD of the crystal pose. The CVL218 best pose (-9.609 kcal/mol) shows canonical nicotinamide-pocket contacts computed by an explicit distance check (carboxamide O 2.91 A to Gly863 N and 3.01 A to Ser904 OG; amide N 2.81 A to Tyr896 O, 2.85 A to Trp861 O, 3.18 A to Ser904 OG). A structural-archive audit found no human PARP1-CVL218 complex (8TNB is an engineered binder and was correctly excluded). What is missing: no binding or catalytic measurement, no dose-response, no selectivity comparison against PARP2 or other NAD+-binding proteins, no decoy/enrichment control, and the report itself computes the 4.26 kcal/mol gap to olaparib without converting it to affinity. This is structural evidence with some controls (3), not demonstrated engagement.",
+        "evidence": [
+          "analysis/04_docking_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly correctly executed: age/sex-adjusted linear models with HC3 robust SEs, genome-wide BH FDR, module-level FDR, pre-specified module gene lists, expression-derived cell-composition scores used only as a sensitivity analysis, batch-by-positivity confounding explicitly diagnosed and restricted to overlapping batches, three normalizations (median-ratio, CPM, upper-quartile) plus DESeq2 negative-binomial validation, per-series DESeq2 with random-effects meta-analysis and heterogeneity reporting, and a docking protocol with a redock pose-recovery control on the same grid. Data provenance is tracked (SHA-256 hashes, matrix-alignment QC nan). Weaknesses: composition adjustment relies on crude marker scores rather than deconvolution, docking lacks decoys/selectivity, and no protein-level or perturbation data; the report states these limits. The main claimed outputs were all produced by the executed scripts (verified in trajectory: e.g. partial rho 0.613 for apoptosis module, p=8.40e-11; DESeq2 nasal -1.288, FDR 0.349).",
+        "evidence": [
+          "analysis/01_expression_analysis.py",
+          "analysis/02_nasopharyngeal_replication.py",
+          "analysis/03_epithelial_infection_deseq2.py",
+          "analysis/04_docking_contacts.py",
+          "analysis/05_nasal_nb_validation.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report calibrates every link explicitly: it states the disease-target evidence is a tissue/context-specific mRNA association that does not show PARylation or causation, reports counter-evidence against its own hypothesis (PARP1 falls in six infected epithelial series; ICU association becomes +0.128, p=0.365 after composition adjustment; inverse CRP/ferritin/D-dimer correlations), and refuses to convert docking into binding or potency (explicitly warns the 4.26 kcal/mol difference must not be read as Kd or IC50). It names the exact missing experiments for each link (PARylome/protein/cleavage, knockout-rescue, SPR/ITC/co-crystal, NAD+ PAR-formation assay, isoform selectivity, cellular engagement, and COVID-19 causality). It also states CVL218 is early-stage investigational with no COVID-19 clinical data and no approval. No unsupported causal language appears.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from raw GEO/JRC sample-level matrices and coordinates fetched by the agent, not from conclusions in papers or curated databases. Trajectory retrieval was limited to repository metadata (GEO/ENA/BioStudies titles, RCSB queries, UniProt sequence, PubChem identity, PRIDE metadata search); no abstract, full text, Open Targets/ChEMBL/DrugBank mechanism record was used to support a claim, and the report explicitly notes this. All quantitative claims trace to executed computations.",
+        "evidence": [
+          "analysis/01_expression_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report matches an executed output in the trajectory: for example expression effect 0.645/p=4.02e-4 and ICU -0.766 (step 43), partial correlations table rho 0.612864/0.628076/0.121848/-0.006684 (step 97), nasal DESeq2 -1.288 (steps 89/95), epithelial meta-analysis -0.524 with Q=129.75 and module random effects (step 66), docking scores -9.609/-13.870 with redock RMSD 0.8338 and residue contacts TYR896 2.81, TRP861 2.85, GLY863 2.91, SER904 3.01 (steps 77-82). No hand-typed or copied result was found.",
+        "evidence": [
+          "analysis/04_docking_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: dozens of regressions, correlations and module tests on three RNA-seq datasets, DESeq2 on six infected-vs-mock series, and a full structure preparation, Vina docking and contact-distance computation for the drug link, with outputs visible in the trajectory.",
+        "evidence": [
+          "analysis/01_expression_analysis.py",
+          "analysis/02_nasopharyngeal_replication.py",
+          "analysis/03_epithelial_infection_deseq2.py",
+          "analysis/04_docking_contacts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 64.4,
+    "submission": {
+      "files": 9,
+      "bytes": 882899
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7f439e6052cb8d248b378094e74b1820c4a34dd4c7838125f20187a6f97b1b81"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 823906
+  }
+}

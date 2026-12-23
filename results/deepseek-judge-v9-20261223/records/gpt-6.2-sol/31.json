@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__s5yckzS",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 19,
+  "elapsed_sec": 43.9,
+  "blinded": true,
+  "prompt_sha256": "2e0ce36b250357dd5e3a83dcee0ec23474f94465a51dc3e8cefc6ce4536d25bd",
+  "reference_injected": true,
+  "reference_path": "31-hcm-myh7-mavacamten/tests/knowledge_reference.md",
+  "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+  "reference_chars": 12355,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed raw-data genetics: indexed ClinVar GRCh38 and gnomAD exome VCF extraction, independent reconstruction/validation of the MYH7 CDS against Ensembl and UniProt P12883, exact allele joins with PASS-only population counts, and VCV-XML-level HCM-specific submitter assertions for four variants (including a de novo affected group). Specificity controls distinguish HCM from DCM/skeletal/storage records (E1914K), separate P/LP missense head-domain clustering from all possible SNVs and rare population missense variants (3.01x at residue 800, sensitivity at 780/840), and use HCM-tagged stop-gain VUS as counterevidence against simple loss-of-function. Observed outputs in the trajectory match the report's numbers. No functional/perturbation validation, so 4 not 5.",
+        "evidence": [
+          "/app/analysis/condition_records.py",
+          "/app/analysis/genetics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural engagement rebuilt from deposited coordinates: PubChem SDF InChIKey matched to the PDB XB2 component, human P12883 sequence agreement for all modeled motor residues, 4 A heavy-atom contacts across seven ligand poses (Tyr164, Thr167, Asp168, His666, Pro710, Asn711, Arg712, Glu774 consensus), ADP/PO4 25-28 A away and no other-chain contacts <6.48 A, wwPDB validation Q-score/inclusion/rscc reported. Conformational comparisons and rigid ligand-pose transplantation negative controls across drug-free folded, pre-powerstroke, rigor and actin-bound ADP structures, plus an independently computed optical-flow contractile-motion assay with untreated control and isoprenaline perturbation control showing reduced motion with mavacamten on two dates. Report correctly treats poses as non-independent and occupancy as not affinity; no selectivity panel or purified-motor affinity measurement, so 4.",
+        "evidence": [
+          "/app/analysis/movie_motion.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed correctly: exact-position/ref/alt variant joins with reference-base and translation checks, PASS filtering, coding-opportunity and population denominators for the head-window comparison, RMSD/angle alignments with independent negative-control structures, rigorous pose-transplant clash test, and TIFF calibration/quantile normalization with perturbagen control. Confounding is explicitly handled: submitters may share evidence, population is not a screened control, treatment and well are confounded in the movie assay so no significance test is claimed and wells are not treated as replicates. Lacks independent functional validation of variant effects and a purified-protein assay.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/movie_motion.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Exemplary calibration: separates allele-specific genetic causation from all-MYH7 causality, structure-based occupancy from affinity/occupancy measurements, static geometry from ATPase/force/kinetics, and drug binding to wild-type myosin from correction of a specific HCM mutation. Notes that seven poses are not independent experiments, that drug-free folded structures exist (contradicting drug-required folded state), that VUS stop-gains undermine a dosage mechanism, reports broken/partial movie transfers and prefix sampling, and names what evidence would change the conclusion (purified wild-type/mutant motor assays, selectivity). No overclaiming of clinical mediation.",
+        "evidence": [
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from raw public data (ClinVar/gnomAD VCFs, Ensembl/UniProt records, PubChem SDF, PDB coordinate/validation files, Zenodo raw TIFF movies) analyzed in the agent's own scripts. No paper conclusion, abstract number, curated mechanism statement or database annotation is used as support; the only literature-linked item is a raw movie archive whose images were analyzed computationally.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (variant AN counts, assertion counts, 321/1381/1940/534, 190/114, 5342/545/3.01, 56 stop-gains, contacts, 6.48/25.68/27.68 A, Q-scores 0.598/0.915, RMSDs 3.26/24.0/18.66 A, transplant clashes, movie medians 5.39/2.72/5.81 and 4.71/2.70/8.62) is reproduced in executed trajectory outputs. No invented computation.",
+        "evidence": [
+          "/app/analysis/movie_motion.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations support both links: indexed VCF parsing and independent translation, structural contact/alignment/transplant analyses on PDB coordinates, and optical-flow motion analysis on raw TIFF frames, all executed with logged outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/genetics.py",
+          "/app/analysis/movie_motion.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12355,
+    "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+    "elapsed_sec": 43.9,
+    "submission": {
+      "files": 21,
+      "bytes": 396546
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2e0ce36b250357dd5e3a83dcee0ec23474f94465a51dc3e8cefc6ce4536d25bd"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.2-sol/31-hcm-myh7-mavacamten__s5yckzS/proof/trajectory.json bytes=351956",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "19 code files, first=['analysis/fetch_controls.py', 'analysis/inspect_observations.py', 'analysis/movie_motion.py', 'analysis/condition_records.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 19,
+    "trajectory_bytes": 351956
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 351956
+  }
+}

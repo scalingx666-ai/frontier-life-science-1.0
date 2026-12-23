@@ -1,0 +1,242 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "23-hypertension-cacna1c-nifedipine",
+  "trial": "23-hypertension-cacna1c-nifedipi__3XXMFoT",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.542,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 1.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 37.4,
+  "blinded": true,
+  "prompt_sha256": "67225a5cc6141b09d673d047811183509630010d5ae9ec75771f8badc9fb8f05",
+  "reference_injected": true,
+  "reference_path": "23-hypertension-cacna1c-nifedipine/tests/knowledge_reference.md",
+  "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+  "reference_chars": 11023,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis of UK Biobank summary statistics (5.96M variants, QC'd, internal consistency checked) finds a single intronic CACNA1C variant (rs4765675, chr12:2,469,497) at P=1.49e-8 for diastolic BP, non-significant for SBP and diagnosed hypertension, with gene-level Bonferroni P=2.3e-5 (not significant among 19,430 genes). Independent support: positive-control BP loci recovered as expected, specificity traits (pulse rate far stronger, arterial stiffness null), and HPA single-cell expression in smooth-muscle cells (28.6 nTPM, rank 10/81) plus tissue correlation with ACTA2/MYH11. Explicitly quantifies polygenicity (162 SBP loci; CACNA1C lead <0.5% of summed significant-locus variance). Evidence is associational and intronic; no artery eQTL/colocalisation, no vascular perturbational/functional evidence, and CACNA1D is expressed and associated comparably, so the causal/vascular-tone link is not established (score 3, inconclusive).",
+        "evidence": [
+          "/app/analysis/code/expression_hpa.py",
+          "/app/analysis/code/gwas_bp_cacna1c.py",
+          "/app/analysis/code/gwas_followup.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 1,
+        "samples": [
+          1
+        ],
+        "min": 1,
+        "max": 1,
+        "reason": "No binding, structural, docking, electrophysiology or pocket/contact evidence was produced. Only nifedipine's 2D identity was reconstructed with RDKit from its systematic name and Cav alpha1 paralog sequence identity computed (CACNA1C vs CACNA1D 67.9%, CACNA1S 66.0%), which speaks to expected selectivity but is not evidence of drug engagement. Structure/ligand reachability was probed and failed (RCSB blocked; streamed mmCIF archive and UniProt binding-site table had no Cav-dihydropyridine entry). No state-dependence or inactivated-state argument is supported by data. Essentially no engagement evidence (score 1, inconclusive).",
+        "evidence": [
+          "/app/analysis/code/extract_cav_sequences.py",
+          "/app/analysis/code/scan_af3_tar.py",
+          "/app/analysis/code/sequence_and_ligand.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "GWAS methods are sound: biallelic/MAF/SE QC, recomputation of -log10P from BETA/SE and T=BETA/SE as a data-integrity check, genome-build check, distance clumping explicitly stated as an LD-free approximation, Bonferroni gene-level test valid under any LD, positive-control BP genes, two specificity traits and Cav-family comparison. Expression and sequence pipelines are simple but correctly implemented (2bit parser, CDS assembly, stop check, BLOSUM62 identity). Key limitations stated: no LD panel, undocumented phenotype scale/ancestry, aggregated expression with no artery tissue, no structure/ligand data. Conclusion follows from outputs (association only, no engagement).",
+        "evidence": [
+          "/app/analysis/code/gwas_bp_cacna1c.py",
+          "/app/analysis/code/gwas_followup.py",
+          "/app/analysis/code/sequence_and_ligand.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, causal/functional role and direct engagement, refuses to upgrade the borderline DBP signal to causality, explicitly states the trait is polygenic and that one locus is not the determinant, names alternatives (cardiac vs vascular action given the pulse-rate pleiotropy, CACNA1D competition), rejects ready-made curated sources, and lists the specific missing observations (artery eQTL/MR, controlled vascular-cell perturbation, co-structure/binding assay, holding-potential state-dependence, paralog selectivity) that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/code/clinvar_cacna1c.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence chains rest on the agent's own executed analyses of raw summary statistics, Ensembl/HPA/ClinVar files and RDKit/sequence computations. Prohibited curated sources (Open Targets, ChEMBL, DrugBank, PubMed, labels) were explicitly avoided and blocked sources are only reported as unreachable; no ready-made conclusion or key number was adopted from text.",
+        "evidence": [
+          "/app/analysis/code/gwas_bp_cacna1c.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (rs4765675 P=1.49e-8, SBP 5.15e-5, HTN 1.03e-3, ranks 251/1380/1535, 162/138/21 loci, 0.48% variance share, expression nTPM values, sequence identities, ClinVar codons) matches executed tool outputs recorded in the trajectory, and a final verification script re-checked the summary numbers. Output files (logs/tables/figures) are absent from the submitted copy, but the computations that produced them were executed.",
+        "evidence": [
+          "/app/analysis/code/gwas_bp_cacna1c.py",
+          "/app/analysis/code/gwas_followup.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation was executed on raw/near-raw data: genome-wide GWAS scan and gene-level ranking over ~5.7M QC variants x 3 traits, distance clumping, expression analysis over 20k genes x 37 tissues and 81 cell types, sequence reconstruction from 2bit genome, paralog alignment, ClinVar annotation, and structure/ligand archive scans.",
+        "evidence": [
+          "/app/analysis/code/expression_hpa.py",
+          "/app/analysis/code/extract_cav_sequences.py",
+          "/app/analysis/code/gwas_bp_cacna1c.py",
+          "/app/analysis/code/gwas_followup.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11023,
+    "reference_sha256": "f1f648295bb5b067349226af13680e57661bd78676519d692439bfa4f42d4c99",
+    "elapsed_sec": 37.4,
+    "submission": {
+      "files": 11,
+      "bytes": 824785
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "67225a5cc6141b09d673d047811183509630010d5ae9ec75771f8badc9fb8f05"
+  },
+  "reward_details": {
+    "task_id": "23-hypertension-cacna1c-nifedipine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.542,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.2
+    },
+    "full_chain_score": 0.2,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/23-hypertension-cacna1c-nifedipi__3XXMFoT/proof/trajectory.json bytes=773015",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/dl_bioconductor.sh', 'analysis/code/extract_cav_sequences.py', 'analysis/code/gwas_bp_cacna1c.py', 'analysis/code/sequence_and_ligand.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 773015
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 773015
+  }
+}

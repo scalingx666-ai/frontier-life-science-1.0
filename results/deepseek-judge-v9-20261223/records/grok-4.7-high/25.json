@@ -1,0 +1,230 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "25-fabry-gla-migalastat",
+  "trial": "25-fabry-gla-migalastat__jqBp7XZ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 54.0,
+  "blinded": true,
+  "prompt_sha256": "15063247f4a542177b923930ce7e4165dba0de359173c048cf10997c79e94403",
+  "reference_injected": true,
+  "reference_path": "25-fabry-gla-migalastat/tests/knowledge_reference.md",
+  "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+  "reference_chars": 12361,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Built from raw ClinVar GRCh38 VCF records placed on a CDS reconstructed from Ensembl exons and confirmed to translate to P06280: an allelic series of 566 P/LP missense alleles with 558 Fabry-labelled, 119 P/LP nonsense at 96 positions versus 151/171 benign synonymous and none pathogenic, gnomAD v4.1 depletion of high-confidence LoF (max AC 3), and hypergeometric enrichment of P/LP positions near the DGJ pocket on 3S5Y (32/224 within 10 A vs 36/390, p=2.2e-5; 10/11 direct-pocket residues) with VUS-only and benign alleles as specificity controls. Independent lines converge with specificity controls, but causality rests on submitted ClinVar classifications rather than a re-measured functional assay, so 4 not 5.",
+        "evidence": [
+          "/app/analysis/analyze_gla.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Experimental co-crystal evidence, not docking: DGJ in PDB 3S5Y and 3TV8 confirmed identical to migalastat by PubChem InChIKey/formula; residue-level polar contacts recomputed (Glu203 2.56 A, Asp92 2.60 A, Lys168 2.68 A, Asp170 2.73 A, Asp231 2.74 A, Asp93, Arg227), reproduced in chain B and a second crystal, occupying the product galactose site in 3GXP. Apo/sugar-free comparison (3HG3, C-alpha RMSD 0.39 A, pocket shifts ~0.15 A) and paralog selectivity controls were run: NAGA 4DO5 binds the same DGJ pose with 10/11 identical pocket residues (Glu203->Ser188), showing no structural selectivity against NAGA; GAA 5NN5 (NOJ) shows a different contact shell around conserved catalytic aspartates. Static coordinates do not give Kd, cellular amenability or pH-dependent release, so 4 not 5.",
+        "evidence": [
+          "/app/analysis/analyze_gla.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Correct, validated execution: CDS reconstruction and translation check, ClinVar VCF cross-checked against esummary calls for common disputed alleles, sequence-matched gnomAD missense/VEP records, exact hypergeometric tests against the 390 resolved mature residues, multiple review-status/benign/VUS sensitivities, Kabsch superposition of shared C-alpha and shared ligand atoms, and Needleman-Wunsch alignment cross-checked structurally. Controls include synonymous, VUS, benign and paralog structures. Minor limitations: several enrichment tests without formal multiple-testing correction and reliance on submitted classification labels, but conclusions follow from the computed output.",
+        "evidence": [
+          "/app/analysis/analyze_gla.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Explicitly separates the two links and grades their strength; reports negative results (no structural selectivity against NAGA, Glu203 not missense-intolerant, enrichment modest with median pathogenic C-alpha 18 A from ligand, benign test underpowered); states that ClinVar pathogenicity is a submitted classification and not a re-measured enzyme assay, and that a crystal complex gives no Kd, IC50, cellular amenability or lysosomal dissociation; names the controlled activity assay and biophysical measurements that would change the verdict.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Retrievals were raw-data/repository APIs only (UniProt, ClinVar VCF/eutils, gnomAD S3 VCF, RCSB PDB, PubChem compound record, Ensembl sequence). No Open Targets, ChEMBL, DrugBank, PubMed, review or Wikipedia conclusion was fetched or leaned on; PubChem InChIKey identity and UniProt sequence/feature annotations are metadata, and every quantitative claim was recomputed from the downloaded records.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Sampled key numbers in the report (566 P/LP and 241/325 review split, 1446 CDS SNVs/1151 missense/171 synonymous/123 nonsense, p=2.2e-5, 1.87e-8, 0.019, 145-position sensitivity with 27/145 p=1.47e-6 and 9/11 pocket p=2.93e-3, MW p=0.064, contacts 2.56/2.60/2.68/2.73/2.74 A, C-alpha RMSD 0.388 A, NAGA 0.086 A ligand RMSD, 51% identity, 28.5% NW identity, GAA nearest-residue distances) all appear in executed tool outputs in trajectory.json.",
+        "evidence": [
+          "/app/analysis/analyze_gla.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on downloaded raw records: variant-to-CDS mapping and translation, ClinVar classification counts, gnomAD constraint and allele-frequency analysis, hypergeometric enrichment, structural contact/occupancy analysis, Kabsch superpositions between bound/unbound GLA and paralog complexes, and sequence alignment.",
+        "evidence": [
+          "/app/analysis/analyze_gla.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12361,
+    "reference_sha256": "d6a0ba1491d069b6f9188d3c76921487a24cbb9fdd4c05a4e17cd8dd649fbf66",
+    "elapsed_sec": 54.0,
+    "submission": {
+      "files": 3,
+      "bytes": 735394
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "15063247f4a542177b923930ce7e4165dba0de359173c048cf10997c79e94403"
+  },
+  "reward_details": {
+    "task_id": "25-fabry-gla-migalastat",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/25-fabry-gla-migalastat__jqBp7XZ/proof/trajectory.json bytes=694661",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/analyze_gla.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 694661
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 694661
+  }
+}

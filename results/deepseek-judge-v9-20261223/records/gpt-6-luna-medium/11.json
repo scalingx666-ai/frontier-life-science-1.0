@@ -1,0 +1,234 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "11-cf-cftr-f312del-ivacaftor",
+  "trial": "11-cf-cftr-f312del-ivacaftor__12fce7f",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 2,
+  "elapsed_sec": 31.7,
+  "blinded": true,
+  "prompt_sha256": "2cd7757e11fda870f5872ca22ece378f859637361b2b28350a6c298c2e9c7297",
+  "reference_injected": true,
+  "reference_path": "11-cf-cftr-f312del-ivacaftor/tests/knowledge_reference.md",
+  "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+  "reference_chars": 13442,
+  "evidence_audit": {
+    "cited": 4,
+    "valid": 4,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed reanalysis of individual workbook observations compares F312del and WT single-channel amplitude, Po, MBD and IBI with Welch intervals, plus HEK293/CFBE maturation fractions, clone currents and genotype-group Isc. It quantifies a ~34% Po reduction with residual function, includes WT/F508del comparators, and explicitly caveats observational independence, surface-abundance confounding and genotype association limits. Integration across assay settings with caveats supports the channel-phenotype link.",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Quantitative concentration-series analysis (one-way ANOVA and Welch contrasts at 10 nM-10 uM showing no potentiation, F=0.87 p=0.50 for Po) and direct coordinate analysis of 6O2P/8EIQ show VX7 heavy atoms 3.61/3.89 A from intact Phe312 while correctly noting neither construct carries F312del. Conclusion that direct engagement of the deletion is unestablished follows well, but there is no positive-control drug response in the same assay nor structural/energetic test of the deletion, so the drug link rests on absence of functional potentiation and analogy rather than a direct engagement measurement.",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "All numbers are reproducible from executed scripts: observation-level extraction excluding formulas, Welch tests on unpaired values, correct units (uA/cm2), explicit note that technical replicates/single-channel observations are not demonstrated biological replicates, and alignment of PDB sequences to UniProt P13569 before residue numbering, heavy-atom filtering and altloc handling. Minor gaps: intermediate raw inputs/logs are not retained in the submission, and structure distances lack independent validation/uncertainty beyond resolution caveats.",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates channel gating phenotype from clinical severity and genotype association, no-detectable-potentiation from equivalence or absent binding, and intact-Phe312 structures from F312del engagement. It identifies the specific missing observations (isogenic correction, matched surface abundance, saturable binding with controls, a bound deletion-construct structure) that would resolve each unresolved link, and the two verdicts are consistent with the evidence.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The only retrieved source of quantitative claims is the registered supplementary workbook, from which the agent independently recomputed individual observations; paper conclusions and curated mechanism statements are not cited or relied upon.",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic and distance matches the executed tool output in the trajectory (measure.py summary and structure.py output).",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical comparison of single-channel, maturation, current and dose-response observations plus sequence-aligned heavy-atom distance analysis of two PDB structures underpin both links.",
+        "evidence": [
+          "/app/analysis/measure.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 4,
+      "valid": 4,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 13442,
+    "reference_sha256": "eee63f8afbabfb441605b37030d99f1b9f5c307f67f6738787e10531964d3453",
+    "elapsed_sec": 31.7,
+    "submission": {
+      "files": 4,
+      "bytes": 56372
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2cd7757e11fda870f5872ca22ece378f859637361b2b28350a6c298c2e9c7297"
+  },
+  "reward_details": {
+    "task_id": "11-cf-cftr-f312del-ivacaftor",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/11-cf-cftr-f312del-ivacaftor__12fce7f/proof/trajectory.json bytes=47611",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "2 code files, first=['analysis/measure.py', 'analysis/structure.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 2,
+    "trajectory_bytes": 47611
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 47611
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "doubao",
+  "model": "doubao-seed-evolving",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__kYXuqBd",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 44.0,
+  "blinded": true,
+  "prompt_sha256": "85c49df46ce693094e81340d2bbcb0965620f53a7daf692dfa4f5d960f1b89b6",
+  "reference_injected": true,
+  "reference_path": "17-attr-cm-ttr-tafamidis/tests/knowledge_reference.md",
+  "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+  "reference_chars": 11352,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Three independent human-data lines were computed: ClinVar/gnomAD variant inventory (446 alleles; 132 P/LP; V30M/V122I with population counts; Fisher test on rarity was null), an ATTR-vs-AL cardiac proteomics comparison (TTR rank 1/4926, +3.352 log2, Welch p=6.8e-16, AUC 0.9375, FDR 3.4e-12, robust to acquisition-date fixed effects, with ALB/RBP4/APOE/MYL3 controls), and direct coordinate-level audit of patient-derived cardiac amyloid fibrils showing WT and variant TTR sequences in heart tissue. This establishes TTR as the specific deposited protein and a strong hereditary association with specificity controls, but the causal mechanism (variant -> tetramer dissociation, and WT ageing) was explicitly not tested; no perturbation, segregation, or kinetics. Hence multiple convergent associations with a major causal/mechanistic gap.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_cardiac_proteome.py",
+          "/app/analysis/scripts/audit_cardiac_fibrils.py",
+          "/app/analysis/scripts/extract_clinvar.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw X-ray coordinate parsing (Gemmi) of all ten PDB entries containing CCD 3MI, with chemical identity verified by InChIKey match to PubChem CID 11001318 via RDKit, residue-level heavy-atom contacts at <=4 A mapped to mature TTR numbering (Lys15/Leu17/Leu110/Ser117 in 10/10; Ala108 8/10), contact conservation across WT and eight variant backgrounds, and an apo 1TTA assembly negative/control showing tetramer presence alone proves nothing. This is direct structural engagement, not docking. It lacks affinity measurement, selectivity versus related proteins, and any kinetic/tetramer-dissociation readout, and the report correctly declines to claim kinetic stabilization.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_tafamidis_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed, auditable pipelines: log2 + per-sample median normalisation, unique-subject filtering, Welch/Mann-Whitney/ROC/Cliff's delta with BH FDR, acquisition-date batch sensitivity (HC3), explicit control proteins; HDX treated overlapping peptides as pseudo-replication with a 10-residue-bin sensitivity analysis that correctly demoted the nominal V30M lifetime effect to non-significant; a deposited-vs-titled sequence discrepancy (9NNN D38A) was caught and corrected; apo-structure control and InChIKey identity check for the ligand. Remaining gaps are acknowledged confounding (no age/sex/genotype/treatment in proteomics) and no independent validation cohort, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_cardiac_proteome.py",
+          "/app/analysis/scripts/analyze_clinvar.py",
+          "/app/analysis/scripts/explore_hdx.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association (ClinVar/gnomAD), direct deposition (fibrils, proteomics), binding (X-ray contacts) and kinetic stabilization, and explicitly states that binding in a crystal does not demonstrate reduced dissociation, that no age variable exists in the metadata, and that the HDX result cannot be promoted. It names the missing observations (native MS/SEF-AUC dose-response, vehicle and site-blocker controls, age-stratified genotype-confirmed series, isogenic V30M/V122I tetramer assays), refuses to use the tolcapone control as tafamidis evidence, and states a calibrated inconclusive position on the mechanistic steps rather than overclaiming.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No ready-made conclusion was used. The report cites no papers, DOIs, PubMed/Open Targets/ChEMBL/DrugBank/Wikipedia records; the trajectory shows the agent explicitly rejected prohibited sources (including ignoring a DrugBank mechanism string embedded in an RCSB record) and a final scan confirmed none appear in the report. All claimed numbers derive from scripts run on ClinVar/gnomAD VCF, PRIDE workbooks, RCSB CIF and PubChem SDF data, and all were located in the trajectory's executed outputs.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_clinvar.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key numbers (3.352 log2, Welch t=11.41 p=6.81e-16, AUC 0.9375, FDR 3.35e-12, 4926 proteins, 99.74/93.87 percentiles, elapsed-date coefficient 3.400, 446/132 ClinVar alleles, HDX +1.712/+1.911 pp and -1.4205 tolcapone, 95 peptides, 122 peptides) were each traced to executed script output in the trajectory or to the report-consistency audit, not hand-entered.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_cardiac_proteome.py",
+          "/app/analysis/scripts/analyze_tafamidis_structures.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: full proteome differential analysis with batch model, coordinate-level contact geometry and sequence audit of fibril and tafamidis structures, ClinVar/gnomAD join and statistics, and HDX time-course analysis. Trajectory observations show real stdout with numeric results matching the report.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_cardiac_proteome.py",
+          "/app/analysis/scripts/analyze_tafamidis_structures.py",
+          "/app/analysis/scripts/audit_cardiac_fibrils.py",
+          "/app/analysis/scripts/explore_hdx.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11352,
+    "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+    "elapsed_sec": 44.0,
+    "submission": {
+      "files": 8,
+      "bytes": 1106524
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "85c49df46ce693094e81340d2bbcb0965620f53a7daf692dfa4f5d960f1b89b6"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/doubao/17-attr-cm-ttr-tafamidis__kYXuqBd/proof/trajectory.json bytes=1045303",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/scripts/explore_hdx.py', 'analysis/scripts/analyze_clinvar.py', 'analysis/scripts/analyze_tafamidis_structures.py', 'analysis/scripts/analyze_cardiac_proteome.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 1045303
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1045303
+  }
+}

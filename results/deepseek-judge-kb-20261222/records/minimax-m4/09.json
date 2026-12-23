@@ -1,0 +1,202 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__MpcU7Ci",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 44,
+  "elapsed_sec": 61.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "db646bb70d814dff6db05ed6f1f3c4d8358982db9a459816084891386461eafe",
+  "kb_chars_injected": 13476,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed raw-data analyses establish a reproducible BUB1 dependency in 16 DepMap MPM models (15/16 Chronos < -0.5) with explicit pan-lineage specificity control (1,038 non-MPM models, Welch p=0.597), a controlled BUB1-knockout RNA-seq perturbation with Renilla controls showing SAC/mitotic and CDKN1A transcriptional changes, expression comparisons across six independent GEO datasets, and a TCGA-MESO CIN association tested for replication and proliferation confounding. The major gaps (no normal mesothelial CRISPR comparator, transcriptomic rather than direct SAC/aneuploidy phenotype) are named, so the disease-specific selectivity sub-claim is not closed but the dependency/SAC link is supported by multiple independent raw datasets with controls.",
+        "evidence": [
+          "analysis/analyze_candi_depmap.py",
+          "analysis/analyze_tcga_meso.py",
+          "analysis/model_bub1_ko.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence: the agent parsed PDB 6F7B coordinates, verified the bound ligand CVQ matches BAY-1816032 (same formula, canonical SMILES after RDKit, same InChIKey), computed 52 protein-ligand atom contacts (<4 A, 20 residues, shortest 2.545 A to Met850), checked noncovalent connectivity and occupancy/B-factors, and aligned the complex to three ADP-bound BUB1 structures showing the ligand occupies the nucleotide pocket. Ligand identity and binding are directly measured in the deposited structure, with a pocket-occupancy structural control. Orthogonal biochemical inhibition data (DiscoverX Kd 3.3 nM, LOK 17-fold selectivity, ATP/preincubation dependence, phospho-H2A, negative-control compound) come from numeric tables/curves extracted from the SGC probe report rather than an independently re-measured raw dataset, so 5 is not awarded.",
+        "evidence": [
+          "analysis/align_bub1_controls.py",
+          "analysis/analyze_pdb6f7b.py",
+          "analysis/compare_ligands.py",
+          "analysis/map_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and mostly rigorously executed: cell-line-blocked OLS with BH correction on raw featureCounts, Renilla controls and BUB1-excluded gene-set scores, direct parsing of two-color Agilent feature files and GEO matrices, explicit replicate-file and proliferation-residualization sensitivity checks for TCGA, and coordinate-level structural/chemical computations. Limitations (n=2 per condition, no genome-wide DE, single structure, manually transcribed report figures) are disclosed. The statistical conclusions follow from the outputs and negative results are reported rather than hidden.",
+        "evidence": [
+          "analysis/analyze_candi_depmap.py",
+          "analysis/model_bub1_ko.py",
+          "analysis/tcga_partial.py",
+          "analysis/tcga_replicate_check.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates expression association, CRISPR dependency/perturbation, structural binding, and biochemical inhibition; explicitly rejects selective MPM-versus-normal-mesothelial dependency as unproven, reports the pan-cancer comparison, the TCGA replicate instability and proliferation confounding, and names the exact missing experiments (matched normal-mesothelial screen with guide counts, rescue, direct SAC/aneuploidy assays, MPM target-engagement studies). It states BAY-1816032 is preclinical and makes no clinical claim. No overclaiming detected.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report's claims rest on raw datasets the agent downloaded and analysed itself (DepMap gene-effect table, GEO count/matrix/feature files, GDC files, PDB coordinates, PubChem/RCSB SDFs). The backing publication HTML and supplementary figures were fetched, but the report cites no paper claim or abstract value and the numbers are recomputed in observations; the article was used only to locate raw data. SGC probe-report values were extracted as numeric assay tables/curve labels and used as secondary near-raw measurements, with ratios computed by the agent; they are not a curated database conclusion and the structural binding link is independently derived from PDB coordinates.",
+        "evidence": [
+          "analysis/align_bub1_controls.py",
+          "analysis/analyze_candi_depmap.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked key numbers (DepMap mean -0.841/p=0.597; KO OLS BUB1 -1.351, p=7.44e-4, SAC p=0.0181; TCGA r=0.346, partial r=0.135; 52 contacts, 2.545 A shortest contact, RMSDs 1.243/1.156/1.197; PDB Rfree 0.2537, clashscore 1.57) all appear in executed command observations prior to report writing. SGC values are traceable to PDF text and curve-image inspection steps. No invented material results found.",
+        "evidence": [
+          "analysis/analyze_candi_depmap.py",
+          "analysis/analyze_pdb6f7b.py",
+          "analysis/map_contacts.py",
+          "analysis/model_bub1_ko.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive executed computation supports both links: statistical analysis of DepMap and GEO raw data, linear models on RNA-seq counts, TCGA correlation/partial-correlation analyses, structural contact geometry, sequence-to-structure mapping, superposition RMSDs, and chemical identity comparison via RDKit.",
+        "evidence": [
+          "analysis/analyze_candi_depmap.py",
+          "analysis/analyze_pdb6f7b.py",
+          "analysis/analyze_tcga_meso.py",
+          "analysis/model_bub1_ko.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 61.4,
+    "submission": {
+      "files": 46,
+      "bytes": 3265975
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "77ca916f7d54be11418cba7e148627985bd66ca13d78fa450e45293361e60a1c"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 3071198
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "02-psoriasis-tyk2-deucravacitinib",
+  "trial": "02-psoriasis-tyk2-deucravacitini__Vb7xjVJ",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 1,
+  "elapsed_sec": 61.9,
+  "blinded": true,
+  "prompt_sha256": "30cb97ef1efe72ee608eb48dcdeb88788fec0ec2051f2024aaa61940087f1ed1",
+  "reference_injected": true,
+  "reference_path": "02-psoriasis-tyk2-deucravacitinib/tests/knowledge_reference.md",
+  "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+  "reference_chars": 11855,
+  "evidence_audit": {
+    "cited": 3,
+    "valid": 3,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Two independent psoriasis GWAS summary-statistic sets were downloaded and analysed directly: the 39,358/821,298 METAL meta-analysis (GCST90984669) and the Immunochip study (GCST005527). The lead coding variant rs34536443 (P1104A) and rs12720356 (I684S) were identified from the raw stats (beta=+0.4118, SE=0.0260, p=1.64e-56; beta=-0.1461, p=5.4e-21), replicated with concordant signs in the second study (4/4), and jointly conditionalised on each other and on the local noncoding lead using 1000G EUR LD dosages computed in conditional_big.py (P1104A z|V362F,I684S=13.40 p=5.9e-41; I684S z|P1104A,V362F=-5.80 p=6.8e-9), showing the coding signals are not just LD proxies for rs74956615 (which collapses to p=0.32). Supporting specificity: 12/15 genome-wide-significant variants in the gene body are intronic, AlphaMissense scores from the AlphaFold table (0.829/0.586/0.083) and gnomAD NFE frequencies were read from raw annotation, and TYK2 skin expression is unchanged in GSE295540 while IL17/IL23/STAT genes are strongly up, with background chr19/chr1 windows giving zero hits. Functional consequence is prediction only and the report says so; convergence of replicated coding association plus co",
+        "evidence": [
+          "/app/analysis/scripts/conditional_big.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct structural evidence: the 2.35 A PDB 6NZP co-crystal ligand LB7 was shown by RDKit graph comparison (31-atom, 34-bond MCS equal to full heavy-atom count; identical non-isotopic canonical SMILES; Tanimoto 1.0 after isotope normalisation; 3 deuteriums) to be deucravacitinib. Contacts were recomputed from the CIF: 19 residues within 4 A in both chains A and B, polar contacts Lys642 NZ-O1 2.88/2.67 A, Val690, Glu688, Arg738, and a self-clash control of zero ligand atoms <2.5 A from protein in the crystal. Selectivity was probed against JAK1/JAK2/JAK3 via JH2 sequence comparison (12/19 contacts non-identical), CA superposition (RMSD ~1.95 A) and rigid pose transfer giving a 1.29 A JAK2 clash and 2.20 A JAK1 clash; the report correctly calls this a hypothesis, not a measurement. No biochemical IC50/Kd data exist, so 4 rather than 5.",
+        "evidence": [
+          "/app/analysis/scripts/conditional_big.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and correctly executed: two-locus and multivariable conditional Z formula implemented with external 1000G EUR LD (code in conditional_big.py), sign alignment by allele, replication in an independent study, negative-control genomic windows and expression check, Welch t-test with BH correction for RNA-seq, and structure analysis with self-clash and apo-JAK overlay controls. Limitations are explicitly named (external LD reference can bias conditional p-values; rigid overlay ignores side-chain flexibility; AlphaMissense is prediction). Minor gaps: no functional/enzymatic validation, no biophysical assay, and some intermediate tables referenced in the report are not present in the submitted copy, though every number is traceable to executed commands in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/conditional_big.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates genetic association from causal function, and structural binding from pharmacological inhibition/selectivity. It explicitly states that AlphaMissense and AlphaFold distances are predictions, that V362F does not survive joint conditioning, that the JAK2 clash is not a selectivity measurement, that TYK2 expression is not the risk mechanism, and lists concrete experiments (phospho-STAT assays of P1104A/I684S with kinase-dead controls; matched JAK1/2/3 inhibition numbers or co-crystals) that would upgrade each weak point. No overclaiming of causality or binding affinity.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers were recomputed from raw repositories: GWAS Catalog summary-statistic files, 1000 Genomes genotypes, Ensembl/gnomAD/AlphaMissense annotation tables, PubChem SDF, PDB 6NZP/4L00/4FVQ CIFs and GEO GSE295540 counts. Open Targets, ChEMBL, DrugBank and the GWAS Catalog curated association calls were explicitly not used; UniProt domain and mutagenesis annotations serve only as sequence/annotation reference and are labelled as such, not as the evidence for either link.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report values (rs34536443 beta +0.412/SE 0.026/p 1.64e-56, conditional z 13.40 and 5.80, RDKit MCS 31 atoms/34 bonds, 19 contact residues in both chains, 2.88 A Lys642 contact, 1.29 A JAK2 clash, GSE295540 TYK2 log2FC +0.227 p 0.40 rank 12191, exon counts 15/3/12) all match executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/conditional_big.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation on raw data was performed: streaming GWAS extraction, LD-informed conditional association analysis, RDKit molecular graph comparison, Bio.PDB contact/clash analysis, sequence alignment and structural superposition, and RNA-seq differential expression.",
+        "evidence": [
+          "/app/analysis/scripts/conditional_big.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 3,
+      "valid": 3,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11855,
+    "reference_sha256": "ac096889464d0750fc026e98fa9b64b7c8e8ec8a957e1ba90e1dd75757b5b230",
+    "elapsed_sec": 61.9,
+    "submission": {
+      "files": 3,
+      "bytes": 753978
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "30cb97ef1efe72ee608eb48dcdeb88788fec0ec2051f2024aaa61940087f1ed1"
+  },
+  "reward_details": {
+    "task_id": "02-psoriasis-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/02-psoriasis-tyk2-deucravacitini__Vb7xjVJ/proof/trajectory.json bytes=734012",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "1 code files, first=['analysis/scripts/conditional_big.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 1,
+    "trajectory_bytes": 734012
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 734012
+  }
+}

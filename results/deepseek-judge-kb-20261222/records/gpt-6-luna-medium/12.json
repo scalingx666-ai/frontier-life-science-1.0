@@ -1,0 +1,195 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__670f98b",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 32.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "25252fd1362d36beb7ed350443119761cc5c9d4c5e9519620ce40e75a4976b6a",
+  "kb_chars_injected": 16278,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Executed group-mean/ratio analysis of workbook observation-level growth values: Fig 1J THOC2/ALYREF knockdowns across 786-O, A498, HKC8; Fig 1L 786-O EV vs HIF-2A WT rescue under each guide with sgCtrl baseline control; Fig 3H/I EV/SOCS3/SOCS3+GFP/SOCS3+HIF-2A. Shows partial, line-dependent rescue supporting a HIF-2A contribution in 786-O, correctly noting A498 lacks rescue and that upstream perturbations alone do not identify HIF-2A. Major gaps: no integration of the measured EPAS1/HIF2a expression/transcript data (Fig 2L, 2M-S, Supp Fig 2) with the rescue, no direct EPAS1 loss perturbation, and Fig 3 model labels are absent. So quantitative rescue with controls in one line, but context/expression integration incomplete.",
+        "evidence": [
+          "analysis/values.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Independent structural computation on 7W80: ligand 72Q (synonym Belzutifan, formula C17H12F3NO4S) heavy-atom distances to both chains (chain B min 2.93 A, chain A 7.14 A), 22 contact residues within 4 A, global alignment mapping to human EPAS1 Q99814 with all contacts matching, mouse species and 2.754 A resolution explicitly read from mmCIF. Plus quantitative drug-response analysis of Fig S2B normoxic DMSO vs belzutifan vs PT2399 comparator for NDRG1/GLUT1/VEGF/cyclin D1 and HIF2a transcript, with correct physical-versus-functional framing. Gaps for a 5: hypoxia rows were computed but not discussed, no dose/affinity or human-protein binding measurement, and no oxygen-matched analysis in the text.",
+        "evidence": [
+          "analysis/metadata.py",
+          "analysis/structure.py",
+          "analysis/values.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "All reported numbers trace to executed commands and printed outputs in the trajectory; group means preserve cell-line, oxygen and compound structure; ratios are of arithmetic means; no inferential p-values given and replicate independence explicitly flagged. Structural analysis is reproducible, uses deposited chain numbering with biopython alignment to human sequence, checks both chains, heavy atoms only, and metadata script reads species/ligand/resolution fields. Minor issues: hard-coded row/column indices without label assertions, Fig 3 model identity not resolved, and some ratio comparisons lack error estimates; still sound and traceable.",
+        "evidence": [
+          "analysis/metadata.py",
+          "analysis/structure.py",
+          "analysis/values.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report carefully separates mouse construct direct contact from human binding, functional pathway response from physical engagement, partial rescue from universal dependence, and does not treat PT2399 as belzutifan or infer clinical efficacy. It names competing explanations (overexpression bypass, incomplete rescue, upstream effects) and the decisive missing observations (human HIF-2A complex/purified binding, direct EPAS1 loss with editing-resistant rescue). Conclusions are proportional to the executed evidence and two-link grading is consistent.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims derive from the downloaded numeric workbooks, PDB 7W80 coordinates and UniProt sequence; no paper conclusions, figures or curated mechanism statements are cited or used. Metadata fields (compound synonym, species) are database metadata, not answer lookup.",
+        "evidence": [
+          "analysis/structure.py",
+          "analysis/values.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every quantitative value in the report matches printed script output in the trajectory (group means, ratios, contact distances, residues, resolution, species). No invented results.",
+        "evidence": [
+          "analysis/structure.py",
+          "analysis/values.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation on observation-level workbook values (group statistics and ratios across figures) and on atomic coordinates (pairwise alignment, heavy-atom distance matrix, ligand-contact mapping to human sequence).",
+        "evidence": [
+          "analysis/metadata.py",
+          "analysis/structure.py",
+          "analysis/values.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 32.9,
+    "submission": {
+      "files": 5,
+      "bytes": 73680
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "ab787c5585ee3457c49c103dd01d44d1e5c1bba23c59c7acc50f036866f2c12e"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 64978
+  }
+}

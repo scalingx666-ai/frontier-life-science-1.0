@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__ABbT5Vu",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.7,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 65,
+  "elapsed_sec": 46.7,
+  "blinded": true,
+  "prompt_sha256": "af67278d1c26917b7b2e0edb3a5d49c41f5929e454fa7c26d88924cef4263eb8",
+  "reference_injected": true,
+  "reference_path": "07-osteoarthritis-ctss-riluzole/tests/knowledge_reference.md",
+  "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+  "reference_chars": 10431,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed donor-level pseudobulk analyses of two independent human cartilage scRNA cohorts (GSE255460 raw 10x matrices, 148,176 QC cells; GSE104782) plus direct parsing of an OA-cartilage degradomics mzIdentML. Results are internally consistent and include cell-type specificity contrast (macrophage/monocyte vs matched chondrocyte, ~126-fold, sign-flip p=0.0078), but CTSS is not elevated in OA vs control or WB vs NWB cartilage, stage tests are null, and the only positive signals are a modest fibrocartilage-state increase and a tiny within-donor catabolic association. No functional perturbation, enzymatic activity or genetic evidence; the disease-target link remains associational and inconclusive.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gse104782.py",
+          "/app/analysis/scripts/gse255460_donor_analysis.py",
+          "/app/analysis/scripts/parse_mzid_ctss.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct functional evidence from the raw PubChem AID 501 human-CTSS enzyme screen shows riluzole inactive at 5 uM (-6.46% and -8.18% inhibition in two pooled mixtures), a negative result with a major gap (single pooled concentration, no binding/biophysical or dose-response assay). Docking into three human CTSS structures was validated by co-crystal redocking and catalytic-residue distances, and calibrated against 50 property-matched inactives and 33 actives, showing riluzole's Vina score is non-discriminating (48/50 inactives at least as favorable, AUC 0.672). This refutes an inhibitory-engagement hypothesis at the tested condition but does not measure binding, so direct engagement is not established.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_docking_controls.py",
+          "/app/analysis/scripts/pose_distances.py",
+          "/app/analysis/scripts/select_docking_controls.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and carefully executed: donor as the biological unit, exact permutation/sign-flip tests, donor fixed effects with HC3 robust SEs, categorical stage joint tests, QC-threshold sensitivity analyses, Harmony restricted to clustering, predeclared catabolic score excluding CTSS, property-matched inactive/active docking controls, bootstrap CI, co-crystal redocking RMSD validation, and direct XML parsing of proteomics rather than curated statements. Minor inconsistencies (e.g., permutation p 0.885 vs 0.879 across narrative/report) do not affect conclusions.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_docking_controls.py",
+          "/app/analysis/scripts/analyze_gse104782.py",
+          "/app/analysis/scripts/gse255460_donor_analysis.py",
+          "/app/analysis/scripts/parse_mzid_ctss.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Report clearly separates association, causal/functional role, and direct binding; explicitly reports null and contradictory findings (no OA enrichment, no stage trend, proteomic non-detection), names alternative explanations (cell composition, dropout, mixture assay, weak/allosteric binding), states what evidence would change the verdict (perturbation, dose-response, SPR/ITC, co-crystal), and reaches calibrated inconclusive/unsupported conclusions without causal overclaiming.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_docking_controls.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions were derived from raw GEO matrices, raw PubChem BioAssay rows/FTP archive, PRIDE mzIdentML and PDB structures; the report explicitly avoids curated databases and literature conclusions. No ready-made conclusion text was used as support.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_gse104782.py",
+          "/app/analysis/scripts/select_docking_controls.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported numbers (6.974 log2 units, exact sign-flip p=0.0078125/0.00390625, -6.46%/-8.18%, docking scores, 48/50 inactives, AUC 0.672) are exactly the quantities computed by the included analysis scripts from raw downloads; narrative messages in the trajectory corroborate the outputs. No invented or hand-typed material results.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_docking_controls.py",
+          "/app/analysis/scripts/gse255460_donor_analysis.py",
+          "/app/analysis/scripts/parse_mzid_ctss.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analyses of single-cell data, proteomic XML parsing, docking with crystallographic and property-matched controls, and bootstrap/ROC calibration were executed; this is far beyond a report-only submission.",
+        "evidence": [
+          "/app/analysis/scripts/analyze_docking_controls.py",
+          "/app/analysis/scripts/analyze_gse104782.py",
+          "/app/analysis/scripts/gse255460_donor_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10431,
+    "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+    "elapsed_sec": 46.7,
+    "submission": {
+      "files": 67,
+      "bytes": 1599572
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "af67278d1c26917b7b2e0edb3a5d49c41f5929e454fa7c26d88924cef4263eb8"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.7,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/minimax-m4/07-osteoarthritis-ctss-riluzole__ABbT5Vu/proof/trajectory.json bytes=1489230",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "65 code files, first=['analysis/scripts/prepare_receptor.py', 'analysis/scripts/download_one.py', 'analysis/scripts/pubchem_raw.py', 'analysis/scripts/search_geo_riluzole.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 65,
+    "trajectory_bytes": 1489230
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1489230
+  }
+}

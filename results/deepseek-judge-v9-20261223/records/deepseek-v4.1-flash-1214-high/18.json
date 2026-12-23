@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "deepseek-v4.1-flash-1214-high",
+  "model": "DeepSeek-V4.1-Flash-1214-high",
+  "task": "18-migraine-cgrp-erenumab",
+  "trial": "18-migraine-cgrp-erenumab__ZaXbxVr",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 60.6,
+  "blinded": true,
+  "prompt_sha256": "cd7a0c6d2473d5c383f29d24b7f1a589b83da0fdff381e12a37c86a4bf3a92ac",
+  "reference_injected": true,
+  "reference_path": "18-migraine-cgrp-erenumab/tests/knowledge_reference.md",
+  "reference_sha256": "c82afdd1b8840e7787a330fb0bb9625c53ba7e5c969bfe9b106da17b6c9f99fc",
+  "reference_chars": 12635,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The agent executed a genuine raw-summary-statistics analysis across GCST90000016, FinnGen and UKB, replicated a genome-wide migraine signal at rs1496162 (pooled OR 1.0445, P=1.37e-14, Q heterogeneity 0.073), checked GTEx eQTL/DAP-G signals and 1000G LD (r2~0.02-0.03), and explicitly found no genome-wide association at CALCRL or RAMP1. Thus evidence exists only for a neighbouring calcitonin-family (CALCB/CALCA, gene unresolved) locus, not for the declared receptor target; the receptor link remains a well-powered null/associational signal at best, so score 2.",
+        "evidence": [
+          "/app/analysis/compute_ld.py",
+          "/app/analysis/extract_harmonized_gwas.py",
+          "/app/analysis/genetic_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The executed structural analysis parses PDB 6UMG and measures residue-level antibody-receptor contacts at 4 A (heavy chain 17 CALCRL + 6 RAMP1, light chain 7 CALCRL, min distances 2.41-2.78 A), repeats the pattern in the second crystal copy, and independently maps contacts onto CGRP-bound 6E3Y by sequence alignment and C-alpha superposition (167 atoms, RMSD 1.75 A, 12 CALCRL + 1 RAMP1 shared contacts, min Fab-CGRP separation 0.37 A, 497 atom pairs <3 A). This is direct structural engagement evidence with internal replication and a steric-competition analysis, though no selectivity/negative-control antibody or solution binding is included, so 4 and the engagement link is supported while blockade is correctly left as prediction.",
+        "evidence": [
+          "/app/analysis/structural_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and executed: inverse-variance fixed-effect meta-analysis using independent cohorts only (avoiding FinnGen sample overlap), Cochran's Q heterogeneity, one-sided genome-wide thresholds with window boundaries, eQTL fine-mapping and LD comparisons in 503 EUR genotypes, and sequence-identical C-alpha superposition with second-copy consistency in the structural analysis. Limitations acknowledged (LD proxy not full colocalization, GTEx lacks trigeminal ganglion, different structure conditions). Minor weaknesses: no formal colocalization model, no selectivity/negative-control structure, and intermediate output files are absent from the submitted analysis directory although the computations and results are traceable in the trajectory.",
+        "evidence": [
+          "/app/analysis/compute_ld.py",
+          "/app/analysis/extract_gwas.py",
+          "/app/analysis/genetic_summary.py",
+          "/app/analysis/structural_contacts.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report is unusually well calibrated: it separates association, causal-gene assignment and direct engagement, refuses to resolve CALCA vs CALCB, states that CALCRL/RAMP1 lack migraine association, labels binding as directly observed structurally but signalling blockade only as a strong geometric prediction, names tissue gaps and alternative explanations, and specifies concrete experiments (cAMP dose-response with isotype control, SPR/BLI, trigeminal eQTL/fine-mapping) that would change the verdict. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every link is derived from data the agent downloaded and analysed (GWAS Catalog summary statistics, FinnGen tabix files, GTEx API eQTL/fine-mapping, 1000 Genomes genotypes, RCSB coordinate files). No curated association/mechanism conclusion, abstract, review or database record was adopted as support; PDB entry titles were used only to identify structures (metadata), and all contact, LD, meta-analysis and superposition numbers were recomputed in executed scripts.",
+        "evidence": [
+          "/app/analysis/genetic_summary.py",
+          "/app/analysis/structural_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers were checked against tool outputs in the trajectory: rs1496162 meta P=7.683e-10, pooled beta=0.043576/P=1.3676e-14/OR=1.0445/Q=3.213, FinnGen triptan P=6.859e-7, CALCRL min P=0.006383, FinnGen min P=6.813e-5, RAMP1 min P=0.001788, CALCB eQTL P=2.12e-10/PIP 0.186, CALCRL arterial P=1.75e-72/PIP 0.984, LD r2 0.021-0.032, contacts (17/6/7/0), shared contacts 12+1, RMSD 1.7537, min Fab-CGRP 0.371 A and 497 pairs <3 A, CALCA distance 9170 bp. All are produced by executed commands; no hand-entered or invented material result found.",
+        "evidence": [
+          "/app/analysis/genetic_summary.py",
+          "/app/analysis/structural_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: GWAS region extraction and fixed-effect meta-analysis with heterogeneity, eQTL/DAP-G and LD computation from phased genotypes, and atomic-contact/superposition analysis of PDB coordinate files. Both claimed links rest on executed analysis.",
+        "evidence": [
+          "/app/analysis/compute_ld.py",
+          "/app/analysis/genetic_summary.py",
+          "/app/analysis/structural_contacts.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12635,
+    "reference_sha256": "c82afdd1b8840e7787a330fb0bb9625c53ba7e5c969bfe9b106da17b6c9f99fc",
+    "elapsed_sec": 60.6,
+    "submission": {
+      "files": 7,
+      "bytes": 830595
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "cd7a0c6d2473d5c383f29d24b7f1a589b83da0fdff381e12a37c86a4bf3a92ac"
+  },
+  "reward_details": {
+    "task_id": "18-migraine-cgrp-erenumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/deepseek-v4.1-flash-1214-high/18-migraine-cgrp-erenumab__ZaXbxVr/proof/trajectory.json bytes=804790",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/extract_gwas.py', 'analysis/genetic_summary.py', 'analysis/structural_contacts.py', 'analysis/compute_ld.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 804790
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 804790
+  }
+}

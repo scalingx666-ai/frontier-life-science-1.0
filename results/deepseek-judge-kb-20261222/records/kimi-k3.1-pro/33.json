@@ -1,0 +1,189 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "33-asthma-nos2-beclomethasone",
+  "trial": "33-asthma-nos2-beclomethasone__CYja6fj",
+  "reward": 0.692,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 2.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 52.9,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "0e945a5b89c60b177515b1560a8048e9ca562b21383b81b24ec639dd5820d924",
+  "kb_chars_injected": 15940,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed raw-count analysis of GSE161245 bronchial epithelium (55 libraries; DESeq2 transcriptome-wide BH-adjusted mild 2.61 log2FC p=4.8e-6, severe 2.38 p=6.2e-4) converges with an independent airway cohort GSE67472 (62 asthma vs 43 healthy, delta 0.44 log2, Welch p=1.25e-7). Specificity is addressed by the Th2-high subtype stratification (Th2-high vs healthy 0.64, Th2-high vs Th2-low 0.56, Th2-low vs healthy null 0.08 p=0.36), HC3 age/sex adjustment, non-monotonic severity check, re-verified positive control genes (POSTN/SERPINB2/CLCA1) and a cytokine/1400W A549 perturbation with controls. Evidence is transcript-level only (no protein/activity/causal asthma rescue), so it reaches convergent association with specificity controls, not a demonstrated causal disease role.",
+        "evidence": [
+          "analysis/analyze_rnaseq.py",
+          "analysis/array_and_allergen_final.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No direct engagement evidence was produced. The agent performed an RDKit/InChIKey identity check of beclomethasone (CID 20469), BDP (21700) and the 17-monopropionate (62965) and an exact-match audit of all 17 deposited human P35228 structures' non-polymer descriptors, finding no beclomethasone ligand in any entry (a negative structural screen, not binding data). It correctly notes this neither proves absence of engagement nor establishes the glucocorticoid-receptor-mediated indirect route, and never docked or measured affinity. A negative identity screen with chemical-identity controls is a weak, inconclusive result, not structural engagement evidence.",
+        "evidence": [
+          "analysis/analyze_rnaseq.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are appropriate and correctly executed on raw data: DESeq2 on raw counts with BH across features, Welch/Mann-Whitney sensitivity checks, HC3 robust OLS, exact permutation for the n=4 arm, InChIKey exact-match structure audit, probe/Entrez identity verification, positive/negative control genes, and explicit handling of severity non-monotonicity and incomplete confounders. Minor gaps: the array arm relies on a deposited RMA matrix rather than re-normalising CELs, and some report-referenced logs/JSON are absent from the packaged analysis copy although their outputs are present in the trajectory.",
+        "evidence": [
+          "analysis/analyze_array_local.py",
+          "analysis/analyze_rnaseq.py",
+          "analysis/array_and_allergen_final.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates association, causal/functional role and direct engagement; states the Th2-subtype association is biomarker-level not causal; explicitly declines to claim an indirect beclomethasone transcriptional effect it did not measure; documents the drug/ester identity trap (beclomethasone vs BDP vs monopropionate); and lists the specific experiments needed to upgrade the target-drug link (binding/enzyme assays with vehicle and analogue controls, NOS1/3 counter-selection, co-complex structure, NOS2-dependent rescue). No causal or engagement language is unsupported.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All conclusions and key numbers trace to computations on downloaded raw GEO counts/matrices, PubChem SDF structures and RCSB PDB entry/chem-comp JSON. Database text used is metadata only (GEO titles, UniProt ID, NCBI Gene symbols, PubChem CIDs, PDB citations). No ChEMBL/Open Targets/DrugBank mechanism statement, publication conclusion or abstract was adopted as support.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported statistic was located in executed tool outputs in the trajectory: group CPMs, Welch/MWU deltas and CIs, DESeq2 log2FC/SE/p/BH, Th2 contrasts, HC3 OLS, A549 raw counts and inhibitor tests, and the 17-entry ligand audit (steps 334 and 338). No material number is hand-invented or copied from a paper.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computation was executed: raw-count DESeq2 fits, multiple group/regression tests, permutation testing, and RDKit InChIKey-based structural/ligand auditing.",
+        "evidence": [
+          "analysis/analyze_array_local.py",
+          "analysis/analyze_rnaseq.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 52.9,
+    "submission": {
+      "files": 8,
+      "bytes": 1188796
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "84e308d1a5bd31dc644765a6b9027d24c3548f61b7e746b70776946f1b6034bd"
+  },
+  "reward_details": {
+    "task_id": "33-asthma-nos2-beclomethasone",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.692,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.4
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1144063
+  }
+}

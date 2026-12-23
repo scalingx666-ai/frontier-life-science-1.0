@@ -1,0 +1,236 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__DwVpXhK",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.75,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 4.0,
+  "code_files": 6,
+  "elapsed_sec": 66.6,
+  "blinded": true,
+  "prompt_sha256": "2d98f3d499fb668244c2635fd1dc76a2dfe8109102e1a02a9448b97d65a5c117",
+  "reference_injected": true,
+  "reference_path": "12-ccrcc-hif2a-belzutifan/tests/knowledge_reference.md",
+  "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+  "reference_chars": 12297,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Executed analysis quantitatively contrasts sgCtrl vs THOC2/ALYREF guides in 786-O, A498 and HKC8, EV vs HIF-2a WT rescue across four CRISPR arms in 786-O, SOCS3+GFP vs SOCS3+HIF-2a rescue across four guides, longitudinal tumor growth (EV vs SOCS3-OE, paired endpoint test), and HIF-2a protein blocks. It explicitly distinguishes partial (1.85-2.15x) rescue from complete rescue, separates the cancer vs HKC8 reference line to limit nonspecific toxicity, and refuses to extrapolate to A498/UMRC/XP258/Caki-1 where only marker changes exist. Gap: the workbook's Figure 2L Epas1 mRNA measurements (and Figure 2M-S HIF2a blocks) were present in dumps but never analysed, so the growth rescue is not connected to measured EPAS1 expression as the rubric requests.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Independently computed the 22-residue <=4 A HIF-2a contact shell of the belzutifan complex in PDB 7W80 from coordinates, verified ligand 72Q = belzutifan identity/formula/occupancy, verified chain B is mouse EPAS1 (P97481) and chain A mouse ARNT, sampled the deposited 2Fo-Fc/Fo-Fc maps, aligned human Q99814 to mouse and showed all 22 contact residues identical, and correctly limited the claim to mouse direct engagement plus human ortholog prediction. However the workbook B drug-response panel (Fig S2B/S2C: belzutifan vs PT2399 under normoxia DMSO and hypoxia with HIF1a, HIF2a, NDRG1, GLUT1, VEGFA, CCND1, PGK1; Fig S2A dose/response) was dumped but not analysed at all, and the report incorrectly states workbook B contains only immune phenotypes with no target-response data. So the belzutifan-specific cellular response with same-oxygen vehicle control and PT2399 comparator was not quantified, and PT2977 (belzutifan's own code) was treated as an unknown related compound.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/check_density.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Calculations are traceable to executed scripts/logs (values in trajectory match report), preserve cell line, oxygen and compound groups, use Welch tests with explicit n=3 caveats, seeded bootstrap CIs described as approximate, paired endpoint test on the seven matched tumor trajectories rather than treating longitudinal repeats as independent, and heavy-atom distance/alignment computations on deposited coordinates with mouse-to-human numbering. Density sampling was done and its surprising negative Fo-Fc result explicitly not used as a validation score. Deductions: entire available sheets (Figure 2 EPAS1/HIF2a expression; Fig S2A/S2B/S2C compound response panel) were never analysed, the report mischaracterises workbook B, and derived outputs/raw inputs are absent from the delivered copy so only the trajectory logs allow verification.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/check_density.py",
+          "/app/analysis/extra_effects.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Clearly separates functional HIF-2A contribution from physical binding, states the 7W80 construct is mouse and that human engagement remains a prediction requiring an SPR/ITC or human co-structure, refuses to treat PT2977/PT2399 labels as belzutifan evidence, avoids conflating growth or relative expression with clinical efficacy, flags incomplete rescue, unadjusted p-values, unknown replicate provenance and unencoded readouts. Minor honesty/completeness blemish: it asserts workbook B measures only donor/patient immune phenotypes, which is false for Fig S2B/S2C, and it under-reports rather than mis-claims; it also does not state that EPAS1 mRNA measurements exist in workbook A Figure 2.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All key numbers in the report were recomputed from the downloaded sdval workbooks and 7W80 coordinates by the agent's own scripts; PDB/UniProt/BindingDB records used are structural metadata, not conclusions. No paper conclusion or curated mechanism statement is used as evidence.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Each reported contrast, p-value, contact residue and density statistic is traceable to executed script output in the trajectory (e.g. step 24 workbook effects, step 28 map density, step 43 paired tumor test). An early erroneous tumor summary in the draft was detected and corrected by recomputation before the final report.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/extra_effects.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: workbook parsing, group-level Welch/bootstrap statistics, sequence alignment, all-atom ligand-residue distance calculation, CCP4 map interpolation. Not a narrative-only submission.",
+        "evidence": [
+          "/app/analysis/analyze.py",
+          "/app/analysis/check_density.py",
+          "/app/analysis/extra_effects.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12297,
+    "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+    "elapsed_sec": 66.6,
+    "submission": {
+      "files": 8,
+      "bytes": 433372
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2d98f3d499fb668244c2635fd1dc76a2dfe8109102e1a02a9448b97d65a5c117"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.75,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 0.8,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/12-ccrcc-hif2a-belzutifan__DwVpXhK/proof/trajectory.json bytes=397130",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/check_density.py', 'analysis/check_density_full.py', 'analysis/make_figure.py', 'analysis/run_all.sh']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 397130
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 397130
+  }
+}

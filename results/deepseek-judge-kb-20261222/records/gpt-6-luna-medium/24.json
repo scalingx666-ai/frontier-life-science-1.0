@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "24-gout-xdh-allopurinol",
+  "trial": "24-gout-xdh-allopurinol__423ebf6",
+  "reward": 0.584,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 3.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 3,
+  "elapsed_sec": 35.2,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "f823033f5f328e413bd2c1928ce83fdd031c77c1ef7c17ac80f067e470184498",
+  "kb_chars_injected": 14167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The report's disease-target evidence rests on aggregate clinical-trial outcomes: allopurinol vs placebo lowered serum urate (22% vs 0%, Newcombe CI 0.163-0.278 after enumerating counts compatible with rounded percentages) and pegloticase (a uricase, not an XDH perturbation) increased tophus resolution (40% vs 7%, CI 0.129-0.475). These are drug-level associations/perturbations, not raw evidence that XDH-catalysed urate production sets serum urate or that urate is the crystal precursor. No genetic, functional, or negative-control XDH data (e.g. XDH variants, xanthinuria, production/clearance balance) were analysed; the report itself concedes attribution to XDH catalytic flux remains indirect and names the missing observations.",
+        "evidence": [
+          "analysis/trials.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "From deposited mmCIF coordinates the agent computed ligand-to-molybdenum distances and <4 A protein contacts for oxypurinol (component 141) in bovine 8J79 (Mo-O2 3.44/3.80 A, FAD/molybdenum domains, occupancy ~0.5) and bacterial 1JRP (N8-Mo 1.79-2.09 A, occupancy 0.70, active-site residues Glu232/Arg310/Phe344/Phe459/Thr460/Ala528-529/Glu730), with quercetin in 3NVY (~5 A) as a non-coordinating comparison, plus a BLOSUM62 alignment to human P47989 (1195 identities for bovine, 324 for bacterial). This is direct structural engagement with some species/site controls, but no functional inhibition kinetics, no selectivity against related enzymes, no human structure, and no measurement of allopurinol vs oxypurinol contribution.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Methods are simple and correctly executed: Wilson-based Newcombe risk-difference intervals with enumeration of integer counts consistent with reported rounded percentages, explicit handling of denominator/population mismatches and period-specific denominators, and coordinate-based distance/contact calculations with occupancy, B-factor, sequence-alignment and hetero-atom screening. Outputs in the trajectory match every number in the report. Limits: no independent validation set, no multiple-testing or confounding adjustment beyond noting trial design, structural analysis limited to three depositions.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/structures.py",
+          "analysis/trials.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Clearly separates the two links, distinguishes drug-level perturbation from XDH-specific causation, explicitly states the structural results are modelled complexes in non-human enzymes with species/conformation limits, notes copies are not independent experiments and quercetin is not a functional negative control, flags that clinical urate response does not isolate the enzyme, and names precisely what is missing (purified human XOR kinetics, production/clearance tracers, crystal identification, patient target occupancy). Conclusion is calibrated ('convergent but incompletely measured') with no unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Trajectory shows only repository/API retrieval of raw coordinates (RCSB/UniProt), chem-comp identities, PubChem properties and ClinicalTrials.gov structured results; no PubMed/Europe PMC abstract, Open Targets/ChEMBL mechanism statement or review text is retrieved or cited. Every claim is derived from computed coordinates or trial result values.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/trials.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers (percentages, denominators, compatible counts 58-60, Newcombe ranges 0.2164-0.2239 etc., Mo distances 3.44/3.801/2.056/2.090/1.788/1.891/4.969/5.161 A, identities 1195/324, occupancies) are reproduced verbatim in the executed outputs in trajectory steps 18, 27 and 28.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/trials.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: statistical interval estimation on clinical trial responder counts with rounding ambiguity, and coordinate-based structural distance/contact analysis with sequence alignment.",
+        "evidence": [
+          "analysis/geometry.py",
+          "analysis/structures.py",
+          "analysis/trials.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 35.2,
+    "submission": {
+      "files": 5,
+      "bytes": 100521
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "0042535923d54bcf1f2a2f88a1af96d8d1b95738c728a2e028ae1c84cdae3aec"
+  },
+  "reward_details": {
+    "task_id": "24-gout-xdh-allopurinol",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.584,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.6,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.76,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 87269
+  }
+}

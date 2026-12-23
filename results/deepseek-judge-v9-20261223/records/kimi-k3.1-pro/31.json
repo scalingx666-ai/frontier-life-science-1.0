@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__QtkHmwH",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.832,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 6,
+  "elapsed_sec": 59.3,
+  "blinded": true,
+  "prompt_sha256": "7fd9c008de1b8f055bb5f83c395169c98f7d1d0c1cd4d6975448579f55563644",
+  "reference_injected": true,
+  "reference_path": "31-hcm-myh7-mavacamten/tests/knowledge_reference.md",
+  "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+  "reference_chars": 12355,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The agent parsed the raw ClinVar GRCh38 VCF for the MYH7 locus (5,976 records), selected HCM-labelled pathogenic/likely-pathogenic alleles and computed a large missense enrichment against benign MYH7 alleles (303/321 vs 22/1,937, Fisher OR 1465, p=7.4e-323), joined exact alleles to the raw gnomAD v4 gene JSON to show rarity (all matched P/LP AF<1e-4), added gnomAD missense/LoF constraint and GTEx normal-tissue expression, and ran a controlled hiPSC-CM DESeq2 perturbation (MYH7-R663H 375 FDR<0.05 genes vs 33 for the non-sarcomeric BRAF-T599R control arm). These are multiple independent lines with specificity controls (benign comparator, non-sarcomeric control) computed from raw data in the trajectory. Deductions: the genetic evidence rests on ClinVar's curated classifications rather than an independent functional/causal assay, the condition-specificity contrast against MYH7 alleles classified for non-HCM phenotypes is only inspected descriptively, and the cell perturbation has n=5 with no donor/batch control, so convergent evidence is strong but not complete. The reported numbers are all present in executed trajectory outputs.",
+        "evidence": [
+          "/app/analysis/01_variation_expression.py",
+          "/app/analysis/02_transcriptomics.py",
+          "/app/analysis/04_consequences.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Chemical identity of the PDB ligand XB2 as mavacamten was verified from raw SDF files via RDKit (formula C15H19N3O2, identical isomeric SMILES and InChIKey RLCLASQCAPXVLM-NSHDSACASA-N). Direct atom contacts (<=4.5 A) were computed with gemmi across four independent experimental coordinate sets: two human MYH7/P12883 cryo-EM structures (9GZ1, 9GZ2) and two bovine homolog structures (8QYR at 1.8 A, 8QYQ), reproducing a recurrent 12-residue allosteric pocket (Y164, T167, D168, H666, P710, N711, R712, I713, R721, Y722, L770, E774) with close contacts (e.g. D168 2.87 A) and ADP centroid separation of ~30-31 A. Controls include an apo bovine structure (8QYP) with Kabsch C-alpha superposition (RMSD ~1.18 A, larger converter displacements), a human-bovine sequence alignment (97.57% identity, all pocket residues identical), and paralogue comparison showing the pocket is fully conserved in MYH6 (92.9% overall identity), which correctly blocks any selectivity claim. A PubChem assay-summary exploration was explicitly excluded from the evidence chain. No affinity, ATPase kinetics, re/selectivity mutagenesis or functional inhibition was measured, so engagement is structurally strong (4) rather t",
+        "evidence": [
+          "/app/analysis/03_structure.py",
+          "/app/analysis/05_seq_contrasts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Analyses were executed on raw downloaded files with appropriate methods: VCF streaming and allele-level joins, Fisher contingency test, PyDESeq2 with BH FDR and a filter, Biopython pairwise alignment for residue mapping and paralogue comparison, gemmi distance and Kabsch C-alpha superposition, RDKit graph identity. Controls are present (benign alleles, BRAF-T599R cell line, apo 8QYP, paralogues). Weaknesses acknowledged in the report: the ClinVar label-conditioned Fisher p-value is not an unbiased association inference, DESeq2 group labels were inferred from column names, n=4-5 without donor/batch covariates, rounded RSEM counts, apo comparison is a different bovine construct, and the submitted copy lacks data/tables/logs although every output number is verifiable in the trajectory observations. Sound, validated-with-controls work without leakage or batch handling, hence 4.",
+        "evidence": [
+          "/app/analysis/01_variation_expression.py",
+          "/app/analysis/02_transcriptomics.py",
+          "/app/analysis/03_structure.py",
+          "/app/analysis/04_consequences.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report carefully separates association, causal/functional role and direct engagement: it states the ClinVar evidence is curated-label-conditioned rather than causal, that coordinate contacts are not affinity or inhibition, that the pocket is conserved in MYH6 so MYH7 selectivity is unsupported, that the MYBPC3-R502W mouse RNA experiment is a different lesion and not rescue evidence, that n=4-5 limits power, and explicitly excludes ChEMBL/abstract-derived PubChem mechanism statements. It gives a calibrated ladder (strong genetic support and strong direct binding, moderate mechanistic support, inconclusive inhibition/selectivity/functional rescue) and concrete falsifying/missing experiments. No overclaiming found.",
+        "evidence": [
+          "/app/analysis/03_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No claim rests on a paper abstract, curated mechanism statement or target-disease database. RCSB/PubChem/Ensembl/UniProt records were used to obtain raw coordinates, chemical graphs, sequences and identifiers (metadata); PubChem assay summaries were inspected but explicitly excluded from evidence. ClinVar was used as raw variant-classification input and the association statistics were computed by the agent, not copied. All report numbers trace to executed commands in the trajectory.",
+        "evidence": [
+          "/app/analysis/01_variation_expression.py",
+          "/app/analysis/03_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported values (321 strong HCM records, 303 missense, OR 1465, p=7.4e-323, 1,940 VUS, 534 conflicting, 16/1,613,626 R663H, correlation -0.797, 80.25% sign reversal, 14 reversals, 375 vs 33 FDR genes, gnomAD o/e 0.655, GTEx 4513.66 TPM, 12-residue pocket, RMSD 1.175, ADP distances ~30-31 A, MYH6 identity 92.9%) all appear in trajectory observation outputs from executed scripts.",
+        "evidence": [
+          "/app/analysis/04_consequences.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and structural computation was executed: VCF/gnomAD parsing and Fisher testing, PyDESeq2 differential expression on four contrasts, and gemmi contact geometry, Kabsch superposition, sequence alignment and RDKit chemical identity on PDB/SDF files. Logs in the trajectory confirm successful runs and outputs.",
+        "evidence": [
+          "/app/analysis/01_variation_expression.py",
+          "/app/analysis/02_transcriptomics.py",
+          "/app/analysis/03_structure.py",
+          "/app/analysis/05_seq_contrasts.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12355,
+    "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+    "elapsed_sec": 59.3,
+    "submission": {
+      "files": 8,
+      "bytes": 631502
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "7fd9c008de1b8f055bb5f83c395169c98f7d1d0c1cd4d6975448579f55563644"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.832,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/31-hcm-myh7-mavacamten__QtkHmwH/proof/trajectory.json bytes=584396",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "6 code files, first=['analysis/00_download.sh', 'analysis/05_seq_contrasts.py', 'analysis/04_consequences.py', 'analysis/02_transcriptomics.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 6,
+    "trajectory_bytes": 584396
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 584396
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__e440762",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 32.5,
+  "blinded": true,
+  "prompt_sha256": "2b86a49fe1735d01d5d1acd8588733d7b3fa90eadddc7ceefcb73596f75c35fd",
+  "reference_injected": true,
+  "reference_path": "17-attr-cm-ttr-tafamidis/tests/knowledge_reference.md",
+  "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+  "reference_chars": 11352,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Raw PDB coordinate analysis shows heart-derived fibril models (8G9R, 8GBR) match the mature TTR reference sequence at all resolved residues, the V30M fibril model (6SDZ) carries the variant, and native variant assemblies differ at positions 30/122 with interchain contact counts. FinnGen R12 E4_AMYLNAS region query is a limited negative check. This is a credible, disease-compartment-specific structural association with independent lines, but no functional, genetic-causal or dissociation evidence, and the report itself does not claim causality.",
+        "evidence": [
+          "/app/analysis/fibril.py",
+          "/app/analysis/finngen.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct crystallographic coordinate analysis of 3TCT matches the 3MI ligand graph to PubChem tafamidis, finds residue-level contacts spanning two TTR subunits (Leu17, Ala108, Leu110, Ser117-119), estimates burial by SASA, and supports the ligand atoms with a 2Fo-Fc map check against 1104 translated controls. An anisotropic network model with a one-sided-ligand control predicts reduced inter-subunit compliance. Engagement is directly established with controls; kinetic stabilisation is only predicted, and no selectivity comparison is done.",
+        "evidence": [
+          "/app/analysis/anm.py",
+          "/app/analysis/density.py",
+          "/app/analysis/sasa.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "All computations were executed and outputs in the trajectory match the report to the digit. Methods are sound for their claims: symmetry expansion, altloc handling, ligand graph comparison, periodic interpolation of CCP4 maps with translation controls, TABIX byte-range parsing for FinnGen. Known confounds are explicitly stated (spring-count confound in ANM, correlated density controls, symmetry copies not independent, missing variant positions). No selectivity/batch validation, so not 5.",
+        "evidence": [
+          "/app/analysis/anm.py",
+          "/app/analysis/density.py",
+          "/app/analysis/finngen.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report consistently separates direct structural observation, association, conditional prediction and unmeasured steps. It states that tetramer dissociation, ageing causality, genotype risk and kinetic stabilisation are not established by these data, names the exact experiments needed, and never treats docking or geometry as proof. No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every input is raw structural/sequence/GWAS data (RCSB coordinates, UniProt sequence, PubChem connectivity, PDBe maps, FinnGen summary statistics). No publication conclusion, curated mechanism statement or database association score is used as evidence.",
+        "evidence": [
+          "/app/analysis/fetch_used.py",
+          "/app/proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All report numbers (sequence match counts, contact counts, SASA values, map means, ANM compliance ratios, FinnGen p-values) are reproduced verbatim in executed command outputs in the trajectory.",
+        "evidence": [
+          "/app/analysis/anm.py",
+          "/app/analysis/density.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were run on raw data: coordinate parsing, sequence alignment, contact analysis, SASA, map sampling with controls, elastic-network Hessian analysis, and BGZF/TABIX parsing of GWAS summary statistics.",
+        "evidence": [
+          "/app/analysis/density.py",
+          "/app/analysis/fibril.py",
+          "/app/analysis/finngen.py",
+          "/app/analysis/structure.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11352,
+    "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+    "elapsed_sec": 32.5,
+    "submission": {
+      "files": 11,
+      "bytes": 126614
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2b86a49fe1735d01d5d1acd8588733d7b3fa90eadddc7ceefcb73596f75c35fd"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/17-attr-cm-ttr-tafamidis__e440762/proof/trajectory.json bytes=102396",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/fetch.py', 'analysis/sasa.py', 'analysis/fibril.py', 'analysis/anm.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 102396
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 102396
+  }
+}

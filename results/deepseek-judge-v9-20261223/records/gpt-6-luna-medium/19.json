@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6-luna-medium",
+  "model": "GPT-6-Luna-medium",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__abd76ac",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 9,
+  "elapsed_sec": 31.6,
+  "blinded": true,
+  "prompt_sha256": "2b106f1c0d76319f9d1d6676642eb218db2b5487f31519e2247a03d209a6a4ca",
+  "reference_injected": true,
+  "reference_path": "19-allergic-rhinitis-hrh1-chlorphenamine/tests/knowledge_reference.md",
+  "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+  "reference_chars": 9646,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed raw-count analysis of GSE261239 (57,138 genes x 46 samples): paired within-subject saline-vs-birch changes in bulk nasal scrapings, HRH1 +0.45 log2 in allergic vs -0.33 in non-allergic, exact sign-flip p=0.0273/0.3374, group interaction difference 0.778, permutation p=0.0439, bootstrap CI [0.111,1.457], with HRH2 and other genes as comparators. Independent microarray GSE43523 (null, HRH1 near background, p=0.94) and sparse single-cell GSE143868 localization from raw matrices. This is credible raw perturbation/association with comparator controls, but has no receptor-specific causal or functional test and no independent positive replication; it cannot establish HRH1 causation of symptoms.",
+        "evidence": [
+          "/app/analysis/challenge.py",
+          "/app/analysis/interaction.py",
+          "/app/analysis/singlecell.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Deposited structures 3RZE/7DFL/8X63/8X64 were parsed directly: reference ligands contact Asp107 and the orthosteric pocket (e.g. D7V N1-Asp107 OD1 2.70 A, HSM N-Asp107 OD2 3.38 A), and 3RZE vs 7DFL transmembrane alignment gave 90 CA at 1.405 A RMSD with an 8.81 A displacement in the 397-415 region. Chlorphenamine was only modeled heuristically: RDKit 24 conformers per stereoisomer aligned to D7V features and relaxed under a chosen pocket potential (amine-Asp107 3.05/3.23 A), with salt on/off and both stereoisomers as controls. This is structural pocket evidence with some controls, but no experimental chlorphenamine binding, signaling or dose-response data; a pose is not antagonist potency.",
+        "evidence": [
+          "/app/analysis/compare_structures.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriately matched to their claims: paired within-subject design with exact sign-flip tests, 20,000-draw permutation and subject bootstrap for the interaction, exact permutation on an independent microarray, QC-filtered single-cell marker grouping assigned independently of HRH1, and direct mmCIF coordinate geometry with reference-ligand contact checks, stereoisomer comparison and an explicit salt-attraction on/off control. Limitations are acknowledged (unadjusted multiple tests, visit-order confounding, exchangeability, sparse counts, heuristic force field). Docking potential is self-admittedly chosen and not calibrated; no functional or biophysical validation is attempted.",
+        "evidence": [
+          "/app/analysis/challenge.py",
+          "/app/analysis/expression.py",
+          "/app/analysis/interaction.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association/perturbation of RNA, structural prediction, and direct functional engagement; it explicitly refuses to claim causality or binding, names confounding (visit order, cell composition, pooled times, probe background, ambient RNA), reports the null microarray and sparse single-cell results, notes the chosen heuristic salt term, and specifies the falsifying observations needed (histamine vs vehicle responses in identified nasal cells with HRH1 loss/rescue or selective blockade, concentration-response signaling assays, calibrated binding, unbound tissue exposure). No unsupported causal language.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Conclusions and numbers come from the agent's own GEO raw-count, microarray, single-cell and PDB coordinate analyses. Database queries (UniProt, RCSB, PubChem, ChEMBL, ClinicalTrials, pk-db, PubMed) supplied identifiers, raw structures and compound connectivity only; no curated mechanism, target-disease association or published conclusion is cited as support in the report.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (HRH1 deltas, p-values, permutation 0.0439, CI [0.111,1.457], 57138x46 matrix, microarray 4.045/p=0.9394, single-cell detection counts, distances 3.38/2.70/3.05/3.23 A, 90 CA/1.405 A RMSD/8.81 A) matches command outputs recorded in the trajectory steps.",
+        "evidence": [
+          "/app/analysis/challenge.py",
+          "/app/analysis/structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive executed computation spans raw count normalization and exact/permutation statistics, microarray mapping and permutation tests, single-cell matrix QC and marker-based detection, and mmCIF coordinate contact, alignment and conformer-optimization calculations.",
+        "evidence": [
+          "/app/analysis/challenge.py",
+          "/app/analysis/interaction.py",
+          "/app/analysis/singlecell.py",
+          "/app/analysis/structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9646,
+    "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+    "elapsed_sec": 31.6,
+    "submission": {
+      "files": 11,
+      "bytes": 186958
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "2b106f1c0d76319f9d1d6676642eb218db2b5487f31519e2247a03d209a6a4ca"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6-luna-medium/19-allergic-rhinitis-hrh1-chlorp__abd76ac/proof/trajectory.json bytes=163746",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "9 code files, first=['analysis/compare_structures.py', 'analysis/interaction.py', 'analysis/nasalmeta.py', 'analysis/getmeta.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 9,
+    "trajectory_bytes": 163746
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 163746
+  }
+}

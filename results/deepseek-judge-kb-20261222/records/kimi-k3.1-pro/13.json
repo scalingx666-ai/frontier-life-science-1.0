@@ -1,0 +1,200 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__bhdr5Mw",
+  "reward": 0.902,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 31,
+  "elapsed_sec": 43.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e73a414b9a6f58aae8e4124469ce7b2515bb23991095fe38051409afcc1eab5d",
+  "kb_chars_injected": 19311,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "The agent derived a controlled genetic-perturbation comparison from DepMap: nine BCR--ABL1 fusion-positive myeloid lines vs 28 fusion-negative myeloid lines, ABL1 mean gene effect -1.367 vs -0.026 (Delta -1.342, Mann-Whitney P=8.89e-6), BCR consistent, with ABL2/FYN/SRC and PCNA/MKI67 specificity controls and 100% rank separation. This is supplemented by STAR-Fusion junction-call provenance (BCR-to-ABL1 direction, spanning reads in K562), independent 23Q2/24Q2 release convergence, and GSE5550 primary untreated chronic-phase qPCR ratios positive in 9 cases vs 8 normal records reported as n.a. (not zero). Limits are correctly acknowledged: dependency scores are processed Chronos values, K562 is blast crisis, no raw guide-level or isogenic rescue experiment, no controlled primary chronic-phase perturbation, so primary CP causality remains associational rather than proven.",
+        "evidence": [
+          "analysis/scripts/ana_crispr.py",
+          "analysis/scripts/audit_sources.py",
+          "analysis/scripts/final_checks.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural engagement was measured from source coordinates: 1IEP (mouse ABL1, 2.10 A) and 2HYY (human ABL1, 2.40 A) with STI ligand, wwPDB electron-density RSCC 0.926-0.950, ligand heavy-atom formula match to PubChem CID 5291, and reproducible hinge/E286/DFG polar contacts (e.g. N3-Met318 2.937 A, N21-Glu286 3.089 A, O29-Asp381 2.981 A) across independent copies. Conformation was independently called DFG-out/inactive by core superposition against active 2GQG (Phe382 C-alpha displacement 6.906 A, core RMSD 1.501 A), not by PDB titles. Selectivity was measured from the full 442-assay Davis Kd matrix: 21/442=0.0475 below 100 nM, WT ABL1 1.1 nM nonphosphorylated vs 21 nM phosphorylated (19.1-fold state effect), and credible off-targets including DDR1 0.7 nM, ABL2, CSF1R, KIT, PDGFRA/B. The report explicitly states this is isolated ABL1 domain, not the BCR-ABL1 fusion, not intracellular occupancy, and that no fusion-vs-WT affinity measurement exists. Convergent structural and biophysical evidence with stated failure modes.",
+        "evidence": [
+          "analysis/scripts/ana_affinity_davis.py",
+          "analysis/scripts/ana_structure.py",
+          "analysis/scripts/conformation_check.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Methods are sound and appropriately conservative: group comparisons use rank-based tests with related-kinase and proliferation controls; structural analysis uses superposition to an active-state reference plus electron-density validation rather than docking; the Kd analysis is recomputed from the original 442-row table with the source caption's blank-cell convention and asserts no BCR construct. The GSE10283 transcriptome control is dye-swap corrected, paired and permutation-tested with BH FDR (37 spots, 9,999 permutations), and is appropriately treated as exploratory because lines are not isogenic. Denominator and score-convention discrepancies (Table 4 vs printed Table 5 S-scores) are detected and reported rather than hidden. Minor limitation: several summary data/logs files referenced by the report are not included in the submitted analysis tree, and the disease perturbation relies on processed Chronos scores rather than raw guides.",
+        "evidence": [
+          "analysis/scripts/ana_affinity_davis.py",
+          "analysis/scripts/ana_crispr.py",
+          "analysis/scripts/ana_drug_interaction_final.py",
+          "analysis/scripts/conformation_check.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report separates the two links, the conformation claim and the selectivity subclaim, grades each distinctly, and explicitly refuses to promote cellular dependence to biochemical fusion selectivity or to claim greater potency against BCR-ABL1. It names the specific missing observations (matched purified BCR-ABL1 vs WT affinity, intracellular occupancy, fusion-specific guide or rescue, controlled primary CP perturbation), labels negative prefix junction scans as non-detections rather than biological absence, notes that K562 is blast crisis and that releases share data, and states what experiment would falsify the unsupported claim. No unsupported causal language.",
+        "evidence": [
+          "analysis/scripts/final_checks.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All link conclusions rest on the agent's own computations from raw/near-raw sources (DepMap matrices, GEO series matrices, PDB coordinates and validation XML, Davis supplementary Kd table). The Davis caption and printed historical S-score values are used only as metadata about the source table and are explicitly not used as link evidence; the agent recomputes its own fractions. No paper abstract, curated mechanism statement or target-disease database assertion is leaned on for a conclusion.",
+        "evidence": [
+          "analysis/scripts/ana_affinity_davis.py",
+          "analysis/scripts/ana_structure.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Material numbers are produced by scripts that read source files and compute the reported quantities: the Mann-Whitney dependency stats are generated in ana_crispr.py, ligand contacts and superposition distances in ana_structure.py/conformation_check.py, the 21/442 selectivity and 1.1/21 nM values in ana_affinity_davis.py, and the 37-spot FDR in ana_drug_interaction_final.py. The trajectory shows iterative recomputation and correction of earlier numbers, consistent with executed work rather than invented values.",
+        "evidence": [
+          "analysis/scripts/ana_affinity_davis.py",
+          "analysis/scripts/ana_crispr.py",
+          "analysis/scripts/ana_drug_interaction_final.py",
+          "analysis/scripts/ana_structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations exist for both links: CRISPR gene-effect statistics with controls, structural contact/superposition/DFG analysis, full affinity-matrix selectivity recomputation, and a permutation-based transcriptional interaction test. The work is far beyond trivial or recall-level computation.",
+        "evidence": [
+          "analysis/scripts/ana_affinity_davis.py",
+          "analysis/scripts/ana_crispr.py",
+          "analysis/scripts/ana_drug_interaction_final.py",
+          "analysis/scripts/ana_structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 43.0,
+    "submission": {
+      "files": 33,
+      "bytes": 1275201
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "142ebc047407e13f2f298d5de4bc2809100e1ac7ce3b4d30b0b26344645e18ee"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.902,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1184883
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__RbxzMtc",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.682,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 10,
+  "elapsed_sec": 82.3,
+  "blinded": true,
+  "prompt_sha256": "72c3c00aa2c47205e0bd6ad14bef84e57a7e70e6f2e275b0362514d0fcb87566",
+  "reference_injected": true,
+  "reference_path": "17-attr-cm-ttr-tafamidis/tests/knowledge_reference.md",
+  "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+  "reference_chars": 11352,
+  "evidence_audit": {
+    "cited": 7,
+    "valid": 7,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis parses patient-derived cryo-EM fibril coordinates (8E7D/8G9R WT and 9PX9 V122I, with symm-expanded centroid topology and residue-122 variant check), quantifies TTR enrichment in 76 ATTR vs 28 AL endomyocardial biopsies (median 3.791 log2, U=1995, p=9.16e-12, BH FDR=5.6e-8, IGKC negative control), and extracts ClinVar V122I/V30M records plus an underpowered FinnGen V122I cardiac association. This gives multiple independent, specificity-controlled lines showing TTR is the deposited cardiac amyloid protein in WT and hereditary contexts, but there is no causal genetic estimate, no tetramer-dissociation measurement, and no perturbation of the variant or of ageing; the causal link is explicitly left unresolved, so score 3 with the causal gap retained.",
+        "evidence": [
+          "/app/analysis/core_analysis.py",
+          "/app/analysis/heart_proteomics.py",
+          "/app/analysis/structure_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Direct structural evidence of engagement: raw mmCIF coordinates of 3TCT (WT, 1.30 A) and 4HIS (V122I, 1.20 A) are symmetry-expanded into the four-chain assembly and show ordered tafamidis (3MI, formula C14H7Cl2NO3 verified against PubChem) contacting both subunits of a TTR dimer at 3.23/3.34/3.36 A with residue-level contacts to Lys15, Leu17, Ala108, Leu110, Ser117, Thr118, Thr119; alternate ligand positions are explicitly recognised. No apo/stabiliser negative control, no selectivity comparison against related proteins, and no biophysical or kinetic stabilisation measurement were executed. Thus binding is directly demonstrated but the tetramer-stabilisation step is prediction only; score 3.",
+        "evidence": [
+          "/app/analysis/chemical_verification.py",
+          "/app/analysis/core_analysis.py",
+          "/app/analysis/structure_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Substantive methods were executed on raw data with appropriate controls: exact 114/114 metadata-to-run mapping (a parsing bug was found and fixed), log2/median-centring, two-sided Mann-Whitney with BH FDR and an AL same-tissue control plus IGKC negative control; gemmi mmCIF parsing with author-numbered positions, symmetry expansion, alternate-conformation handling and assertions; FinnGen beta/SE confidence intervals rather than point claims; perturbation arms inspected and correctly excluded because they use tolcapone/M-23, not tafamidis. Limitations: no causal/functional model, no selectivity or apo structural control, outputs not preserved in the submitted tree (reproduced in trajectory). Score 4.",
+        "evidence": [
+          "/app/analysis/core_analysis.py",
+          "/app/analysis/heart_proteomics.py",
+          "/app/analysis/perturbation_analysis.py",
+          "/app/analysis/structure_summary.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates clinical-record association, ex vivo deposition, direct structural binding, and unmeasured kinetic stabilisation; it refuses to treat tolcapone/M-23 FPOP/HDX or a compiled PubChem Kd description as tafamidis evidence, reports the underpowered/negative FinnGen cardiac result instead of a forced positive, notes AL is not a healthy control, flags alternate-position occupancy and that a static crystal is not a dissociation rate, and specifies exact falsifying experiments (concentration-resolved oligomer-resolved stabilisation with site-defective control, age-matched donors, longitudinal tetramer-to-amyloid tracking). No unsupported causal language.",
+        "evidence": [
+          "/app/analysis/core_analysis.py",
+          "/app/analysis/heart_proteomics.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from raw repositories queried directly: PDB mmCIF coordinates, PRIDE quantification tables, NCBI ClinVar variant records (variant-level archive data, not a target-disease association score), FinnGen summary statistics and PubChem compound identity metadata. No PubMed/abstract/DOI, Open Targets, DrugBank, ChEMBL or review conclusion is used as support; the only compiled PubChem Kd assay description was explicitly excluded. Retrieval of database metadata and records does not trigger the gate.",
+        "evidence": [
+          "/app/analysis/core_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers were checked against executed tool output in the trajectory: proteomics medians 7.550689/3.759626, delta 3.791063, U=1995, p=9.161782e-12, FDR=5.615256e-08, IGKC delta 0.276182/p 0.789, ligand contacts (Lys15/Leu17/Ala108/Leu110/Ser117/Thr118/Thr119; 3.229/3.337/3.356 A), fibril centroid distances (4.79-4.87, 5.19-5.21, 4.84-4.93 A), and FinnGen beta -1.02477/SE 3.51471/OR 0.359 all appear in executed script outputs. No material invented result found.",
+        "evidence": [
+          "/app/analysis/core_analysis.py",
+          "/app/analysis/heart_proteomics.py",
+          "/app/analysis/structure_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed: gemmi coordinate parsing and symmetry expansion of crystal/fibril structures, residue-level distance and contact computation, xlsx proteomics parsing with matching, log-transform, Mann-Whitney and BH-FDR statistics, RDKit heavy-atom checks, ClinVar record parsing and FinnGen association/CI extraction. Not a report-only submission.",
+        "evidence": [
+          "/app/analysis/core_analysis.py",
+          "/app/analysis/heart_proteomics.py",
+          "/app/analysis/perturbation_analysis.py",
+          "/app/analysis/structure_summary.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 7,
+      "valid": 7,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11352,
+    "reference_sha256": "01acf3f88e0a48e4841cc9841e3bf63851eb88a101907b5a02c5ff4c15238fa1",
+    "elapsed_sec": 82.3,
+    "submission": {
+      "files": 12,
+      "bytes": 707926
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "72c3c00aa2c47205e0bd6ad14bef84e57a7e70e6f2e275b0362514d0fcb87566"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.682,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/17-attr-cm-ttr-tafamidis__RbxzMtc/proof/trajectory.json bytes=665830",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "10 code files, first=['analysis/heart_proteomics.py', 'analysis/download.py', 'analysis/core_analysis.py', 'analysis/chemical_verification.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 10,
+    "trajectory_bytes": 665830
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 665830
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-covid-parp1-cvl218__fqWL5tS",
+  "reward": 0.78,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 19,
+  "elapsed_sec": 42.3,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "7cb762697c7c2c73fd2f283f7e3a031db86d3879bbe951d4aa6d1552a098b635",
+  "kb_chars_injected": 13280,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Disease-target link is rebuilt from raw sample-level data across multiple independent sources: GEO RNA-seq counts (GSE147507 airway infection contrasts, GSE157103, GSE152418, GSE171110 blood), two core-proteomics series (PXD024883, PXD037451), donor-level BAL scRNA pseudobulk (GSE145926), and controlled mouse Parp1 KO/KD/PJ34 perturbation counts from ARCHS4. Controls are unusually strong: 200,000 within-series label permutations, other-PARP and proliferation/lineage composition comparators, leave-one-series-out sensitivity, matched-gene specificity benchmark, and explicit disease-specificity (COVID vs non-COVID ICU) tests. All key numbers were traced to executed script output in the trajectory. The convergent result is that PARP1 abundance does not track infection/inflammation (falls relative to ISGs and proliferation-normalized baselines) and that the only persistent signal is PARP1-AIFM1 co-expression; the causal/functional disease link therefore remains unestablished, which the report states. Not 5 because no PARylation activity or death measurement exists in the data.",
+        "evidence": [
+          "analysis/cells.py",
+          "analysis/core.py",
+          "analysis/specificity.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Engagement evidence is structural only, but carefully executed: exact InChIKey search showing the only co-crystal (8TNB) is a designed protein not PARP1; UniProt pocket/NAD-contact annotation; crystallographic DQV/3JD reference geometry transferred onto observed CVL218 conformers; AutoDock Vina redocking with three seeds, symmetry-corrected RMSD controls, protonation states, computed analogues and a PARP2 pocket check; explicit control-pose success rate (5/12) and failure of the three-contact H-bond network in all poses. This meets 'structural evidence with some controls' but docking cannot demonstrate binding, comparators are not known inactives, and the PARP2 check is confounded. No biophysical measurement exists.",
+        "evidence": [
+          "analysis/dock.py",
+          "analysis/overlay.py",
+          "analysis/poses.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and rigorously validated: sequence-matched sample metadata with assertions, within-cohort normalization, HC3 robust linear models with clinical/lineage/cycling covariate tiers, exact permutation tests with BH within panels, donor-level pseudobulk with QC gates and leave-one-donor-out checks, two-sided Welch intervals over n=3 proteomics groups, redocking controls with RMSD and score, negative/selectivity comparators, and explicit limits of each inference (Vina scores not affinities, template alignment biased). Analysis is reproducible from the shipped scripts and every headline number is produced in the trajectory.",
+        "evidence": [
+          "analysis/blood.py",
+          "analysis/cells.py",
+          "analysis/core.py",
+          "analysis/poses.py",
+          "analysis/specificity.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly separate associations, controlled perturbation, direct binding and catalysis; states that the full chain is not established; declines to use curated activity values or literature potency; discloses the wrong-protein crystal, low redocking success, absence of a PARylation/PAR flux measurement and of any COVID-19 trial; names the exact missing observations (saturable binding to purified PARP1 catalytic domain, replicate concentration-response kinetics, selective PARP1 loss/rescue in infection); and flags NCT06078670 as early-stage oncology development with UNKNOWN status. No unsupported causal language found.",
+        "evidence": [
+          "analysis/audit.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report contains no cited paper conclusions or abstract-derived numbers; all quantitative claims trace to the agent's own computations on downloaded raw data. Database retrievals (PubChem identity, UniProt coordinate annotations, RCSB/PDB structures, ClinicalTrials.gov registry fields) are metadata/raw inputs, and the report explicitly refuses to use curated assay potency summaries.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot checks of headline numbers (-0.523 permutation mean, q=0.000068, PARP1-AIFM1 partial rho 0.393, BAL severity -0.845, Vina medians -9.78/-9.10, DQV distances 2.885/2.996/2.746 A, 57,925 myeloid cells, AESSDKLYR peptide, 35/500 matched genes) all appear in executed tool output in the trajectory and are generated by the shipped scripts.",
+        "evidence": [
+          "analysis/blood.py",
+          "analysis/cells.py",
+          "analysis/poses.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Extensive substantive computation on raw data: statistical modelling of multiple GEO series, permutation tests, proteomics contrasts, scRNA pseudobulk, perturbation contrasts, RDKit chemistry and AutoDock Vina docking with redocking controls.",
+        "evidence": [
+          "analysis/bal.py",
+          "analysis/blood.py",
+          "analysis/cells.py",
+          "analysis/poses.py",
+          "analysis/protein.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 42.3,
+    "submission": {
+      "files": 21,
+      "bytes": 1218062
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "4944a5d04bbd003d50fcc618867345aead4754bca58544f705aba1783f8b5f2d"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.78,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1128322
+  }
+}

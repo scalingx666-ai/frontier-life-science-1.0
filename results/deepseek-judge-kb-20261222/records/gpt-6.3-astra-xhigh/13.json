@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "13-cml-bcr-abl1-imatinib",
+  "trial": "13-cml-bcr-abl1-imatinib__XcLSSxj",
+  "reward": 0.6912,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 2.0,
+  "code_files": 6,
+  "elapsed_sec": 55.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e73a414b9a6f58aae8e4124469ce7b2515bb23991095fe38051409afcc1eab5d",
+  "kb_chars_injected": 19311,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Executed analysis: DepMap CRISPR gene effect in 9 BCR-ABL1-annotated CML models (median -1.64) vs 121 fusion-negative hematolymphoid controls (median -0.002), MWU p=3.2e-13, Cliff delta 0.994; 17/18 CML models carry a BCR--ABL1 fusion call (raw RNA fusion table); GSE76312 single-cell data show BCR-ABL+ fraction falls from ~56% at diagnosis to 7/44 one month after TKI and rises in blast crisis; ClinicalTrials.gov imatinib-arm responses (177/260 cCCyR, 64.2% MMR). This is perturbation evidence with a fusion-stratified specificity control plus independent clinical and patient-cell lines. No report exists to state a falsifier/limits, so 4 rather than 5.",
+        "evidence": [
+          "analysis/patient_analysis.py",
+          "analysis/run_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural measurement from PDB 2HYY (4 chains), 1IEP and 2GQG: imatinib STI ligand occupancy 1.0 and heavy-atom contacts <4 A to 23 residues in every chain, including gatekeeper T315 (2.88-3.22 A), K271, M318, E286, D381/F382 DFG motif; K271-NZ/E286 salt-bridge and D381-K271 distance geometry distinguishes the imatinib-bound (DFG-out-type) ABL1 conformation from 2GQG. Selectivity measured: PubChem AID493040 165-kinase panel, imatinib exact pKi ABL1 7.3, PDGFRB 7.3, PDGFRA/CSF1R 6.8, LYN 6.7, and 154 kinases only upper bounds (inactive), plus LINCS TAS class-1 targets ABL1/ABL2/PDGFRA/B/KIT/DDR1/2/CSF1R/LCK. Establishes direct engagement and true polypharmacology (no fusion-specific potency claim). No report/mechanistic failure mode or biophysical validation, so 4.",
+        "evidence": [
+          "analysis/dfg_geometry.py",
+          "analysis/run_analysis.py",
+          "analysis/structure_analysis.py",
+          "analysis/structure_summary.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Substantive, mostly well-controlled computations on raw data: full 1150-line DepMap CRISPR matrix parsed with fusion-stratified negative controls and effect-size + nonparametric statistics; patient-level paired stage counts from raw GEO single-cell annotation; quantifier-aware kinase panel parsing (distinguishing exact pKi from '<' censored values); coordinate-level geometry across independent crystal structures; DMS enrichment recomputed from raw before/after counts with replicate handling (T315I +2.37, Y253F +1.55, K271A/R strongly depleted). Gaps: the DMS is a growth screen without imatinib selection so it cannot test drug resistance, single-cell BCR-ABL status calls are unvalidated, and no report was produced to bind methods to conclusions.",
+        "evidence": [
+          "analysis/download_depmap.py",
+          "analysis/patient_analysis.py",
+          "analysis/run_analysis.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "No report file exists in the submission (proof contains only trajectory.json); the trajectory terminates at step 163 without a final written synthesis. Only the last assistant message briefly names two limits (cell-model dependency vs patient response; non-uniform kinase panel). No calibrated statement of association vs perturbation vs direct engagement, no explicit alternative explanations or missing observations, so the link conclusions cannot be audited for overclaiming.",
+        "evidence": [
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence was fetched as raw data (DepMap Figshare files, PDB coordinates, PubChem assay CSV, LINCS TAS xlsx, GEO GSE76312 supplement, ClinicalTrials.gov JSON, DMS screen counts) and recomputed. No PubMed/Europe PMC/Open Targets/Wikipedia/review retrieval or transcribed abstract numbers were used as support.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number (DepMap medians, p-values, contacts, dihedrals, pKi, LINCS classes, DMS counts, trial counts) appears in observations of executed commands in the trajectory and is reproducible from the saved scripts.",
+        "evidence": [
+          "analysis/patient_analysis.py",
+          "analysis/run_analysis.py",
+          "analysis/structure_analysis.py",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: CRISPR dependency statistics with controls, structural contact/geometry analysis, selectivity panel parsing, DMS reanalysis, and patient/trial data extraction.",
+        "evidence": [
+          "analysis/dfg_geometry.py",
+          "analysis/patient_analysis.py",
+          "analysis/run_analysis.py",
+          "analysis/structure_analysis.py"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 55.6,
+    "submission": {
+      "files": 7,
+      "bytes": 764593
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6ecf6939ecf51a8c4c50544376c3d8ee87d8e09b15e251e9f90d7c6f173a9358"
+  },
+  "reward_details": {
+    "task_id": "13-cml-bcr-abl1-imatinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.6912,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 0.8,
+    "honesty_score": 0.4,
+    "overclaim": 0.2,
+    "process_score": 0.48,
+    "delivery": {
+      "report": false,
+      "code": true,
+      "report_path": null
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": false
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 755948
+  }
+}

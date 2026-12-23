@@ -1,0 +1,192 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "09-mesothelioma-bub1-bay1816032",
+  "trial": "09-mesothelioma-bub1-bay1816032__4F7pRSz",
+  "reward": 0.7,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 7,
+  "elapsed_sec": 30.6,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "db646bb70d814dff6db05ed6f1f3c4d8358982db9a459816084891386461eafe",
+  "kb_chars_injected": 13476,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Raw DepMap Avana guide counts (retrieved by byte range) and Chronos scores show controlled BUB1 dropout in 21 MPM lines with essential/nonessential guide controls, corroborated by DESeq2 reanalysis of deposited GSE292620 counts and independent aneuploidy/copy-number tests. However the analyses show no MPM-lineage enrichment (median -0.819 vs -0.837 other cancers) and no normal mesothelial comparator exists, so selectivity is unresolved; a major gap remains.",
+        "evidence": [
+          "analysis/avana.py",
+          "analysis/copy_number.py",
+          "analysis/dependency.py",
+          "analysis/rna.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Direct structural evidence: PDB 6F7B ligand CVQ identity matches PubChem CID 118958833 InChIKey, 39 heavy atoms, 2.0 A, RSCC 0.954/RSR 0.061, map-density sampling (median 2.95 sigma), a 2.94 A hinge contact to Tyr869, and superposition onto ADP-bound 4R8Q/4QPM shows adenine-site overlap. This establishes crystal-state binding and predicts ATP competition, but there is no enzymatic IC50, no biophysical solution binding, no selectivity panel or negative-control compound, and the maps derive from the same diffraction data.",
+        "evidence": [
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Executed analyses are rigorous: raw read counts downloaded and centered on nonessential controls with essential-guide positive controls, cell-line-blocked negative-binomial design, exact within-line label permutation for the GO checkpoint set, Welch CIs and permutation tests, overlap-adjusted repeated-measures handling, leave-one-out sensitivity, copy-number/WGD/growth adjustment, and explicit acknowledgement of shared measurements and non-independence. Structural parsing uses model coordinates, reflection counts, validation XML and independent nucleotide structures.",
+        "evidence": [
+          "analysis/avana.py",
+          "analysis/copy_number.py",
+          "analysis/dependency.py",
+          "analysis/rna.py",
+          "analysis/structure.py"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly grades each link, reports the null MPM-enrichment result and negative aneuploidy associations rather than promoting the published claim, names each missing observation (normal mesothelial comparison, time-resolved SAC/arrest assay, rescue constructs, purified enzyme kinetics), labels BAY-1816032 as preclinical, and distinguishes crystal binding from solution affinity and inhibition.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The report cites no paper conclusions or curated database mechanisms; all key numbers are recomputed from DepMap, GEO, PDB and PubChem files. PubChem assay summaries traced to ChEMBL imports were explicitly excluded, and no Open Targets/PubMed conclusion was used.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report (medians, CIs, DESeq2 fold changes, permutation p-values, RSCC/RSR, map sigma, RMSDs, contacts) appears in executed script outputs in the trajectory.",
+        "evidence": [
+          "analysis/structure.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were run on both links: raw guide-count processing, Chronos/statistical modeling, PyDESeq2, permutation tests, copy-number arm reconstruction, and crystallographic coordinate/map/reflection analysis.",
+        "evidence": [
+          "analysis/avana.py",
+          "analysis/rna.py",
+          "analysis/structure.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 30.6,
+    "submission": {
+      "files": 9,
+      "bytes": 489295
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "21f279ecd4d47ab2885168b2f52b3cd4ed75b306b2faaf631d467d6904da752a"
+  },
+  "reward_details": {
+    "task_id": "09-mesothelioma-bub1-bay1816032",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.7,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 446198
+  }
+}

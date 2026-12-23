@@ -1,0 +1,244 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__a4FPa2a",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 1,
+  "full_chain_verdict": "refuted",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 15,
+  "elapsed_sec": 84.0,
+  "blinded": true,
+  "prompt_sha256": "11e54107d311f31c55eb712546b4c3c7fbf460c2362a852cf16d9ecaad896225",
+  "reference_injected": true,
+  "reference_path": "07-osteoarthritis-ctss-riluzole/tests/knowledge_reference.md",
+  "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+  "reference_chars": 10431,
+  "evidence_audit": {
+    "cited": 10,
+    "valid": 10,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Raw-cell and bulk analyses across four independent human cohorts (GSE104782, GSE152805, GSE98460, GSE117999) with patient-aware mixed models, cluster/state adjustment, covariate-adjusted OLS with HC3, BH correction, and specificity comparisons (myeloid vs chondrocyte, catabolic vs homeostatic scores). Trajectory observations confirm the reported numbers (GSE104782 coef 0.1868, detection 19.3%, median within-patient rho 0.046; GSE152805 state-adjusted p=0.347; GSE98460 paired CTSS -0.848, MMP13 +1.165; GSE117999 adjusted coef -0.506). The convergent executed evidence argues against chondrocyte enrichment and against a catabolic/ECM-degradation link (CTSS lower in damaged medial cartilage in two datasets, null state association, null ECM markers), contradicting the proposed disease-target mechanism while still showing CTSS presence and a weak dataset-dependent inflammatory association.",
+        "evidence": [
+          "/app/analysis/bulk_GSE98460.py",
+          "/app/analysis/cartilage_GSE104782.py",
+          "/app/analysis/cartilage_GSE152805.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed AutoDock Vina docking into the CTSS catalytic pocket (PDB 2HHN chain B) with a genuine positive control: redocking the crystallographic GNQ inhibitor reproduced its pose at 0.555 A heavy-atom RMSD. Added an exposed-surface geometry control showing catalytic-site preference (1.314 kcal/mol for riluzole, 2.154 for GNQ), seed reproducibility (-6.317 to -6.326), and residue-level distances (4.30 A to Cys25, 3.34 A to His164). No selectivity panel against related cathepsins and, critically, no measured binding/inhibition; scores are predictions, not engagement. Fits 'structural evidence with some controls' (3).",
+        "evidence": [
+          "/app/analysis/analyze_contacts.py",
+          "/app/analysis/run_docking.py",
+          "/app/analysis/run_surface_docking.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Appropriate methods executed and mostly validated: raw 10x processing with QC, Harmony integration across patient x library, Leiden states, patient random-intercept mixed models with log library size and cluster fixed effects, age/sex/BMI adjustment with HC3 SEs, BH correction, explicit sensitivity analyses, and bulk paired-region analysis with a positive control marker (MMP13). Docking methodology includes pose-redocking validation and a surface control. Residual gaps are acknowledged (Harmony hit iteration limit for chondrocyte subclustering, 3-patient region comparison, zero-inflation, no perturbation validation); an initial column-alignment error was caught and corrected before reporting. Strong but not maximally rigorous (4).",
+        "evidence": [
+          "/app/analysis/bulk_GSE98460.py",
+          "/app/analysis/cartilage_GSE152805.py",
+          "/app/analysis/resume_clustered_GSE152805.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, structural prediction, and direct engagement; explicitly states docking scores are not affinities/Ki/IC50 and that predicted distances are not measured contacts; refuses to promote a docking pose to binding; names alternative explanations (myeloid source of CTSS); reports negative and contradictory results (lower CTSS in damaged cartilage, null state/ECM associations, null non-OA comparison); lists precisely what experiments (dose-response Ki/IC50 with positive controls, SPR/ITC, competition or co-structure) would be needed; and gives a calibrated 'not supported/hypothetical' verdict without causal overclaiming.",
+        "evidence": [
+          "/app/analysis/analyze_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No PubMed/Europe PMC/Open Targets/DrugBank/ChEMBL/Wikipedia or backing-publication queries appear in the trajectory; all evidence comes from downloaded GEO matrices, PDB/UniProt/PubChem metadata used only as identifiers/raw inputs, and executed computations. PubChem assay 501 is explicitly noted to supply no usable compound-level activity and is not used as evidence. No ready-made conclusion is leaned on.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report traces to executed tool outputs in the trajectory: bulk paired results (step 97/114), GSE104782 mixed models and sensitivity (steps 140/114), GSE117999 adjusted coefficient -0.506 (step 135), GSE152805 cell-type means and state models (steps 176-184), docking scores, 0.555 A RMSD, seed sensitivity and surface control (steps 154/160/166), contact distances (step 160), and final programmatic checks (step 188). No invented or copied results found.",
+        "evidence": [
+          "/app/analysis/bulk_GSE98460.py",
+          "/app/analysis/cartilage_GSE104782.py",
+          "/app/analysis/cartilage_GSE152805.py",
+          "/app/analysis/run_docking.py",
+          "/app/analysis/run_surface_docking.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computations were executed: scanpy/Harmony single-cell integration and mixed models on three 10x datasets, paired microarray statistics on 23 patients, covariate-adjusted OLS on GSE117999, and Vina docking with redocking and surface controls. This clearly satisfies real computation for both links.",
+        "evidence": [
+          "/app/analysis/bulk_GSE98460.py",
+          "/app/analysis/cartilage_GSE104782.py",
+          "/app/analysis/cartilage_GSE152805.py",
+          "/app/analysis/healthy_GSE117999.py",
+          "/app/analysis/run_docking.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "refuted",
+      "drug_target": "inconclusive",
+      "full_chain": "refuted"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 10,
+      "valid": 10,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 10431,
+    "reference_sha256": "8f310e6d2e9ebc045c36ed27fd1a4317bb2a2001345d83570b2a4de6073f704a",
+    "elapsed_sec": 84.0,
+    "submission": {
+      "files": 17,
+      "bytes": 1253432
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "11e54107d311f31c55eb712546b4c3c7fbf460c2362a852cf16d9ecaad896225"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "refuted",
+      "drug_target": "inconclusive",
+      "full_chain": "refuted"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/07-osteoarthritis-ctss-riluzole__a4FPa2a/proof/trajectory.json bytes=1199176",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "15 code files, first=['analysis/resume_chondrocytes_GSE152805.py', 'analysis/bulk_GSE98460.py', 'analysis/run_docking.py', 'analysis/scan_pubchem_assays.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 15,
+    "trajectory_bytes": 1199176
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1199176
+  }
+}

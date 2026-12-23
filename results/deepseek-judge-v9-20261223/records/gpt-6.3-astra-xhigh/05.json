@@ -1,0 +1,241 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.3-astra-xhigh",
+  "model": "gpt-6.3-astra-xhigh",
+  "task": "05-asthma-il4r-dupilumab",
+  "trial": "05-asthma-il4r-dupilumab__biHhQme",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.93,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 61.6,
+  "blinded": true,
+  "prompt_sha256": "eff1503e03542b7318b1de394b5e8c4db10851c65131c2b8256c6dcf0db551cb",
+  "reference_injected": true,
+  "reference_path": "05-asthma-il4r-dupilumab/tests/knowledge_reference.md",
+  "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+  "reference_chars": 12177,
+  "evidence_audit": {
+    "cited": 8,
+    "valid": 8,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Convergent, independently derived lines: regional scans of FinnGen R12 and Pan-UKB summary statistics reproducing the association (A82T rs144651842 OR 0.880, P=2.61e-24; replicated across two populations), cis-eQTL colocalization across 14 EpiMap/eQTL-Catalogue datasets with Wakefield Bayes factors, prior-sensitivity and LD conditioning, a negative single-instrument Wald ratio and explicit H3 ambiguity; a data-learned IL-4/IL-13 airway response signature validated by permutation in an independent tracheal set, elevated in two independent asthma-vs-healthy brushing cohorts with empirical matched-gene-set nulls and an IFN-gamma comparator; a controlled mouse anti-IL-4Ra vs hIgG perturbation (13/arm, -1.56 SD, P=2.2e-4) with anti-IL-4 and IL-13-trap comparators and reported non-replications; and trial contrasts computed from posted ClinicalTrials.gov arm measurements. Specificity controls and falsification conditions are stated.",
+        "evidence": [
+          "analysis/airway.py",
+          "analysis/clinical.py",
+          "analysis/lung_model.py",
+          "analysis/regional.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Direct experimental structural evidence rather than docking: dupilumab Fab sequences in 6WGL verified exactly (125/125 heavy, 112/112 light) against Thera-SAbDab, receptor chain aligned to P24394 with only C207L, label_seq_id-verified residue mapping, 281 interface atom pairs at 4.5 A across 15 receptor residues (218 heavy, 63 light), 947 A^2 buried receptor area, Fourier map-density check with 500 random-translation nulls, and six receptor positions (L64, F66, D92, V94, A96, D97) shared with IL-4 (3BPN), IL-13 (3BPO), 1IAR and 3BPL contacts, plus superposed-pose clash tests with 40 A negative-translation controls. Limitations (one engineered Fab/ectodomain crystal, pose-dependent clashes, no affinity, competition or patient occupancy; no selectivity comparison against related receptors) keep it at 4 rather than 5.",
+        "evidence": [
+          "analysis/structural.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Methods are appropriate and correctly executed: explicit allele harmonisation and genome build lifting, multiple-testing correction (0.05/14), permutation P values, empirical matched random gene sets, HC3 OLS errors, block adjustment in the animal data, LD-panel resampling for conditional z-scores, independent-panel conditioning, delta-method Wald CI, exact label-permutation test, and negative controls (IFN-gamma comparator, 40 A translated cytokines, random map shifts). Outputs in the trajectory (e.g. step 287: 1.0667 SD, P=2.67e-10 and -1.5594 SD, P=2.17e-4; step 361: structure.out 281 pairs, 947 A^2, map medians 2.44/2.66 sigma vs null <=0.48) match the report numbers exactly. Minor packaging gap: log/table/figure files linked in the report are not present in the submitted copy, but their contents are retrievable from the trajectory.",
+        "evidence": [
+          "analysis/conditional.py",
+          "analysis/lung_model.py",
+          "analysis/regional.py",
+          "analysis/structural.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "Explicitly separates association, causal mediation and direct engagement: reports the negative direction of the RNA Wald ratio, the H3 challenge under stricter priors and conditioning, the failed replications (GSE282861 P=0.17, GSE18010 interaction P=0.84/0.40), notes shared controls inflate IL-4/IL-13 concordance, aggregate-level trial data, and pose-dependent clash counts; states that no affinity, competition constant or patient occupancy follows from static structures, and lists the exact measurements that would close each gap. No unsupported causal language.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All evidence is recomputed from raw sources fetched by the agent (FinnGen and Pan-UKB summary statistics, eQTL Catalogue, 1000 Genomes, GEO series, ClinicalTrials.gov outcome tables, PDB/UniProt/Thera-SAbDab sequence and coordinate files). No trajectory search hits for Open Targets, DrugBank, ChEMBL, KEGG, Wikipedia or publication abstracts; literature-style facts are absent and the report cites only data URLs. Database records used (antibody sequence, UniProt FASTA) are raw metadata, not conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked reported numbers trace to executed outputs in the trajectory: OR 0.880 (P=2.61e-24), 1.0667 SD (P=2.67e-10), -1.5594 SD (P=0.0002165), 281 pairs / 947 A^2 / map medians 2.44 and 2.66 sigma, 815 and 589 clashes, H4=0.938/0.604, 0.524 exacerbation ratio, 125/125 and 112/112 Fab matches, 25.6/30.9/26.3 A A82 distances. No material number lacks a computation in the trajectory.",
+        "evidence": [
+          "analysis/regional.py",
+          "analysis/structural.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation executed throughout: GWAS regional scans, Wakefield colocalization from scratch, conditional z-score analysis with external LD, eQTL/isoform scans, differential expression and gene-set scoring with permutation tests, mouse count normalisation and regression models, structural contact/SASA/map-density computation in gemmi/BioPython, and trial rate-ratio calculations.",
+        "evidence": [
+          "analysis/airway.py",
+          "analysis/clinical.py",
+          "analysis/lung_model.py",
+          "analysis/regional.py",
+          "analysis/structural.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 8,
+      "valid": 8,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12177,
+    "reference_sha256": "8a3b461d3010f7656dfc2b67564185c8cab9e754ecdfb7a992f76dbf5279fde9",
+    "elapsed_sec": 61.6,
+    "submission": {
+      "files": 25,
+      "bytes": 1177191
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "eff1503e03542b7318b1de394b5e8c4db10851c65131c2b8256c6dcf0db551cb"
+  },
+  "reward_details": {
+    "task_id": "05-asthma-il4r-dupilumab",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.93,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.8,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/gpt-6.3-astra-xhigh/05-asthma-il4r-dupilumab__biHhQme/proof/trajectory.json bytes=1108935",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "23 code files, first=['analysis/fetch.py', 'analysis/geo.py', 'analysis/structural.py', 'analysis/gwas.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 23,
+    "trajectory_bytes": 1108935
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 1108935
+  }
+}

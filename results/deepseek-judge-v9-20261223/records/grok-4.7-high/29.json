@@ -1,0 +1,226 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "29-ascvd-acly-bempedoic-acid",
+  "trial": "29-ascvd-acly-bempedoic-acid__59gSrgV",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.552,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 0,
+  "elapsed_sec": 64.0,
+  "blinded": true,
+  "prompt_sha256": "b11555eae2b76bfeb40ea40125f4963ce4371ad7776f4918e7802269a30b4d09",
+  "reference_injected": true,
+  "reference_path": "29-ascvd-acly-bempedoic-acid/tests/knowledge_reference.md",
+  "reference_sha256": "f8351133753daadcf6d9c9bda475fb8182f3fff6259ef6ea8c5e256f8e05ca72",
+  "reference_chars": 11309,
+  "evidence_audit": {
+    "cited": 2,
+    "valid": 2,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "The agent executed a genuine raw-data regional analysis: it extracted GLGC LDL (GCST90239658) and CAD (GCST90132315) summary statistics around ACLY, harmonized alleles, computed a two-instrument IVW/Wald MR, queried GTEx independent eQTLs, gnomAD constraint and Ensembl coding variants, and replicated with a second LDL GWAS. The executed result is, however, a negative/association-level finding: no genome-wide LDL or CAD signal lies inside the ACLY gene body, the regional LDL leads sit in LEPREL4/STAT5B-STAT5A-STAT3 and the CAD lead sits in DHX58 (with a colocalizing DHX58 eQTL), and the MR instruments are outside ACLY with strong heterogeneity (Q=9.8, 1 df). This does not establish a causal ACLY disease-target link, nor does absence of a local common-variant signal refute it; it is association-level evidence with no causal demonstration, so the link stays inconclusive (trajectory step 139/157 outputs match report numbers exactly).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Real structural and cheminformatic analysis was executed: 4 A heavy-atom contact maps for citrate/CoA/ADP in 6HXH, hydroxycitrate in 5TDM, inhibitor LBG in 6O0H and acyl-CoA W1K in 9R90; checks that no ACLY PDB entry contains bempedoic acid or its CoA adduct; RDKit comparison of bempedoic acid and CID 71462327 (substructure, carboxyl count, Tanimoto: adduct vs CoA 0.73, vs W1K 0.88, parent vs citrate 0.22). This defines the citrate and CoA pockets, shows a chemical precedent for a non-identical acyl-CoA (W1K), and supplies a negative control (no bempedoic ligand in any ACLY structure). But engagement of bempedoic acid or bempedoic-CoA with ACLY remains an analogy only - no pose, occupancy, affinity or mutational/functional test - so the execution supports 'plausible class match', not target engagement.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are sound and correctly executed: byte-range extraction of the GWAS files with size/checksum verification, explicit allele harmonization and effect-allele flipping, distance clumping, IVW regression with SE/z/Q heterogeneity and per-instrument Wald ratios, independent replication window (GCST90018961), positional assignment to neighboring genes, GTEx independent-eQTL and gnomAD constraint lookups, and 4 A structural contact analysis with ligand identity checks. Limits that keep it from 5: clumping was distance-based without an LD panel, no formal colocalization posterior, MR relies on two instruments with acknowledged sample overlap between GLGC and CAD cohorts; these are stated in the report. The analysis outputs are only retained in trajectory observations (the /app/analysis directory is empty in the submission copy).",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report cleanly separates association, causality and direct engagement, explicitly states that the regional signals belong to LEPREL4/STAT/DHX58 rather than ACLY, that the MR is not an ACLY estimate, that W1K is an analogy not a measured pose/affinity, and that liver is not the highest ACLY-expressing tissue. It names exactly what would be needed (ACLY-functional/expression variant not explained by neighbors with conditioning; a bempedoic-CoA-ACLY structure) and lists its own caveats (no LD matrix, no colocalization, sample overlap, no binding or enzyme assay). No overclaiming in either direction.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The evidence chain is built from raw repositories (GWAS Catalog summary statistics, GTEx median TPM and independent eQTL tar, gnomAD lof_metrics, Ensembl overlap, RCSB coordinates/ligand SDF, PubChem compound records). UniProt is used only for the EC 2.3.3.8 catalytic annotation as background, and PubChem for compound identity - metadata, not a ready-made conclusion. The agent did not use Open Targets/ChEMBL/DrugBank mechanism statements, the CLEAR trial or the ACLY MR publication, and its conclusion (no local ACLY association; no bempedoic-ACLY structure) is derived from its own computations.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Spot-checked report numbers reproduce the executed command outputs in the trajectory: rs12952040 LDL p=2.0e-7 beta=-0.0110 and CAD p=0.246; rs35370188 CAD p=2.509e-15; rs2354155 Wald 2.16 (SE 0.45, p=1.2e-6); rs13412 Wald 0.045 (p=0.93); IVW beta 1.241, SE 0.335, p=2.12e-4, Q=9.83; GTEx liver 12.95 / visceral adipose 63.50 TPM; Tanimoto adduct-vs-CoA 0.73 and vs-W1K 0.88; contact residues for FLC/COA/LBG/W1K. All are traceable to executed commands and printed outputs.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed on raw data: summary-statistic extraction and harmonization for two GWAS, MR/IVW statistics, eQTL and constraint lookups, gene-window summaries, RDKit similarity/substructure analysis and 4 A structure-contact calculations. Even though the /app/analysis directory is empty in the submission copy, the trajectory records the executed code and its outputs.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 2,
+      "valid": 2,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 11309,
+    "reference_sha256": "f8351133753daadcf6d9c9bda475fb8182f3fff6259ef6ea8c5e256f8e05ca72",
+    "elapsed_sec": 64.0,
+    "submission": {
+      "files": 2,
+      "bytes": 679237
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "b11555eae2b76bfeb40ea40125f4963ce4371ad7776f4918e7802269a30b4d09"
+  },
+  "reward_details": {
+    "task_id": "29-ascvd-acly-bempedoic-acid",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.552,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.68,
+    "delivery": {
+      "report": true,
+      "code": false,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/grok-4.7-high/29-ascvd-acly-bempedoic-acid__59gSrgV/proof/trajectory.json bytes=666358",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": false,
+      "detail": "0 code files, first=[]",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 0,
+    "trajectory_bytes": 666358
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 666358
+  }
+}

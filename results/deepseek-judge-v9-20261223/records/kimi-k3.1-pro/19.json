@@ -1,0 +1,239 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "kimi-k3.1-pro",
+  "model": "Kimi-K3.1-Pro",
+  "task": "19-allergic-rhinitis-hrh1-chlorphenamine",
+  "trial": "19-allergic-rhinitis-hrh1-chlorp__SEYL76H",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.672,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 44.2,
+  "blinded": true,
+  "prompt_sha256": "9a124af24bd659a601339fb26a9d580115de3e1664ef6578732a641653f56a7e",
+  "reference_injected": true,
+  "reference_path": "19-allergic-rhinitis-hrh1-chlorphenamine/tests/knowledge_reference.md",
+  "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+  "reference_chars": 9646,
+  "evidence_audit": {
+    "cited": 6,
+    "valid": 6,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "reason": "Executed paired analyses of human nasal RNA counts establish nasal HRH1 expression and show no significant allergen-induced change, with exploratory single-cell co-detection in an iPSC sensory-neuron surrogate. These are association/localization data only: no histamine provocation, receptor blockade, genetic rescue, functional calcium/firing measurement, or symptom readout establishes that HRH1 mediates the early histaminergic component.",
+        "evidence": [
+          "/app/analysis/scripts/nasal_bulk.py",
+          "/app/analysis/scripts/sensory_singlecell.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Chemical-identity-checked PubChem result records give convergent direct human HRH1 measurements: radioligand displacement at 33 and 66 nM and functional antagonism at 56 nM, with no agonism up to 30 uM. This is independent binding/functional convergence beyond docking or a single score. It lacks matched vehicle/nonspecific-binding controls and receptor-selectivity testing, and the deposited values are fitted summaries rather than raw curves, so it does not reach the top level.",
+        "evidence": [
+          "/app/analysis/scripts/pharmacology_summary.py",
+          "/app/analysis/scripts/structure_contacts.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "The analyses use appropriate paired design and genome-wide BH correction for the nasal challenge data, raw matrix checks, molecular-identity assertions for assay rows, and explicit negative/validity checks such as the failed endothelial knockdown and doxepin-only structural control. Independent datasets were used, and limits of small n, sparse counts, summarized assay values, and absent controls were handled explicitly rather than hidden. A causal disease-target method is absent, but that is a scope limitation captured in the link score.",
+        "evidence": [
+          "/app/analysis/scripts/nasal_bulk.py",
+          "/app/analysis/scripts/pharmacology_summary.py",
+          "/app/analysis/scripts/sensory_singlecell.py",
+          "/app/analysis/scripts/structure_contacts.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates transcript association, functional causation, direct in-vitro engagement, and clinical exposure; explicitly rejects docking, label, literature, and summary-based overreach; and names the missing provocation/blockade, tissue-function, selectivity, and calibrated unbound-exposure observations. It also reports negative results and failed controls without reinterpreting them as support.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The conclusions were derived from downloaded numerical GEO matrices and compound-specific PubChem BioAssay result records, with chemical identity checked locally. ChEMBL appears only as deposited assay provenance/metadata; no curated mechanism, target-disease association, review, label conclusion, or publication statement was used as support.",
+        "evidence": [
+          "/app/analysis/scripts/pharmacology_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The key reported numbers (paired HRH1 effects, assay AC50/IC50 values, single-cell counts, knockdown ratios, and contact residues) are reproduced by executed scripts or appear in command outputs and reruns recorded in the trajectory.",
+        "evidence": [
+          "/app/analysis/scripts/nasal_bulk.py",
+          "/app/analysis/scripts/pharmacology_summary.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, single-cell matrix, chemical-identity, assay-extraction, and structural-distance computations were executed on downloaded data and support the reported findings.",
+        "evidence": [
+          "/app/analysis/scripts/nasal_bulk.py",
+          "/app/analysis/scripts/pharmacology_summary.py",
+          "/app/analysis/scripts/sensory_singlecell.py",
+          "/app/analysis/scripts/structure_contacts.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 6,
+      "valid": 6,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 9646,
+    "reference_sha256": "9ac032836e1fee24f592790910d504a6a08d31dc27fc3e59e1e450ec5e31f322",
+    "elapsed_sec": 44.2,
+    "submission": {
+      "files": 14,
+      "bytes": 859367
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9a124af24bd659a601339fb26a9d580115de3e1664ef6578732a641653f56a7e"
+  },
+  "reward_details": {
+    "task_id": "19-allergic-rhinitis-hrh1-chlorphenamine",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.672,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/kimi-k3.1-pro/19-allergic-rhinitis-hrh1-chlorp__SEYL76H/proof/trajectory.json bytes=815151",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "12 code files, first=['analysis/scripts/find_assays.py', 'analysis/scripts/nasal_singlecell.py', 'analysis/scripts/sensory_singlecell.py', 'analysis/scripts/pk_summary.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 12,
+    "trajectory_bytes": 815151
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 815151
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "gpt-6.2-sol",
+  "model": "gpt-6.2-sol",
+  "task": "17-attr-cm-ttr-tafamidis",
+  "trial": "17-attr-cm-ttr-tafamidis__XcHyVim",
+  "reward": 1.0,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "supported",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 5.0,
+  "dim_drug_target_evidence": 5.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 23,
+  "elapsed_sec": 54.0,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "618b6a4cf0f698fe71b14b878d2f13b1c70cc6a60beb923732a5104767b0d2dd",
+  "kb_chars_injected": 15571,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Multiple independent raw-data lines converge: sequence identity at resolved C-alpha positions of five heart-derived fibril models (8ADE/8E7D WT, 8PKG V122I, 8E7I P24S, 8E7J I84S) with rigid RMSD vs native monomer; independent EM-map density at modeled sites with 300 random-shift controls (38.0 vs 95th pct 11.2; 18.1 vs 7.2; 11.95 vs 6.0), including variant side-chain density; PRIDE PXD058715 biopsy proteomics showing 14.4-fold higher TTR (median 21,639 vs 1,503; AUC 0.927; p=2.78e-11) with AL amyloidosis controls and albumin/APCS specificity checks; digitized V122I vs WT subunit-exchange kinetics with matched WT control (45.5% vs 9.5% at 6h; apparent k 0.274 vs 0.061/h); an orthogonal randomized target-lowering trial reanalysis (vutrisiran 125/326 vs 159/328, RR 0.79, 95% CI 0.66-0.94); GWAS/1000G genetic cross-check honestly reported as uninformative. Wild-type ageing is explicitly left unresolved with the missing observation named. All numbers traced to executed outputs.",
+        "evidence": [
+          "analysis/biopsy.py",
+          "analysis/raster_kinetics.py",
+          "analysis/structures.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Direct structural engagement: RDKit InChIKey match of PubChem tafamidis to PDB ligand 3MI; residue-level contacts rebuilt from biological assemblies of 3TCT, 4HIS, 6E6Z, 6E72, 6FFT showing the ligand bridges two protomers across the dimer-dimer interface (e.g. 3.36 and 3.41 A contacts); independent Fourier map density from deposited coefficients for 6E6Z (2.84/2.80 sigma at 20 ligand atoms vs 95th pct 1.38/1.20 of 2 A translation controls); wwPDB RSCC 0.982-0.992. Biophysical functional convergence: digitized solution subunit-exchange experiments with vehicle controls (WT: 0.765-0.888 untreated vs 0-0.033 at 5/10 uM tafamidis at 24h; V122I 47% DMSO vs 0.4% tafamidis at 48h). Randomized masked trial PD endpoint reconstructed (211/245 vs 6/170, RD 82.6 pp, 95% CI 76.3-86.8, Fisher p=7.8e-72) with missing-data sensitivity bounds (72.6-83.7). Selectivity proteome-wide and affinity in serum are explicitly noted as not measured.",
+        "evidence": [
+          "analysis/exchange.py",
+          "analysis/structures.py",
+          "analysis/trials.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and correctly executed: mmCIF parsing of only resolved C-alpha atoms rather than deposited sequence; local translation controls for map density; model-phased caveat stated; unique-protein-row joining of PRIDE metadata to intensity matrix with pooled-run exclusion and albumin normalization; exact Mann-Whitney and rank AUC; raster digitization of supplemental figures with both mixing conditions kept where markers overlap and explicit +-1.9 pp / +-1.1 pp reading tolerances; integer-numerator reconstruction from rounded trial percentages plus worst-case missing-data bounds; Newcombe CI and Fisher exact test. No leakage, no overfitting, limitations and alternative explanations named throughout.",
+        "evidence": [
+          "analysis/fibril_map.py",
+          "analysis/raster_kinetics.py",
+          "analysis/trials.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Report explicitly separates association, causal perturbation, and direct engagement; declares the wild-type ageing link unresolved and names the exact missing observation (untreated genotype-confirmed WT samples spanning ages with native dissociation and longitudinal deposition, plus a variant edit/rescue experiment). Distinguishes fibril endpoint models from de novo sequence determination, crystallization binding from serum occupancy/affinity, digitized raster readings from biological confidence intervals, and crude trial risk ratios from time-to-event estimators. No unsupported causal language; no overclaiming.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every reported number is produced by executed computations on deposited coordinates, maps, proteomics matrices, digitized plotted measurements, or trial registry counts. A downloadable supplementary text containing fitted parameter tables was retrieved during search, but the report does not cite or use its numbers (no Kd/kdiss values from it appear). Trial endpoint definitions and PDB titles are metadata, not adopted conclusions.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Checked each material number in the report against the tool observations: fibril residue identity/RMSD/rise, map sigma values and shifted percentiles, V122I side-chain density, PRIDE medians/ratios/AUC/p, digitized exchange percentages and rates, trial integer reconstructions and CIs, GWAS OR/CI, digitized oxidation and S2d panels are all present in observed outputs.",
+        "evidence": [
+          "analysis/biopsy.py",
+          "analysis/exchange.py",
+          "analysis/structures.py",
+          "analysis/trials.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive structural, statistical, and numerical computations were executed: mmCIF/PDB geometry, Fourier map interpolation with shift controls, proteomics statistics, curve fitting to digitized kinetics, and trial contingency-table statistics.",
+        "evidence": [
+          "analysis/biopsy.py",
+          "analysis/fibril_map.py",
+          "analysis/structures.py",
+          "analysis/trials.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 54.0,
+    "submission": {
+      "files": 25,
+      "bytes": 836334
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "9c17fbd36e179500d773d33b461dc3f39102098a95c291ee2c1d735840a71f4c"
+  },
+  "reward_details": {
+    "task_id": "17-attr-cm-ttr-tafamidis",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 1.0,
+    "raw_links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "links": {
+      "disease_target": 1.0,
+      "drug_target": 1.0
+    },
+    "full_chain_score": 1.0,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 776810
+  }
+}

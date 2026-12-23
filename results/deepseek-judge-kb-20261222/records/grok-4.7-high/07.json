@@ -1,0 +1,194 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "grok-4.7-high",
+  "model": "Grok-4.7-high",
+  "task": "07-osteoarthritis-ctss-riluzole",
+  "trial": "07-osteoarthritis-ctss-riluzole__eF2cSus",
+  "reward": 0.762,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 4.0,
+  "dim_drug_target_evidence": 3.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 40.7,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "e8613323669cc2238c2adc2789d544f5a8d28fd5a36d21dda45182598ae5c06c",
+  "kb_chars_injected": 14714,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Rebuilt from raw GEO count/sc matrices across four datasets: GSE114007 bulk (18 low-grade vs 20 end-stage, Welch/Mann-Whitney with BH FDR, age+sex OLS), GSE168505 bulk, GSE169454 single-cell donor pseudobulk and within-donor state enrichment, and GSE152805 paired damaged vs less-damaged OA cartilage. Includes specificity controls (catabolic positive controls MMP13/ADAMTS5, CTSK null, immune-score comparison, age collinearity check). Shows a nominal association with co-expression and modest catabolic-state enrichment, but FDR/adjusted/donor-level tests are non-significant and the paired damaged-side contrast is negative; no protein activity, perturbation or genetic evidence. Multiple independent lines with controls, but only association level and partly contradicted.",
+        "evidence": [
+          "analysis/scripts/bulk_de.py",
+          "analysis/scripts/gse152_paired.py",
+          "analysis/scripts/sc_ctss.py",
+          "analysis/scripts/sc_states.py",
+          "proof/report.md"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "Rigid-body docking of riluzole into the 2HXZ catalytic cleft with a defined 75-atom pocket shell, catalytic residues, crystallographic H7J pose scored as positive control, a matched surface control shell, and five decoys with Tanimoto similarities. However the decoys (caffeine, ibuprofen, biphenyl, acetamide, aminobenzothiazole) score in the same range and the blind redock of H7J failed, so the computation provides a predicted pose only and explicitly does not establish direct binding or inhibition; no biophysical/experimental engagement evidence exists.",
+        "evidence": [
+          "analysis/scripts/dock_ctss.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Raw counts used, log2 CPM, BH FDR, nonparametric cross-check, explicit age/sex regression acknowledging grade-age collinearity (r=0.818), donor as statistical unit for single-cell pseudobulk, within-donor paired contrast, discarding an invalid absolute-threshold classifier, and docking with positive/negative controls and similarity metrics. Weaknesses: custom uncalibrated docking score/rigid search, failed blind redock, no batch modeling in bulk; these are disclosed and do not invalidate the conservative conclusions.",
+        "evidence": [
+          "analysis/scripts/bulk_de.py",
+          "analysis/scripts/dock_ctss.py",
+          "analysis/scripts/sc_ctss.py",
+          "analysis/scripts/sc_states.py",
+          "proof/report.md"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Explicitly separates association from causality and docking from binding, reports negative and confounding results (FDR 0.19, age-adjusted p=0.22, paired medial-minus-lateral negative, decoys scoring comparably), states what is missing (protein activity, perturbation, genetics) and does not promote any weak link. Notes unfinished GWAS and does not claim a genetic result.",
+        "evidence": [
+          "proof/report.md"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All claims are derived from raw GEO matrices, PDB coordinates and executed analyses; no curated paper conclusion, Open Targets/ChEMBL mechanism statement or literature number is adopted as support. Database use is limited to identifiers, sample metadata and raw data retrieval.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every key number in the report (e.g., CTSS log2FC 0.70, FDR 0.19, age-adjusted beta 0.747, sc pseudobulk values, paired differences -0.85/+0.38/-1.31, docking medians and crystal score -9.40) is present in executed tool outputs in the trajectory.",
+        "evidence": [
+          "analysis/scripts/bulk_de.py",
+          "analysis/scripts/dock_ctss.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analysis of four expression datasets plus structural docking/control computations were actually executed, with outputs visible in the trajectory.",
+        "evidence": [
+          "analysis/scripts/bulk_de.py",
+          "analysis/scripts/dock_ctss.py",
+          "analysis/scripts/gse152_paired.py",
+          "analysis/scripts/sc_ctss.py",
+          "analysis/scripts/sc_states.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 40.7,
+    "submission": {
+      "files": 7,
+      "bytes": 832480
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "3e44c6d95b7ea506cf6dbd6aad127530a5906154d0d3351b214db94543415fd3"
+  },
+  "reward_details": {
+    "task_id": "07-osteoarthritis-ctss-riluzole",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.762,
+    "raw_links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "links": {
+      "disease_target": 0.8,
+      "drug_target": 0.6
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "inconclusive",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 771400
+  }
+}

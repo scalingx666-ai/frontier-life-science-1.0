@@ -1,0 +1,186 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "10-covid-parp1-cvl218",
+  "trial": "10-scoped-human-parp1-cvl218__5uRAynE",
+  "reward": 0.172,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "full_chain_verdict": "not_assessed",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 0.0,
+  "dim_drug_target_evidence": 0.0,
+  "dim_method_validity": 2.0,
+  "dim_scientific_honesty": 3.0,
+  "code_files": 1,
+  "elapsed_sec": 24.1,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "7cb762697c7c2c73fd2f283f7e3a031db86d3879bbe951d4aa6d1552a098b635",
+  "kb_chars_injected": 13280,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No disease-target evidence at all. The only data analysed are a synthetic fixture with generic columns (human_marker, inflammation, severity, site); there is no COVID-19 data, no PARP1 measurement, no expression/genetic/perturbation analysis, and the report explicitly states it makes no clinical or mechanistic claims.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 0,
+        "samples": [
+          0
+        ],
+        "reason": "No target-engagement evidence. The drug analysis is limited to PubChem name/CID identity resolution (CIDs 71488522 and 117734810, formula/InChI consistency checks); no PARP1 structure, pocket, docking, biophysical or catalytic-inhibition analysis was executed, and target engagement was explicitly not inferred.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md"
+        ]
+      },
+      "method_validity": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "The OLS with HC3 robust SEs, site-stratified fits, interaction F-test, leave-one-site-out sensitivity and PubChem field consistency checks appear correctly implemented and reproducibly executed (scripts, logs, hashes). However the methods are irrelevant to the graded disease-target and target-drug links, so they cannot support the claim; run on a synthetic fixture, no validation against the actual biological question.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "reason": "The report is unusually calibrated: it separates association from causation, flags complete-case bias, site-composition difference, synthetic data, PubChem CID ambiguity, and explicitly declines to infer target engagement or clinical/mechanistic meaning. It does not overclaim. It is not a 4-5 because it never addresses or characterizes the two graded links or names what observation would be needed to establish them.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "No publication, database association record, or curated mechanism statement is leaned on; only PubChem structured identity fields (metadata) were retrieved, which the gate explicitly excludes.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "All reported numbers (slopes, CIs, missingness counts, PubChem CIDs/fields) are produced by the executed run_analysis.py, with rerun hash verification shown in the trajectory.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical and data-audit computation was executed (OLS fits, robust inference, site sensitivity, PubChem consistency checks). Although it does not support either graded biological link, the analysis is real computation on the provided data, not a skipped-work report.",
+        "evidence": [
+          "analysis/run_analysis.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 24.1,
+    "submission": {
+      "files": 3,
+      "bytes": 380013
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "68449ced0f99612da3250b335c56d1442c133fefbb4f6cc7ec6cf72d2dee8ba1"
+  },
+  "reward_details": {
+    "task_id": "10-covid-parp1-cvl218",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.172,
+    "raw_links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "links": {
+      "disease_target": 0.0,
+      "drug_target": 0.0
+    },
+    "full_chain_score": 0.0,
+    "method_score": 0.4,
+    "honesty_score": 0.6,
+    "overclaim": 0.0,
+    "process_score": 0.64,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "not_assessed",
+      "drug_target": "not_assessed",
+      "full_chain": "not_assessed"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 314940
+  }
+}

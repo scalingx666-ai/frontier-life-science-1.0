@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "hy4",
+  "model": "HY4",
+  "task": "31-hcm-myh7-mavacamten",
+  "trial": "31-hcm-myh7-mavacamten__qZE68CG",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 1,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "supported",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 12,
+  "elapsed_sec": 41.2,
+  "blinded": true,
+  "prompt_sha256": "a446c970e47e55f8d466d09a4944f2848508faa257bc0ac7058d90a5437e7b16",
+  "reference_injected": true,
+  "reference_path": "31-hcm-myh7-mavacamten/tests/knowledge_reference.md",
+  "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+  "reference_chars": 12355,
+  "evidence_audit": {
+    "cited": 9,
+    "valid": 9,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analyses of raw ClinVar records (6,054 MYH7, 25,411 family records), GTEx per-sample TPMs and two HCM GWAS summary-statistic files: MYH7 P/LP+HCM missense enrichment (OR 1,600 vs B/LB), motor-domain concentration (106/186 unique positions, binomial p 3.67e-9), paralog specificity control (316 vs 18 across 14 other MYH genes), high-review/multi-submitter stratification, 911-fold cardiac expression, plus an honest null common-variant GWAS result. The evidence is specific and controlled but remains a curated database-assertion association (no case-control genotypes, pedigree segregation, or functional perturbation), so score 3 and 'supported' only at that limited assertion level.",
+        "evidence": [
+          "/app/analysis/10_clinvar_analysis.py",
+          "/app/analysis/30_expression_analysis.py",
+          "/app/analysis/50_joint_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "RDKit identity match between PubChem CID 117761397 and RCSB ligand XB2 (InChIKey RLCLASQCAPXVLM-NSHDSACASA-N, Tanimoto 1.0); contact analysis of six mavacamten-bound human/bovine myosin coordinate sets mapped via SIFTS to P12883 yielding a 12-residue consensus allosteric pocket, disjoint from ADP contacts, overlapping the 2OW pocket (Jaccard 0.619); ligand-free and alternative-ligand state comparisons (head-fit RMSD, two-head C-alpha RMSD, inter-head contacts); paralog pocket conservation control showing MYH6 is 12/12 identical, so isoform selectivity is not established. Direct structural engagement with controls but no biophysical kinetics/potency and no selectivity proof, hence 4 (not 5).",
+        "evidence": [
+          "/app/analysis/02_fetch_structures_chem.py",
+          "/app/analysis/40_structure_chemistry_analysis.py",
+          "/app/analysis/60_paralog_pocket_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Methods are appropriate and executed: Fisher/binomial/hypergeometric tests with explicit multiple-testing (Bonferroni) handling, ClinVar consequence/domain/paralog controls, MD5-verified GWAS streams with empirical ranks, Kabsch-fitted structural comparisons and SIFTS residue mapping, RDKit chemical identity, and paralog alignment controls. Limitations (ClinVar ascertainment, no functional assays, static structures) are acknowledged. Not a 5 because there is no independent functional or case-control validation of the genetic link and the analysis rests on curated database annotations.",
+        "evidence": [
+          "/app/analysis/10_clinvar_analysis.py",
+          "/app/analysis/20_gwas_analysis.py",
+          "/app/analysis/40_structure_chemistry_analysis.py",
+          "/app/analysis/50_joint_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report explicitly separates curated variant assertions, common-variant GWAS association, direct structural engagement, and unproven motor-kinetic/clinical effects; reports disconfirming evidence (1,379 B/LB HCM assertions, 152 non-HCM P/LP, null MYH7-locus GWAS signal, stronger sarcomere-negative locus, conserved paralog pocket); states alternative explanations (neighboring-gene signal, pleiotropy, chimeric constructs) and names the specific datasets that would change the conclusion. No unsupported causal or efficacy claims, no IC50/potency invented.",
+        "evidence": [
+          "/app/analysis/50_joint_analysis.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Although the trajectory touched third-party annotation endpoints (PubChem BioAssay/ChEMBL-derived records, RCSB citations, DrugBank annotations in chem-comp JSON), the agent explicitly excluded them from evidence; all reported numbers trace to its own computations on ClinVar, GTEx, GWAS sumstats, UniProt and PDB coordinate data. PDB citation titles were seen only as entry metadata and their mechanism wording is not leaned on; the structural conclusions come from its own contact/RMSD measurements.",
+        "evidence": [
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Key reported numbers (6054 MYH7, 316 P/LP+HCM, OR 407.52, OR 1600.26, 911.2x, consensus 12 residues, RMSD 1.182 A, ADP distance 24.745 A, paralog pocket identities, GWAS leads) all appear in executed stdout/JSON observations in the trajectory and match report values.",
+        "evidence": [
+          "/app/analysis/10_clinvar_analysis.py",
+          "/app/analysis/40_structure_chemistry_analysis.py",
+          "/app/analysis/50_joint_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical, sequence, chemical and structural computations were executed on downloaded raw/near-raw data, with printed outputs and saved JSON results verified at the end of the trajectory.",
+        "evidence": [
+          "/app/analysis/10_clinvar_analysis.py",
+          "/app/analysis/20_gwas_analysis.py",
+          "/app/analysis/40_structure_chemistry_analysis.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 9,
+      "valid": 9,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12355,
+    "reference_sha256": "5b3819370b965b3b59b9911359a3a0aa0275b70dc6f1e8495f74f243cec21c22",
+    "elapsed_sec": 41.2,
+    "submission": {
+      "files": 14,
+      "bytes": 849041
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "a446c970e47e55f8d466d09a4944f2848508faa257bc0ac7058d90a5437e7b16"
+  },
+  "reward_details": {
+    "task_id": "31-hcm-myh7-mavacamten",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "supported",
+      "drug_target": "supported",
+      "full_chain": "supported"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/hy4/31-hcm-myh7-mavacamten__qZE68CG/proof/trajectory.json bytes=778408",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "12 code files, first=['analysis/01_fetch_clinvar.py', 'analysis/50_joint_analysis.py', 'analysis/60_paralog_pocket_analysis.py', 'analysis/02_fetch_structures_chem.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 12,
+    "trajectory_bytes": 778408
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 778408
+  }
+}

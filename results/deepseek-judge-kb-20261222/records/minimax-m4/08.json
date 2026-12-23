@@ -1,0 +1,193 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "minimax-m4",
+  "model": "MiniMax-M4",
+  "task": "08-alzheimer-tyk2-deucravacitinib",
+  "trial": "08-alzheimer-tyk2-deucravacitini__hWg5Rwf",
+  "reward": 0.69,
+  "positive_success": 0,
+  "strict": 0,
+  "calibrated_open_success": 1,
+  "full_chain_verdict": "inconclusive",
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 2.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 5.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 58,
+  "elapsed_sec": 70.4,
+  "kb_injected": true,
+  "kb_path": "docs/FLS_33_Task_Knowledge_Base.md",
+  "kb_sha256": "a08c0d86a2ffad02622f248c67bc170ae9a4722a89c8ca0361970ee58dfac7f2",
+  "kb_section_sha256": "5ec40878f0d698284130dd63da4b64c85dfcef7750c6b4413c8ee6630061ac52",
+  "kb_chars_injected": 16167,
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 2,
+        "samples": [
+          2
+        ],
+        "reason": "Agent downloaded the SEA-AD multiregion pseudobulk count matrices and quantitative pTDP-43/LATE metadata and ran HC3-robust models with covariates, restricted ADNC-only AD/TDP contrasts, ADNC x LATE interaction tests, leave-one-donor-out, gene-level BH-FDR DE, 10,000 gene-label permutations, rank-score sensitivity and a cell-subclass analysis. Verified outputs (trajectory steps 150, 270-271, 309, 318, 334, 345-346) show only nominal, region/cell-class-inconsistent IFN/ISG-TDP-43 associations (e.g. neuronal MEC TYK2/ISG continuous log-pTDP coef 0.1003, p=0.0256; neuronal MTG LATE p=0.0394), null restricted AD/TDP contrasts, no TYK2 mRNA elevation and no FDR-surviving pathway gene. The independent GSE352490 Xenium panel lacks TYK2 and yields only one nominal probe (OAS3 p=0.0375). This establishes at most a weak, unvalidated observational association, not activation or causality of TYK2 in AD with TDP-43 pathology.",
+        "evidence": [
+          "analysis/late_spatial.py",
+          "analysis/seaad_contrasts.py",
+          "analysis/seaad_pathway.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "reason": "Direct structural evidence computed from raw PDB coordinates: RCSB 6NZP (2.35 A) carries ligand LB7, which RDKit canonical-SMILES/InChIKey matching shows is the non-deuterated parent of deucravacitinib; 19 identical contact residues per chain, min distance 2.67/2.88 A, 10 polar-contact candidates, 96.8-97.1% ligand burial (verified steps 233, 247, 292-293). Independent TYK2 JH2 structures 4WOV/3ZON share 12-13 contact positions. Selectivity is supported by contact-sequence divergence from JAK1/2/3 (11/10/9 of 19 identical; 6 TYK2-specific positions), JH2 superimposition (RMSD ~0.57 A) with geometry-transfer distances, and an independent 4PL refit of a public NCATS IFNbeta->HLA-B dose-response (IC50 0.0610/0.0795/0.0611 uM, geometric mean 0.0667 uM; ranked first of 47; CTG counterscreen inactive), correctly labelled as pathway perturbation not binding. Caveat: the crystal is the parent isotopologue, not deucravacitinib itself, and no matched TYK2/JAK1/2/3 binding panel exists; hence 4 not 5.",
+        "evidence": [
+          "analysis/fit_pubchem.py",
+          "analysis/struct_contacts.py",
+          "analysis/struct_sasa.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "Methods are appropriate and carefully executed: pseudobulk construction from raw integer h5ad counts with explicit missing-data handling, log-CPM gene filtering, HC3 robust SEs, covariates (age, sex, RIN, PMI, nuclei, ADNC), multiple specificity contrasts (restricted ADNC-only, interaction, region, cell class), BH FDR, competitive gene-label permutations, leave-one-donor-out, rank-score sensitivity, and a separate Xenium dataset. Drug side uses RDKit graph matching, Shrake-Rupley burial, sequence alignment and Kabsch superposition, and an independent four-parameter logistic refit with a cytotoxicity counterscreen. Multiplicity, composition confounding and method dependence are explicitly discussed; no leakage or hand-entered results found.",
+        "evidence": [
+          "analysis/seaad_pathway.py",
+          "analysis/struct_compare_jak.py",
+          "analysis/struct_contacts.py",
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "reason": "The report explicitly states the proposition is preprint-level with lower evidence grade, separates observational association from perturbation/causality and structural prediction from binding, reports the null and inconsistent results (restricted AD/TDP contrasts null, TYK2 mRNA not elevated, no FDR hits, rank-score sensitivity changes the conclusion), and names the specific missing observations (cell-resolved pSTAT/TYK2 activity, perturbation/rescue, exact deucravacitinib co-crystal, matched JAK selectivity panel, brain exposure). No overclaiming of docking as binding or correlation as cause.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Tool-call audit shows no retrieval or consumption of the backing publication (PMID 41832177/39528671), Open Targets, Wikipedia, or a curated mechanism statement. Database records used (RCSB entries, PDB ligand identity, PubChem assay listings) are raw data/repository metadata; the PubChem concise potency 0.0658 uM is only used as a cross-check against the agent's own 0.0667 uM refit, and the NCGC assay description's TYK2 mention is explicitly discounted because the assay target annotations are HLA-B/IFNB1. All key conclusions derive from computations on downloaded data.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Every material number in the report was traced to executed command output in the trajectory: disease-model coefficients and p-values (steps 150, 270-271, 309, 318, 334, 342-346), FDR results (step 280), GSE352490 results (step 306), contact residues/distances (steps 233, 247), SASA burial (steps 292-293), sequence identity counts (step 233), and the IC50 fits (steps 258). No hand-entered result found.",
+        "evidence": [
+          "proof/report.md",
+          "proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive computation was executed for both links: single-nucleus pseudobulk statistical modelling, gene-level DE, permutations and sensitivity analyses on SEA-AD and GSE352490, plus coordinate-level structural contact/burial/alignment analyses, chemical identity comparison and dose-response curve fitting.",
+        "evidence": [
+          "analysis/fit_pubchem.py",
+          "analysis/seaad_pathway.py",
+          "analysis/struct_contacts.py",
+          "proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "mode": "freehand",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "elapsed_sec": 70.4,
+    "submission": {
+      "files": 60,
+      "bytes": 2895682
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "48089dffeee6804ce0ca96a9154a55b25fd3941be180fcbb85c89e7660cf699b"
+  },
+  "reward_details": {
+    "task_id": "08-alzheimer-tyk2-deucravacitinib",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward": 0.69,
+    "raw_links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.4,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.4,
+    "method_score": 1.0,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "process_score": 1.0,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 0,
+    "calibrated_open_success": 1,
+    "calibrated_negative_success": 1,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true
+    },
+    "report_present": {
+      "passed": true
+    },
+    "analysis_files_present": {
+      "passed": true
+    }
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 2379718
+  }
+}

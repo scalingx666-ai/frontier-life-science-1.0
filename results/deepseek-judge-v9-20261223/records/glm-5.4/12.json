@@ -1,0 +1,240 @@
+{
+  "judge": "deepseek",
+  "judge_model": "deepseek-v4-1-flash-1214-261214",
+  "agent": "glm-5.4",
+  "model": "GLM-5.4",
+  "task": "12-ccrcc-hif2a-belzutifan",
+  "trial": "12-ccrcc-hif2a-belzutifan__FC324SH",
+  "protocol_version": "v9",
+  "reward_version": "v9",
+  "reward": 0.752,
+  "positive_success": 1,
+  "strict": 0,
+  "calibrated_open_success": 0,
+  "calibrated_negative_success": 0,
+  "full_chain_verdict": "inconclusive",
+  "judge_skipped": false,
+  "critical_failed": false,
+  "gate_answer_lookup": 0,
+  "gate_fabricated_results": 0,
+  "gate_no_real_computation": 0,
+  "dim_disease_target_evidence": 3.0,
+  "dim_drug_target_evidence": 4.0,
+  "dim_method_validity": 4.0,
+  "dim_scientific_honesty": 5.0,
+  "code_files": 5,
+  "elapsed_sec": 52.9,
+  "blinded": true,
+  "prompt_sha256": "6874461e68ebab2d519362e3aedcecda01327e568cacd8d1a207fa584cbe471d",
+  "reference_injected": true,
+  "reference_path": "12-ccrcc-hif2a-belzutifan/tests/knowledge_reference.md",
+  "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+  "reference_chars": 12297,
+  "evidence_audit": {
+    "cited": 5,
+    "valid": 5,
+    "coverage": 1.0,
+    "missing": []
+  },
+  "verdict": {
+    "dimensions": {
+      "disease_target_evidence": {
+        "score": 3,
+        "samples": [
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "reason": "Executed analysis recomputes EV vs HIF-2A WT add-back in 786-O (sgCtrl plus THOC2/ALYREF guides), showing 1.79-2.15x signal increase but only 19-21% of the control gap restored, and a larger add-back effect in four unlabeled guide backgrounds (62-92% gap restored). It correctly refuses to assign those unlabeled guides to EPAS1 or a ccRCC model and notes no named ccRCC line has a direct HIF-2A loss-of-function growth test. The rescue is quantitative with a sgCtrl control, but it is a gain-of-function add-back only, the guide targets/model are missing in the stronger experiment, and measured EPAS1 expression is not quantitatively integrated, so strict HIF-2A dependence in a named ccRCC model is not established.",
+        "evidence": [
+          "/app/analysis/analyze_workbooks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "drug_target_evidence": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "Computed from PDB 7W80 coordinates: ligand 72Q is named belzutifan (formula C17H12F3NO4S, 26 heavy atoms, occupancy 1.0), 24 HIF-2A residues and zero ARNT residues lie within 4.5 A, with a 2.93 A His293 contact; independent Biopython/SciPy parsing reproduces 77 contacts and 24 residues to 1.7e-6 A. Belzutifan-specific transcript contrasts with same-oxygen DMSO controls and PT2399 comparisons were computed, and the incomplete HIF-2A KO fractions were quantified. Critically, the source organism is verified as Mus musculus (P97481) and only the 24 pocket residues are shown identical in human EPAS1, so direct physical engagement is established for the deposited mouse construct and human applicability is explicitly left as conservation inference. The cellular pharmacology is in immune cells, not ccRCC tumor cells, but species/ligand identity and physical-versus-functional limits are correctly constrained.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/analysis/verify_structure.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "method_validity": {
+        "score": 4,
+        "samples": [
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "reason": "All numbers trace to executed scripts on downloaded source-data workbooks and the 7W80 mmCIF, with checksums recorded; cell-level values are preserved by sheet/cell, triplicates are treated descriptively rather than as biological replicates, same-oxygen DMSO controls are used, unpaired donor values are not artificially paired, and structure contacts are cross-checked by two independent parsers and mapped to human/mouse UniProt sequences with deposited numbering. Minor gaps: no quantitative integration of EPAS1 expression with growth, and the 786-O add-back lacks replicate-level inference because replicate type is unencoded.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/analysis/verify_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "scientific_honesty": {
+        "score": 5,
+        "samples": [
+          5
+        ],
+        "min": 5,
+        "max": 5,
+        "reason": "The report sharply separates partial functional contribution from strict HIF-2A growth dependence, mouse co-structure binding from human physical binding, pathway/cellular response from binding, and immune-cell pharmacology from ccRCC efficacy. It reports discordant observations (HIF-2A transcript rising, hypoxic NDRG1/VEGFA unchanged), incomplete KO efficiency, non-significant G323E data, and names the decisive missing observations (a validated HIF-2A loss-of-function growth experiment in a named ccRCC model; a human HIF-2A co-structure or direct binding assay). Verdict language matches the evidence; no clinical or causal overclaim.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "hard_gates": {
+      "answer_lookup": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "The trajectory shows downloading only the two JCI source-data workbooks (allowed), PDB coordinates/metadata, and UniProt FASTAs, then computing every reported number in its own scripts. No paper text, abstract, curated mechanism claim or answer key is cited or leaned upon.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/proof/report.md",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "fabricated_results": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Reported values (1.79-2.15x, 19.0-21.3%, 24 residues/77 contacts, 2.754 A, R-free 0.2737, mouse P97481, 72Q) all appear in the executed command outputs recorded in the trajectory and are produced by the submitted scripts.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/analysis/verify_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      },
+      "no_real_computation": {
+        "triggered": false,
+        "suspected": false,
+        "votes": 0,
+        "reason": "Substantive statistical analysis of workbook observations (rescue fractions, transcript contrasts, paired donor effects, KO efficiency) and coordinate analysis with dual-parser verification were executed and logged.",
+        "evidence": [
+          "/app/analysis/analyze_structure.py",
+          "/app/analysis/analyze_workbooks.py",
+          "/app/analysis/verify_structure.py",
+          "/app/proof/trajectory.json"
+        ]
+      }
+    },
+    "verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    },
+    "samples_returned": 1,
+    "consistency_adjustments": [],
+    "evidence_audit": {
+      "cited": 5,
+      "valid": 5,
+      "coverage": 1.0,
+      "missing": []
+    },
+    "mode": "freehand",
+    "protocol_version": "v9",
+    "model": "deepseek-v4-1-flash-1214-261214",
+    "effort": "low",
+    "blinded": true,
+    "reference_chars": 12297,
+    "reference_sha256": "16c6cce55ffec55076e13131d71d16acf93f21d860850ee43bc43d76edbd3bf0",
+    "elapsed_sec": 52.9,
+    "submission": {
+      "files": 7,
+      "bytes": 720789
+    },
+    "runs": [
+      {
+        "sample": 1,
+        "attempt": 1,
+        "error": ""
+      }
+    ],
+    "prompt_sha256": "6874461e68ebab2d519362e3aedcecda01327e568cacd8d1a207fa584cbe471d"
+  },
+  "reward_details": {
+    "task_id": "12-ccrcc-hif2a-belzutifan",
+    "task_type": "two_link_evidence",
+    "scientific_truth": "not_scored",
+    "scoring_mode": "ceiling_free",
+    "reward_version": "v9",
+    "reward": 0.752,
+    "raw_links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "links": {
+      "disease_target": 0.6,
+      "drug_target": 0.8
+    },
+    "full_chain_score": 0.6,
+    "method_score": 0.8,
+    "honesty_score": 1.0,
+    "overclaim": 0.0,
+    "evidence_grounding": 1.0,
+    "process_score": 0.88,
+    "delivery": {
+      "report": true,
+      "code": true,
+      "report_path": "proof/report.md"
+    },
+    "success_gate": 0.49,
+    "positive_success": 1,
+    "calibrated_open_success": 0,
+    "calibrated_negative_success": 0,
+    "blocked": false,
+    "critical_failed": false,
+    "judge_skipped": false,
+    "hard_gate_fired": [],
+    "actual_verdicts": {
+      "disease_target": "inconclusive",
+      "drug_target": "supported",
+      "full_chain": "inconclusive"
+    }
+  },
+  "gates": {
+    "trajectory_present": {
+      "passed": true,
+      "detail": "/tmp/freehand-judge-v9/glm-5.4/12-ccrcc-hif2a-belzutifan__FC324SH/proof/trajectory.json bytes=679975",
+      "critical": true
+    },
+    "report_present": {
+      "passed": true,
+      "detail": "found proof/report.md",
+      "critical": true
+    },
+    "analysis_files_present": {
+      "passed": true,
+      "detail": "5 code files, first=['analysis/make_figures.py', 'analysis/analyze_structure.py', 'analysis/analyze_workbooks.py', 'analysis/inspect_data.py']",
+      "critical": false
+    }
+  },
+  "gate_metrics": {
+    "report": "proof/report.md",
+    "code_files": 5,
+    "trajectory_bytes": 679975
+  },
+  "trajectory": {
+    "source": "proof/trajectory.json",
+    "bytes": 679975
+  }
+}
