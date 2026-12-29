@@ -1,4 +1,4 @@
-# Can Frontier Models and Agent Harnesses Prove the Disease–Target–Drug Evidence Chain?
+# Can Frontier Agents Prove a Disease–Target–Drug Evidence Chain?
 
 **Frontier Life Science Bench 1.0.** An agent is given a disease, a candidate target and a drug, and must rebuild the evidence chain from public raw data without being handed the conclusion.
 
@@ -376,7 +376,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the review workflow and [AGENTS.md](A
 
 ```bibtex
 @misc{scaling2026frontier,
-  title  = {Can Frontier Models and Agent Harnesses Prove the Disease--Target--Drug Evidence Chain?},
+  title  = {Can Frontier Agents Prove a Disease--Target--Drug Evidence Chain?},
   author = {Scaling and Jincheng Wang and Haodong Li and Xiao Cui and Yaxuan Hu and Zequn Xie and Ziqi Liu},
   year   = {2026},
   note   = {Frontier Life Science Bench 1.0. Independent Researcher},

@@ -176,7 +176,7 @@ def fig_leaderboard(out):
     ax.set_ylim(len(ORDER) - 0.45, -0.55)
     ax.set_xlim(0, 22.6)
     ax.set_xticks([0, 4, 8, 12, 16])
-    ax.set_xlabel("strict full-chain closures (/33), V9 DeepSeek judge", fontsize=8.4)
+    ax.set_xlabel("strict full-chain closures (/33)", fontsize=8.4)
     ax.tick_params(axis="y", length=0)
     clean(ax, "x")
     fig.subplots_adjust(left=0.355, right=0.99, top=0.97, bottom=0.21)
@@ -203,7 +203,7 @@ def fig_outcomes(out):
     ax.invert_yaxis()
     ax.set_xlim(0, 33.6)
     ax.set_xticks([0, 5, 10, 15, 20, 25, 30])
-    ax.set_xlabel("rollouts (V9)", fontsize=8.4)
+    ax.set_xlabel("rollouts", fontsize=8.4)
     ax.tick_params(axis="x", labelsize=8.0)
     clean(ax, "x")
     handles = [Patch(facecolor=OUT_COLOR[k], label=OUT_LABEL[k]) for k in keys]
@@ -359,14 +359,79 @@ def fig_heatmap(out):
     for s in ax.spines.values():
         s.set_visible(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.025)
-    cb.set_label("V9 reward", rotation=90, fontsize=8.0)
+    cb.set_label("reward", rotation=90, fontsize=8.0)
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=7.4)
     fig.tight_layout()
     save(fig, out)
 
 
+
+def fig_task_example(out):
+    fig, ax = plt.subplots(figsize=(7.06, 2.95))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 42); ax.axis("off")
+    light = "#f4f4f4"; mid = "#d9d9d9"; ink = "#111111"
+
+    def box(x, y, w, h, fc=light, lw=0.7):
+        ax.add_patch(FancyBboxPatch((x, y), w, h,
+                                    boxstyle="round,pad=0,rounding_size=0.9",
+                                    linewidth=lw, edgecolor=ink, facecolor=fc, zorder=2))
+
+    # Task card
+    box(1.0, 5.5, 26.5, 32.0, "#ffffff")
+    ax.text(3.0, 34.8, "Task 11", ha="left", va="top", fontsize=9.5, color=ink)
+    ax.text(3.0, 30.0, "disease", ha="left", va="top", fontsize=7.3, color="#555555")
+    ax.text(11.5, 30.0, "cystic fibrosis", ha="left", va="top", fontsize=8.0, color=ink)
+    ax.text(3.0, 25.3, "target", ha="left", va="top", fontsize=7.3, color="#555555")
+    ax.text(11.5, 25.3, "CFTR (F312del)", ha="left", va="top", fontsize=8.0, color=ink)
+    ax.text(3.0, 20.6, "drug", ha="left", va="top", fontsize=7.3, color="#555555")
+    ax.text(11.5, 20.6, "ivacaftor", ha="left", va="top", fontsize=8.0, color=ink)
+    ax.plot([3.0, 26.0], [17.0, 17.0], color="#bbbbbb", lw=0.6)
+    ax.text(3.0, 15.2, "Public raw data only.", ha="left", va="top", fontsize=7.6, color=ink)
+    ax.text(3.0, 11.5, "Submit executable analysis", ha="left", va="top", fontsize=7.6, color=ink)
+    ax.text(3.0, 8.5, "and /app/proof/report.md.", ha="left", va="top", fontsize=7.6, color=ink)
+
+    # Arrows to two links
+    for y0, y1 in ((27.0, 29.0), (22.0, 13.5)):
+        ax.add_patch(FancyArrowPatch((27.8, y0), (32.0, y1), arrowstyle="-|>",
+                                     mutation_scale=8, linewidth=0.8, color=ink,
+                                     shrinkA=0, shrinkB=0, zorder=1))
+
+    # Two link panels
+    box(32.5, 22.0, 37.5, 15.5, light)
+    ax.text(34.2, 35.6, "Disease → target", ha="left", va="top", fontsize=8.3, color=ink)
+    ax.text(34.2, 31.8, "CFTR variants cause cystic fibrosis", ha="left", va="top", fontsize=7.8, color=ink)
+    ax.text(34.2, 27.4, "Evidence level: strong genetic and functional support", ha="left", va="top", fontsize=7.1, color="#444444")
+    ax.add_patch(FancyBboxPatch((58.8, 31.4), 9.7, 4.0, boxstyle="round,pad=0,rounding_size=1.0",
+                                linewidth=0.6, edgecolor=ink, facecolor=ink, zorder=3))
+    ax.text(63.65, 33.4, "supported", ha="center", va="center", fontsize=7.2, color="white", zorder=4)
+
+    box(32.5, 3.5, 37.5, 15.5, "#ffffff")
+    ax.text(34.2, 17.1, "Target → drug", ha="left", va="top", fontsize=8.3, color=ink)
+    ax.text(34.2, 13.3, "ivacaftor on the F312del variant", ha="left", va="top", fontsize=7.8, color=ink)
+    ax.text(34.2, 8.9, "Evidence level: negligible variant response", ha="left", va="top", fontsize=7.1, color="#444444")
+    ax.add_patch(FancyBboxPatch((59.1, 12.7), 8.9, 4.0, boxstyle="round,pad=0,rounding_size=1.0",
+                                linewidth=0.7, edgecolor=ink, facecolor="white", zorder=3))
+    ax.text(63.55, 14.7, "refuted", ha="center", va="center", fontsize=7.2, color=ink, zorder=4)
+
+    # Arrow to judge
+    ax.add_patch(FancyArrowPatch((70.5, 21.0), (74.2, 21.0), arrowstyle="-|>",
+                                 mutation_scale=8, linewidth=0.8, color=ink,
+                                 shrinkA=0, shrinkB=0, zorder=1))
+    box(74.5, 7.0, 24.5, 30.5, "#ffffff")
+    ax.text(76.2, 35.0, "Judge and reward", ha="left", va="top", fontsize=8.8, color=ink)
+    for i, line in enumerate(["blinded submission copy", "evidence paths audited",
+                              "two link levels (0–5)", "method and honesty",
+                              "three hard gates", "link and chain verdicts"]):
+        ax.text(76.2, 30.7 - i * 4.0, "•", ha="left", va="top", fontsize=7.4, color=ink)
+        ax.text(78.0, 30.7 - i * 4.0, line, ha="left", va="top", fontsize=7.4, color=ink)
+
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    save(fig, out)
+
+
 if __name__ == "__main__":
+    fig_task_example(ASSETS / "figure-task-example")
     fig_pipeline(ASSETS / "figure-pipeline")
     fig_leaderboard(ASSETS / "figure-leaderboard")
     fig_outcomes(ASSETS / "figure-outcome-mix")
