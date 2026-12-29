@@ -19,6 +19,8 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 
+from analyze_evidence_gap import compute as compute_gap
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "results" / "deepseek-judge-v9-20261223" / "scores.csv"
 DATA_OLD = ROOT / "results" / "model-comparison" / "scores.csv"
@@ -242,98 +244,107 @@ def fig_agreement(out):
     save(fig, out)
 
 
-def fig_insights(out):
+def fig_evidence_gap(out):
+    gap = compute_gap()
     fig, axes = plt.subplots(2, 2, figsize=(7.06, 5.15))
-    judged = df[df.judge_skipped == 0]
+    teal, pale, faint = "#3d6b84", "#a8c0cf", "#e7e7e7"
 
     ax = axes[0, 0]
-    dims = [("dim_disease_target_evidence", "disease→\ntarget"),
-            ("dim_drug_target_evidence", "target→\ndrug"),
-            ("dim_method_validity", "method"),
-            ("dim_scientific_honesty", "honesty")]
-    vals = [judged[d].mean() for d, _ in dims]
-    ax.bar(range(4), vals, color=["#6c8fab", "#8fb0c4", "#a9c6dc", "#2c7a5a"], width=0.62)
-    for i, v in enumerate(vals):
-        ax.text(i, v + 0.07, f"{v:.2f}", ha="center", va="bottom", fontsize=7.8)
-    ax.set_xticks(range(4), [lbl for _, lbl in dims], fontsize=7.7)
-    ax.set_ylim(0, 5.95)
-    ax.set_yticks([0, 1, 2, 3, 4, 5])
-    ax.set_ylabel("mean rubric score", fontsize=8.0)
-    ax.tick_params(axis="y", labelsize=7.8)
-    n5 = int((judged.dim_scientific_honesty == 5).sum())
-    ax.text(3, 5.48, f"{n5}/{len(judged)} = 5", ha="center", va="bottom", fontsize=7.4, color=INK)
-    clean(ax, "y")
+    labels = ["supported", "inconclusive", "refuted /\nnot assessed"]
+    order = {"supported": 0, "inconclusive": 1, "refuted": 2, "not_assessed": 2}
+    mat = np.zeros((3, 3))
+    for pair, n in gap["link_verdict_pairs"].items():
+        d, g = pair.split("|")
+        mat[order[d], order[g]] += n
+    cmap = LinearSegmentedColormap.from_list("gap", ["#f6f6f6", "#b8b8b8", "#3a3a3a"])
+    ax.imshow(mat, cmap=cmap, vmin=0, vmax=mat.max())
+    for i in range(3):
+        for j in range(3):
+            n = int(mat[i, j])
+            ax.text(j, i, str(n), ha="center", va="center", fontsize=7.6,
+                    color="white" if n >= 80 else (INK if n else "#c4c4c4"))
+            if (i, j) in ((1, 0), (0, 1)):
+                ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False,
+                                           edgecolor=INK, linewidth=1.3))
+    ax.set_xticks(range(3), labels, fontsize=6.5)
+    ax.set_yticks(range(3), labels, fontsize=6.5)
+    ax.set_xlabel("target→drug verdict", fontsize=7.7)
+    ax.set_ylabel("disease→target verdict", fontsize=7.7)
+    ax.tick_params(length=0)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
     panel(ax, "a")
 
     ax = axes[0, 1]
-    placements = {
-        "gpt-6.2-sol": (0.813, 16.0, "left", "center"),
-        "minimax-m4": (0.797, 15.0, "right", "center"),
-        "hy4": (0.751, 14.0, "center", "bottom"),
-        "deepseek-v4.1-flash-1214-high": (0.725, 11.0, "left", "center"),
-        "gpt-6.3-astra-xhigh": (0.707, 11.0, "right", "center"),
-        "grok-4.7-high": (0.715, 9.0, "left", "center"),
-        "kimi-k3.1-pro": (0.700, 8.0, "right", "center"),
-        "doubao": (0.749, 7.0, "center", "bottom"),
-        "glm-5.4": (0.512, 5.0, "left", "center"),
-        "gpt-6-luna-medium": (0.654, 4.0, "left", "center"),
-    }
-    for a in AGENTS:
-        m = pivot[a].mean()
-        s = int(df[df.agent == a].strict.sum())
-        ax.scatter(m, s, s=34, color=ACOLOR[a], zorder=3, edgecolor="white", linewidth=0.5)
-        tx, ty, ha, va = placements[a]
-        ax.text(tx, ty, SHORT[a], ha=ha, va=va, fontsize=7.0, color=INK)
-    ax.set_xlim(0.48, 0.86)
-    ax.set_ylim(2.5, 17.2)
-    ax.set_xticks([0.5, 0.6, 0.7, 0.8])
-    ax.set_xlabel("mean Reward", fontsize=8.0)
-    ax.set_ylabel("strict closures (/33)", fontsize=8.0)
-    ax.tick_params(labelsize=7.8)
-    clean(ax, "both")
+    dims = [("disease_target", "disease→\ntarget"), ("drug_target", "target→\ndrug"),
+            ("method", "method"), ("honesty", "honesty")]
+    lo = [sum(gap["dimensions"][k]["hist"][str(s)] for s in (0, 1, 2)) / 325 * 100 for k, _ in dims]
+    mid = [gap["dimensions"][k]["hist"]["3"] / 325 * 100 for k, _ in dims]
+    hi = [sum(gap["dimensions"][k]["hist"][str(s)] for s in (4, 5)) / 325 * 100 for k, _ in dims]
+    x = np.arange(4)
+    ax.bar(x, lo, 0.58, color=faint, edgecolor="white", linewidth=0.5)
+    ax.bar(x, mid, 0.58, bottom=lo, color=pale, edgecolor="white", linewidth=0.5)
+    ax.bar(x, hi, 0.58, bottom=np.array(lo) + np.array(mid), color=teal,
+           edgecolor="white", linewidth=0.5)
+    for i in range(4):
+        ax.text(i, lo[i] + mid[i] + hi[i] + 2.5, f"{hi[i]:.0f}%", ha="center", fontsize=7.4)
+    ax.set_xticks(x, [label for _, label in dims], fontsize=7.4)
+    ax.set_ylim(0, 122)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_ylabel("judged rollouts (%)", fontsize=7.8)
+    ax.tick_params(axis="y", labelsize=7.4)
+    ax.legend(handles=[Patch(facecolor=faint, label="0–2"), Patch(facecolor=pale, label="3"),
+                       Patch(facecolor=teal, label="4–5")],
+              loc="upper center", bbox_to_anchor=(0.5, 1.16), ncol=3, frameon=False,
+              fontsize=6.8, handlelength=0.7, columnspacing=0.8)
+    clean(ax, "y")
     panel(ax, "b")
 
     ax = axes[1, 0]
-    gains = []
-    for a in AGENTS:
-        s = df[df.agent == a]
-        ng = s[(s.gate_answer_lookup == 0) & (s.gate_fabricated_results == 0) &
-               (s.gate_no_real_computation == 0) & (s.critical_failed == 0)]
-        gains.append((SHORT[a], ng.reward.mean() - s.reward.mean(), ACOLOR[a]))
-    gains = sorted(gains, key=lambda x: -x[1])
-    y = np.arange(len(gains))
-    ax.barh(y, [g[1] for g in gains], height=0.58, color=[g[2] for g in gains])
-    for i, g in enumerate(gains):
-        ax.text(g[1] + 0.0015, i, f"+{g[1]:.3f}", va="center", fontsize=7.2)
-    ax.set_yticks(y, [g[0] for g in gains], fontsize=7.4)
-    ax.invert_yaxis()
-    xmax = max(g[1] for g in gains) * 1.25 + 0.005
-    ax.set_xlim(0, xmax)
-    ax.set_xlabel("gain after excluding hard-gated / critical runs", fontsize=7.7)
-    ax.tick_params(axis="x", labelsize=7.6)
-    clean(ax, "x")
+    pts = {}
+    for task, row in gap["tasks"].items():
+        key = (row["disease_rate"], row["drug_rate"])
+        pts.setdefault(key, []).append(task[:2])
+    ax.plot([0, 1], [0, 1], ls="--", lw=0.7, color="#9c9c9c", zorder=1)
+    for (dx, dy), names in pts.items():
+        ax.scatter(dx, dy, s=16 + 12 * len(names), facecolor=pale, edgecolor=teal,
+                   linewidth=0.7, zorder=3)
+    for (dx, dy), label, offset in [((0.0, 1.0), "08", (-4, 6)),
+                                    ((0.1, 1.0), "01,18,21", (5, 5)),
+                                    ((0.0, 0.9), "04,26", (-4, -10)),
+                                    ((1.0, 0.0), "11", (4, 8))]:
+        if (dx, dy) in pts:
+            ax.annotate(label, (dx, dy), xytext=offset, textcoords="offset points",
+                        fontsize=6.6, color=INK)
+    ax.set_xlim(-0.04, 1.06)
+    ax.set_ylim(-0.04, 1.06)
+    ax.set_xticks([0, 0.5, 1.0], ["0", "0.5", "1"], fontsize=7.4)
+    ax.set_yticks([0, 0.5, 1.0], ["0", "0.5", "1"], fontsize=7.4)
+    ax.set_xlabel("disease→target support rate", fontsize=7.7)
+    ax.set_ylabel("target→drug support rate", fontsize=7.7)
+    clean(ax, "both")
     panel(ax, "c")
 
     ax = axes[1, 1]
-    grp = np.where(df.task.str[:2].astype(int) <= 24, "01–24", "25–33")
-    x = np.arange(len(AGENTS))
-    w = 0.34
-    for k, (g, color) in enumerate((("01–24", "#7f8fa0"), ("25–33", "#c98f5a"))):
-        vals = [df[(df.agent == a) & (grp == g)].reward.mean() * 100 for a in AGENTS]
-        ax.bar(x + (k - 0.5) * w, vals, w, color=color, label="tasks " + g,
-               edgecolor="white", linewidth=0.4)
-    ax.set_xticks(x)
-    ax.set_xticklabels(["doubao", "GLM", "MiniMax", "DS-high", "gpt-6.2", "astra",
-                        "Grok", "Kimi", "Luna", "HY4"], fontsize=6.8, rotation=28, ha="right")
-    ax.set_ylim(0, 118)
-    ax.set_yticks([0, 25, 50, 75, 100])
-    ax.tick_params(axis="y", labelsize=7.8)
-    ax.set_ylabel("mean Reward (%)", fontsize=8.0)
-    ax.legend(fontsize=7.3, frameon=False, loc="upper right", handlelength=0.8)
-    clean(ax, "y")
+    task_r2, agent_r2, joint_r2 = (gap["variance"][k] * 100 for k in ("task_r2", "agent_r2", "joint_r2"))
+    parts = [("task", task_r2, teal, "white"), ("config.", agent_r2, pale, INK),
+             ("unexplained", 100 - joint_r2, faint, INK)]
+    left = 0.0
+    for label, value, color, text_color in parts:
+        ax.barh([0], [value], left=[left], height=0.42, color=color, edgecolor="white", linewidth=0.6)
+        ax.text(left + value / 2, 0, f"{label}\n{value:.1f}%", ha="center", va="center",
+                fontsize=6.8, color=text_color)
+        left += value
+    ax.set_xlim(0, 100)
+    ax.set_ylim(-0.55, 0.55)
+    ax.set_yticks([])
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("share of reward variance (%)", fontsize=7.8)
+    ax.tick_params(axis="x", labelsize=7.4)
+    clean(ax, "x")
     panel(ax, "d")
 
-    fig.subplots_adjust(left=0.115, right=0.99, top=0.955, bottom=0.16, wspace=0.42, hspace=0.58)
+    fig.subplots_adjust(left=0.115, right=0.99, top=0.94, bottom=0.13, wspace=0.44, hspace=0.58)
     save(fig, out)
 
 
@@ -436,5 +447,5 @@ if __name__ == "__main__":
     fig_leaderboard(ASSETS / "figure-leaderboard")
     fig_outcomes(ASSETS / "figure-outcome-mix")
     fig_agreement(ASSETS / "figure-judge-agreement")
-    fig_insights(ASSETS / "figure-insights")
+    fig_evidence_gap(ASSETS / "figure-evidence-gap")
     fig_heatmap(ASSETS / "figure-heatmap")

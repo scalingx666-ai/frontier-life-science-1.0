@@ -1,4 +1,4 @@
-# 前沿 Agent 能否证明「疾病—靶点—药物」证据链？
+# 缺失的一环：前沿 Agent 更擅长重建药物—靶点结合，而非疾病因果证据
 
 **Frontier Life Science Bench 1.0。** 只给疾病、候选靶点和药物，agent 必须用公开原始数据、靠自己的代码重建证据链，而不是拿到现成结论。
 
@@ -6,7 +6,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) · [宣传片](#宣传片) · [论文 PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf 源文件包](docs/overleaf-source.zip)
 
-修订后的 13 页论文报告 V9 十配置统一对比（330 个 rollout，DeepSeek judge 加每题 judge-only 知识参考）、judge 依赖、失败案例与按链接计分的 Reward v9 契约。330 条已发布评分来自 `results/deepseek-judge-v9-20261223/`；早期 Reward v7 评分保留在原结果目录归档。
+修订后的 13 页论文报告 V9 十配置统一对比（330 个 rollout，DeepSeek judge 加每题 judge-only 知识参考）及其核心发现：前沿 Agent 重建靶点—药物结合的难度远低于重建疾病—靶点因果证据。论文同时覆盖 judge 依赖、失败案例与按链接计分的 Reward v9 契约。330 条已发布评分来自 `results/deepseek-judge-v9-20261223/`，链接级诊断在 `results/evidence-gap-20261230/`，早期 Reward v7 评分保留在原结果目录归档。
 
 ## 宣传片
 
@@ -49,7 +49,7 @@
 
 十个配置覆盖相同的 33 题，均值包含超时、缺报告与采集失败。按 strict 完整链排名（平手按均值）：gpt-6.2-sol 第 1（16/33 strict；均值 0.811），MiniMax-M4 第 2（15；0.801），HY4 第 3（14；0.751），DeepSeek-V4.1-Flash-1214-high 第 4（11；0.723），gpt-6.3-astra-xhigh 第 5（11；0.710），Grok-4.7-high 第 6（9；0.712），Kimi-K3.1-Pro 第 7（8；0.705），doubao-seed-evolving 第 8（7；0.746），GLM-5.4 第 9（5；0.507），GPT-6-Luna-medium 第 10（4；0.651）。GPT-6-Luna-medium 关闭了题 02、12、13 与 25，并贡献最多的 calibrated-open（15 条）；只统计 30 道标准题（排除 scoped 的 03、10、27）时它保持 4/30 strict、均值 0.674；HY4 与 MiniMax-M4 同为 14 个 strict，30 题均值 HY4 略高（0.809 对 0.805）。strict 与均值在顶部一致但下部出现分歧：doubao-seed-evolving 均值第 4（0.746）但 strict 仅第 8（7 个），Kimi-K3.1-Pro 有 8 个 strict 但均值 0.705；GLM-5.4 有 5 个 strict 却是最低均值（0.507，含 6 个硬门与 2 个缺报告）。HY4 的 03、10、27 题为 scoped human/identity-only 变体，按标准题 rubric 评分；仅统计 30 道标准题时 HY4 保持 14 个 strict、均值 0.809。DeepSeek judge 与被评的 DeepSeek-V4.1-Flash-1214 基础模型（high effort）相同；早期的两模型 Kimi-K3.1-Pro/GLM-5.3 双 judge 子集（66 rollouts、132 条评分，Reward v7 协议）保持模型顺序并界定 judge 依赖（见 results/model-comparison）。
 
-**排名之外的四个发现。**（i）模型方法流畅但证据偏弱：method validity 均值 4.08、honesty 4.92（325 条实评中 303 条 honesty 为 5），两条证据链只有 3.22 / 3.47；330 个评分里 100 个达到 strict 完整链成功。（ii）两条链有差异时，disease–target 更弱（141 次）多于 target–drug（64 次，120 次打平），十个配置的 target–drug 均值全部高于 disease–target（gpt-6.2-sol 差距最小 3.76 对 3.85；GPT-6-Luna-medium 最大 2.64 对 3.09）；在早期两 judge 子集里，GLM-5.3 相对 Kimi-K3.1-Pro 在 method validity 高 0.56、disease–target 高 0.28，而在 target–drug 上只高 0.07。（iii）任务身份解释 23.5% 的 reward 方差，配置解释 16.8%，加性模型解释 40.3%；剔除 14 条零分样本（9 条硬门 + 5 条缺报告 critical）后 GLM-5.4 从 0.507 升到 0.669、gpt-6.3-astra-xhigh 从 0.710 升到 0.781、DeepSeek-V4.1-Flash-1214-high 从 0.723 升到 0.745、Kimi-K3.1-Pro 从 0.705 升到 0.727、Grok-4.7-high 从 0.712 升到 0.734，gpt-6.2-sol 与 MiniMax-M4 仍最高。（iv）25–33 题均值 0.673，而 01–24 题为 0.726（逐题配置极差 0.718 对 0.378）；GLM-5.4 在 25–33 题从 0.635 掉到 0.166，Kimi-K3.1-Pro 从 0.739 掉到 0.614，GPT-6-Luna-medium 从 0.666 掉到 0.610。
+**核心发现：单边的因果缺口。** 在 325 条实评中，当恰好一条链被支持、另一条为 inconclusive 时，target–drug 被支持 112 次、disease–target 仅 27 次；同样的方向也出现在 24 道 established 题（93 对 13）和全部十个配置中。瓶颈不是方法严谨性：225 条未达 strict 的实评里，194 条在 method validity 与 honesty 两项都至少 4/5，148 条同时把两条链都做到至少 level 3；96 条 partial success 全部满足这四个门槛，其中 78 条停在 disease–target，18 条停在 target–drug。method validity 均值 4.08、honesty 4.92，而两条链为 3.22/3.47（330 条中 100 条 strict）。任务身份解释 23.5% 的 reward 方差、配置解释 16.8%（加性模型 40.3%）；25–33 题均值 0.673，01–24 题为 0.726（逐题配置极差 0.718 对 0.378）。Judge 的判定理由指向停留在关联层面的疾病证据，而不是缺少分析；剔除 14 条零分样本后 GLM-5.4 从 0.507 升至 0.669、gpt-6.3-astra-xhigh 从 0.710 升至 0.781，gpt-6.2-sol 与 MiniMax-M4 仍最高。
 
 ![33 题最终模型排行榜](docs/assets/figure-leaderboard.png)
 
@@ -57,11 +57,11 @@
 
 ![结局构成](docs/assets/figure-outcome-mix.png)
 
-![330 条评分的四个发现](docs/assets/figure-insights.png)
+![单边的证据缺口](docs/assets/figure-evidence-gap.png)
 
-*四个发现：rubric 分数画像、均值与 strict 数量、剔除硬门后的增益与任务分组均值。*
+*单边证据缺口：链接判定（112 条仅 target–drug 对 27 条仅 disease–target）、rubric 分数分布、逐题支持率，以及任务与配置的方差分解。*
 
-数据：[comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 条 V9 评分](results/deepseek-judge-v9-20261223/scores.csv) · [离线校验脚本](results/deepseek-judge-v9-20261223/check_results.py) · [V9 结果 README](results/deepseek-judge-v9-20261223/README.md) · [两模型双 judge 子集](results/model-comparison/README.md) · [Kimi 独立双 judge 结果](results/kimi-k3.1-pro/README.md)。早期 Reward v7 批次保留在 `results/deepseek-judge*/`。逐题热图在论文附录。
+数据：[comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 条 V9 评分](results/deepseek-judge-v9-20261223/scores.csv) · [离线校验脚本](results/deepseek-judge-v9-20261223/check_results.py) · [V9 结果 README](results/deepseek-judge-v9-20261223/README.md) · [两模型双 judge 子集](results/model-comparison/README.md) · [Kimi 独立双 judge 结果](results/kimi-k3.1-pro/README.md) · [证据缺口诊断](results/evidence-gap-20261230/README.md)。早期 Reward v7 批次保留在 `results/deepseek-judge*/`。逐题热图在论文附录。
 
 ### 人类 pairwise 评审层（pilot，2026-12-29）
 

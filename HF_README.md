@@ -18,7 +18,7 @@ tags:
 - reward-design
 ---
 
-# Can Frontier Agents Prove a Disease–Target–Drug Evidence Chain?
+# The Missing Link: Frontier Agents Reconstruct Drug Engagement More Readily Than Disease Causation
 
 **Frontier Life Science Bench 1.0.** An agent is given a disease, a candidate target and a drug, and must rebuild the evidence chain from public raw data without being handed the conclusion.
 
@@ -26,7 +26,7 @@ tags:
 
 [GitHub](https://github.com/scalingx666-ai/frontier-life-science-1.0) · [Paper PDF](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.pdf) · [LaTeX](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/paper.tex) · [Overleaf source](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/blob/main/docs/overleaf-source.zip)
 
-The revised 13-page paper reports the unified V9 ten-configuration comparison (330 rollouts, DeepSeek judge with a judge-only per-task knowledge reference), judge dependence, failure cases and the link-wise Reward v9 contract. The 330 reported scores are the V9 rejudge in `results/deepseek-judge-v9-20261223/`; earlier Reward v7 results remain archived in their original result directories.
+The revised 13-page paper reports the unified V9 ten-configuration comparison (330 rollouts, DeepSeek judge with a judge-only per-task knowledge reference) and its central finding: frontier agents reconstruct target–drug engagement far more readily than disease–target causation. It also covers judge dependence, failure cases and the link-wise Reward v9 contract. The 330 reported scores are the V9 rejudge in `results/deepseek-judge-v9-20261223/`, the link-level diagnostics are in `results/evidence-gap-20261230/`, and earlier Reward v7 results remain archived in their original result directories.
 
 This dataset contains **33 self-contained Harbor tasks**, all scored in one unified ten-configuration comparison (330 rollouts; see Results below). Each gives a disease, a candidate target and a drug, and asks the agent to assess the disease–target and target–drug links from public raw data and executable analysis. There is no expected-verdict label and no reward for guessing one. Tasks 06, 07, 32 and 33 explicitly allow an open or contradicting result when direct engagement is unsupported.
 
@@ -71,7 +71,7 @@ Ten agent configurations are compared in one unified V9 comparison across 330 ro
 
 All ten configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. Ranked by strict full-chain closure (ties broken by mean Reward), gpt-6.2-sol ranks first (16/33 strict; mean 0.811), MiniMax-M4 second (15; 0.801), HY4 third (14; 0.751), DeepSeek-V4.1-Flash-1214-high fourth (11; 0.723), gpt-6.3-astra-xhigh fifth (11; 0.710), Grok-4.7-high sixth (9; 0.712), Kimi-K3.1-Pro seventh (8; 0.705), doubao-seed-evolving eighth (7; 0.746), GLM-5.4 ninth (5; 0.507) and GPT-6-Luna-medium tenth (4; 0.651). GPT-6-Luna-medium closes tasks 02, 12, 13 and 25 and contributes the largest calibrated-open set (15); restricted to the 30 standard tasks (excluding scoped 03, 10 and 27) it keeps 4/30 strict and mean 0.674, with HY4 and MiniMax-M4 both at 14 strict and HY4 ahead on the 30-task mean (0.809 vs 0.805). The strict and mean endpoints agree at the top but diverge lower down: doubao-seed-evolving is fourth by mean (0.746) but eighth by strict closures (7), while Kimi-K3.1-Pro has 8 strict closures with mean 0.705; GLM-5.4 keeps 5 strict closures despite the lowest mean (0.507) after six hard gates and two missing reports. HY4's tasks 03, 10 and 27 are scoped human/identity-only variants scored against the canonical task rubrics; on the 30 standard tasks it keeps 14 strict closures and mean 0.809. The DeepSeek judge is identical to the DeepSeek-V4.1-Flash-1214 base model evaluated at high effort; the earlier two-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset (66 rollouts, 132 scores, Reward v7 protocol) preserves the model order and bounds judge dependence.
 
-**Four findings beyond the ranking.** Models are methodologically fluent but evidentially weak (method 4.08 and honesty 4.92 vs 3.22/3.47 for the two links; 100/330 scores strict); disease–target is the weaker link (141 vs 64, 120 ties) and all ten configurations score target–drug above disease–target (gpt-6.2-sol narrowest at 3.76 vs 3.85, GPT-6-Luna-medium widest at 2.64 vs 3.09); task identity explains 23.5% of variance versus 16.8% for configuration (additive 40.3%), while excluding 14 zeroed runs (9 hard gates and 5 missing-report critical failures) lifts GLM-5.4 from 0.507 to 0.669, gpt-6.3-astra-xhigh from 0.710 to 0.781, DeepSeek-V4.1-Flash-1214-high from 0.723 to 0.745, Kimi-K3.1-Pro from 0.705 to 0.727 and Grok-4.7-high from 0.712 to 0.734; and model separation concentrates in tasks 25–33 (0.673 vs 0.726 on 01–24, within-task range 0.718 vs 0.378).
+**The central finding: a one-sided causal gap.** Across 325 judged rollouts, when exactly one link is supported and the other is inconclusive, target–drug is supported in 112 rollouts and disease–target in 27; the same direction holds on the 24 established tasks (93 vs 13) and in all ten configurations. Rigor is not the bottleneck: among 225 judged rollouts without strict closure, 194 score at least 4/5 on both method validity and honesty, and 148 also reach level 3 on both links; all 96 partial successes clear those thresholds, with 78 stalling on disease–target and 18 on target–drug. Method validity averages 4.08 and honesty 4.92 against 3.22/3.47 for the two links (100/330 strict closures). Task identity explains 23.5% of reward variance versus 16.8% for configuration (additive 40.3%), and tasks 25–33 average 0.673 versus 0.726 on tasks 01–24 (within-task range 0.718 versus 0.378). Judge rationales point to association-level disease evidence rather than missing analysis; excluding the 14 zeroed runs lifts GLM-5.4 from 0.507 to 0.669 and gpt-6.3-astra-xhigh from 0.710 to 0.781 while gpt-6.2-sol and MiniMax-M4 remain highest.
 
 ![Final benchmark ranking on the 33 tasks](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-leaderboard.png)
 
@@ -79,9 +79,11 @@ All ten configurations cover the same 33 tasks, so the means include timeouts, m
 
 ![Outcome composition](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-outcome-mix.png)
 
-![Four findings from the 330 scores](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-insights.png)
+![The one-sided evidence gap](https://huggingface.co/datasets/scalingX/frontier-life-science-1.0/resolve/main/docs/assets/figure-evidence-gap.png)
 
-Files: [comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 V9 scores](results/deepseek-judge-v9-20261223/scores.csv) · [offline checker](results/deepseek-judge-v9-20261223/check_results.py) · [V9 results README](results/deepseek-judge-v9-20261223/README.md) · [rollout index](rollouts/INDEX.json). Archived Reward v7 batches remain in `results/deepseek-judge*/`.
+*The one-sided evidence gap: link verdicts, rubric-score distributions, per-task support rates, and task-versus-configuration variance.*
+
+Files: [comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 V9 scores](results/deepseek-judge-v9-20261223/scores.csv) · [offline checker](results/deepseek-judge-v9-20261223/check_results.py) · [V9 results README](results/deepseek-judge-v9-20261223/README.md) · [rollout index](rollouts/INDEX.json) · [evidence-gap diagnostics](results/evidence-gap-20261230/README.md). Archived Reward v7 batches remain in `results/deepseek-judge*/`.
 
 ### Human pairwise layer (pilot, 2026-12-29)
 
@@ -247,7 +249,7 @@ Each task contains `instruction.md`, `task.toml`, `environment/` and `tests/`. D
 
 ```bibtex
 @misc{scaling2026frontier,
-  title  = {Can Frontier Agents Prove a Disease--Target--Drug Evidence Chain?},
+  title  = {The Missing Link: Frontier Agents Reconstruct Drug Engagement More Readily Than Disease Causation},
   author = {Scaling and Jincheng Wang and Xiao Cui and Haodong Li and Yaxuan Hu and Zequn Xie and Ziqi Liu},
   year   = {2026},
   note   = {Frontier Life Science Bench 1.0. Independent Researcher},

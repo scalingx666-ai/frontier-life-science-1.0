@@ -1,4 +1,4 @@
-# Can Frontier Agents Prove a Disease–Target–Drug Evidence Chain?
+# The Missing Link: Frontier Agents Reconstruct Drug Engagement More Readily Than Disease Causation
 
 **Frontier Life Science Bench 1.0.** An agent is given a disease, a candidate target and a drug, and must rebuild the evidence chain from public raw data without being handed the conclusion.
 
@@ -10,7 +10,7 @@
 
 [English](README.md) | [中文](README.zh-CN.md) · [Promo film](#promo-film) · [Paper PDF](docs/paper.pdf) · [LaTeX](docs/paper.tex) · [Overleaf source](docs/overleaf-source.zip)
 
-The revised 13-page paper reports the unified V9 ten-configuration comparison (330 rollouts, DeepSeek judge with a judge-only per-task knowledge reference), judge dependence, failure cases and the link-wise Reward v9 contract. The 330 reported scores are the V9 rejudge in `results/deepseek-judge-v9-20261223/`; earlier Reward v7 results remain archived in their original result directories.
+The revised 13-page paper reports the unified V9 ten-configuration comparison (330 rollouts, DeepSeek judge with a judge-only per-task knowledge reference) and its central finding: frontier agents reconstruct target–drug engagement far more readily than disease–target causation. It also covers judge dependence, failure cases and the link-wise Reward v9 contract. The 330 reported scores are the V9 rejudge in `results/deepseek-judge-v9-20261223/`, the link-level diagnostics are in `results/evidence-gap-20261230/`, and earlier Reward v7 results remain archived in their original result directories.
 
 ## Promo film
 
@@ -53,7 +53,7 @@ Ten agent configurations are compared in one unified V9 comparison across 330 ro
 
 All ten configurations cover the same 33 tasks, so the means include timeouts, missing reports and collection failures. Ranked by strict full-chain closure (ties broken by mean Reward), gpt-6.2-sol ranks first (16/33 strict; mean 0.811), MiniMax-M4 second (15; 0.801), HY4 third (14; 0.751), DeepSeek-V4.1-Flash-1214-high fourth (11; 0.723), gpt-6.3-astra-xhigh fifth (11; 0.710), Grok-4.7-high sixth (9; 0.712), Kimi-K3.1-Pro seventh (8; 0.705), doubao-seed-evolving eighth (7; 0.746), GLM-5.4 ninth (5; 0.507) and GPT-6-Luna-medium tenth (4; 0.651). GPT-6-Luna-medium closes tasks 02, 12, 13 and 25 and contributes the largest calibrated-open set (15); restricted to the 30 standard tasks (excluding scoped 03, 10 and 27) it keeps 4/30 strict and mean 0.674, with HY4 and MiniMax-M4 both at 14 strict and HY4 ahead on the 30-task mean (0.809 vs 0.805). The strict and mean endpoints agree at the top but diverge lower down: doubao-seed-evolving is fourth by mean (0.746) but eighth by strict closures (7), while Kimi-K3.1-Pro has 8 strict closures with mean 0.705; GLM-5.4 keeps 5 strict closures despite the lowest mean (0.507) after six hard gates and two missing reports. HY4's tasks 03, 10 and 27 are scoped human/identity-only variants scored against the canonical task rubrics; on the 30 standard tasks it keeps 14 strict closures and mean 0.809. The DeepSeek judge is identical to the DeepSeek-V4.1-Flash-1214 base model evaluated at high effort; the earlier two-model Kimi-K3.1-Pro/GLM-5.3 two-judge subset (66 rollouts, 132 scores, Reward v7 protocol) preserves the model order and bounds judge dependence (see results/model-comparison).
 
-**Four findings beyond the ranking.** (i) Models are methodologically fluent but evidentially weak: mean method validity is 4.08 and honesty 4.92 out of 5 (303 of 325 judged honesty scores are 5), against 3.22 for disease–target and 3.47 for target–drug evidence; 100 of 330 scores reach strict full-chain closure. (ii) Disease–target is the weaker link in 141 scores versus 64 for target–drug (120 ties), and all ten configurations score target–drug above disease–target (gpt-6.2-sol narrowest at 3.76 vs 3.85; GPT-6-Luna-medium widest at 2.64 vs 3.09); in the earlier two-judge subset, GLM-5.3 exceeds Kimi-K3.1-Pro by 0.56 on method validity and 0.28 on disease–target evidence but only 0.07 on target–drug evidence. (iii) Task identity explains 23.5% of reward variance and configuration 16.8%, with the additive model at 40.3%; excluding 14 zeroed runs (9 hard gates and 5 missing-report critical failures) lifts GLM-5.4 from 0.507 to 0.669, gpt-6.3-astra-xhigh from 0.710 to 0.781, DeepSeek-V4.1-Flash-1214-high from 0.723 to 0.745, Kimi-K3.1-Pro from 0.705 to 0.727 and Grok-4.7-high from 0.712 to 0.734 while gpt-6.2-sol and MiniMax-M4 remain highest. (iv) Tasks 25–33 average 0.673 versus 0.726 on tasks 01–24 (within-task configuration range 0.718 versus 0.378); GLM-5.4 falls from 0.635 to 0.166 on 25–33, Kimi-K3.1-Pro from 0.739 to 0.614 and GPT-6-Luna-medium from 0.666 to 0.610.
+**The central finding: a one-sided causal gap.** Across 325 judged rollouts, when exactly one link is supported and the other is inconclusive, target–drug is supported in 112 rollouts and disease–target in 27; the same direction holds on the 24 established tasks (93 vs 13) and in all ten configurations. Rigor is not the bottleneck: among 225 judged rollouts without strict closure, 194 score at least 4/5 on both method validity and honesty, and 148 also reach level 3 on both links; all 96 partial successes clear those thresholds, with 78 stalling on disease–target and 18 on target–drug. Method validity averages 4.08 and honesty 4.92 against 3.22/3.47 for the two links (100/330 strict closures). Task identity explains 23.5% of reward variance versus 16.8% for configuration (additive 40.3%), and tasks 25–33 average 0.673 versus 0.726 on tasks 01–24 (within-task range 0.718 versus 0.378). Judge rationales point to association-level disease evidence rather than missing analysis; excluding the 14 zeroed runs lifts GLM-5.4 from 0.507 to 0.669 and gpt-6.3-astra-xhigh from 0.710 to 0.781 while gpt-6.2-sol and MiniMax-M4 remain highest.
 
 ![Final benchmark ranking on the 33 tasks](docs/assets/figure-leaderboard.png)
 
@@ -61,11 +61,11 @@ All ten configurations cover the same 33 tasks, so the means include timeouts, m
 
 ![Outcome composition](docs/assets/figure-outcome-mix.png)
 
-![Four findings from the 330 scores](docs/assets/figure-insights.png)
+![The one-sided evidence gap](docs/assets/figure-evidence-gap.png)
 
-*Four findings: rubric-score profile, mean versus strict closures, gate-adjusted gains and task-group means.*
+*The one-sided evidence gap: link verdicts (112 target–drug-only vs 27 disease–target-only), rubric-score distributions, per-task support rates, and task-versus-configuration variance.*
 
-Data: [comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 V9 scores](results/deepseek-judge-v9-20261223/scores.csv) · [offline checker](results/deepseek-judge-v9-20261223/check_results.py) · [V9 results README](results/deepseek-judge-v9-20261223/README.md) · [two-model two-judge subset](results/model-comparison/README.md) · [Kimi independent two-judge results](results/kimi-k3.1-pro/README.md). Archived Reward v7 batches remain in `results/deepseek-judge*/`. Per-task heatmap in the paper appendix.
+Data: [comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 V9 scores](results/deepseek-judge-v9-20261223/scores.csv) · [offline checker](results/deepseek-judge-v9-20261223/check_results.py) · [V9 results README](results/deepseek-judge-v9-20261223/README.md) · [two-model two-judge subset](results/model-comparison/README.md) · [Kimi independent two-judge results](results/kimi-k3.1-pro/README.md) · [evidence-gap diagnostics](results/evidence-gap-20261230/README.md). Archived Reward v7 batches remain in `results/deepseek-judge*/`. Per-task heatmap in the paper appendix.
 
 ### Human pairwise layer (pilot, 2026-12-29)
 
@@ -380,7 +380,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the review workflow and [AGENTS.md](A
 
 ```bibtex
 @misc{scaling2026frontier,
-  title  = {Can Frontier Agents Prove a Disease--Target--Drug Evidence Chain?},
+  title  = {The Missing Link: Frontier Agents Reconstruct Drug Engagement More Readily Than Disease Causation},
   author = {Scaling and Jincheng Wang and Xiao Cui and Haodong Li and Yaxuan Hu and Zequn Xie and Ziqi Liu},
   year   = {2026},
   note   = {Frontier Life Science Bench 1.0. Independent Researcher},
