@@ -219,6 +219,8 @@ No code dir & Grok-4.7-high on 10 tasks & no success \\
 \end{table}
 
 The main table uses a single judge. Because that judge shares a base model with the DeepSeek configuration, self-preference cannot be excluded and that row is not an independent estimate. The earlier two-model subset agrees on 57 of 66 full-chain verdicts (86.4\%) between Kimi-K3.1-Pro and GLM-5.3, with reward correlations of 0.97 and 0.28; the current judge preserves the subset order but shifts absolute means by up to 0.082 across judges and protocols (Appendix~\ref{app:judge}). These checks bound one kind of variance but do not replace an independent multi-judge validation.
+\paragraph{Human pairwise layer (pilot).}
+To add a human-preference layer, we collected anonymous pairwise votes on a blind platform: 456 votes over tasks 01--10, from one expert rater who completed all 45 pairs on ten tasks (450 votes) plus six votes from a second rater; no rater completed all 33 tasks. On the covered tasks, human Bradley--Terry scores correlate at Spearman $\rho=0.83$ with the automatic mean reward ($\rho=0.64$ against the full 33-task mean), and among the 411 human non-tie votes, 238 of the 318 comparisons with non-identical task-level reward (74.8\%) agree with the higher-reward submission; 93 pairs have identical reward. Per-task rank correlations average 0.50 (range 0.22--0.82). Human preference ranks MiniMax-M4 first and gpt-6.2-sol second, whereas strict closure ranks gpt-6.2-sol first; with one primary rater and 10/33 tasks this is a pilot human layer, not a validation of the judge or a reason to change the official ranking. The aggregate snapshot is in \code{results/human-preference-20261229/}.
 
 \section{Discussion and limitations}
 \label{sec:limits}

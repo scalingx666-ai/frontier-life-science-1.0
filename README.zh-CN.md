@@ -63,6 +63,10 @@
 
 数据：[comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 条 V9 评分](results/deepseek-judge-v9-20261223/scores.csv) · [离线校验脚本](results/deepseek-judge-v9-20261223/check_results.py) · [V9 结果 README](results/deepseek-judge-v9-20261223/README.md) · [两模型双 judge 子集](results/model-comparison/README.md) · [Kimi 独立双 judge 结果](results/kimi-k3.1-pro/README.md)。早期 Reward v7 批次保留在 `results/deepseek-judge*/`。逐题热图在论文附录。
 
+### 人类 pairwise 评审层（pilot，2026-12-29）
+
+匿名盲评平台为 benchmark 增加了一层人类 pairwise 偏好信号。首个快照共 456 票，覆盖题 01–10：一位专家评审完成 10 道题的全部 45 对（450 票），另一位评审在题 01 追加 6 票；目前还没有评审完成全部 33 题。在覆盖的 10 道题上，人类 Bradley–Terry 排序与 V9 均值的 Spearman ρ 为 0.83（与全部 33 题均值为 0.64）；411 条人类非平局票中，318 条两提交的题目级 reward 不同，其中 238 条（74.8%）与更高 reward 的提交一致。人类偏好把 MiniMax-M4 排第 1、gpt-6.2-sol 第 2，而 strict 排名把 gpt-6.2-sol 排第 1。由于目前只有一位主评审且仅覆盖 10/33 题，这一层是初步人类偏好参考，不是 judge 验证，也不改变正式排名。聚合数据与图见 [results/human-preference-20261229/](results/human-preference-20261229/README.md)。
+
 ## 评测配置
 
 ### Agent rollout

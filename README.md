@@ -67,6 +67,10 @@ All ten configurations cover the same 33 tasks, so the means include timeouts, m
 
 Data: [comparison.csv](results/deepseek-judge-v9-20261223/comparison.csv) · [330 V9 scores](results/deepseek-judge-v9-20261223/scores.csv) · [offline checker](results/deepseek-judge-v9-20261223/check_results.py) · [V9 results README](results/deepseek-judge-v9-20261223/README.md) · [two-model two-judge subset](results/model-comparison/README.md) · [Kimi independent two-judge results](results/kimi-k3.1-pro/README.md). Archived Reward v7 batches remain in `results/deepseek-judge*/`. Per-task heatmap in the paper appendix.
 
+### Human pairwise layer (pilot, 2026-12-29)
+
+An anonymous blind pairwise platform adds a human-preference layer to the benchmark. The first snapshot has 456 pairwise votes over tasks 01–10: one expert rater completed all 45 pairs on ten tasks (450 votes), and a second rater added six votes on task 01; no rater has completed all 33 tasks. On the ten covered tasks the human Bradley–Terry ordering correlates with the V9 mean reward at Spearman ρ = 0.83 (0.64 against the full 33-task mean), and among 411 human non-tie votes, 238 of the 318 comparisons with non-identical task-level reward (74.8%) agree with the higher-reward submission. Human preference ranks MiniMax-M4 first and gpt-6.2-sol second, while strict closure ranks gpt-6.2-sol first. With one primary rater and 10/33 tasks this is a preliminary human layer, not a judge validation or a change to official rankings. Aggregate files and figure: [results/human-preference-20261229/](results/human-preference-20261229/README.md).
+
 ## Evaluation configuration
 
 ### Agent rollouts
